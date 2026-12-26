@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at E3DA</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at E3DA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at E3DA" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at E3DA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/E3DA.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/E3DA.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at E3DA",
+"name": "Yie Ar Kung-Fu 128K: Routine at E3DA",
+"description": "Yie Ar Kung-Fu 128K: Routine at E3DA. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/E3DA.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at E3DA"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/E3DA.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E39E.html">E39E</a>
+</td>
+<td class="up">Up: <a href="bank7.html#e3da">Map</a></td>
+<td class="next">
+Next: <a href="E41C.html">E41C</a>
+</td>
+</tr>
+</table>
+<div class="description">E3DA: Shake Fighter</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="F0A8.html">RunActions</a>.
+</div>
+<div class="paragraph">
+Moves a fighter left and right by 08 pixels at a time after they have been hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ShakeFighter</td>
+<td class="address-2"><span id="e3da"></span>E3DA</td>
+<td class="instruction">CALL <a href="F13A.html">GetFighterPosition</a></td>
+<td class="comment-1" rowspan="1">Call <a href="F13A.html">GetFighterPosition</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e3dd"></span>
+<div class="comments">
+<div class="paragraph">
+The flag for the walking frame is used here to choose which way to move.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3dd"></span>E3DD</td>
+<td class="instruction">LD HL,($BDBA)</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the flag for this fighter, starting from *<a href="../asm/BAB7.html#bac4">Fighters_WalkingFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3e0"></span>E3E0</td>
+<td class="instruction">LD DE,$BAC4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3e3"></span>E3E3</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3e4"></span>E3E4</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3e5"></span>E3E5</td>
+<td class="instruction">XOR %00000001</td>
+<td class="comment-1" rowspan="1">Flip bit 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3e7"></span>E3E7</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Write it back, so that the next move is the other way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3e8"></span>E3E8</td>
+<td class="instruction">JR Z,<a href="E3DA.html#e3f8">ShakeFighter_Left</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E3DA.html#e3f8">ShakeFighter_Left</a> if the flag is now clear, to move left.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e3ea"></span>
+<div class="comments">
+<div class="paragraph">
+Move to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3ea"></span>E3EA</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Fetch the horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3eb"></span>E3EB</td>
+<td class="instruction">AND %11111000</td>
+<td class="comment-1" rowspan="1">Line the fighter up with a column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3ed"></span>E3ED</td>
+<td class="instruction">ADD A,$08</td>
+<td class="comment-1" rowspan="1">Move 08 pixels to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3ef"></span>E3EF</td>
+<td class="instruction">CP $C7</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E3DA.html#e404">ShakeFighter_SetPosition</a> if the new position is lower than C7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3f1"></span>E3F1</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3f2"></span>E3F2</td>
+<td class="instruction">JR C,<a href="E3DA.html#e404">ShakeFighter_SetPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3f4"></span>E3F4</td>
+<td class="instruction">LD B,$C7</td>
+<td class="comment-1" rowspan="1">Stop at the right edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3f6"></span>E3F6</td>
+<td class="instruction">JR <a href="E3DA.html#e404">ShakeFighter_SetPosition</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E3DA.html#e404">ShakeFighter_SetPosition</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e3f8"></span>
+<div class="comments">
+<div class="paragraph">
+Move to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ShakeFighter_Left</td>
+<td class="address-2"><span id="e3f8"></span>E3F8</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Fetch the horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3f9"></span>E3F9</td>
+<td class="instruction">AND %11111000</td>
+<td class="comment-1" rowspan="1">Line the fighter up with a column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3fb"></span>E3FB</td>
+<td class="instruction">SUB $08</td>
+<td class="comment-1" rowspan="1">Move 08 pixels to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3fd"></span>E3FD</td>
+<td class="instruction">CP $11</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E3DA.html#e404">ShakeFighter_SetPosition</a> if the new position is 11 or more.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3ff"></span>E3FF</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e400"></span>E400</td>
+<td class="instruction">JR NC,<a href="E3DA.html#e404">ShakeFighter_SetPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e402"></span>E402</td>
+<td class="instruction">LD B,$11</td>
+<td class="comment-1" rowspan="1">Stop at the left edge.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e404"></span>
+<div class="comments">
+<div class="paragraph">
+Both directions carry on from here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ShakeFighter_SetPosition</td>
+<td class="address-2"><span id="e404"></span>E404</td>
+<td class="instruction">CALL <a href="E090.html">SetFighterPosition</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E090.html">SetFighterPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e407"></span>E407</td>
+<td class="instruction">LD HL,($BDBA)</td>
+<td class="comment-1" rowspan="4">Take one step off *<a href="../asm/BD82.html#bd98">Fighters_ShakeTimer</a> for this fighter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e40a"></span>E40A</td>
+<td class="instruction">LD DE,$BD98</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e40d"></span>E40D</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e40e"></span>E40E</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e40f"></span>
+<div class="comments">
+<div class="paragraph">
+Chain might have been hit while the chain was out.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e40f"></span>E40F</td>
+<td class="instruction">LD A,($BD8D)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="../asm/BD82.html#bd8d">Chain_FightFlag</a> shows that the opponent isn't Chain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e412"></span>E412</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e413"></span>E413</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e414"></span>E414</td>
+<td class="instruction">LD A,($B9D7)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EC48.html#ecb3">ThrowChain_Finish</a> if *<a href="../asm/B9D2.html#b9d7">Chain_PulledBack</a> shows that the chain has been pulled back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e417"></span>E417</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e418"></span>E418</td>
+<td class="instruction">JP NZ,<a href="EC48.html#ecb3">ThrowChain_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e41b"></span>E41B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu2/asm/BFE6.html">Yie Ar Kung Fu 2</a></li>
+<li><a href="/yiearkungfu2/asm/C029.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E39E.html">E39E</a>
+</td>
+<td class="up">Up: <a href="bank7.html#e3da">Map</a></td>
+<td class="next">
+Next: <a href="E41C.html">E41C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank7/58330.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

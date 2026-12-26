@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 59999</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 59999. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 59999" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 59999. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/59999.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/59999.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 59999",
+"name": "Yie Ar Kung-Fu 128K: Routine at 59999",
+"description": "Yie Ar Kung-Fu 128K: Routine at 59999. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/59999.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 59999"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/59999.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="59907.html">59907</a>
+</td>
+<td class="up">Up: <a href="bank7.html#59999">Map</a></td>
+<td class="next">
+Next: <a href="60077.html">60077</a>
+</td>
+</tr>
+</table>
+<div class="description">59999: Throw High Star</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+A special attack used by Star. They draw back with <a href="../bank3/51370.html#51743">this frame</a>, then throw with <a href="../bank3/51370.html#53015">this frame</a>. This ends early if there are already 3 stars.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ThrowHighStar</td>
+<td class="address-2"><span id="59999"></span>59999</td>
+<td class="instruction">CALL <a href="57524.html">StartAction</a></td>
+<td class="comment-1" rowspan="2">Jump to <a href="59999.html#60032">ThrowHighStar_TestStage</a> if the attack has already started.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60002"></span>60002</td>
+<td class="instruction">JR NZ,<a href="59999.html#60032">ThrowHighStar_TestStage</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60004"></span>
+<div class="comments">
+<div class="paragraph">
+Draw back, ready to throw.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60004"></span>60004</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Write 255 to *<a href="../asm/47799.html#47839">Throw_Flag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60005"></span>60005</td>
+<td class="instruction">LD (47839),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60008"></span>60008</td>
+<td class="instruction">LD HL,28149</td>
+<td class="comment-1" rowspan="2">Set the frame to <a href="../bank3/51370.html#51743">this one</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60011"></span>60011</td>
+<td class="instruction">LD (48547),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60014"></span>60014</td>
+<td class="instruction">LD A,(47586)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="../asm/47570.html#47586">Random_Number</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60017"></span>60017</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60019"></span>60019</td>
+<td class="instruction">OR %00000111</td>
+<td class="comment-1" rowspan="1">Set bits 0-2, which leaves either 7 or 15.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60021"></span>60021</td>
+<td class="instruction">CALL <a href="57586.html">SetActionTimer</a></td>
+<td class="comment-1" rowspan="1">Set the timer to this, using <a href="57586.html">SetActionTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60024"></span>60024</td>
+<td class="instruction">LD A,(47568)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="58121.html">FinishAction</a> if *<a href="../asm/47547.html#47568">Projectile_Count</a> shows that there are already 3 stars.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60027"></span>60027</td>
+<td class="instruction">CP 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60029"></span>60029</td>
+<td class="instruction">JP Z,<a href="58121.html">FinishAction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60032"></span>
+<div class="comments">
+<div class="paragraph">
+Test which part of the throw this is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ThrowHighStar_TestStage</td>
+<td class="address-2"><span id="60032"></span>60032</td>
+<td class="instruction">LD A,(47839)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="59999.html#60070">ThrowHighStar_Hold</a> if *<a href="../asm/47799.html#47839">Throw_Flag</a> shows that the star has been thrown.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60035"></span>60035</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60036"></span>60036</td>
+<td class="instruction">JR Z,<a href="59999.html#60070">ThrowHighStar_Hold</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60038"></span>60038</td>
+<td class="instruction">CALL <a href="57595.html">CountDownActionTimer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="57595.html">CountDownActionTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60041"></span>60041</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if there is time left.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60042"></span>
+<div class="comments">
+<div class="paragraph">
+Throw the star.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60042"></span>60042</td>
+<td class="instruction">LD HL,29421</td>
+<td class="comment-1" rowspan="2">Set the frame to <a href="../bank3/51370.html#53015">this one</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60045"></span>60045</td>
+<td class="instruction">LD (48547),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60048"></span>60048</td>
+<td class="instruction">LD A,(47586)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="../asm/47570.html#47586">Random_Number</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60051"></span>60051</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60053"></span>60053</td>
+<td class="instruction">OR %00000111</td>
+<td class="comment-1" rowspan="1">Set bits 0-2, which leaves either 7 or 15.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60055"></span>60055</td>
+<td class="instruction">CALL <a href="57586.html">SetActionTimer</a></td>
+<td class="comment-1" rowspan="1">Set the timer to this, using <a href="57586.html">SetActionTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60058"></span>60058</td>
+<td class="instruction">LD A,40</td>
+<td class="comment-1" rowspan="3">Throw a star from a height of 40, with attack 46, using <a href="62114.html">ThrowProjectile</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60060"></span>60060</td>
+<td class="instruction">LD C,46</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60062"></span>60062</td>
+<td class="instruction">CALL <a href="62114.html">ThrowProjectile</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60065"></span>60065</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="../asm/47799.html#47839">Throw_Flag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60066"></span>60066</td>
+<td class="instruction">LD (47839),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60069"></span>60069</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60070"></span>
+<div class="comments">
+<div class="paragraph">
+The star has been thrown, so hold this frame until the time is up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ThrowHighStar_Hold</td>
+<td class="address-2"><span id="60070"></span>60070</td>
+<td class="instruction">CALL <a href="57595.html">CountDownActionTimer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="57595.html">CountDownActionTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60073"></span>60073</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if there is time left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60074"></span>60074</td>
+<td class="instruction">JP <a href="58121.html">FinishAction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="58121.html">FinishAction</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/62017.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="59907.html">59907</a>
+</td>
+<td class="up">Up: <a href="bank7.html#59999">Map</a></td>
+<td class="next">
+Next: <a href="60077.html">60077</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank7/EA5F.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

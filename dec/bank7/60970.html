@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 60970</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 60970. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 60970" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 60970. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/60970.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/60970.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 60970",
+"name": "Yie Ar Kung-Fu 128K: Routine at 60970",
+"description": "Yie Ar Kung-Fu 128K: Routine at 60970. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/60970.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 60970"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/60970.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="60951.html">60951</a>
+</td>
+<td class="up">Up: <a href="bank7.html#60970">Map</a></td>
+<td class="next">
+Next: <a href="61086.html">61086</a>
+</td>
+</tr>
+</table>
+<div class="description">60970: Throw Out Chain</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Finds where on the screen the chain starts and removes the last one drawn there, then makes a chain going to the right one step longer. Everything else is passed on to <a href="61089.html">PullBackChain</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ThrowOutChain</td>
+<td class="address-2"><span id="60970"></span>60970</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="../asm/47570.html#47575">Chain_PulledBack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60971"></span>60971</td>
+<td class="instruction">LD (47575),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60974"></span>60974</td>
+<td class="instruction">LD A,(48562)</td>
+<td class="comment-1" rowspan="9">Look up the height of the chain, from *<a href="../asm/48514.html#48562">Chain_Height</a>, in <a href="../asm/27392.html">Table_ScreenRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60977"></span>60977</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60978"></span>60978</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60980"></span>60980</td>
+<td class="instruction">LD DE,27392</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60983"></span>60983</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60984"></span>60984</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60985"></span>60985</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60986"></span>60986</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60987"></span>60987</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60988"></span>60988</td>
+<td class="instruction">LD A,(48555)</td>
+<td class="comment-1" rowspan="5">Divide the position of the opponent by 8 to make a column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60991"></span>60991</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60993"></span>60993</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60995"></span>60995</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60997"></span>60997</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60998"></span>60998</td>
+<td class="instruction">LD A,(48527)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="60970.html#61008">ThrowOutChain_FindAddress</a> if the opponent is facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61001"></span>61001</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61002"></span>61002</td>
+<td class="instruction">JR Z,<a href="60970.html#61008">ThrowOutChain_FindAddress</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61004"></span>61004</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="3">Move 5 columns to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61005"></span>61005</td>
+<td class="instruction">ADD A,5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61007"></span>61007</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61008"></span>
+<div class="comments">
+<div class="paragraph">
+Add the column to the address of the row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ThrowOutChain_FindAddress</td>
+<td class="address-2"><span id="61008"></span>61008</td>
+<td class="instruction">LD A,(47262)</td>
+<td class="comment-1" rowspan="5">Add *<a href="../asm/47253.html#47262">Chain_ColumnOffset</a> as well.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61011"></span>61011</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61012"></span>61012</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61013"></span>61013</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61015"></span>61015</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61016"></span>61016</td>
+<td class="instruction">LD A,(48591)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="../asm/48514.html#48591">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61019"></span>61019</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="1">Keep only bit 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61021"></span>61021</td>
+<td class="instruction">JR NZ,<a href="60970.html#61028">ThrowOutChain_StoreAddress</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="60970.html#61028">ThrowOutChain_StoreAddress</a> if the second screen is showing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61023"></span>61023</td>
+<td class="instruction">LD DE,32768</td>
+<td class="comment-1" rowspan="2">Move the address to the first screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61026"></span>61026</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61028"></span>
+<div class="comments">
+<div class="paragraph">
+Store the address, and remove the last chain.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ThrowOutChain_StoreAddress</td>
+<td class="address-2"><span id="61028"></span>61028</td>
+<td class="instruction">LD (48609),HL</td>
+<td class="comment-1" rowspan="1">Write the address to *<a href="../asm/48600.html#48609">Chain_StartAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61031"></span>61031</td>
+<td class="instruction">CALL <a href="61355.html">EraseChain</a></td>
+<td class="comment-1" rowspan="1">Call <a href="61355.html">EraseChain</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61034"></span>61034</td>
+<td class="instruction">LD A,(48607)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="61089.html#61131">MoveChainLeft</a> if *<a href="../asm/48600.html#48607">Chain_Direction</a> shows that the chain is going to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61037"></span>61037</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61038"></span>61038</td>
+<td class="instruction">JR NZ,<a href="61089.html#61131">MoveChainLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61040"></span>61040</td>
+<td class="instruction">LD A,(61086)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="61089.html">PullBackChain</a> if the chain is being pulled back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61043"></span>61043</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61044"></span>61044</td>
+<td class="instruction">JR NZ,<a href="61089.html">PullBackChain</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61046"></span>
+<div class="comments">
+<div class="paragraph">
+The chain is going out to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61046"></span>61046</td>
+<td class="instruction">LD A,(48605)</td>
+<td class="comment-1" rowspan="6">Make the chain one step longer, in *<a href="../asm/48600.html#48606">Chain_Length</a>. Keep the new length in <span class="register">C</span>, and fetch the full length into <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61049"></span>61049</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61050"></span>61050</td>
+<td class="instruction">LD A,(48606)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61053"></span>61053</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61054"></span>61054</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61055"></span>61055</td>
+<td class="instruction">LD (48606),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61058"></span>61058</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="4">If the chain has reached its full length, write 1 to *<a href="61086.html">Chain_PullingBack</a> to start pulling it back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61059"></span>61059</td>
+<td class="instruction">JR C,<a href="60970.html#61066">ThrowOutChain_SetEnd</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61061"></span>61061</td>
+<td class="instruction">LD A,1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61063"></span>61063</td>
+<td class="instruction">LD (61086),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61066"></span>
+<div class="comments">
+<div class="paragraph">
+Work out where the end of the chain is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ThrowOutChain_SetEnd</td>
+<td class="address-2"><span id="61066"></span>61066</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="5">Multiply the length by 8 to turn it into pixels, and store it in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61067"></span>61067</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61068"></span>61068</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61069"></span>61069</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61070"></span>61070</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61071"></span>61071</td>
+<td class="instruction">LD A,(48555)</td>
+<td class="comment-1" rowspan="4">Add this to the position of the opponent, plus 41 pixels for where the chain starts, and write it to *<a href="../asm/48514.html#48561">Chain_EndPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61074"></span>61074</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61075"></span>61075</td>
+<td class="instruction">ADD A,41</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61077"></span>61077</td>
+<td class="instruction">LD (48561),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61080"></span>61080</td>
+<td class="instruction">LD HL,(48609)</td>
+<td class="comment-1" rowspan="1">Fetch the screen address where the chain starts from *<a href="../asm/48600.html#48609">Chain_StartAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61083"></span>61083</td>
+<td class="instruction">JP <a href="61089.html#61214">DrawChain</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="61089.html#61214">DrawChain</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="60951.html">60951</a>
+</td>
+<td class="up">Up: <a href="bank7.html#60970">Map</a></td>
+<td class="next">
+Next: <a href="61086.html">61086</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank7/EE2A.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

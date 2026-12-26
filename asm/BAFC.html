@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Data at BAFC</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Data at BAFC. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Data at BAFC" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Data at BAFC. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/BAFC.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/BAFC.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Data at BAFC",
+"name": "Yie Ar Kung-Fu 128K: Data at BAFC",
+"description": "Yie Ar Kung-Fu 128K: Data at BAFC. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/BAFC.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at BAFC"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/BAFC.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BAFA.html">BAFA</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#bafc">Map</a></td>
+<td class="next">
+Next: <a href="BC5D.html">BC5D</a>
+</td>
+</tr>
+</table>
+<div class="description">BAFC: Table: Opponent Actions</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Lists of entries in <a href="BA11.html">Table_FighterRoutines</a>, one for each opponent. The list for the current opponent is copied to <a href="B9D2.html#b9eb">Opponent_CloseActions</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_OpponentActions</td>
+<td class="address-1"><span id="bafc"></span>BAFC</td>
+<td class="instruction">DEFB $19,$1A,$1B,$4B,$1A,$1B,$4F,$1A,$1B,$19,$1A,$4B,$18,$50,$18,$1A</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb0c"></span>BB0C</td>
+<td class="instruction">DEFB $18,$1D,$1E,$50,$1C,$1D,$18,$18,$1B,$18,$1E,$4B,$18,$1D,$1E,$18</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb1c"></span>BB1C</td>
+<td class="instruction">DEFB $55</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb1d"></span>BB1D</td>
+<td class="instruction">DEFB $22,$23,$24,$25,$50,$23,$50,$25,$22,$23,$50,$25,$22,$23,$50,$25</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb2d"></span>BB2D</td>
+<td class="instruction">DEFB $4B,$20,$21,$18,$50,$50,$21,$18,$50,$21,$21,$4B,$1F,$20,$4B,$20</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb3d"></span>BB3D</td>
+<td class="instruction">DEFB $28,$29,$4F,$2C,$28,$29,$2A,$50,$28,$29,$2A,$2B,$4B,$29,$2A,$27</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb4d"></span>BB4D</td>
+<td class="instruction">DEFB $4F,$4B,$2B,$27,$2B,$27,$27,$27,$2B,$27,$27,$4B,$27,$4B,$27,$50</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb5d"></span>BB5D</td>
+<td class="instruction">DEFB $50,$2E,$18,$30,$2D,$2C,$2F,$30,$4B,$2E,$2F,$30,$2D,$2E,$2C,$4B</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb6d"></span>BB6D</td>
+<td class="instruction">DEFB $4F,$2E,$27,$30,$2C,$50,$27,$30,$18,$27,$2F,$30,$27,$27,$2F,$4B</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb7d"></span>BB7D</td>
+<td class="instruction">DEFB $51,$33,$34,$51,$33,$32,$33,$51,$51,$34,$33,$34,$51,$32,$33,$34</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb8d"></span>BB8D</td>
+<td class="instruction">DEFB $51,$51,$51,$51,$51,$51,$51,$51,$51,$51,$51,$51,$51,$51,$51,$51</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb9d"></span>BB9D</td>
+<td class="instruction">DEFB $4F,$38,$50,$39,$3A,$4B,$36,$37,$38,$36,$39,$50,$3B,$36,$4B,$38</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbad"></span>BBAD</td>
+<td class="instruction">DEFB $50,$39,$3A,$3B,$4F,$37,$38,$36,$39,$3A,$3B,$36,$50,$3A,$3B,$36</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbbd"></span>BBBD</td>
+<td class="instruction">DEFB $3D,$3E,$3F,$40,$3C,$4B,$27,$50,$3F,$40,$3C,$4F,$3D,$27,$4B,$40</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbcd"></span>BBCD</td>
+<td class="instruction">DEFB $27,$27,$27,$4F,$27,$27,$3E,$27,$27,$27,$4F,$27,$27,$4F,$3F,$40</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbdd"></span>BBDD</td>
+<td class="instruction">DEFB $37,$42,$43,$37,$41,$37,$41,$50,$41,$37,$43,$37,$41,$37,$41,$37</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbed"></span>BBED</td>
+<td class="instruction">DEFB $50,$37,$45,$27,$45,$45,$41,$18,$37,$42,$45,$45,$4B,$43,$37,$45</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbfd"></span>BBFD</td>
+<td class="instruction">DEFB $50,$49,$4A,$47,$48,$49,$4A,$47,$4B,$49,$50,$47,$48,$49,$50,$47</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bc0d"></span>BC0D</td>
+<td class="instruction">DEFB $27,$27,$4A,$27,$48,$4F,$4A,$47,$27,$49,$4A,$48,$27,$49,$4A,$27</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bc1d"></span>BC1D</td>
+<td class="instruction">DEFB $4C,$4D,$50,$4B,$4C,$4D,$4E,$4B,$50,$4D,$4E,$4B,$4C,$50,$4E,$4B</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bc2d"></span>BC2D</td>
+<td class="instruction">DEFB $4B,$4D,$27,$4B,$4B,$27,$4E,$4B,$4C,$4D,$4B,$27,$27,$4D,$27,$4B</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bc3d"></span>
+<div class="comments">
+<div class="paragraph">
+This is the list for the last opponent, Blues.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bc3d"></span>BC3D</td>
+<td class="instruction">DEFB $00,$02,$4B,$08,$09,$0B,$0C,$0D,$0E,$0F,$11,$13,$14,$15,$16,$17</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bc4d"></span>BC4D</td>
+<td class="instruction">DEFB $12,$09,$00,$02,$4F,$10,$17,$0A,$00,$01,$18,$18,$10,$4B,$00,$02</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu/asm/772E.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu2/asm/B33A.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BAFA.html">BAFA</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#bafc">Map</a></td>
+<td class="next">
+Next: <a href="BC5D.html">BC5D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/asm/47868.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

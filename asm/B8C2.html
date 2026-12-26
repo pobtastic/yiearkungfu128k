@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at B8C2</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at B8C2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at B8C2" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at B8C2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/B8C2.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/B8C2.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at B8C2",
+"name": "Yie Ar Kung-Fu 128K: Routine at B8C2",
+"description": "Yie Ar Kung-Fu 128K: Routine at B8C2. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/B8C2.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B8C2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/B8C2.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B8C1.html">B8C1</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b8c2">Map</a></td>
+<td class="next">
+Next: <a href="B920.html">B920</a>
+</td>
+</tr>
+</table>
+<div class="description">B8C2: Show Hit Mark</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Draws a mark where a hit has landed, on both screens, and stops the game for a moment before it is removed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ShowHitMark</td>
+<td class="address-2"><span id="b8c2"></span>B8C2</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Page bank 7 back in, using <a href="AFF1.html">SelectBank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8c4"></span>B8C4</td>
+<td class="instruction">CALL <a href="AFF1.html">SelectBank</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8c7"></span>B8C7</td>
+<td class="instruction">LD A,($B9C2)</td>
+<td class="comment-1" rowspan="9">Look up the height of the mark, from *<a href="B9BB.html#b9c2">HitMark_Height</a>, in <a href="6B00.html">Table_ScreenRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8ca"></span>B8CA</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8cb"></span>B8CB</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8cd"></span>B8CD</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8ce"></span>B8CE</td>
+<td class="instruction">LD DE,$6B00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8d1"></span>B8D1</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8d2"></span>B8D2</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8d3"></span>B8D3</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8d4"></span>B8D4</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8d5"></span>B8D5</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Move up to the top of the character row, so that the mark lines up with one attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8d6"></span>B8D6</td>
+<td class="instruction">AND %11111000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8d8"></span>B8D8</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8d9"></span>B8D9</td>
+<td class="instruction">LD A,($B9C1)</td>
+<td class="comment-1" rowspan="4">Fetch the horizontal position of the mark from *<a href="B9BB.html#b9c1">HitMark_Position</a>, and divide it by 08 to make a column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8dc"></span>B8DC</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8de"></span>B8DE</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8e0"></span>B8E0</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8e2"></span>B8E2</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="4">Add the column to the address of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8e3"></span>B8E3</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8e5"></span>B8E5</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8e6"></span>B8E6</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b8e7"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the mark on both screens.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8e7"></span>B8E7</td>
+<td class="instruction">LD HL,$B921</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="B921.html">Graphics_HitMark</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8ea"></span>B8EA</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the address of the mark and the screen address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8eb"></span>B8EB</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8ec"></span>B8EC</td>
+<td class="instruction">CALL <a href="B929.html">DrawHitMark</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B929.html">DrawHitMark</a> for the second screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8ef"></span>B8EF</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the screen address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8f0"></span>B8F0</td>
+<td class="instruction">LD DE,$8000</td>
+<td class="comment-1" rowspan="3">Take away 8000 to find the same place on the first screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8f3"></span>B8F3</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8f4"></span>B8F4</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8f6"></span>B8F6</td>
+<td class="instruction">LD ($B9CE),HL</td>
+<td class="comment-1" rowspan="1">Write this to *<a href="B9BB.html#b9ce">HitMark_ScreenAddress</a>, so that <a href="../bank7/F490.html">EraseHitMark</a> can remove the mark.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8f9"></span>B8F9</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Move the screen address to <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8fa"></span>B8FA</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the address of the mark from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8fb"></span>B8FB</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Stash the screen address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8fc"></span>B8FC</td>
+<td class="instruction">CALL <a href="B929.html">DrawHitMark</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B929.html">DrawHitMark</a> for the first screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8ff"></span>B8FF</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the screen address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b900"></span>B900</td>
+<td class="instruction">CALL <a href="B934.html">ColourHitMark</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B934.html">ColourHitMark</a> for the first screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b903"></span>B903</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Move the attribute address to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b904"></span>B904</td>
+<td class="instruction">LD DE,$8000</td>
+<td class="comment-1" rowspan="2">Add 8000 to find the same place on the second screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b907"></span>B907</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b908"></span>B908</td>
+<td class="instruction">LD A,($B9C8)</td>
+<td class="comment-1" rowspan="2">Write *<a href="B9BB.html#b9c8">HitMark_Colour</a> there as well.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b90b"></span>B90B</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b90c"></span>
+<div class="comments">
+<div class="paragraph">
+Stop everything for a moment, so that the hit can be seen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b90c"></span>B90C</td>
+<td class="instruction">LD B,$0A</td>
+<td class="comment-1" rowspan="1">Set a counter for 0A frames.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b90e"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the next frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ShowHitMark_Wait</td>
+<td class="address-2"><span id="b90e"></span>B90E</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="2">Decrease the counter and loop back to <a href="B8C2.html#b90e">ShowHitMark_Wait</a> until the time is up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b90f"></span>B90F</td>
+<td class="instruction">DJNZ <a href="B8C2.html#b90e">ShowHitMark_Wait</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b911"></span>
+<div class="comments">
+<div class="paragraph">
+Remove the mark.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b911"></span>B911</td>
+<td class="instruction">LD A,($B920)</td>
+<td class="comment-1" rowspan="2">Put back the attribute from *<a href="B920.html">HitMark_Attribute</a> on the second screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b914"></span>B914</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b915"></span>B915</td>
+<td class="instruction">LD DE,$8000</td>
+<td class="comment-1" rowspan="3">Take away 8000 to find the same place on the first screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b918"></span>B918</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b919"></span>B919</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b91b"></span>B91B</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Put back the attribute there as well.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b91c"></span>B91C</td>
+<td class="instruction">CALL <a href="../bank7/F490.html">$F490</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../bank7/F490.html">EraseHitMark</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b91f"></span>B91F</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/EFE1.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B8C1.html">B8C1</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b8c2">Map</a></td>
+<td class="next">
+Next: <a href="B920.html">B920</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/asm/47298.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

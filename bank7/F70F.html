@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Text at F70F</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Text at F70F. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Text at F70F" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Text at F70F. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/F70F.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/F70F.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Text at F70F",
+"name": "Yie Ar Kung-Fu 128K: Text at F70F",
+"description": "Yie Ar Kung-Fu 128K: Text at F70F. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/F70F.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Text at F70F"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/F70F.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-t">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Messages</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F6FD.html">F6FD</a>
+</td>
+<td class="up">Up: <a href="bank7.html#f70f">Map</a></td>
+<td class="next">
+Next: <a href="F7EA.html">F7EA</a>
+</td>
+</tr>
+</table>
+<div class="description">F70F: Messages: Redefine Keys</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Everything which is printed while the keys are being redefined.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messages_RedefineKeys</td>
+<td class="address-1"><span id="f70f"></span>F70F</td>
+<td class="instruction">DEFB $14,$01</td>
+<td class="comment-1" rowspan="1">Row and column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f711"></span>F711</td>
+<td class="instruction">DEFM "PRESS=KEY=FOR="</td>
+<td class="comment-1" rowspan="1"><img alt="redefine-1" src="../images/font/redefine-1.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f71f"></span>F71F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f720"></span>F720</td>
+<td class="instruction">DEFB $12,$0A</td>
+<td class="comment-1" rowspan="1">Row and column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f722"></span>F722</td>
+<td class="instruction">DEFM "UP=LEFT==="</td>
+<td class="comment-1" rowspan="1"><img alt="redefine-2" src="../images/font/redefine-2.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f72c"></span>F72C</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f72d"></span>F72D</td>
+<td class="instruction">DEFB $10,$0A</td>
+<td class="comment-1" rowspan="1">Row and column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f72f"></span>F72F</td>
+<td class="instruction">DEFM "UP========"</td>
+<td class="comment-1" rowspan="1"><img alt="redefine-3" src="../images/font/redefine-3.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f739"></span>F739</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f73a"></span>F73A</td>
+<td class="instruction">DEFB $0E,$0A</td>
+<td class="comment-1" rowspan="1">Row and column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f73c"></span>F73C</td>
+<td class="instruction">DEFM "UP=RIGHT=="</td>
+<td class="comment-1" rowspan="1"><img alt="redefine-4" src="../images/font/redefine-4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f746"></span>F746</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f747"></span>F747</td>
+<td class="instruction">DEFB $0C,$0A</td>
+<td class="comment-1" rowspan="1">Row and column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f749"></span>F749</td>
+<td class="instruction">DEFM "RIGHT====="</td>
+<td class="comment-1" rowspan="1"><img alt="redefine-5" src="../images/font/redefine-5.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f753"></span>F753</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f754"></span>F754</td>
+<td class="instruction">DEFB $0A,$0A</td>
+<td class="comment-1" rowspan="1">Row and column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f756"></span>F756</td>
+<td class="instruction">DEFM "DOWN=RIGHT"</td>
+<td class="comment-1" rowspan="1"><img alt="redefine-6" src="../images/font/redefine-6.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f760"></span>F760</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f761"></span>F761</td>
+<td class="instruction">DEFB $08,$0A</td>
+<td class="comment-1" rowspan="1">Row and column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f763"></span>F763</td>
+<td class="instruction">DEFM "DOWN======"</td>
+<td class="comment-1" rowspan="1"><img alt="redefine-7" src="../images/font/redefine-7.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f76d"></span>F76D</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f76e"></span>F76E</td>
+<td class="instruction">DEFB $06,$0A</td>
+<td class="comment-1" rowspan="1">Row and column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f770"></span>F770</td>
+<td class="instruction">DEFM "DOWN=LEFT="</td>
+<td class="comment-1" rowspan="1"><img alt="redefine-8" src="../images/font/redefine-8.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f77a"></span>F77A</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f77b"></span>F77B</td>
+<td class="instruction">DEFB $04,$0A</td>
+<td class="comment-1" rowspan="1">Row and column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f77d"></span>F77D</td>
+<td class="instruction">DEFM "LEFT======"</td>
+<td class="comment-1" rowspan="1"><img alt="redefine-9" src="../images/font/redefine-9.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f787"></span>F787</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f788"></span>F788</td>
+<td class="instruction">DEFB $02,$0A</td>
+<td class="comment-1" rowspan="1">Row and column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f78a"></span>F78A</td>
+<td class="instruction">DEFM "FIRE======"</td>
+<td class="comment-1" rowspan="1"><img alt="redefine-10" src="../images/font/redefine-10.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f794"></span>F794</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f795"></span>F795</td>
+<td class="instruction">DEFB $14,$01</td>
+<td class="comment-1" rowspan="1">Row and column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f797"></span>F797</td>
+<td class="instruction">DEFM "USED=BY=SWITCH"</td>
+<td class="comment-1" rowspan="1"><img alt="redefine-11" src="../images/font/redefine-11.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7a5"></span>F7A5</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7a6"></span>F7A6</td>
+<td class="instruction">DEFB $14,$01</td>
+<td class="comment-1" rowspan="1">Row and column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7a8"></span>F7A8</td>
+<td class="instruction">DEFM "USED=FOR=PAUSE"</td>
+<td class="comment-1" rowspan="1"><img alt="redefine-12" src="../images/font/redefine-12.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7b6"></span>F7B6</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7b7"></span>F7B7</td>
+<td class="instruction">DEFB $14,$01</td>
+<td class="comment-1" rowspan="1">Row and column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7b9"></span>F7B9</td>
+<td class="instruction">DEFM "ALREADY=USED=="</td>
+<td class="comment-1" rowspan="1"><img alt="redefine-13" src="../images/font/redefine-13.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7c7"></span>F7C7</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7c8"></span>F7C8</td>
+<td class="instruction">DEFB $14,$01</td>
+<td class="comment-1" rowspan="1">Row and column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7ca"></span>F7CA</td>
+<td class="instruction">DEFM "EH=WHATS=THIS="</td>
+<td class="comment-1" rowspan="1"><img alt="redefine-14" src="../images/font/redefine-14.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7d8"></span>F7D8</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7d9"></span>F7D9</td>
+<td class="instruction">DEFB $14,$01</td>
+<td class="comment-1" rowspan="1">Row and column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7db"></span>F7DB</td>
+<td class="instruction">DEFM "USED=BY=ABORT="</td>
+<td class="comment-1" rowspan="1"><img alt="redefine-15" src="../images/font/redefine-15.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7e9"></span>F7E9</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu/asm/AD42.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F6FD.html">F6FD</a>
+</td>
+<td class="up">Up: <a href="bank7.html#f70f">Map</a></td>
+<td class="next">
+Next: <a href="F7EA.html">F7EA</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank7/63247.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

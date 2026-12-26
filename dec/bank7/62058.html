@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 62058</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 62058. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 62058" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 62058. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/62058.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/62058.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 62058",
+"name": "Yie Ar Kung-Fu 128K: Routine at 62058",
+"description": "Yie Ar Kung-Fu 128K: Routine at 62058. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/62058.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 62058"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/62058.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61845.html">61845</a>
+</td>
+<td class="up">Up: <a href="bank7.html#62058">Map</a></td>
+<td class="next">
+Next: <a href="62114.html">62114</a>
+</td>
+</tr>
+</table>
+<div class="description">62058: Read Direction Keys</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="61845.html">ReadControls</a>.
+</div>
+<div class="paragraph">
+Reads the keys listed at <a href="57219.html">Controls_CurrentKeys</a>. The number of controls, and the type of jump which tests them, are written into the code.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">One bit for each direction</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadDirectionKeys</td>
+<td class="address-2"><span id="62058"></span>62058</td>
+<td class="instruction">LD A,8</td>
+<td class="comment-1" rowspan="1">Read 8 controls.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62060"></span>62060</td>
+<td class="instruction">LD HL,57219</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="57219.html">Controls_CurrentKeys</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62063"></span>
+<div class="comments">
+<div class="paragraph">
+<a href="61845.html">ReadControls</a> enters this at <a href="62058.html">62064</a> to read the 5 controls on a joystick. That address is inside this instruction, where the two bytes of the number load 5 into <span class="register">A</span> instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62063"></span>62063</td>
+<td class="instruction">LD BC,1342</td>
+<td class="comment-1" rowspan="1">Do nothing, other than hide the other instruction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62066"></span>62066</td>
+<td class="instruction">LD (62081),A</td>
+<td class="comment-1" rowspan="1">Write the number of controls into the instruction at <a href="62058.html#62080">ReadDirectionKeys_Count</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62069"></span>62069</td>
+<td class="instruction">LD E,0</td>
+<td class="comment-1" rowspan="1">Start with nothing pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62071"></span>62071</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the port for the first control.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62072"></span>62072</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62073"></span>62073</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62074"></span>62074</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62075"></span>62075</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Write the type of jump into the instruction at <a href="62058.html#62085">ReadDirectionKeys_Test</a>. Keys give a reset bit when they are pressed, but a Kempston joystick gives a set bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62076"></span>62076</td>
+<td class="instruction">LD (62085),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62079"></span>62079</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the bit for the first control.</td>
+</tr>
+<tr>
+<td class="asm-label">ReadDirectionKeys_Count</td>
+<td class="address-1"><span id="62080"></span>62080</td>
+<td class="instruction">LD D,5</td>
+<td class="comment-1" rowspan="1">Set a counter for the number of controls, which is written here by the instruction at <a href="62058.html#62066">62066</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62082"></span>
+<div class="comments">
+<div class="paragraph">
+Test one control.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadDirectionKeys_Loop</td>
+<td class="address-2"><span id="62082"></span>62082</td>
+<td class="instruction">IN A,(C)</td>
+<td class="comment-1" rowspan="2">Read the port, and test the bit for this control.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62084"></span>62084</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label">ReadDirectionKeys_Test</td>
+<td class="address-1"><span id="62085"></span>62085</td>
+<td class="instruction">JR Z,<a href="62058.html#62100">ReadDirectionKeys_Pressed</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="62058.html#62100">ReadDirectionKeys_Pressed</a> if it is pressed. This is altered by the instruction at <a href="62058.html#62075">62075</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62087"></span>62087</td>
+<td class="instruction">SLA E</td>
+<td class="comment-1" rowspan="1">Add a reset bit to the result.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62089"></span>62089</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3">Fetch the high byte of the next port, and move on to its bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62090"></span>62090</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62091"></span>62091</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62092"></span>62092</td>
+<td class="instruction">DEC D</td>
+<td class="comment-1" rowspan="2">Decrease the counter and loop back to <a href="62058.html#62082">ReadDirectionKeys_Loop</a> until every control has been tested.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62093"></span>62093</td>
+<td class="instruction">JR NZ,<a href="62058.html#62082">ReadDirectionKeys_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62095"></span>62095</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="2">Write the result to *<a href="../asm/48514.html">Controls_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62096"></span>62096</td>
+<td class="instruction">LD (48514),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62099"></span>62099</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62100"></span>
+<div class="comments">
+<div class="paragraph">
+This control is pressed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadDirectionKeys_Pressed</td>
+<td class="address-2"><span id="62100"></span>62100</td>
+<td class="instruction">SLA E</td>
+<td class="comment-1" rowspan="2">Add a set bit to the result.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62102"></span>62102</td>
+<td class="instruction">INC E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62103"></span>62103</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3">Fetch the high byte of the next port, and move on to its bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62104"></span>62104</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62105"></span>62105</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62106"></span>62106</td>
+<td class="instruction">DEC D</td>
+<td class="comment-1" rowspan="2">Decrease the counter and loop back to <a href="62058.html#62082">ReadDirectionKeys_Loop</a> until every control has been tested.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62107"></span>62107</td>
+<td class="instruction">JR NZ,<a href="62058.html#62082">ReadDirectionKeys_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62109"></span>62109</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="2">Write the result to *<a href="../asm/48514.html">Controls_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62110"></span>62110</td>
+<td class="instruction">LD (48514),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62113"></span>62113</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61845.html">61845</a>
+</td>
+<td class="up">Up: <a href="bank7.html#62058">Map</a></td>
+<td class="next">
+Next: <a href="62114.html">62114</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank7/F26A.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

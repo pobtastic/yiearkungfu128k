@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 63480</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 63480. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 63480" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 63480. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/63480.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/63480.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 63480",
+"name": "Yie Ar Kung-Fu 128K: Routine at 63480",
+"description": "Yie Ar Kung-Fu 128K: Routine at 63480. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/63480.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 63480"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/63480.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63470.html">63470</a>
+</td>
+<td class="up">Up: <a href="bank7.html#63480">Map</a></td>
+<td class="next">
+Next: <a href="63649.html">63649</a>
+</td>
+</tr>
+</table>
+<div class="description">63480: Redefine Keys</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Asks for a key for each of the eight directions and then for the fire button, and changes <a href="57219.html">Controls_CurrentKeys</a> to use them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63480"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="redefine-keys" src="../../images/scr/redefine-keys.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RedefineKeys</td>
+<td class="address-2"><span id="63480"></span>63480</td>
+<td class="instruction">CALL <a href="../asm/43695.html">43695</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../asm/43695.html">WipeScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63483"></span>63483</td>
+<td class="instruction">LD A,20</td>
+<td class="comment-1" rowspan="2">Write row 20 to *<a href="63466.html">Message_ChosenKey</a>, which is two rows above the first key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63485"></span>63485</td>
+<td class="instruction">LD (63466),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63488"></span>63488</td>
+<td class="instruction">LD HL,32768</td>
+<td class="comment-1" rowspan="2">Alter <a href="../asm/43840.html">PrintText</a> so that it prints on the first screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63491"></span>63491</td>
+<td class="instruction">LD (43860),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63494"></span>63494</td>
+<td class="instruction">LD HL,63220</td>
+<td class="comment-1" rowspan="5">Clear all 9 keys at <a href="63220.html">Chosen_Keys</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63497"></span>63497</td>
+<td class="instruction">LD DE,63221</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63500"></span>63500</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63502"></span>63502</td>
+<td class="instruction">LD BC,8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63505"></span>63505</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63507"></span>63507</td>
+<td class="instruction">LD HL,63247</td>
+<td class="comment-1" rowspan="2">Print "PRESS KEY FOR" from <a href="63247.html">Messages_RedefineKeys</a>, using <a href="../asm/43840.html">PrintText</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63510"></span>63510</td>
+<td class="instruction">CALL <a href="../asm/43840.html">43840</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63513"></span>63513</td>
+<td class="instruction">LD B,9</td>
+<td class="comment-1" rowspan="1">Set a counter for 9 controls, starting with up left.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63515"></span>
+<div class="comments">
+<div class="paragraph">
+Ask for the next key.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RedefineKeys_NextControl</td>
+<td class="address-2"><span id="63515"></span>63515</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the control counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63516"></span>63516</td>
+<td class="instruction">LD HL,63466</td>
+<td class="comment-1" rowspan="3">Move the row at *<a href="63466.html">Message_ChosenKey</a> to the next line, which is two rows lower.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63519"></span>63519</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63520"></span>63520</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63521"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for a key.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RedefineKeys_GetKey</td>
+<td class="address-2"><span id="63521"></span>63521</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Keep the number of the control in *<a href="../asm/48600.html#48695">Projectile_HitFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63522"></span>63522</td>
+<td class="instruction">LD (48695),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63525"></span>63525</td>
+<td class="instruction">CALL <a href="63649.html">PrintDirectionName</a></td>
+<td class="comment-1" rowspan="1">Call <a href="63649.html">PrintDirectionName</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63528"></span>63528</td>
+<td class="instruction">CALL <a href="63111.html">WaitForKeyPress</a></td>
+<td class="comment-1" rowspan="1">Call <a href="63111.html">WaitForKeyPress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63531"></span>63531</td>
+<td class="instruction">LD (48693),DE</td>
+<td class="comment-1" rowspan="1">Keep the bit and the keyboard row in *<a href="../asm/48600.html#48693">Temporary_Value</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63535"></span>63535</td>
+<td class="instruction">CALL <a href="63137.html">GetPressedKey</a></td>
+<td class="comment-1" rowspan="2">Call <a href="63137.html">GetPressedKey</a>, and jump back to <a href="63480.html#63521">RedefineKeys_GetKey</a> if the key has already been let go.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63538"></span>63538</td>
+<td class="instruction">JR Z,<a href="63480.html#63521">RedefineKeys_GetKey</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63540"></span>63540</td>
+<td class="instruction">CP 32</td>
+<td class="comment-1" rowspan="2">Jump to <a href="63480.html#63553">RedefineKeys_TestUsed</a> if this isn't SPACE, SYMBOL SHIFT, ENTER or CAPS SHIFT.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63542"></span>63542</td>
+<td class="instruction">JR NC,<a href="63480.html#63553">RedefineKeys_TestUsed</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63544"></span>
+<div class="comments">
+<div class="paragraph">
+These keys have other jobs, so they can't be used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63544"></span>63544</td>
+<td class="instruction">CALL <a href="63665.html">PrintKeyError</a></td>
+<td class="comment-1" rowspan="1">Call <a href="63665.html">PrintKeyError</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63547"></span>63547</td>
+<td class="instruction">LD A,(48695)</td>
+<td class="comment-1" rowspan="2">Fetch the number of the control from *<a href="../asm/48600.html#48695">Projectile_HitFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63550"></span>63550</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63551"></span>63551</td>
+<td class="instruction">JR <a href="63480.html#63521">RedefineKeys_GetKey</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="63480.html#63521">RedefineKeys_GetKey</a>, to ask for a key again.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63553"></span>
+<div class="comments">
+<div class="paragraph">
+Test if the key has already been chosen for another control.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RedefineKeys_TestUsed</td>
+<td class="address-2"><span id="63553"></span>63553</td>
+<td class="instruction">LD HL,63220</td>
+<td class="comment-1" rowspan="4">Jump to <a href="63480.html#63574">RedefineKeys_UseKey</a> if the key isn't at <a href="63220.html">Chosen_Keys</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63556"></span>63556</td>
+<td class="instruction">LD BC,9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63559"></span>63559</td>
+<td class="instruction">CPIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63561"></span>63561</td>
+<td class="instruction">JR NZ,<a href="63480.html#63574">RedefineKeys_UseKey</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63563"></span>63563</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="2">Call <a href="63665.html">PrintKeyError</a> with reason 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63565"></span>63565</td>
+<td class="instruction">CALL <a href="63665.html">PrintKeyError</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63568"></span>63568</td>
+<td class="instruction">LD A,(48695)</td>
+<td class="comment-1" rowspan="2">Fetch the number of the control from *<a href="../asm/48600.html#48695">Projectile_HitFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63571"></span>63571</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63572"></span>63572</td>
+<td class="instruction">JR <a href="63480.html#63521">RedefineKeys_GetKey</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="63480.html#63521">RedefineKeys_GetKey</a>, to ask for a key again.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63574"></span>
+<div class="comments">
+<div class="paragraph">
+The key can be used, so keep it and print it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RedefineKeys_UseKey</td>
+<td class="address-2"><span id="63574"></span>63574</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="1">Switch to the shadow <span class="register">AF</span> register, to keep the character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63575"></span>63575</td>
+<td class="instruction">LD A,(48695)</td>
+<td class="comment-1" rowspan="2">Fetch the number of the control from *<a href="../asm/48600.html#48695">Projectile_HitFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63578"></span>63578</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63579"></span>63579</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="1">Switch back to the character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63580"></span>63580</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="5">Point <span class="register">HL</span> at the entry for this control in <a href="63220.html">Chosen_Keys</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63581"></span>63581</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63582"></span>63582</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63584"></span>63584</td>
+<td class="instruction">LD DE,63220</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63587"></span>63587</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63588"></span>63588</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63589"></span>63589</td>
+<td class="instruction">LD (63468),A</td>
+<td class="comment-1" rowspan="1">Write the character to *<a href="63466.html#63468">Message_ChosenKey_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63592"></span>63592</td>
+<td class="instruction">LD HL,63466</td>
+<td class="comment-1" rowspan="2">Print it with <a href="63466.html">Message_ChosenKey</a>, using <a href="../asm/43840.html">PrintText</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63595"></span>63595</td>
+<td class="instruction">CALL <a href="../asm/43840.html">43840</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63598"></span>
+<div class="comments">
+<div class="paragraph">
+Change the control.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63598"></span>63598</td>
+<td class="instruction">LD A,(48695)</td>
+<td class="comment-1" rowspan="2">Fetch the number of the control from *<a href="../asm/48600.html#48695">Projectile_HitFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63601"></span>63601</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63602"></span>63602</td>
+<td class="instruction">LD A,9</td>
+<td class="comment-1" rowspan="7">Point <span class="register">HL</span> at <a href="57219.html">Controls_CurrentKeys</a>, plus two bytes for each control which has already been done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63604"></span>63604</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63605"></span>63605</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63606"></span>63606</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63607"></span>63607</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63609"></span>63609</td>
+<td class="instruction">LD DE,57219</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63612"></span>63612</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63613"></span>63613</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Test if this is the first control.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63614"></span>63614</td>
+<td class="instruction">LD DE,(48693)</td>
+<td class="comment-1" rowspan="1">Fetch the bit and the keyboard row from *<a href="../asm/48600.html#48693">Temporary_Value</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63618"></span>63618</td>
+<td class="instruction">JR Z,<a href="63480.html#63627">RedefineKeys_FirstControl</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="63480.html#63627">RedefineKeys_FirstControl</a> if this is the first control.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63620"></span>
+<div class="comments">
+<div class="paragraph">
+Every control after the first has its row and then its bit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63620"></span>63620</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Skip the type of jump and the bit for the first control.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63621"></span>63621</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63622"></span>63622</td>
+<td class="instruction">LD (HL),E</td>
+<td class="comment-1" rowspan="1">Store the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63623"></span>63623</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Store the bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63624"></span>63624</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63625"></span>63625</td>
+<td class="instruction">JR <a href="63480.html#63632">RedefineKeys_Pause</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="63480.html#63632">RedefineKeys_Pause</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63627"></span>
+<div class="comments">
+<div class="paragraph">
+The first control has the type of jump between its row and its bit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RedefineKeys_FirstControl</td>
+<td class="address-2"><span id="63627"></span>63627</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Store the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63628"></span>63628</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63629"></span>63629</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3">Store the bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63630"></span>63630</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63631"></span>63631</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63632"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for a moment, so that the same key isn't read again straight away.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RedefineKeys_Pause</td>
+<td class="address-2"><span id="63632"></span>63632</td>
+<td class="instruction">LD B,30</td>
+<td class="comment-1" rowspan="1">Set a counter for 30 frames.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63634"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the next frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RedefineKeys_Pause_Loop</td>
+<td class="address-2"><span id="63634"></span>63634</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="2">Decrease the counter and loop back to <a href="63480.html#63634">RedefineKeys_Pause_Loop</a> until the time is up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63635"></span>63635</td>
+<td class="instruction">DJNZ <a href="63480.html#63634">RedefineKeys_Pause_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63637"></span>63637</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the control counter from the stack, and loop back to <a href="63480.html#63515">RedefineKeys_NextControl</a> until every control has a key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63638"></span>63638</td>
+<td class="instruction">DJNZ <a href="63480.html#63515">RedefineKeys_NextControl</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63640"></span>
+<div class="comments">
+<div class="paragraph">
+All of the keys have been chosen, so leave them on the screen for about two seconds.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63640"></span>63640</td>
+<td class="instruction">LD B,100</td>
+<td class="comment-1" rowspan="1">Set a counter for 100 frames.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63642"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the next frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RedefineKeys_Finish_Loop</td>
+<td class="address-2"><span id="63642"></span>63642</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="2">Decrease the counter and loop back to <a href="63480.html#63642">RedefineKeys_Finish_Loop</a> until the time is up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63643"></span>63643</td>
+<td class="instruction">DJNZ <a href="63480.html#63642">RedefineKeys_Finish_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63645"></span>63645</td>
+<td class="instruction">CALL <a href="../asm/43695.html">43695</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../asm/43695.html">WipeScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63648"></span>63648</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/47138.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63470.html">63470</a>
+</td>
+<td class="up">Up: <a href="bank7.html#63480">Map</a></td>
+<td class="next">
+Next: <a href="63649.html">63649</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank7/F7F8.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

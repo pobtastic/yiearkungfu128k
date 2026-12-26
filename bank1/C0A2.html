@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at C0A2</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at C0A2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at C0A2" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at C0A2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/C0A2.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/C0A2.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at C0A2",
+"name": "Yie Ar Kung-Fu 128K: Routine at C0A2",
+"description": "Yie Ar Kung-Fu 128K: Routine at C0A2. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/C0A2.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at C0A2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/C0A2.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank1-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C092.html">C092</a>
+</td>
+<td class="up">Up: <a href="bank1.html#c0a2">Map</a></td>
+<td class="next">
+Next: <a href="C120.html">C120</a>
+</td>
+</tr>
+</table>
+<div class="description">C0A2: Start Tune</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="C000.html">JumpTable_Music</a>.
+</div>
+<div class="paragraph">
+Each entry point loads a different tune number into <span class="register">E</span>. The tunes are listed at <a href="CA35.html">Table_Tunes</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartTune</td>
+<td class="address-2"><span id="c0a2"></span>C0A2</td>
+<td class="instruction">LD E,$00</td>
+<td class="comment-1" rowspan="1">Set tune 00.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c0a4"></span>
+<div class="comments">
+<div class="paragraph">
+There is a 01 byte before each of the other entry points. When the code runs on from the one above, this turns the next two bytes into a harmless "LD BC" instruction, so the tune number isn't changed again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0a4"></span>C0A4</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Skip over the next instruction.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c0a5"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="C000.html">JumpTable_Music</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartTune_SecondFight</td>
+<td class="address-2"><span id="c0a5"></span>C0A5</td>
+<td class="instruction">LD E,$01</td>
+<td class="comment-1" rowspan="1">Set tune 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0a7"></span>C0A7</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Skip over the next instruction.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c0a8"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="C000.html">JumpTable_Music</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartTune_HighScores</td>
+<td class="address-2"><span id="c0a8"></span>C0A8</td>
+<td class="instruction">LD E,$02</td>
+<td class="comment-1" rowspan="1">Set tune 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0aa"></span>C0AA</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Skip over the next instruction.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c0ab"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="C000.html">JumpTable_Music</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartTune_Win</td>
+<td class="address-2"><span id="c0ab"></span>C0AB</td>
+<td class="instruction">LD E,$03</td>
+<td class="comment-1" rowspan="1">Set tune 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ad"></span>C0AD</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Skip over the next instruction.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c0ae"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="C000.html">JumpTable_Music</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartTune_Lose</td>
+<td class="address-2"><span id="c0ae"></span>C0AE</td>
+<td class="instruction">LD E,$04</td>
+<td class="comment-1" rowspan="1">Set tune 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0b0"></span>C0B0</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Skip over the next instruction.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c0b1"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="C000.html">JumpTable_Music</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartTune_GameOver</td>
+<td class="address-2"><span id="c0b1"></span>C0B1</td>
+<td class="instruction">LD E,$05</td>
+<td class="comment-1" rowspan="1">Set tune 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0b3"></span>C0B3</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Skip over the next instruction.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c0b4"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="C000.html">JumpTable_Music</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartTune_StartStage</td>
+<td class="address-2"><span id="c0b4"></span>C0B4</td>
+<td class="instruction">LD E,$06</td>
+<td class="comment-1" rowspan="1">Set tune 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0b6"></span>C0B6</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Skip over the next instruction.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c0b7"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="C000.html">JumpTable_Music</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartTune_TitleScreen</td>
+<td class="address-2"><span id="c0b7"></span>C0B7</td>
+<td class="instruction">LD E,$07</td>
+<td class="comment-1" rowspan="1">Set tune 07.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0b9"></span>C0B9</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Skip over the next instruction.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c0ba"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="C000.html">JumpTable_Music</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartTune_LowEnergy</td>
+<td class="address-2"><span id="c0ba"></span>C0BA</td>
+<td class="instruction">LD E,$08</td>
+<td class="comment-1" rowspan="1">Set tune 08.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c0bc"></span>
+<div class="comments">
+<div class="paragraph">
+The tune number is in <span class="register">E</span> now.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartTune_Start</td>
+<td class="address-1"><span id="c0bc"></span>C0BC</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0bd"></span>C0BD</td>
+<td class="instruction">LD IX,$CA35</td>
+<td class="comment-1" rowspan="6">Point <span class="register">IX</span> at the entry for this tune in <a href="CA35.html">Table_Tunes</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0c1"></span>C0C1</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0c3"></span>C0C3</td>
+<td class="instruction">SLA E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0c5"></span>C0C5</td>
+<td class="instruction">SLA E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0c7"></span>C0C7</td>
+<td class="instruction">SLA E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0c9"></span>C0C9</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0cb"></span>C0CB</td>
+<td class="instruction">LD L,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Copy the address of the music for the first channel to *<a href="C400.html#c49e">ChannelOne_MusicAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ce"></span>C0CE</td>
+<td class="instruction">LD H,(IX+$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0d1"></span>C0D1</td>
+<td class="instruction">LD ($C49E),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0d4"></span>C0D4</td>
+<td class="instruction">LD L,(IX+$02)</td>
+<td class="comment-1" rowspan="3">Copy the address of the music for the second channel to *<a href="C600.html#c69e">ChannelTwo_MusicAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0d7"></span>C0D7</td>
+<td class="instruction">LD H,(IX+$03)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0da"></span>C0DA</td>
+<td class="instruction">LD ($C69E),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0dd"></span>C0DD</td>
+<td class="instruction">LD L,(IX+$04)</td>
+<td class="comment-1" rowspan="3">Copy the address of the music for the third channel to *<a href="C800.html#c89e">ChannelThree_MusicAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0e0"></span>C0E0</td>
+<td class="instruction">LD H,(IX+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0e3"></span>C0E3</td>
+<td class="instruction">LD ($C89E),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c0e6"></span>
+<div class="comments">
+<div class="paragraph">
+Reset all three channels.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0e6"></span>C0E6</td>
+<td class="instruction">LD HL,$C49C</td>
+<td class="comment-1" rowspan="2">Empty the stack for the first channel, by pointing *<a href="C400.html#c4a0">ChannelOne_StackPointer</a> at <a href="C400.html#c49c">ChannelOne_Depth</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0e9"></span>C0E9</td>
+<td class="instruction">LD ($C4A0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ec"></span>C0EC</td>
+<td class="instruction">LD HL,$C69C</td>
+<td class="comment-1" rowspan="2">Empty the stack for the second channel, by pointing *<a href="C600.html#c6a0">ChannelTwo_StackPointer</a> at <a href="C600.html#c69c">ChannelTwo_Depth</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ef"></span>C0EF</td>
+<td class="instruction">LD ($C6A0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0f2"></span>C0F2</td>
+<td class="instruction">LD HL,$C89C</td>
+<td class="comment-1" rowspan="2">Empty the stack for the third channel, by pointing *<a href="C800.html#c8a0">ChannelThree_StackPointer</a> at <a href="C800.html#c89c">ChannelThree_Depth</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0f5"></span>C0F5</td>
+<td class="instruction">LD ($C8A0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0f8"></span>C0F8</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="4">Write 00 to *<a href="C400.html#c4a3">ChannelOne_FinishedFlag</a>, *<a href="C600.html#c6a3">ChannelTwo_FinishedFlag</a> and *<a href="C800.html#c8a3">ChannelThree_FinishedFlag</a>, as none of the channels have finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0f9"></span>C0F9</td>
+<td class="instruction">LD ($C4A3),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0fc"></span>C0FC</td>
+<td class="instruction">LD ($C6A3),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ff"></span>C0FF</td>
+<td class="instruction">LD ($C8A3),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c102"></span>C102</td>
+<td class="instruction">LD ($C49C),A</td>
+<td class="comment-1" rowspan="3">Write 00 to *<a href="C400.html#c49c">ChannelOne_Depth</a>, *<a href="C600.html#c69c">ChannelTwo_Depth</a> and *<a href="C800.html#c89c">ChannelThree_Depth</a>, as no calls or loops are being used yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c105"></span>C105</td>
+<td class="instruction">LD ($C69C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c108"></span>C108</td>
+<td class="instruction">LD ($C89C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c10b"></span>C10B</td>
+<td class="instruction">LD ($C4A2),A</td>
+<td class="comment-1" rowspan="3">Write 00 to *<a href="C400.html#c4a2">ChannelOne_NoteDelay</a>, *<a href="C600.html#c6a2">ChannelTwo_NoteDelay</a> and *<a href="C800.html#c8a2">ChannelThree_NoteDelay</a>, so that no new notes are held back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c10e"></span>C10E</td>
+<td class="instruction">LD ($C6A2),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c111"></span>C111</td>
+<td class="instruction">LD ($C8A2),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c114"></span>C114</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="4">Write 01 to *<a href="C400.html#c49d">ChannelOne_FramesLeft</a>, *<a href="C600.html#c69d">ChannelTwo_FramesLeft</a> and *<a href="C800.html#c89d">ChannelThree_FramesLeft</a>, so that every channel reads some music straight away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c115"></span>C115</td>
+<td class="instruction">LD ($C49D),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c118"></span>C118</td>
+<td class="instruction">LD ($C69D),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c11b"></span>C11B</td>
+<td class="instruction">LD ($C89D),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c11e"></span>C11E</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c11f"></span>C11F</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/BA2C.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C092.html">C092</a>
+</td>
+<td class="up">Up: <a href="bank1.html#c0a2">Map</a></td>
+<td class="next">
+Next: <a href="C120.html">C120</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank1/49314.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

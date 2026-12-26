@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at E6A2</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at E6A2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at E6A2" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at E6A2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/E6A2.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/E6A2.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at E6A2",
+"name": "Yie Ar Kung-Fu 128K: Routine at E6A2",
+"description": "Yie Ar Kung-Fu 128K: Routine at E6A2. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/E6A2.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at E6A2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/E6A2.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E677.html">E677</a>
+</td>
+<td class="up">Up: <a href="bank7.html#e6a2">Map</a></td>
+<td class="next">
+Next: <a href="E747.html">E747</a>
+</td>
+</tr>
+</table>
+<div class="description">E6A2: Perform Up Right Punch</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The action for punching while pressing up and right, using <a href="../asm/8100.html#87ac">this frame</a>. It moves the fighter forwards through the air, with the heights from <a href="../asm/BC62.html#bc6e">BC6E</a>.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Horizontal position</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PerformUpRightPunch</td>
+<td class="address-2"><span id="e6a2"></span>E6A2</td>
+<td class="instruction">CALL <a href="E0B4.html">StartAction</a></td>
+<td class="comment-1" rowspan="2">Jump to <a href="E6A2.html#e6b8">PerformUpRightPunch_Rise</a> if the attack has already started.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6a5"></span>E6A5</td>
+<td class="instruction">JR NZ,<a href="E6A2.html#e6b8">PerformUpRightPunch_Rise</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e6a7"></span>
+<div class="comments">
+<div class="paragraph">
+Get ready to attack.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6a7"></span>E6A7</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="2">Set the timer to 04 steps.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6a9"></span>E6A9</td>
+<td class="instruction">CALL <a href="E0F2.html">SetActionTimer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6ac"></span>E6AC</td>
+<td class="instruction">LD HL,$9AC8</td>
+<td class="comment-1" rowspan="2">Set the frame to <a href="../asm/8100.html#9ac8">jumping</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6af"></span>E6AF</td>
+<td class="instruction">CALL <a href="E0A6.html">SetFighterFrame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6b2"></span>E6B2</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="2">Start from the beginning of <a href="../asm/BC62.html#bc6e">BC6E</a>, using <a href="E117.html">SetJumpPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6b5"></span>E6B5</td>
+<td class="instruction">JP <a href="E117.html">SetJumpPosition</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e6b8"></span>
+<div class="comments">
+<div class="paragraph">
+First the fighter rises, moving forwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PerformUpRightPunch_Rise</td>
+<td class="address-2"><span id="e6b8"></span>E6B8</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E6A2.html#e6eb">PerformUpRightPunch_Curl</a> if the first stage is over.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6b9"></span>E6B9</td>
+<td class="instruction">CALL <a href="E0D5.html">TestStageFlag</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6bc"></span>E6BC</td>
+<td class="instruction">JR Z,<a href="E6A2.html#e6eb">PerformUpRightPunch_Curl</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6be"></span>E6BE</td>
+<td class="instruction">CALL <a href="E15F.html">GetJumpPosition</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E15F.html">GetJumpPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6c1"></span>E6C1</td>
+<td class="instruction">LD HL,$BC6E</td>
+<td class="comment-1" rowspan="3">Fetch the height from <a href="../asm/BC62.html#bc6e">BC6E</a>, and store it in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6c4"></span>E6C4</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6c5"></span>E6C5</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6c6"></span>E6C6</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="3">Move on to the next height for the next step, using <a href="E117.html">SetJumpPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6c7"></span>E6C7</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6c8"></span>E6C8</td>
+<td class="instruction">CALL <a href="E117.html">SetJumpPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6cb"></span>E6CB</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the height on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6cc"></span>E6CC</td>
+<td class="instruction">LD C,$04</td>
+<td class="comment-1" rowspan="2">Move 04 pixels forwards, using <a href="E1A7.html">MoveFighterForwards</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6ce"></span>E6CE</td>
+<td class="instruction">CALL <a href="E1A7.html">MoveFighterForwards</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6d1"></span>E6D1</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the height from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6d2"></span>E6D2</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="2">Call <a href="E090.html">SetFighterPosition</a> with the new position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6d3"></span>E6D3</td>
+<td class="instruction">CALL <a href="E090.html">SetFighterPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6d6"></span>E6D6</td>
+<td class="instruction">LD HL,$9AC8</td>
+<td class="comment-1" rowspan="2">Set the frame to <a href="../asm/8100.html#9ac8">jumping</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6d9"></span>E6D9</td>
+<td class="instruction">CALL <a href="E0A6.html">SetFighterFrame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6dc"></span>E6DC</td>
+<td class="instruction">CALL <a href="E0FB.html">CountDownActionTimer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E0FB.html">CountDownActionTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6df"></span>E6DF</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if there is time left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6e0"></span>E6E0</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="3">Mark the first stage as over, using <a href="E0C6.html">SetStageFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6e1"></span>E6E1</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6e2"></span>E6E2</td>
+<td class="instruction">CALL <a href="E0C6.html">SetStageFlag</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6e5"></span>E6E5</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="2">Set the timer to 04 steps.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6e7"></span>E6E7</td>
+<td class="instruction">CALL <a href="E0F2.html">SetActionTimer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6ea"></span>E6EA</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e6eb"></span>
+<div class="comments">
+<div class="paragraph">
+Next they curl up in the air.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PerformUpRightPunch_Curl</td>
+<td class="address-2"><span id="e6eb"></span>E6EB</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E6A2.html#e708">PerformUpRightPunch_Strike</a> if the second stage is over.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6ed"></span>E6ED</td>
+<td class="instruction">CALL <a href="E0D5.html">TestStageFlag</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6f0"></span>E6F0</td>
+<td class="instruction">JR Z,<a href="E6A2.html#e708">PerformUpRightPunch_Strike</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6f2"></span>E6F2</td>
+<td class="instruction">LD HL,$9C87</td>
+<td class="comment-1" rowspan="2">Set the frame to <a href="../asm/8100.html#9c87">crouching</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6f5"></span>E6F5</td>
+<td class="instruction">CALL <a href="E0A6.html">SetFighterFrame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6f8"></span>E6F8</td>
+<td class="instruction">CALL <a href="E0FB.html">CountDownActionTimer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E0FB.html">CountDownActionTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6fb"></span>E6FB</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if there is time left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6fc"></span>E6FC</td>
+<td class="instruction">LD C,$00</td>
+<td class="comment-1" rowspan="3">Mark the second stage as over, using <a href="E0C6.html">SetStageFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e6fe"></span>E6FE</td>
+<td class="instruction">LD A,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e700"></span>E700</td>
+<td class="instruction">CALL <a href="E0C6.html">SetStageFlag</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e703"></span>E703</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="2">Set the timer to 04 steps, using <a href="E0F2.html">SetActionTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e705"></span>E705</td>
+<td class="instruction">JP <a href="E0F2.html">SetActionTimer</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e708"></span>
+<div class="comments">
+<div class="paragraph">
+Then they attack, at the same height.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PerformUpRightPunch_Strike</td>
+<td class="address-2"><span id="e708"></span>E708</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E6A2.html#e72a">PerformUpRightPunch_Fall</a> if the third stage is over.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e70a"></span>E70A</td>
+<td class="instruction">CALL <a href="E0D5.html">TestStageFlag</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e70d"></span>E70D</td>
+<td class="instruction">JR Z,<a href="E6A2.html#e72a">PerformUpRightPunch_Fall</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e70f"></span>E70F</td>
+<td class="instruction">LD HL,$87AC</td>
+<td class="comment-1" rowspan="2">Set the frame to <a href="../asm/8100.html#87ac">this one</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e712"></span>E712</td>
+<td class="instruction">CALL <a href="E0A6.html">SetFighterFrame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e715"></span>E715</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="2">Strike with attack 02, using <a href="E17E.html">Strike</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e717"></span>E717</td>
+<td class="instruction">CALL <a href="E17E.html">Strike</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e71a"></span>E71A</td>
+<td class="instruction">CALL <a href="E0FB.html">CountDownActionTimer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E0FB.html">CountDownActionTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e71d"></span>E71D</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if there is time left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e71e"></span>E71E</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="3">Mark the third stage as over, using <a href="E0C6.html">SetStageFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e720"></span>E720</td>
+<td class="instruction">LD C,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e722"></span>E722</td>
+<td class="instruction">CALL <a href="E0C6.html">SetStageFlag</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e725"></span>E725</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="2">Set the timer to 04 steps, using <a href="E0F2.html">SetActionTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e727"></span>E727</td>
+<td class="instruction">JP <a href="E0F2.html">SetActionTimer</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e72a"></span>
+<div class="comments">
+<div class="paragraph">
+Finally they fall straight down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PerformUpRightPunch_Fall</td>
+<td class="address-2"><span id="e72a"></span>E72A</td>
+<td class="instruction">LD HL,$9AC8</td>
+<td class="comment-1" rowspan="2">Set the frame to <a href="../asm/8100.html#9ac8">jumping</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e72d"></span>E72D</td>
+<td class="instruction">CALL <a href="E0A6.html">SetFighterFrame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e730"></span>E730</td>
+<td class="instruction">CALL <a href="E15F.html">GetJumpPosition</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E15F.html">GetJumpPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e733"></span>E733</td>
+<td class="instruction">LD HL,$BC6E</td>
+<td class="comment-1" rowspan="3">Fetch the height from <a href="../asm/BC62.html#bc6e">BC6E</a>, and store it in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e736"></span>E736</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e737"></span>E737</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e738"></span>E738</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="3">Move on to the next height for the next step, using <a href="E117.html">SetJumpPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e739"></span>E739</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e73a"></span>E73A</td>
+<td class="instruction">CALL <a href="E117.html">SetJumpPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e73d"></span>E73D</td>
+<td class="instruction">CALL <a href="E090.html">SetFighterPosition</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E090.html">SetFighterPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e740"></span>E740</td>
+<td class="instruction">CALL <a href="E0FB.html">CountDownActionTimer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E0FB.html">CountDownActionTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e743"></span>E743</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if there is time left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e744"></span>E744</td>
+<td class="instruction">JP <a href="E309.html">FinishAction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E309.html">FinishAction</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/EAF2.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E677.html">E677</a>
+</td>
+<td class="up">Up: <a href="bank7.html#e6a2">Map</a></td>
+<td class="next">
+Next: <a href="E747.html">E747</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank7/59042.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

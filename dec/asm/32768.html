@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Data at 32768</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Data at 32768. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Data at 32768" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Data at 32768. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/32768.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/32768.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Data at 32768",
+"name": "Yie Ar Kung-Fu 128K: Data at 32768",
+"description": "Yie Ar Kung-Fu 128K: Data at 32768. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/32768.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 32768"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/32768.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30668.html">30668</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32768">Map</a></td>
+<td class="next">
+Next: <a href="33024.html">33024</a>
+</td>
+</tr>
+</table>
+<div class="description">32768: Table: Mirrored Bytes</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Every byte value with its bits in reverse order, used to flip graphics so that they face the other way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_MirroredBytes</td>
+<td class="address-1"><span id="32768"></span>32768</td>
+<td class="instruction">DEFB 0,128,64,192,32,160,96,224,16,144,80,208,48,176,112,240</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32784"></span>32784</td>
+<td class="instruction">DEFB 8,136,72,200,40,168,104,232,24,152,88,216,56,184,120,248</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32800"></span>32800</td>
+<td class="instruction">DEFB 4,132,68,196,36,164,100,228,20,148,84,212,52,180,116,244</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32816"></span>32816</td>
+<td class="instruction">DEFB 12,140,76,204,44,172,108,236,28,156,92,220,60,188,124,252</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32832"></span>32832</td>
+<td class="instruction">DEFB 2,130,66,194,34,162,98,226,18,146,82,210,50,178,114,242</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32848"></span>32848</td>
+<td class="instruction">DEFB 10,138,74,202,42,170,106,234,26,154,90,218,58,186,122,250</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32864"></span>32864</td>
+<td class="instruction">DEFB 6,134,70,198,38,166,102,230,22,150,86,214,54,182,118,246</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32880"></span>32880</td>
+<td class="instruction">DEFB 14,142,78,206,46,174,110,238,30,158,94,222,62,190,126,254</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32896"></span>32896</td>
+<td class="instruction">DEFB 1,129,65,193,33,161,97,225,17,145,81,209,49,177,113,241</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32912"></span>32912</td>
+<td class="instruction">DEFB 9,137,73,201,41,169,105,233,25,153,89,217,57,185,121,249</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32928"></span>32928</td>
+<td class="instruction">DEFB 5,133,69,197,37,165,101,229,21,149,85,213,53,181,117,245</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32944"></span>32944</td>
+<td class="instruction">DEFB 13,141,77,205,45,173,109,237,29,157,93,221,61,189,125,253</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32960"></span>32960</td>
+<td class="instruction">DEFB 3,131,67,195,35,163,99,227,19,147,83,211,51,179,115,243</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32976"></span>32976</td>
+<td class="instruction">DEFB 11,139,75,203,43,171,107,235,27,155,91,219,59,187,123,251</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32992"></span>32992</td>
+<td class="instruction">DEFB 7,135,71,199,39,167,103,231,23,151,87,215,55,183,119,247</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33008"></span>33008</td>
+<td class="instruction">DEFB 15,143,79,207,47,175,111,239,31,159,95,223,63,191,127,255</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/23296.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30668.html">30668</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32768">Map</a></td>
+<td class="next">
+Next: <a href="33024.html">33024</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../asm/8000.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

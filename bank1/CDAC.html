@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Data at CDAC</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Data at CDAC. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Data at CDAC" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Data at CDAC. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/CDAC.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/CDAC.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Data at CDAC",
+"name": "Yie Ar Kung-Fu 128K: Data at CDAC",
+"description": "Yie Ar Kung-Fu 128K: Data at CDAC. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/CDAC.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at CDAC"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/CDAC.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank1-Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CC39.html">CC39</a>
+</td>
+<td class="up">Up: <a href="bank1.html#cdac">Map</a></td>
+<td class="next">
+Next: <a href="CE70.html">CE70</a>
+</td>
+</tr>
+</table>
+<div class="description">CDAC: Music: High Scores</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Tune 02, for the high score table.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cdac"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/high-scores.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/high-scores.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+<div class="paragraph">
+Channel one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_HighScores</td>
+<td class="address-1"><span id="cdac"></span>CDAC</td>
+<td class="instruction">DEFB $8A,$07,$CC</td>
+<td class="comment-1" rowspan="1">Use the envelope at <a href="CA7B.html#cc07">Music_Envelope_Melody</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdaf"></span>CDAF</td>
+<td class="instruction">DEFB $88,$F8,$CB</td>
+<td class="comment-1" rowspan="1">Use the pitch changes at <a href="CA7B.html#cbf8">Music_PitchChanges_Vibrato</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdb2"></span>CDB2</td>
+<td class="instruction">DEFB $8E,$19,$CC</td>
+<td class="comment-1" rowspan="1">Use the note lengths at <a href="CA7B.html#cc19">Music_NoteLengths_Fast</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cdb5"></span>
+<div class="comments">
+<div class="paragraph">
+The music repeats from here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdb5"></span>CDB5</td>
+<td class="instruction">DEFB $35,$06,$37,$01,$35,$01,$32,$02,$30,$02,$32,$02,$35,$02,$37,$03</td>
+<td class="comment-1" rowspan="5">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdc5"></span>CDC5</td>
+<td class="instruction">DEFB $37,$01,$35,$01,$37,$01,$35,$01,$32,$01,$30,$02,$32,$02,$2E,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdd5"></span>CDD5</td>
+<td class="instruction">DEFB $2B,$02,$30,$04,$2E,$02,$30,$02,$32,$02,$30,$1E,$32,$1F,$30,$1E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cde5"></span>CDE5</td>
+<td class="instruction">DEFB $2E,$02,$32,$02,$35,$04,$32,$02,$35,$02,$37,$01,$3A,$01,$37,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdf5"></span>CDF5</td>
+<td class="instruction">DEFB $35,$01,$32,$02,$35,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdfb"></span>CDFB</td>
+<td class="instruction">DEFB $86,$B5,$CD</td>
+<td class="comment-1" rowspan="1">Jump to <a href="CDAC.html#cdb5">CDB5</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cdfe"></span>
+<div class="comments">
+<div class="paragraph">
+Channel two.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_HighScores_ChannelTwo</td>
+<td class="address-1"><span id="cdfe"></span>CDFE</td>
+<td class="instruction">DEFB $8A,$07,$CC</td>
+<td class="comment-1" rowspan="1">Use the envelope at <a href="CA7B.html#cc07">Music_Envelope_Melody</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce01"></span>CE01</td>
+<td class="instruction">DEFB $88,$F8,$CB</td>
+<td class="comment-1" rowspan="1">Use the pitch changes at <a href="CA7B.html#cbf8">Music_PitchChanges_Vibrato</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce04"></span>CE04</td>
+<td class="instruction">DEFB $8E,$19,$CC</td>
+<td class="comment-1" rowspan="1">Use the note lengths at <a href="CA7B.html#cc19">Music_NoteLengths_Fast</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ce07"></span>
+<div class="comments">
+<div class="paragraph">
+The music repeats from here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce07"></span>CE07</td>
+<td class="instruction">DEFB $29,$06,$2B,$01,$29,$01,$26,$02,$24,$02,$26,$02,$29,$02,$2B,$03</td>
+<td class="comment-1" rowspan="5">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce17"></span>CE17</td>
+<td class="instruction">DEFB $2B,$01,$29,$01,$2B,$01,$29,$01,$26,$01,$24,$02,$26,$02,$22,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce27"></span>CE27</td>
+<td class="instruction">DEFB $1F,$02,$24,$04,$22,$02,$24,$02,$26,$02,$24,$1E,$26,$1F,$24,$1E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce37"></span>CE37</td>
+<td class="instruction">DEFB $22,$02,$26,$02,$29,$04,$26,$02,$29,$02,$2B,$01,$2E,$01,$2B,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce47"></span>CE47</td>
+<td class="instruction">DEFB $29,$01,$26,$02,$29,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce4d"></span>CE4D</td>
+<td class="instruction">DEFB $86,$07,$CE</td>
+<td class="comment-1" rowspan="1">Jump to <a href="CDAC.html#ce07">CE07</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ce50"></span>
+<div class="comments">
+<div class="paragraph">
+Channel three.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_HighScores_ChannelThree</td>
+<td class="address-1"><span id="ce50"></span>CE50</td>
+<td class="instruction">DEFB $8A,$10,$CC</td>
+<td class="comment-1" rowspan="1">Use the envelope at <a href="CA7B.html#cc10">Music_Envelope_Bass</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce53"></span>CE53</td>
+<td class="instruction">DEFB $88,$F8,$CB</td>
+<td class="comment-1" rowspan="1">Use the pitch changes at <a href="CA7B.html#cbf8">Music_PitchChanges_Vibrato</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce56"></span>CE56</td>
+<td class="instruction">DEFB $8E,$19,$CC</td>
+<td class="comment-1" rowspan="1">Use the note lengths at <a href="CA7B.html#cc19">Music_NoteLengths_Fast</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ce59"></span>
+<div class="comments">
+<div class="paragraph">
+The music repeats from here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce59"></span>CE59</td>
+<td class="instruction">DEFB $1D,$02,$1F,$02,$1A,$02,$1D,$01,$1F,$02,$1F,$01,$1D,$01,$1F,$01</td>
+<td class="comment-1" rowspan="2">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce69"></span>CE69</td>
+<td class="instruction">DEFB $22,$02,$1F,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce6d"></span>CE6D</td>
+<td class="instruction">DEFB $86,$59,$CE</td>
+<td class="comment-1" rowspan="1">Jump to <a href="CDAC.html#ce59">CE59</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CC39.html">CC39</a>
+</td>
+<td class="up">Up: <a href="bank1.html#cdac">Map</a></td>
+<td class="next">
+Next: <a href="CE70.html">CE70</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank1/52652.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

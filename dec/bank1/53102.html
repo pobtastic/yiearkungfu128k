@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Data at 53102</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Data at 53102. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Data at 53102" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Data at 53102. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/53102.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/53102.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Data at 53102",
+"name": "Yie Ar Kung-Fu 128K: Data at 53102",
+"description": "Yie Ar Kung-Fu 128K: Data at 53102. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/53102.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 53102"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/53102.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank1-Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52966.html">52966</a>
+</td>
+<td class="up">Up: <a href="bank1.html#53102">Map</a></td>
+<td class="next">
+Next: <a href="53251.html">53251</a>
+</td>
+</tr>
+</table>
+<div class="description">53102: Music: Game Over</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Tune 5, for the end of the game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53102"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/game-over.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/game-over.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+<div class="paragraph">
+Channel one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_GameOver</td>
+<td class="address-1"><span id="53102"></span>53102</td>
+<td class="instruction">DEFB 138,7,204</td>
+<td class="comment-1" rowspan="1">Use the envelope at <a href="51835.html#52231">Music_Envelope_Melody</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53105"></span>53105</td>
+<td class="instruction">DEFB 136,248,203</td>
+<td class="comment-1" rowspan="1">Use the pitch changes at <a href="51835.html#52216">Music_PitchChanges_Vibrato</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53108"></span>53108</td>
+<td class="instruction">DEFB 142,227,207</td>
+<td class="comment-1" rowspan="1">Use the note lengths at <a href="53102.html#53219">Music_NoteLengths_Slow</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53111"></span>53111</td>
+<td class="instruction">DEFB 57,1,55,1,57,1,60,1,57,2,55,2,57,2,52,2</td>
+<td class="comment-1" rowspan="2">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53127"></span>53127</td>
+<td class="instruction">DEFB 55,2,52,2,57,4,52,3,55,3,57,1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53139"></span>53139</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">The end of the music for this channel.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53140"></span>
+<div class="comments">
+<div class="paragraph">
+Channel two.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_GameOver_ChannelTwo</td>
+<td class="address-1"><span id="53140"></span>53140</td>
+<td class="instruction">DEFB 138,7,204</td>
+<td class="comment-1" rowspan="1">Use the envelope at <a href="51835.html#52231">Music_Envelope_Melody</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53143"></span>53143</td>
+<td class="instruction">DEFB 136,248,203</td>
+<td class="comment-1" rowspan="1">Use the pitch changes at <a href="51835.html#52216">Music_PitchChanges_Vibrato</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53146"></span>53146</td>
+<td class="instruction">DEFB 142,227,207</td>
+<td class="comment-1" rowspan="1">Use the note lengths at <a href="53102.html#53219">Music_NoteLengths_Slow</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53149"></span>53149</td>
+<td class="instruction">DEFB 45,1,43,1,45,1,48,1,45,2,43,2,45,2,40,2</td>
+<td class="comment-1" rowspan="2">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53165"></span>53165</td>
+<td class="instruction">DEFB 43,2,40,2,45,4,40,3,43,3,45,1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53177"></span>53177</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">The end of the music for this channel.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53178"></span>
+<div class="comments">
+<div class="paragraph">
+Channel three.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_GameOver_ChannelThree</td>
+<td class="address-1"><span id="53178"></span>53178</td>
+<td class="instruction">DEFB 138,16,204</td>
+<td class="comment-1" rowspan="1">Use the envelope at <a href="51835.html#52240">Music_Envelope_Bass</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53181"></span>53181</td>
+<td class="instruction">DEFB 136,248,203</td>
+<td class="comment-1" rowspan="1">Use the pitch changes at <a href="51835.html#52216">Music_PitchChanges_Vibrato</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53184"></span>53184</td>
+<td class="instruction">DEFB 142,227,207</td>
+<td class="comment-1" rowspan="1">Use the note lengths at <a href="53102.html#53219">Music_NoteLengths_Slow</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53187"></span>53187</td>
+<td class="instruction">DEFB 26,1,28,1,26,1,28,1,26,2,28,2,31,2,28,2</td>
+<td class="comment-1" rowspan="2">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53203"></span>53203</td>
+<td class="instruction">DEFB 26,2,24,2,21,4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53209"></span>53209</td>
+<td class="instruction">DEFB 138,7,204</td>
+<td class="comment-1" rowspan="1">Use the envelope at <a href="51835.html#52231">Music_Envelope_Melody</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53212"></span>53212</td>
+<td class="instruction">DEFB 47,3,50,3,52,1</td>
+<td class="comment-1" rowspan="1">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53218"></span>53218</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">The end of the music for this channel.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53219"></span>
+<div class="comments">
+<div class="paragraph">
+Note lengths, in steps of 6 frames.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_NoteLengths_Slow</td>
+<td class="address-1"><span id="53219"></span>53219</td>
+<td class="instruction">DEFB 6,12,18,24,30,36,42,48,54,60,66,72,78,84,90,96</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53235"></span>53235</td>
+<td class="instruction">DEFB 102,108,114,120,126,132,138,144,150,156,162,168,174,180,186,192</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52966.html">52966</a>
+</td>
+<td class="up">Up: <a href="bank1.html#53102">Map</a></td>
+<td class="next">
+Next: <a href="53251.html">53251</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank1/CF6E.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

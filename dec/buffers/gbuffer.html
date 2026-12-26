@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Game Status Buffer</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Game Status Buffer. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Game Status Buffer" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Game Status Buffer. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/buffers/gbuffer.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/buffers/gbuffer.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Game Status Buffer",
+"name": "Yie Ar Kung-Fu 128K: Game Status Buffer",
+"description": "Yie Ar Kung-Fu 128K: Game Status Buffer. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/buffers/gbuffer.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game Status Buffer"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/buffers/gbuffer.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="GameStatusBuffer">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Game Status Buffer</td>
+</tr>
+</table>
+<div class="map-intro"></div>
+<table class="map">
+<tr>
+<th>Address</th>
+<th class="map-length">Length</th>
+<th>Description</th>
+</tr>
+<tr>
+<td class="map-g"><span id="42670"></span><a href="../asm/42670.html">42670</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/42670.html">Tape Loader Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+If this is not 0 after loading, the memory is wiped.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="43405"></span><a href="../asm/43405.html">43405</a></td>
+<td class="map-length">4</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/43405.html">Frame Counters</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+These are updated by <a href="../asm/43327.html">InterruptHandler</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="44326"></span><a href="../asm/44326.html">44326</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44326.html">Feedle Fight Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Used by <a href="../asm/44327.html">TestOpponentsHit</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="44435"></span><a href="../asm/44435.html">44435</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44435.html">Next Opponent Action</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Makes the opponent choose a certain action next, instead of a random one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="44993"></span><a href="../asm/44993.html">44993</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44993.html">Defeated Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Stops the fighters from hitting each other when the fight has been decided.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="47088"></span><a href="../asm/47088.html">47088</a></td>
+<td class="map-length">4</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/47088.html">Drawing Variables</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Used while the fighters are being drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="47243"></span><a href="../asm/47243.html">47243</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/47243.html">Lives Colour</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Used by <a href="../asm/47092.html">DrawEnergyAndLives</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="47253"></span><a href="../asm/47253.html">47253</a></td>
+<td class="map-length">10</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/47253.html">Attack Numbers</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The attack which each fighter is making, as an entry in <a href="../bank0/50118.html">Table_HitPoints</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="47392"></span><a href="../asm/47392.html">47392</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/47392.html">Hit Mark Attribute</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Used by <a href="../asm/47298.html">ShowHitMark</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="47547"></span><a href="../asm/47547.html">47547</a></td>
+<td class="map-length">22</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/47547.html">Hit Variables</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Used to work out if an attack has landed, and to mark where it did.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="47570"></span><a href="../asm/47570.html">47570</a></td>
+<td class="map-length">63</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/47570.html">Fight Variables</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The chain, and which action each fighter is performing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="47799"></span><a href="../asm/47799.html">47799</a></td>
+<td class="map-length">42</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/47799.html">Action Variables</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How far each fighter has got through the current action.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="47866"></span><a href="../asm/47866.html">47866</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/47866.html">Backdrop Row</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Used by <a href="../asm/45093.html">PrepareStage</a> while it copies a backdrop to the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="48221"></span><a href="../asm/48221.html">48221</a></td>
+<td class="map-length">5</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/48221.html">Crouch Flags</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set by an attack which starts from a crouch, so that the fighter goes back to a crouch when it ends.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="48514"></span><a href="../asm/48514.html">48514</a></td>
+<td class="map-length">78</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/48514.html">Game Variables</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+This includes the controls, the position and frame of each fighter, and the energy and lives.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="48600"></span><a href="../asm/48600.html">48600</a></td>
+<td class="map-length">97</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/48600.html">Drawing Variables</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Where everything has been drawn, so that it can be erased. Most of this is cleared at the start of each fight.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../buffers/gbuffer.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 62519</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 62519. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 62519" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 62519. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/62519.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/62519.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 62519",
+"name": "Yie Ar Kung-Fu 128K: Routine at 62519",
+"description": "Yie Ar Kung-Fu 128K: Routine at 62519. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/62519.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 62519"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/62519.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62448.html">62448</a>
+</td>
+<td class="up">Up: <a href="bank7.html#62519">Map</a></td>
+<td class="next">
+Next: <a href="62608.html">62608</a>
+</td>
+</tr>
+</table>
+<div class="description">62519: Approach Player</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Walks an opponent forwards until they are close to the player or run out of time. They turn around if they reach the edge of the screen.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Horizontal position</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ApproachPlayer</td>
+<td class="address-2"><span id="62519"></span>62519</td>
+<td class="instruction">CALL <a href="57524.html">StartAction</a></td>
+<td class="comment-1" rowspan="2">Jump to <a href="62519.html#62532">ApproachPlayer_Walk</a> if the opponent is already walking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62522"></span>62522</td>
+<td class="instruction">JR NZ,<a href="62519.html#62532">ApproachPlayer_Walk</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62524"></span>
+<div class="comments">
+<div class="paragraph">
+Choose how long to walk for.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62524"></span>62524</td>
+<td class="instruction">LD A,(47586)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="../asm/47570.html#47586">Random_Number</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62527"></span>62527</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62529"></span>62529</td>
+<td class="instruction">JP <a href="57586.html">SetActionTimer</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="57586.html">SetActionTimer</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62532"></span>
+<div class="comments">
+<div class="paragraph">
+Keep walking.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ApproachPlayer_Walk</td>
+<td class="address-2"><span id="62532"></span>62532</td>
+<td class="instruction">CALL <a href="61565.html">MeasureDistance</a></td>
+<td class="comment-1" rowspan="3">Call <a href="61565.html">MeasureDistance</a>, and jump to <a href="58121.html">FinishAction</a> if the opponent is within 30 pixels of the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62535"></span>62535</td>
+<td class="instruction">CP 30</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62537"></span>62537</td>
+<td class="instruction">JP C,<a href="58121.html">FinishAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62540"></span>62540</td>
+<td class="instruction">CALL <a href="57595.html">CountDownActionTimer</a></td>
+<td class="comment-1" rowspan="2">Call <a href="57595.html">CountDownActionTimer</a>, and jump to <a href="58121.html">FinishAction</a> if the time is up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62543"></span>62543</td>
+<td class="instruction">JP Z,<a href="58121.html">FinishAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62546"></span>62546</td>
+<td class="instruction">LD HL,(48570)</td>
+<td class="comment-1" rowspan="6">Jump to <a href="62519.html#62567">ApproachPlayer_Left</a> if *<a href="../asm/48514.html#48518">Fighters_Direction</a> shows that this fighter is moving to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62549"></span>62549</td>
+<td class="instruction">LD DE,48518</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62552"></span>62552</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62553"></span>62553</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62554"></span>62554</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62555"></span>62555</td>
+<td class="instruction">JR NZ,<a href="62519.html#62567">ApproachPlayer_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62557"></span>62557</td>
+<td class="instruction">CALL <a href="58509.html">WalkRight</a></td>
+<td class="comment-1" rowspan="1">Call <a href="58509.html">WalkRight</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62560"></span>62560</td>
+<td class="instruction">LD A,(47840)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="../asm/47799.html#47840">Edge_Flag</a> shows that they aren't at the edge of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62563"></span>62563</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62564"></span>62564</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62565"></span>62565</td>
+<td class="instruction">JR <a href="62519.html#62581">TurnAround</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="62519.html#62581">TurnAround</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62567"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent is moving to the left. They never turn around at this edge, as they would need to be within 20 pixels of the player, and the test for 30 pixels above stops them first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ApproachPlayer_Left</td>
+<td class="address-2"><span id="62567"></span>62567</td>
+<td class="instruction">CALL <a href="58453.html">WalkLeft</a></td>
+<td class="comment-1" rowspan="1">Call <a href="58453.html">WalkLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62570"></span>62570</td>
+<td class="instruction">LD A,(47840)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="../asm/47799.html#47840">Edge_Flag</a> shows that they aren't at the edge of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62573"></span>62573</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62574"></span>62574</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62575"></span>62575</td>
+<td class="instruction">CALL <a href="61565.html">MeasureDistance</a></td>
+<td class="comment-1" rowspan="3">Call <a href="61565.html">MeasureDistance</a>, and return if the opponent is 20 pixels or more from the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62578"></span>62578</td>
+<td class="instruction">CP 20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62580"></span>62580</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62581"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="57637.html">WalkAway</a>.
+</div>
+<div class="paragraph">
+Turn the fighter around, and walk them the other way using <a href="58270.html">WalkForwards</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TurnAround</td>
+<td class="address-2"><span id="62581"></span>62581</td>
+<td class="instruction">CALL <a href="58121.html">FinishAction</a></td>
+<td class="comment-1" rowspan="1">Call <a href="58121.html">FinishAction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62584"></span>62584</td>
+<td class="instruction">LD HL,(48570)</td>
+<td class="comment-1" rowspan="4">Fetch the direction of this fighter from *<a href="../asm/48514.html#48518">Fighters_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62587"></span>62587</td>
+<td class="instruction">LD DE,48518</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62590"></span>62590</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62591"></span>62591</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62592"></span>62592</td>
+<td class="instruction">XOR %00000001</td>
+<td class="comment-1" rowspan="1">Flip the direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62594"></span>62594</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the new direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62595"></span>62595</td>
+<td class="instruction">LD HL,58270</td>
+<td class="comment-1" rowspan="2">Set the action to <a href="58270.html">WalkForwards</a>, using <a href="61777.html">SetFighterAction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62598"></span>62598</td>
+<td class="instruction">CALL <a href="61777.html">SetFighterAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62601"></span>62601</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Call <a href="57614.html">SetActionFlag</a> to show that the action hasn't started.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62602"></span>62602</td>
+<td class="instruction">CALL <a href="57614.html">SetActionFlag</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62605"></span>62605</td>
+<td class="instruction">JP <a href="58270.html">WalkForwards</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="58270.html">WalkForwards</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62448.html">62448</a>
+</td>
+<td class="up">Up: <a href="bank7.html#62519">Map</a></td>
+<td class="next">
+Next: <a href="62608.html">62608</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank7/F437.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

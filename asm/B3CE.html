@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at B3CE</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at B3CE. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at B3CE" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at B3CE. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/B3CE.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/B3CE.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at B3CE",
+"name": "Yie Ar Kung-Fu 128K: Routine at B3CE",
+"description": "Yie Ar Kung-Fu 128K: Routine at B3CE. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/B3CE.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B3CE"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/B3CE.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B34C.html">B34C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b3ce">Map</a></td>
+<td class="next">
+Next: <a href="B423.html">B423</a>
+</td>
+</tr>
+</table>
+<div class="description">B3CE: Update Fight Screen</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="ABAA.html">PlayStage</a>, <a href="AD95.html">WinStage</a> and <a href="AF7E.html">ShowPlayerDefeated</a>.
+</div>
+<div class="paragraph">
+Shows one step of the fight. The game has two screens: everything is drawn on the one which isn't showing, and then they are swapped, so that the fighters don't flicker.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateFightScreen</td>
+<td class="address-2"><span id="b3ce"></span>B3CE</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="2">Write 02 to *<a href="B7F0.html#b7f2">Frame_Delay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3d0"></span>B3D0</td>
+<td class="instruction">LD ($B7F2),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b3d3"></span>
+<div class="comments">
+<div class="paragraph">
+Draw everything on the screen which isn't showing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3d3"></span>B3D3</td>
+<td class="instruction">CALL <a href="B423.html">DrawFighters</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B423.html">DrawFighters</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3d6"></span>B3D6</td>
+<td class="instruction">CALL <a href="B962.html">PrintScores</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B962.html">PrintScores</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3d9"></span>B3D9</td>
+<td class="instruction">CALL <a href="B7F4.html">DrawEnergyAndLives</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B7F4.html">DrawEnergyAndLives</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b3dc"></span>
+<div class="comments">
+<div class="paragraph">
+Wait until it is time to show it. <a href="A93F.html">InterruptHandler</a> counts this down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateFightScreen_Wait</td>
+<td class="address-2"><span id="b3dc"></span>B3DC</td>
+<td class="instruction">LD A,($B7F2)</td>
+<td class="comment-1" rowspan="3">Loop back to <a href="B3CE.html#b3dc">UpdateFightScreen_Wait</a> until *<a href="B7F0.html#b7f2">Frame_Delay</a> is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3df"></span>B3DF</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3e0"></span>B3E0</td>
+<td class="instruction">JR NZ,<a href="B3CE.html#b3dc">UpdateFightScreen_Wait</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3e2"></span>B3E2</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next frame.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b3e3"></span>
+<div class="comments">
+<div class="paragraph">
+Remove the stars or fans from the screen which is about to be hidden.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3e3"></span>B3E3</td>
+<td class="instruction">LD A,($BD8B)</td>
+<td class="comment-1" rowspan="3">Call <a href="../bank7/F57A.html">EraseProjectiles</a> if *<a href="BD82.html#bd8b">Stars_Flag</a> shows that Star has thrown something.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3e6"></span>B3E6</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3e7"></span>B3E7</td>
+<td class="instruction">CALL NZ,<a href="../bank7/F57A.html">$F57A</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3ea"></span>B3EA</td>
+<td class="instruction">LD A,($BD8C)</td>
+<td class="comment-1" rowspan="3">Call <a href="../bank7/F57A.html">EraseProjectiles</a> if *<a href="BD82.html#bd8c">Fans_Flag</a> shows that Fan has thrown something.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3ed"></span>B3ED</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3ee"></span>B3EE</td>
+<td class="instruction">CALL NZ,<a href="../bank7/F57A.html">$F57A</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b3f1"></span>
+<div class="comments">
+<div class="paragraph">
+Swap the screens.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3f1"></span>B3F1</td>
+<td class="instruction">LD A,($BDCF)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="BD82.html#bdcf">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3f4"></span>B3F4</td>
+<td class="instruction">XOR %00001000</td>
+<td class="comment-1" rowspan="1">Flip bit 3, which chooses the screen to show.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3f6"></span>B3F6</td>
+<td class="instruction">LD ($BDCF),A</td>
+<td class="comment-1" rowspan="1">Write this back to *<a href="BD82.html#bdcf">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3f9"></span>B3F9</td>
+<td class="instruction">LD BC,$7FFD</td>
+<td class="comment-1" rowspan="2">Send it to the port, which shows the other screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3fc"></span>B3FC</td>
+<td class="instruction">OUT (C),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b3fe"></span>
+<div class="comments">
+<div class="paragraph">
+The chain, stars and fans are drawn straight on to the screen which is showing. The fighters are already on it, so these can be tested against them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3fe"></span>B3FE</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="B9BB.html#b9bf">Hit_Landed</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3ff"></span>B3FF</td>
+<td class="instruction">LD ($B9BF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b402"></span>B402</td>
+<td class="instruction">LD A,($BD8D)</td>
+<td class="comment-1" rowspan="3">Call <a href="../bank7/EE2A.html">ThrowOutChain</a> if *<a href="BD82.html#bd8d">Chain_FightFlag</a> shows that the opponent is Chain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b405"></span>B405</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b406"></span>B406</td>
+<td class="instruction">CALL NZ,<a href="../bank7/EE2A.html">$EE2A</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b409"></span>B409</td>
+<td class="instruction">LD A,($BD8B)</td>
+<td class="comment-1" rowspan="3">Call <a href="../bank7/F4B4.html">MoveStars</a> if *<a href="BD82.html#bd8b">Stars_Flag</a> shows that Star has thrown something.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b40c"></span>B40C</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b40d"></span>B40D</td>
+<td class="instruction">CALL NZ,<a href="../bank7/F4B4.html">$F4B4</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b410"></span>B410</td>
+<td class="instruction">LD A,($BD8C)</td>
+<td class="comment-1" rowspan="3">Call <a href="../bank7/F2FD.html">MoveFans</a> if *<a href="BD82.html#bd8c">Fans_Flag</a> shows that Fan has thrown something.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b413"></span>B413</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b414"></span>B414</td>
+<td class="instruction">CALL NZ,<a href="../bank7/F2FD.html">$F2FD</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b417"></span>
+<div class="comments">
+<div class="paragraph">
+Test if any of the attacks have landed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b417"></span>B417</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Page in bank 0, using <a href="AFF1.html">SelectBank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b418"></span>B418</td>
+<td class="instruction">CALL <a href="AFF1.html">SelectBank</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b41b"></span>B41B</td>
+<td class="instruction">CALL $C000</td>
+<td class="comment-1" rowspan="1">Call <a href="../bank0/C000.html">TestHits</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b41e"></span>B41E</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Page bank 7 back in, using <a href="AFF1.html">SelectBank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b420"></span>B420</td>
+<td class="instruction">JP <a href="AFF1.html">SelectBank</a></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B34C.html">B34C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b3ce">Map</a></td>
+<td class="next">
+Next: <a href="B423.html">B423</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/asm/46030.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

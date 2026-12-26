@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 43327</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 43327. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 43327" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 43327. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/43327.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/43327.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 43327",
+"name": "Yie Ar Kung-Fu 128K: Routine at 43327",
+"description": "Yie Ar Kung-Fu 128K: Routine at 43327. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/43327.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 43327"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/43327.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="43292.html">43292</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#43327">Map</a></td>
+<td class="next">
+Next: <a href="43405.html">43405</a>
+</td>
+</tr>
+</table>
+<div class="description">43327: Interrupt Handler</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Plays the music, which pages in bank 1, then puts back the bank which was in use and updates the frame counters.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">InterruptHandler</td>
+<td class="address-2"><span id="43327"></span>43327</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="10">Stash all of the registers which this changes on the stack, including the shadow ones.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43328"></span>43328</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43329"></span>43329</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43330"></span>43330</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43331"></span>43331</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43332"></span>43332</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43333"></span>43333</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43334"></span>43334</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43335"></span>43335</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43336"></span>43336</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43337"></span>43337</td>
+<td class="instruction">LD A,(48591)</td>
+<td class="comment-1" rowspan="2">Fetch *<a href="48514.html#48591">Current_Bank</a> and stash it on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43340"></span>43340</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43341"></span>43341</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Page in bank 1 using <a href="45041.html">SelectBank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43343"></span>43343</td>
+<td class="instruction">CALL <a href="45041.html">SelectBank</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43346"></span>43346</td>
+<td class="instruction">CALL <a href="../bank1/49152.html#49158">49158</a></td>
+<td class="comment-1" rowspan="1">Play one step of the music by calling <a href="../bank1/49152.html#49158">JumpTable_Music</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43349"></span>43349</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the last bank from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43350"></span>43350</td>
+<td class="instruction">LD BC,32765</td>
+<td class="comment-1" rowspan="2">Page the last bank back in.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43353"></span>43353</td>
+<td class="instruction">OUT (C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43355"></span>43355</td>
+<td class="instruction">LD (48591),A</td>
+<td class="comment-1" rowspan="1">Write it back to *<a href="48514.html#48591">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43358"></span>43358</td>
+<td class="instruction">LD A,(47090)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="43327.html#43365">InterruptHandler_SetDelay</a> if *<a href="47088.html#47090">Frame_Delay</a> is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43361"></span>43361</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43362"></span>43362</td>
+<td class="instruction">JR Z,<a href="43327.html#43365">InterruptHandler_SetDelay</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43364"></span>43364</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Count down one frame.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43365"></span>
+<div class="comments">
+<div class="paragraph">
+Store the delay which <a href="46030.html">UpdateFightScreen</a> waits for.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">InterruptHandler_SetDelay</td>
+<td class="address-2"><span id="43365"></span>43365</td>
+<td class="instruction">LD (47090),A</td>
+<td class="comment-1" rowspan="1">Write the result to *<a href="47088.html#47090">Frame_Delay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43368"></span>43368</td>
+<td class="instruction">CALL <a href="47531.html">GetRandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47531.html">GetRandomNumber</a>, so that the random numbers depend on how much time has passed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43371"></span>
+<div class="comments">
+<div class="paragraph">
+Count down the time left in the fight.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43371"></span>43371</td>
+<td class="instruction">LD HL,(43405)</td>
+<td class="comment-1" rowspan="3">Take one off *<a href="43405.html">Time_Remaining</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43374"></span>43374</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43375"></span>43375</td>
+<td class="instruction">LD (43405),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43378"></span>43378</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="3">Jump to <a href="43327.html#43386">InterruptHandler_CountFrame</a> unless this was the last frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43379"></span>43379</td>
+<td class="instruction">OR H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43380"></span>43380</td>
+<td class="instruction">JR NZ,<a href="43327.html#43386">InterruptHandler_CountFrame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43382"></span>43382</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Set *<a href="43405.html#43407">Time_Up</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43383"></span>43383</td>
+<td class="instruction">LD (43407),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43386"></span>
+<div class="comments">
+<div class="paragraph">
+Count this frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">InterruptHandler_CountFrame</td>
+<td class="address-2"><span id="43386"></span>43386</td>
+<td class="instruction">LD A,(43408)</td>
+<td class="comment-1" rowspan="3">Add one to *<a href="43405.html#43408">Frame_Counter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43389"></span>43389</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43390"></span>43390</td>
+<td class="instruction">LD (43408),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43393"></span>43393</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="10">Restore all of the registers from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43394"></span>43394</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43395"></span>43395</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43396"></span>43396</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43397"></span>43397</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43398"></span>43398</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43399"></span>43399</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43400"></span>43400</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43401"></span>43401</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43402"></span>43402</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43403"></span>43403</td>
+<td class="instruction">RETI</td>
+<td class="comment-1" rowspan="1">Return. Interrupts are already on again, as <a href="45041.html">SelectBank</a> does this.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="43292.html">43292</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#43327">Map</a></td>
+<td class="next">
+Next: <a href="43405.html">43405</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../asm/A93F.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

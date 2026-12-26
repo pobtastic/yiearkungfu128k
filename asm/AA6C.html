@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at AA6C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at AA6C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at AA6C" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at AA6C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/AA6C.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/AA6C.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at AA6C",
+"name": "Yie Ar Kung-Fu 128K: Routine at AA6C",
+"description": "Yie Ar Kung-Fu 128K: Routine at AA6C. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/AA6C.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at AA6C"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/AA6C.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AA63.html">AA63</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#aa6c">Map</a></td>
+<td class="next">
+Next: <a href="AA85.html">AA85</a>
+</td>
+</tr>
+</table>
+<div class="description">AA6C: Read Menu Key</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="B34C.html">ChooseMenuOption</a>.
+</div>
+<div class="paragraph">
+Checks the keys listed at <a href="AA85.html">Table_MenuKeys</a>.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Number which is being pressed</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMenuKey</td>
+<td class="address-2"><span id="aa6c"></span>AA6C</td>
+<td class="instruction">CALL <a href="AA63.html">WaitForKeyRelease</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AA63.html">WaitForKeyRelease</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="aa6f"></span>
+<div class="comments">
+<div class="paragraph">
+Start from the first key.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMenuKey_Start</td>
+<td class="address-2"><span id="aa6f"></span>AA6F</td>
+<td class="instruction">LD BC,$0A00</td>
+<td class="comment-1" rowspan="1">Set a counter for 0A keys, and start from "0".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa72"></span>AA72</td>
+<td class="instruction">LD HL,$AA85</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="AA85.html">Table_MenuKeys</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="aa75"></span>
+<div class="comments">
+<div class="paragraph">
+Test the next key.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMenuKey_Loop</td>
+<td class="address-2"><span id="aa75"></span>AA75</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Read the row of the keyboard for this key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa76"></span>AA76</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa77"></span>AA77</td>
+<td class="instruction">IN A,($FE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa79"></span>AA79</td>
+<td class="instruction">OR (HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="AA6C.html#aa83">ReadMenuKey_Pressed</a> if this key is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa7a"></span>AA7A</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa7b"></span>AA7B</td>
+<td class="instruction">JR NZ,<a href="AA6C.html#aa83">ReadMenuKey_Pressed</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa7d"></span>AA7D</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next entry in the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa7e"></span>AA7E</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1">Move on to the next number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa7f"></span>AA7F</td>
+<td class="instruction">DJNZ <a href="AA6C.html#aa75">ReadMenuKey_Loop</a></td>
+<td class="comment-1" rowspan="2">Decrease the counter and loop back to <a href="AA6C.html#aa75">ReadMenuKey_Loop</a> until all of the keys have been tested, then start again from <a href="AA6C.html#aa6f">ReadMenuKey_Start</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa81"></span>AA81</td>
+<td class="instruction">JR <a href="AA6C.html#aa6f">ReadMenuKey_Start</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="aa83"></span>
+<div class="comments">
+<div class="paragraph">
+A key is being pressed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMenuKey_Pressed</td>
+<td class="address-2"><span id="aa83"></span>AA83</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Fetch its number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aa84"></span>AA84</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/B882.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AA63.html">AA63</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#aa6c">Map</a></td>
+<td class="next">
+Next: <a href="AA85.html">AA85</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/asm/43628.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

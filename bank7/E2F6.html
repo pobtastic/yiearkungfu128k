@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at E2F6</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at E2F6. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at E2F6" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at E2F6. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/E2F6.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/E2F6.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at E2F6",
+"name": "Yie Ar Kung-Fu 128K: Routine at E2F6",
+"description": "Yie Ar Kung-Fu 128K: Routine at E2F6. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/E2F6.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at E2F6"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/E2F6.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E2DE.html">E2DE</a>
+</td>
+<td class="up">Up: <a href="bank7.html#e2f6">Map</a></td>
+<td class="next">
+Next: <a href="E309.html">E309</a>
+</td>
+</tr>
+</table>
+<div class="description">E2F6: Lie Defeated</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The action for a fighter who has lost.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Horizontal position</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LieDefeated</td>
+<td class="address-2"><span id="e2f6"></span>E2F6</td>
+<td class="instruction">CALL <a href="E0B4.html">StartAction</a></td>
+<td class="comment-1" rowspan="2">Jump to <a href="E2F6.html#e300">LieDefeated_Step</a> if the fighter is already down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2f9"></span>E2F9</td>
+<td class="instruction">JR NZ,<a href="E2F6.html#e300">LieDefeated_Step</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2fb"></span>E2FB</td>
+<td class="instruction">LD A,$C8</td>
+<td class="comment-1" rowspan="2">Set the timer to C8 steps.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2fd"></span>E2FD</td>
+<td class="instruction">CALL <a href="E0F2.html">SetActionTimer</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e300"></span>
+<div class="comments">
+<div class="paragraph">
+Switch to the other frame, which kicks the legs of any fighter who has two frames for this.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LieDefeated_Step</td>
+<td class="address-2"><span id="e300"></span>E300</td>
+<td class="instruction">CALL <a href="E062.html">AnimateDefeatedFighter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E062.html">AnimateDefeatedFighter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e303"></span>E303</td>
+<td class="instruction">CALL <a href="E0FB.html">CountDownActionTimer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E0FB.html">CountDownActionTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e306"></span>E306</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if there is time left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e307"></span>E307</td>
+<td class="instruction">JR <a href="E309.html#e30c">FinishAction_Reset</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E309.html#e30c">FinishAction_Reset</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu2/asm/D95F.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E2DE.html">E2DE</a>
+</td>
+<td class="up">Up: <a href="bank7.html#e2f6">Map</a></td>
+<td class="next">
+Next: <a href="E309.html">E309</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank7/58102.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

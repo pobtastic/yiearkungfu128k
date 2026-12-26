@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Data at FBDB</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Data at FBDB. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Data at FBDB" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Data at FBDB. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/FBDB.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/FBDB.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Data at FBDB",
+"name": "Yie Ar Kung-Fu 128K: Data at FBDB",
+"description": "Yie Ar Kung-Fu 128K: Data at FBDB. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/FBDB.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at FBDB"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/FBDB.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="FA7B.html">FA7B</a>
+</td>
+<td class="up">Up: <a href="bank7.html#fbdb">Map</a></td>
+<td class="next">
+Next: <a href="FC5B.html">FC5B</a>
+</td>
+</tr>
+</table>
+<div class="description">FBDB: Graphics: Attack Icons</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Shows whether the fire button will punch or kick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_AttackIcons</td>
+<td class="address-1"><span id="fbdb"></span>FBDB</td>
+<td class="instruction">DEFB $03,$80,$00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="attack-1" src="../images/udgs/attack-1.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbdf"></span>FBDF</td>
+<td class="instruction">DEFB $05,$60,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbe3"></span>FBE3</td>
+<td class="instruction">DEFB $0A,$D0,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbe7"></span>FBE7</td>
+<td class="instruction">DEFB $15,$B0,$03,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbeb"></span>FBEB</td>
+<td class="instruction">DEFB $1A,$70,$0C,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbef"></span>FBEF</td>
+<td class="instruction">DEFB $1B,$90,$13,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbf3"></span>FBF3</td>
+<td class="instruction">DEFB $0C,$08,$2E,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbf7"></span>FBF7</td>
+<td class="instruction">DEFB $06,$06,$28,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbfb"></span>FBFB</td>
+<td class="instruction">DEFB $03,$81,$50,$38</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fbff"></span>FBFF</td>
+<td class="instruction">DEFB $00,$E0,$C0,$70</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc03"></span>FC03</td>
+<td class="instruction">DEFB $00,$30,$40,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc07"></span>FC07</td>
+<td class="instruction">DEFB $00,$18,$41,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc0b"></span>FC0B</td>
+<td class="instruction">DEFB $00,$0C,$07,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc0f"></span>FC0F</td>
+<td class="instruction">DEFB $00,$07,$1E,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc13"></span>FC13</td>
+<td class="instruction">DEFB $00,$03,$F8,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc17"></span>FC17</td>
+<td class="instruction">DEFB $00,$01,$E0,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc1b"></span>FC1B</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+<td class="comment-1" rowspan="16"><img alt="attack-2" src="../images/udgs/attack-2.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc1f"></span>FC1F</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc23"></span>FC23</td>
+<td class="instruction">DEFB $00,$00,$78,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc27"></span>FC27</td>
+<td class="instruction">DEFB $00,$01,$87,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc2b"></span>FC2B</td>
+<td class="instruction">DEFB $38,$02,$00,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc2f"></span>FC2F</td>
+<td class="instruction">DEFB $46,$0C,$00,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc33"></span>FC33</td>
+<td class="instruction">DEFB $79,$B8,$08,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc37"></span>FC37</td>
+<td class="instruction">DEFB $3E,$4C,$30,$18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc3b"></span>FC3B</td>
+<td class="instruction">DEFB $1F,$44,$78,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc3f"></span>FC3F</td>
+<td class="instruction">DEFB $07,$A6,$FC,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc43"></span>FC43</td>
+<td class="instruction">DEFB $03,$A7,$CE,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc47"></span>FC47</td>
+<td class="instruction">DEFB $03,$A7,$87,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc4b"></span>FC4B</td>
+<td class="instruction">DEFB $01,$F9,$03,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc4f"></span>FC4F</td>
+<td class="instruction">DEFB $00,$E0,$01,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc53"></span>FC53</td>
+<td class="instruction">DEFB $00,$00,$00,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc57"></span>FC57</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu/asm/7B90.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="FA7B.html">FA7B</a>
+</td>
+<td class="up">Up: <a href="bank7.html#fbdb">Map</a></td>
+<td class="next">
+Next: <a href="FC5B.html">FC5B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank7/64475.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

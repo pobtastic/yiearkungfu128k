@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 43409</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 43409. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 43409" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 43409. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/43409.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/43409.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 43409",
+"name": "Yie Ar Kung-Fu 128K: Routine at 43409",
+"description": "Yie Ar Kung-Fu 128K: Routine at 43409. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/43409.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 43409"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/43409.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="43405.html">43405</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#43409">Map</a></td>
+<td class="next">
+Next: <a href="43581.html">43581</a>
+</td>
+</tr>
+</table>
+<div class="description">43409: Title Screen</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="43240.html">InitialiseGame</a>.
+</div>
+<div class="paragraph">
+Keeps a copy of the loading screen in bank 1, then shows the title screens until a game starts.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43409"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="loading" src="../../images/scr/loading.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="high-score-table" src="../../images/scr/high-score-table.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TitleScreen</td>
+<td class="address-2"><span id="43409"></span>43409</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="2">Page in bank 7 using <a href="45041.html">SelectBank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43411"></span>43411</td>
+<td class="instruction">CALL <a href="45041.html">SelectBank</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43414"></span>43414</td>
+<td class="instruction">CALL <a href="45065.html">ShowMainScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45065.html">ShowMainScreen</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43417"></span>
+<div class="comments">
+<div class="paragraph">
+Keep the loading screen, so that it can be shown again after each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43417"></span>43417</td>
+<td class="instruction">LD HL,16384</td>
+<td class="comment-1" rowspan="2">Copy from 16384 (screen buffer) to <a href="../bank1/57000.html">SavedLoadingScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43420"></span>43420</td>
+<td class="instruction">LD DE,57000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43423"></span>43423</td>
+<td class="instruction">LD BC,6912</td>
+<td class="comment-1" rowspan="1">Copy 6912 bytes. <a href="44994.html">CopyBetweenBanks</a> copies 256 more than this.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43426"></span>43426</td>
+<td class="instruction">LD A,17</td>
+<td class="comment-1" rowspan="2">Write 17 to *<a href="48514.html#48576">Copy_ToBank</a>, to copy to bank 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43428"></span>43428</td>
+<td class="instruction">LD (48576),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43431"></span>43431</td>
+<td class="instruction">LD A,18</td>
+<td class="comment-1" rowspan="2">Write 18 to *<a href="48514.html#48577">Copy_FromBank</a>. Bank 2 is always in the memory anyway, and so is the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43433"></span>43433</td>
+<td class="instruction">LD (48577),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43436"></span>43436</td>
+<td class="instruction">CALL <a href="44994.html">CopyBetweenBanks</a></td>
+<td class="comment-1" rowspan="1">Call <a href="44994.html">CopyBetweenBanks</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43439"></span>43439</td>
+<td class="instruction">CALL <a href="43695.html">WipeScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="43695.html">WipeScreen</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43442"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="43946.html">PlayStage</a>.
+</div>
+<div class="paragraph">
+Start again from here after each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TitleScreen_Restart</td>
+<td class="address-2"><span id="43442"></span>43442</td>
+<td class="instruction">CALL <a href="43726.html">ClearScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="43726.html">ClearScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43445"></span>43445</td>
+<td class="instruction">LD A,(48591)</td>
+<td class="comment-1" rowspan="3">Clear the second screen using <a href="43753.html#43802">WipeSecondScreen_Clear</a>, which puts back the bank in *<a href="48600.html#48693">Temporary_Value</a> afterwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43448"></span>43448</td>
+<td class="instruction">LD (48693),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43451"></span>43451</td>
+<td class="instruction">CALL <a href="43753.html#43802">WipeSecondScreen_Clear</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43454"></span>43454</td>
+<td class="instruction">LD A,200</td>
+<td class="comment-1" rowspan="3">Write 200 to *<a href="47547.html#47563">Players_ExtraLifeCountdown</a> for both players. This makes the first extra life come after 20,000 points, and the others are 25,000 apart.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43456"></span>43456</td>
+<td class="instruction">LD (47563),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43459"></span>43459</td>
+<td class="instruction">LD (47564),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43462"></span>43462</td>
+<td class="instruction">LD HL,48702</td>
+<td class="comment-1" rowspan="6">Write "0" to all 8 digits of the score for player one, in <a href="48697.html">Messages_Scores</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43465"></span>43465</td>
+<td class="instruction">LD DE,48703</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43468"></span>43468</td>
+<td class="instruction">LD (HL),48</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43470"></span>43470</td>
+<td class="instruction">LD BC,7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43473"></span>43473</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43474"></span>43474</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43476"></span>43476</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="4">Copy this to the score for player two.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43477"></span>43477</td>
+<td class="instruction">LD DE,48711</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43480"></span>43480</td>
+<td class="instruction">LD BC,8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43483"></span>43483</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43485"></span>43485</td>
+<td class="instruction">CALL <a href="43292.html">StopInterrupts</a></td>
+<td class="comment-1" rowspan="2">Call <a href="43292.html">StopInterrupts</a> and <a href="45065.html">ShowMainScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43488"></span>43488</td>
+<td class="instruction">CALL <a href="45065.html">ShowMainScreen</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43491"></span>
+<div class="comments">
+<div class="paragraph">
+Get both of the title screens ready.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43491"></span>43491</td>
+<td class="instruction">LD HL,57000</td>
+<td class="comment-1" rowspan="8">Copy the loading screen from <a href="../bank1/57000.html">SavedLoadingScreen</a> to the second screen, using <a href="44994.html">CopyBetweenBanks</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43494"></span>43494</td>
+<td class="instruction">LD DE,49152</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43497"></span>43497</td>
+<td class="instruction">LD BC,6912</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43500"></span>43500</td>
+<td class="instruction">LD A,17</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43502"></span>43502</td>
+<td class="instruction">LD (48577),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43505"></span>43505</td>
+<td class="instruction">LD A,23</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43507"></span>43507</td>
+<td class="instruction">LD (48576),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43510"></span>43510</td>
+<td class="instruction">CALL <a href="44994.html">CopyBetweenBanks</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43513"></span>43513</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Page in bank 1 using <a href="45041.html">SelectBank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43515"></span>43515</td>
+<td class="instruction">CALL <a href="45041.html">SelectBank</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43518"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/title-screen.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/title-screen.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43518"></span>43518</td>
+<td class="instruction">CALL <a href="../bank1/49152.html#49188">49188</a></td>
+<td class="comment-1" rowspan="1">Start the title music by calling <a href="../bank1/49152.html#49188">JumpTable_Music</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43521"></span>43521</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="2">Page in bank 7 using <a href="45041.html">SelectBank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43523"></span>43523</td>
+<td class="instruction">CALL <a href="45041.html">SelectBank</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43526"></span>43526</td>
+<td class="instruction">CALL <a href="45079.html">ShowSecondScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45079.html">ShowSecondScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43529"></span>43529</td>
+<td class="instruction">CALL <a href="43604.html">PrintHighScoreTable</a></td>
+<td class="comment-1" rowspan="1">Print the high score table on the first screen, which is hidden, using <a href="43604.html">PrintHighScoreTable</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43532"></span>43532</td>
+<td class="instruction">CALL <a href="43283.html">StartInterrupts</a></td>
+<td class="comment-1" rowspan="1">Call <a href="43283.html">StartInterrupts</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43535"></span>
+<div class="comments">
+<div class="paragraph">
+Show the loading screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TitleScreen_ShowPicture</td>
+<td class="address-2"><span id="43535"></span>43535</td>
+<td class="instruction">CALL <a href="45079.html">ShowSecondScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45079.html">ShowSecondScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43538"></span>43538</td>
+<td class="instruction">LD B,200</td>
+<td class="comment-1" rowspan="1">Set a counter for 200 frames.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43540"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the next frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TitleScreen_PictureWait</td>
+<td class="address-2"><span id="43540"></span>43540</td>
+<td class="instruction">CALL <a href="45033.html">TestAnyKey</a></td>
+<td class="comment-1" rowspan="3">Jump to <a href="43409.html#43563">TitleScreen_ShowMenu</a> if <a href="45033.html">TestAnyKey</a> finds that a key is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43543"></span>43543</td>
+<td class="instruction">HALT</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43544"></span>43544</td>
+<td class="instruction">JR NZ,<a href="43409.html#43563">TitleScreen_ShowMenu</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43546"></span>43546</td>
+<td class="instruction">DJNZ <a href="43409.html#43540">TitleScreen_PictureWait</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter and loop back to <a href="43409.html#43540">TitleScreen_PictureWait</a> until the time is up.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43548"></span>
+<div class="comments">
+<div class="paragraph">
+Show the high score table.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43548"></span>43548</td>
+<td class="instruction">CALL <a href="45065.html">ShowMainScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45065.html">ShowMainScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43551"></span>43551</td>
+<td class="instruction">LD B,200</td>
+<td class="comment-1" rowspan="1">Set a counter for 200 frames.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43553"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the next frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TitleScreen_TableWait</td>
+<td class="address-2"><span id="43553"></span>43553</td>
+<td class="instruction">CALL <a href="45033.html">TestAnyKey</a></td>
+<td class="comment-1" rowspan="3">Jump to <a href="43409.html#43563">TitleScreen_ShowMenu</a> if <a href="45033.html">TestAnyKey</a> finds that a key is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43556"></span>43556</td>
+<td class="instruction">HALT</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43557"></span>43557</td>
+<td class="instruction">JR NZ,<a href="43409.html#43563">TitleScreen_ShowMenu</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43559"></span>43559</td>
+<td class="instruction">DJNZ <a href="43409.html#43553">TitleScreen_TableWait</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter and loop back to <a href="43409.html#43553">TitleScreen_TableWait</a> until the time is up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43561"></span>43561</td>
+<td class="instruction">JR <a href="43409.html#43535">TitleScreen_ShowPicture</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="43409.html#43535">TitleScreen_ShowPicture</a> to show the loading screen again.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43563"></span>
+<div class="comments">
+<div class="paragraph">
+A key has been pressed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TitleScreen_ShowMenu</td>
+<td class="address-2"><span id="43563"></span>43563</td>
+<td class="instruction">CALL <a href="45079.html">ShowSecondScreen</a></td>
+<td class="comment-1" rowspan="3">Clear both of the screens, using <a href="45079.html">ShowSecondScreen</a>, <a href="43753.html">WipeSecondScreen</a> and <a href="43726.html">ClearScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43566"></span>43566</td>
+<td class="instruction">CALL <a href="43753.html">WipeSecondScreen</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43569"></span>43569</td>
+<td class="instruction">CALL <a href="43726.html">ClearScreen</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43572"></span>43572</td>
+<td class="instruction">CALL <a href="43581.html">PrintMenu</a></td>
+<td class="comment-1" rowspan="1">Call <a href="43581.html">PrintMenu</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43575"></span>43575</td>
+<td class="instruction">CALL <a href="45900.html">ChooseMenuOption</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45900.html">ChooseMenuOption</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43578"></span>43578</td>
+<td class="instruction">JP <a href="43946.html">PlayStage</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43946.html">PlayStage</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/47018.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="43405.html">43405</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#43409">Map</a></td>
+<td class="next">
+Next: <a href="43581.html">43581</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../asm/A991.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

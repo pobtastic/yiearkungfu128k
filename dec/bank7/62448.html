@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 62448</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 62448. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 62448" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 62448. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/62448.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/62448.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 62448",
+"name": "Yie Ar Kung-Fu 128K: Routine at 62448",
+"description": "Yie Ar Kung-Fu 128K: Routine at 62448. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/62448.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 62448"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/62448.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62381.html">62381</a>
+</td>
+<td class="up">Up: <a href="bank7.html#62448">Map</a></td>
+<td class="next">
+Next: <a href="62519.html">62519</a>
+</td>
+</tr>
+</table>
+<div class="description">62448: Print Game Over</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Prints <a href="56513.html">Messages_GameOver</a> on the screen which is showing, then makes it flash.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62448"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="game-over" src="../../images/scr/game-over.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintGameOver</td>
+<td class="address-2"><span id="62448"></span>62448</td>
+<td class="instruction">LD A,(48591)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="../asm/48514.html#48591">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62451"></span>62451</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="1">Use the second screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62454"></span>62454</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="1">Keep only bit 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62456"></span>62456</td>
+<td class="instruction">JR NZ,<a href="62448.html#62461">PrintGameOver_Print</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="62448.html#62461">PrintGameOver_Print</a> if the second screen is showing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62458"></span>62458</td>
+<td class="instruction">LD HL,32768</td>
+<td class="comment-1" rowspan="1">Use the first screen instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62461"></span>
+<div class="comments">
+<div class="paragraph">
+Print the message.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintGameOver_Print</td>
+<td class="address-2"><span id="62461"></span>62461</td>
+<td class="instruction">LD (43860),HL</td>
+<td class="comment-1" rowspan="1">Write this into <a href="../asm/43840.html">PrintText</a>, to choose the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62464"></span>62464</td>
+<td class="instruction">LD HL,56513</td>
+<td class="comment-1" rowspan="2">Print <a href="56513.html">Messages_GameOver</a> using <a href="../asm/43840.html">PrintText</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62467"></span>62467</td>
+<td class="instruction">CALL <a href="../asm/43840.html">43840</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62470"></span>
+<div class="comments">
+<div class="paragraph">
+The time out message uses this as well. Make both lines of the message flash, on both screens.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Flash_Message</td>
+<td class="address-1"><span id="62470"></span>62470</td>
+<td class="instruction">LD A,135</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to INK:WHITE, PAPER:BLACK (FLASH: ON).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62472"></span>62472</td>
+<td class="instruction">LD HL,22795</td>
+<td class="comment-1" rowspan="6">Write this to all 10 columns of the first line, from 22795 (attribute buffer), keeping the length on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62475"></span>62475</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62476"></span>62476</td>
+<td class="instruction">LD DE,22796</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62479"></span>62479</td>
+<td class="instruction">LD BC,9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62482"></span>62482</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62483"></span>62483</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62485"></span>62485</td>
+<td class="instruction">LD HL,55563</td>
+<td class="comment-1" rowspan="5">Do the same on the second screen, from <a href="49152.html">55563</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62488"></span>62488</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62489"></span>62489</td>
+<td class="instruction">LD DE,55564</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62492"></span>62492</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62493"></span>62493</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62495"></span>62495</td>
+<td class="instruction">LD HL,22860</td>
+<td class="comment-1" rowspan="6">Write this to all 8 columns of the second line, from 22860 (attribute buffer), keeping the length on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62498"></span>62498</td>
+<td class="instruction">LD DE,22861</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62501"></span>62501</td>
+<td class="instruction">LD BC,7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62504"></span>62504</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62505"></span>62505</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62506"></span>62506</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62508"></span>62508</td>
+<td class="instruction">LD HL,55628</td>
+<td class="comment-1" rowspan="5">Do the same on the second screen, from <a href="49152.html">55628</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62511"></span>62511</td>
+<td class="instruction">LD DE,55629</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62514"></span>62514</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62515"></span>62515</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62516"></span>62516</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62518"></span>62518</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/29468.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu2/dec/asm/45571.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62381.html">62381</a>
+</td>
+<td class="up">Up: <a href="bank7.html#62448">Map</a></td>
+<td class="next">
+Next: <a href="62519.html">62519</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank7/F3F0.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

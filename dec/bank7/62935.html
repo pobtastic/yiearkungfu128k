@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 62935</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 62935. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 62935" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 62935. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/62935.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/62935.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 62935",
+"name": "Yie Ar Kung-Fu 128K: Routine at 62935",
+"description": "Yie Ar Kung-Fu 128K: Routine at 62935. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/62935.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 62935"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/62935.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62842.html">62842</a>
+</td>
+<td class="up">Up: <a href="bank7.html#62935">Map</a></td>
+<td class="next">
+Next: <a href="63101.html">63101</a>
+</td>
+</tr>
+</table>
+<div class="description">62935: Test Projectile Hit</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="61089.html">PullBackChain</a> and <a href="62644.html">MoveStars</a>.
+</div>
+<div class="paragraph">
+A projectile, or the end of a chain, has hit something if the screen there doesn't match the copy of the backdrop. The test is meant to add up 8 rows, but it adds the first one 8 times instead. That loses the top three bits of the byte, so it only notices a difference in the other five.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Address of the position of the projectile</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TestProjectileHit</td>
+<td class="address-2"><span id="62935"></span>62935</td>
+<td class="instruction">LD A,(47551)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="../asm/47547.html#47551">Hit_Landed</a> shows that a hit has already landed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62938"></span>62938</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62939"></span>62939</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62940"></span>62940</td>
+<td class="instruction">LD A,(48587)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="../asm/48514.html#48587">Player_Energy</a> shows that the player has no energy left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62943"></span>62943</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62944"></span>62944</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62945"></span>62945</td>
+<td class="instruction">LD A,(48588)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="../asm/48514.html#48588">Opponent_Energy</a> shows that the opponent has no energy left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62948"></span>62948</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62949"></span>62949</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62950"></span>62950</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="3">Fetch the horizontal position into <span class="register">C</span> and the height into <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62951"></span>62951</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62952"></span>62952</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62953"></span>62953</td>
+<td class="instruction">SUB 2</td>
+<td class="comment-1" rowspan="2">Write two less than the height to *<a href="../asm/47547.html#47554">HitMark_Height</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62955"></span>62955</td>
+<td class="instruction">LD (47554),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62958"></span>62958</td>
+<td class="instruction">ADD A,2</td>
+<td class="comment-1" rowspan="3">Copy the height to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62960"></span>62960</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62961"></span>62961</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62963"></span>62963</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="2">Write the horizontal position to *<a href="../asm/47547.html#47553">HitMark_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62964"></span>62964</td>
+<td class="instruction">LD (47553),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62967"></span>62967</td>
+<td class="instruction">SRL C</td>
+<td class="comment-1" rowspan="4">Divide the horizontal position by 8 to make a column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62969"></span>62969</td>
+<td class="instruction">SRL C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62971"></span>62971</td>
+<td class="instruction">SRL C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62973"></span>62973</td>
+<td class="instruction">LD B,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62975"></span>62975</td>
+<td class="instruction">LD DE,27392</td>
+<td class="comment-1" rowspan="8">Look up the height in <a href="../asm/27392.html">Table_ScreenRows</a>, and add the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62978"></span>62978</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62979"></span>62979</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62980"></span>62980</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62981"></span>62981</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62982"></span>62982</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62983"></span>62983</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62984"></span>62984</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62985"></span>62985</td>
+<td class="instruction">LD A,(48591)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="../asm/48514.html#48591">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62988"></span>62988</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="1">Keep only bit 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62990"></span>62990</td>
+<td class="instruction">LD DE,32768</td>
+<td class="comment-1" rowspan="2">Use the first screen, which is 4864 bytes before the backdrop at <a href="../asm/23296.html">BackdropBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62993"></span>62993</td>
+<td class="instruction">LD BC,4864</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62996"></span>62996</td>
+<td class="instruction">JR Z,<a href="62935.html#63004">TestProjectileHit_AddUp</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="62935.html#63004">TestProjectileHit_AddUp</a> if the first screen is showing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62998"></span>62998</td>
+<td class="instruction">LD DE,0</td>
+<td class="comment-1" rowspan="2">Use the second screen instead, which is 37632 bytes before it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63001"></span>63001</td>
+<td class="instruction">LD BC,37632</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63004"></span>
+<div class="comments">
+<div class="paragraph">
+The screen has been chosen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TestProjectileHit_AddUp</td>
+<td class="address-2"><span id="63004"></span>63004</td>
+<td class="instruction">LD (48693),BC</td>
+<td class="comment-1" rowspan="1">Write the distance to *<a href="../asm/48600.html#48693">Temporary_Value</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63008"></span>63008</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">Work out the screen address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63010"></span>63010</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="3">Clear *<a href="63101.html#63102">Projectile_ScreenTotal</a> and *<a href="63101.html#63103">Projectile_BackdropTotal</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63011"></span>63011</td>
+<td class="instruction">LD (63102),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63014"></span>63014</td>
+<td class="instruction">LD (63103),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63017"></span>63017</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">Set a counter for 8 rows.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63019"></span>
+<div class="comments">
+<div class="paragraph">
+Add up the bytes. This never moves down the screen, so it reads the same byte 8 times.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TestProjectileHit_AddUp_Loop</td>
+<td class="address-2"><span id="63019"></span>63019</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the screen address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63020"></span>63020</td>
+<td class="instruction">LD A,(63102)</td>
+<td class="comment-1" rowspan="3">Add the byte on the screen to *<a href="63101.html#63102">Projectile_ScreenTotal</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63023"></span>63023</td>
+<td class="instruction">ADD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63024"></span>63024</td>
+<td class="instruction">LD (63102),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63027"></span>63027</td>
+<td class="instruction">LD DE,(48693)</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the same place in the backdrop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63031"></span>63031</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63032"></span>63032</td>
+<td class="instruction">LD A,(63103)</td>
+<td class="comment-1" rowspan="3">Add the byte in the backdrop to *<a href="63101.html#63103">Projectile_BackdropTotal</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63035"></span>63035</td>
+<td class="instruction">ADD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63036"></span>63036</td>
+<td class="instruction">LD (63103),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63039"></span>63039</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the screen address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63040"></span>63040</td>
+<td class="instruction">DJNZ <a href="62935.html#63019">TestProjectileHit_AddUp_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter and loop back to <a href="62935.html#63019">TestProjectileHit_AddUp_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63042"></span>63042</td>
+<td class="instruction">LD HL,63102</td>
+<td class="comment-1" rowspan="3">Return if both totals are the same, as there is nothing there.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63045"></span>63045</td>
+<td class="instruction">CP (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63046"></span>63046</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63047"></span>
+<div class="comments">
+<div class="paragraph">
+Something is in the way, so the player has been hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63047"></span>63047</td>
+<td class="instruction">LD A,47</td>
+<td class="comment-1" rowspan="2">Write INK:WHITE, PAPER:CYAN to *<a href="../asm/47547.html#47560">HitMark_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63049"></span>63049</td>
+<td class="instruction">LD (47560),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63052"></span>63052</td>
+<td class="instruction">LD (48532),A</td>
+<td class="comment-1" rowspan="2">Set *<a href="../asm/48514.html#48532">Fighters_Hit</a> for the player, and *<a href="../asm/47547.html#47551">Hit_Landed</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63055"></span>63055</td>
+<td class="instruction">LD (47551),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63058"></span>63058</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Clear *<a href="../asm/48514.html#48533">48533</a> for the opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63059"></span>63059</td>
+<td class="instruction">LD (48533),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63062"></span>63062</td>
+<td class="instruction">LD HL,(47565)</td>
+<td class="comment-1" rowspan="5">Clear the flag for this projectile, in *<a href="../asm/48600.html#48602">Projectiles_Flag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63065"></span>63065</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63067"></span>63067</td>
+<td class="instruction">LD DE,48602</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63070"></span>63070</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63071"></span>63071</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63073"></span>63073</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="3">Write 1 to *<a href="61086.html">Chain_PullingBack</a>, to pull back the chain, and *<a href="../asm/48600.html#48695">Projectile_HitFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63075"></span>63075</td>
+<td class="instruction">LD (61086),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63078"></span>63078</td>
+<td class="instruction">LD (48695),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63081"></span>63081</td>
+<td class="instruction">LD HL,47568</td>
+<td class="comment-1" rowspan="2">Take one off *<a href="../asm/47547.html#47568">Projectile_Count</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63084"></span>63084</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63085"></span>63085</td>
+<td class="instruction">LD A,10</td>
+<td class="comment-1" rowspan="2">Write 10 to *<a href="63101.html">Chain_HitDelay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63087"></span>63087</td>
+<td class="instruction">LD (63101),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63090"></span>63090</td>
+<td class="instruction">LD A,(47586)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="../asm/47570.html#47586">Random_Number</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63093"></span>63093</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63095"></span>63095</td>
+<td class="instruction">OR %00000011</td>
+<td class="comment-1" rowspan="1">Set bits 0-1, which leaves either 3 or 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63097"></span>63097</td>
+<td class="instruction">LD (48536),A</td>
+<td class="comment-1" rowspan="1">Write this to *<a href="../asm/48514.html#48536">Fighters_ShakeTimer</a>, to make the player shake.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63100"></span>63100</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/60883.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu2/dec/asm/48250.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62842.html">62842</a>
+</td>
+<td class="up">Up: <a href="bank7.html#62935">Map</a></td>
+<td class="next">
+Next: <a href="63101.html">63101</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank7/F5D7.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

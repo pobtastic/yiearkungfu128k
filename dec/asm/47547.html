@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Game status buffer entry at 47547</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Game status buffer entry at 47547. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Game status buffer entry at 47547" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Game status buffer entry at 47547. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/47547.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/47547.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Game status buffer entry at 47547",
+"name": "Yie Ar Kung-Fu 128K: Game status buffer entry at 47547",
+"description": "Yie Ar Kung-Fu 128K: Game status buffer entry at 47547. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/47547.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at 47547"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/47547.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47531.html">47531</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47547">Map</a></td>
+<td class="next">
+Next: <a href="47569.html">47569</a>
+</td>
+</tr>
+</table>
+<div class="description">47547: Hit Variables</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used to work out if an attack has landed, and to mark where it did.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_HitPosition</td>
+<td class="address-1"><span id="47547"></span>47547</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Horizontal position of the player, moved to line up with a column.</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_HitPosition</td>
+<td class="address-1"><span id="47548"></span>47548</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">The same for the opponent.</td>
+</tr>
+<tr>
+<td class="asm-label">Hit_Pixel</td>
+<td class="address-1"><span id="47549"></span>47549</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Pixel to test in a byte of the frame.</td>
+</tr>
+<tr>
+<td class="asm-label">Hit_Column</td>
+<td class="address-1"><span id="47550"></span>47550</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Column to test in the frame.</td>
+</tr>
+<tr>
+<td class="asm-label">Hit_Landed</td>
+<td class="address-1"><span id="47551"></span>47551</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Set when a hit has landed, until the mark has been drawn.</td>
+</tr>
+<tr>
+<td class="asm-label">Hit_FrameWidth</td>
+<td class="address-1"><span id="47552"></span>47552</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Width of the frame in pixels.</td>
+</tr>
+<tr>
+<td class="asm-label">HitMark_Position</td>
+<td class="address-1"><span id="47553"></span>47553</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Horizontal position of the hit mark.</td>
+</tr>
+<tr>
+<td class="asm-label">HitMark_Height</td>
+<td class="address-1"><span id="47554"></span>47554</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Height of the hit mark.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47555"></span>
+<div class="comments">
+<div class="paragraph">
+How long each fighter has to wait before they can land another hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighters_HitDelay</td>
+<td class="address-1"><span id="47555"></span>47555</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47556"></span>47556</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47557"></span>47557</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="2">The other attackers, for Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47558"></span>47558</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label">Buchu_Flying</td>
+<td class="address-1"><span id="47559"></span>47559</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Set while Buchu is flying through the air. Being hit, or hitting the player, clears it and ends the attack.</td>
+</tr>
+<tr>
+<td class="asm-label">HitMark_Colour</td>
+<td class="address-1"><span id="47560"></span>47560</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Attribute for the hit mark.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47561"></span>
+<div class="comments">
+<div class="paragraph">
+Set to 255 for a jump to the left or 1 for the right, but nothing reads these.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighters_JumpDirection</td>
+<td class="address-1"><span id="47561"></span>47561</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47562"></span>47562</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Opponent.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47563"></span>
+<div class="comments">
+<div class="paragraph">
+These count down as each player scores, and give an extra life when they run out.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Players_ExtraLifeCountdown</td>
+<td class="address-1"><span id="47563"></span>47563</td>
+<td class="instruction">DEFB 200</td>
+<td class="comment-1" rowspan="1">Player one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47564"></span>47564</td>
+<td class="instruction">DEFB 200</td>
+<td class="comment-1" rowspan="1">Player two.</td>
+</tr>
+<tr>
+<td class="asm-label">Projectile_Number</td>
+<td class="address-1"><span id="47565"></span>47565</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Number of the star or fan which is being tested or drawn.</td>
+</tr>
+<tr>
+<td class="asm-label">HitMark_ScreenAddress</td>
+<td class="address-1"><span id="47566"></span>47566</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Where the hit mark is on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label">Projectile_Count</td>
+<td class="address-1"><span id="47568"></span>47568</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Number of stars or fans in the air.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/61646.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47531.html">47531</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47547">Map</a></td>
+<td class="next">
+Next: <a href="47569.html">47569</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../asm/B9BB.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

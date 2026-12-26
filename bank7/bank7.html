@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Bank 7 (Fighters And Messages)</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Bank 7 (Fighters And Messages). Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Bank 7 (Fighters And Messages)" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Bank 7 (Fighters And Messages). Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/bank7.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/bank7.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Bank 7 (Fighters And Messages)",
+"name": "Yie Ar Kung-Fu 128K: Bank 7 (Fighters And Messages)",
+"description": "Yie Ar Kung-Fu 128K: Bank 7 (Fighters And Messages). Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/bank7.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Bank 7 (Fighters And Messages)"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/bank7.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Index">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Bank 7 (Fighters And Messages)</td>
+</tr>
+</table>
+<div class="map-intro"></div>
+<table class="map">
+<tr>
+<th>Address</th>
+<th>Description</th>
+</tr>
+<tr>
+<td class="map-b"><span id="c000"></span><a href="C000.html">C000</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="C000.html">Second Screen</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-t"><span id="dcb4"></span><a href="DCB4.html">DCB4</a></td>
+<td class="map-t-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="DCB4.html">Message: Time Out</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-t"><span id="dcc1"></span><a href="DCC1.html">DCC1</a></td>
+<td class="map-t-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="DCC1.html">Messages: Game Over</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-t"><span id="dcd9"></span><a href="DCD9.html">DCD9</a></td>
+<td class="map-t-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="DCD9.html">Messages: High Score Table</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-t"><span id="ddff"></span><a href="DDFF.html">DDFF</a></td>
+<td class="map-t-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="DDFF.html">Dropped High Score</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-u"><span id="de1b"></span><a href="DE1B.html">DE1B</a></td>
+<td class="map-u-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="DE1B.html">Unused</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-w"><span id="de1c"></span><a href="DE1C.html">DE1C</a></td>
+<td class="map-w-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="DE1C.html">Table: High Score Entries</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-t"><span id="de3c"></span><a href="DE3C.html">DE3C</a></td>
+<td class="map-t-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="DE3C.html">Messages: Menu</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-w"><span id="ded2"></span><a href="DED2.html">DED2</a></td>
+<td class="map-w-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="DED2.html">Table: Opponent Names</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-t"><span id="dee8"></span><a href="DEE8.html">DEE8</a></td>
+<td class="map-t-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="DEE8.html">Messages: Opponent Names</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-b"><span id="df4b"></span><a href="DF4B.html">DF4B</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="DF4B.html">Graphics: Projectiles</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-w"><span id="df7b"></span><a href="DF7B.html">DF7B</a></td>
+<td class="map-w-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="DF7B.html">Table: Controls</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-b"><span id="df83"></span><a href="DF83.html">DF83</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="DF83.html">Controls: Current Keys</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-b"><span id="df97"></span><a href="DF97.html">DF97</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="DF97.html">Controls: Joysticks</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-b"><span id="dfc8"></span><a href="DFC8.html">DFC8</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="DFC8.html">Controls: Default Keys</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-u"><span id="dfdc"></span><a href="DFDC.html">DFDC</a></td>
+<td class="map-u-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="DFDC.html">Unused</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e038"></span><a href="E038.html">E038</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E038.html">Step Fighter</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e062"></span><a href="E062.html">E062</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E062.html">Animate Defeated Fighter</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e090"></span><a href="E090.html">E090</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E090.html">Set Fighter Position</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e09c"></span><a href="E09C.html">E09C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E09C.html">Set Fighter Height</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e0a6"></span><a href="E0A6.html">E0A6</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E0A6.html">Set Fighter Frame</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e0b4"></span><a href="E0B4.html">E0B4</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E0B4.html">Start Action</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e0c6"></span><a href="E0C6.html">E0C6</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E0C6.html">Set Stage Flag</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e0d5"></span><a href="E0D5.html">E0D5</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E0D5.html">Test Stage Flag</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-u"><span id="e0e5"></span><a href="E0E5.html">E0E5</a></td>
+<td class="map-u-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E0E5.html">Unused</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e0f2"></span><a href="E0F2.html">E0F2</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E0F2.html">Set Action Timer</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e0fb"></span><a href="E0FB.html">E0FB</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E0FB.html">Count Down Action Timer</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e105"></span><a href="E105.html">E105</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E105.html">Get Action Timer</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e10e"></span><a href="E10E.html">E10E</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E10E.html">Set Action Flag</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e117"></span><a href="E117.html">E117</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E117.html">Set Jump Position</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e125"></span><a href="E125.html">E125</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E125.html">Walk Away</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e15f"></span><a href="E15F.html">E15F</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E15F.html">Get Jump Position</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-u"><span id="e16b"></span><a href="E16B.html">E16B</a></td>
+<td class="map-u-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E16B.html">Unused</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e174"></span><a href="E174.html">E174</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E174.html">Test Fighter Direction</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e17e"></span><a href="E17E.html">E17E</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E17E.html">Strike</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e19a"></span><a href="E19A.html">E19A</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E19A.html">Get Fighter Direction</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e1a7"></span><a href="E1A7.html">E1A7</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E1A7.html">Move Fighter Forwards</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e1c9"></span><a href="E1C9.html">E1C9</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E1C9.html">Jump Left</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e250"></span><a href="E250.html">E250</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E250.html">Jump Right</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e2d1"></span><a href="E2D1.html">E2D1</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E2D1.html">Make Jump Sound</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e2de"></span><a href="E2DE.html">E2DE</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E2DE.html">Step On The Spot</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e2f6"></span><a href="E2F6.html">E2F6</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E2F6.html">Lie Defeated</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e309"></span><a href="E309.html">E309</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E309.html">Finish Action</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e342"></span><a href="E342.html">E342</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E342.html">Stand Fighter</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e39e"></span><a href="E39E.html">E39E</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E39E.html">Walk Forwards</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e3da"></span><a href="E3DA.html">E3DA</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E3DA.html">Shake Fighter</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e41c"></span><a href="E41C.html">E41C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E41C.html">Jump Up</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e44f"></span><a href="E44F.html">E44F</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E44F.html">Crouch</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e455"></span><a href="E455.html">E455</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E455.html">Walk Left</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e471"></span><a href="E471.html">E471</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E471.html">Run Left</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e48d"></span><a href="E48D.html">E48D</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E48D.html">Walk Right</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e4a9"></span><a href="E4A9.html">E4A9</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E4A9.html">Run Right</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e4c5"></span><a href="E4C5.html">E4C5</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E4C5.html">Perform Up Kick</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e4f1"></span><a href="E4F1.html">E4F1</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E4F1.html">Perform Up Punch</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e524"></span><a href="E524.html">E524</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E524.html">Perform Right Kick</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e540"></span><a href="E540.html">E540</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E540.html">Perform Right Punch</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e55c"></span><a href="E55C.html">E55C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E55C.html">Perform Down Kick</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e578"></span><a href="E578.html">E578</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E578.html">Perform Down Left Kick</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e5c2"></span><a href="E5C2.html">E5C2</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E5C2.html">Perform Left Kick</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e5fa"></span><a href="E5FA.html">E5FA</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E5FA.html">Perform Up Left Punch</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e64c"></span><a href="E64C.html">E64C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E64C.html">Perform Down Punch</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e677"></span><a href="E677.html">E677</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E677.html">Perform Down Left Punch</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e6a2"></span><a href="E6A2.html">E6A2</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E6A2.html">Perform Up Right Punch</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e747"></span><a href="E747.html">E747</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E747.html">Perform Down Right Punch</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e772"></span><a href="E772.html">E772</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E772.html">Perform Left Punch</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e7aa"></span><a href="E7AA.html">E7AA</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E7AA.html">Perform Down Right Kick</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e7d5"></span><a href="E7D5.html">E7D5</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E7D5.html">Perform Up Left Kick</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e879"></span><a href="E879.html">E879</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E879.html">Perform Up Right Kick</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e91c"></span><a href="E91C.html">E91C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E91C.html">Kick With Buchu</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e938"></span><a href="E938.html">E938</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E938.html">Do Nothing With Buchu</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e939"></span><a href="E939.html">E939</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E939.html">Punch Low With Buchu</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e94b"></span><a href="E94B.html">E94B</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E94B.html">Fly High With Buchu</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="e9a7"></span><a href="E9A7.html">E9A7</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="E9A7.html">Fly Low With Buchu</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ea03"></span><a href="EA03.html">EA03</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EA03.html">Fly Middle With Buchu</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ea5f"></span><a href="EA5F.html">EA5F</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EA5F.html">Throw High Star</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="eaad"></span><a href="EAAD.html">EAAD</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EAAD.html">Throw Low Star</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ead0"></span><a href="EAD0.html">EAD0</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EAD0.html">Walk Forwards With Star</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ead3"></span><a href="EAD3.html">EAD3</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EAD3.html">Kick High With Star</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="eae6"></span><a href="EAE6.html">EAE6</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EAE6.html">Walk Forwards With Star</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="eae9"></span><a href="EAE9.html">EAE9</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EAE9.html">Kick With Star</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="eafc"></span><a href="EAFC.html">EAFC</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EAFC.html">Strike High With Nuncha</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="eb0f"></span><a href="EB0F.html">EB0F</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EB0F.html">Strike With Nuncha</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="eb22"></span><a href="EB22.html">EB22</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EB22.html">Strike Low With Nuncha</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="eb35"></span><a href="EB35.html">EB35</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EB35.html">Walk Forwards With Nuncha</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="eb38"></span><a href="EB38.html">EB38</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EB38.html">Strike High With Pole</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="eb4b"></span><a href="EB4B.html">EB4B</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EB4B.html">Strike With Pole</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="eb5e"></span><a href="EB5E.html">EB5E</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EB5E.html">Strike Low With Pole</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="eb71"></span><a href="EB71.html">EB71</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EB71.html">Walk Forwards With Pole</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="eb74"></span><a href="EB74.html">EB74</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EB74.html">Run With Feedle</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ebe3"></span><a href="EBE3.html">EBE3</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EBE3.html">Punch High With Feedle</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ec00"></span><a href="EC00.html">EC00</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EC00.html">Punch Low With Feedle</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ec13"></span><a href="EC13.html">EC13</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EC13.html">Punch With Feedle</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ec26"></span><a href="EC26.html">EC26</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EC26.html">Knock Back Feedle</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ec48"></span><a href="EC48.html">EC48</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EC48.html">Throw Chain High</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ecd3"></span><a href="ECD3.html">ECD3</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="ECD3.html">Throw Chain Middle</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ece9"></span><a href="ECE9.html">ECE9</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="ECE9.html">Throw Chain Low</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ecff"></span><a href="ECFF.html">ECFF</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="ECFF.html">Do Nothing With Club</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ed00"></span><a href="ED00.html">ED00</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="ED00.html">Strike With Club</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ed13"></span><a href="ED13.html">ED13</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="ED13.html">Strike Low With Club</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ed26"></span><a href="ED26.html">ED26</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="ED26.html">Hold Shield</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ed37"></span><a href="ED37.html">ED37</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="ED37.html">Kick High With Fan</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ed4a"></span><a href="ED4A.html">ED4A</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="ED4A.html">Walk Forwards With Fan</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ed4d"></span><a href="ED4D.html">ED4D</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="ED4D.html">Kick With Fan</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ed60"></span><a href="ED60.html">ED60</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="ED60.html">Throw Fan</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="edb8"></span><a href="EDB8.html">EDB8</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EDB8.html">Swing High With Sword</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="edcb"></span><a href="EDCB.html">EDCB</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EDCB.html">Swing With Sword</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="edde"></span><a href="EDDE.html">EDDE</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EDDE.html">Swing Low With Sword</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="edf1"></span><a href="EDF1.html">EDF1</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EDF1.html">Kick High With Tonfun</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ee04"></span><a href="EE04.html">EE04</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EE04.html">Strike With Tonfun</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ee17"></span><a href="EE17.html">EE17</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EE17.html">Strike Low With Tonfun</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="ee2a"></span><a href="EE2A.html">EE2A</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EE2A.html">Throw Out Chain</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="ee9e"></span><a href="EE9E.html">EE9E</a></td>
+<td class="map-g-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EE9E.html">Chain Variables</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="eea1"></span><a href="EEA1.html">EEA1</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EEA1.html">Pull Back Chain</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="efab"></span><a href="EFAB.html">EFAB</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="EFAB.html">Erase Chain</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f00b"></span><a href="F00B.html">F00B</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F00B.html">Choose Opponent Actions</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f07d"></span><a href="F07D.html">F07D</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F07D.html">Measure Distance</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f0a8"></span><a href="F0A8.html">F0A8</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F0A8.html">Run Actions</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f0de"></span><a href="F0DE.html">F0DE</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F0DE.html">Run Next Action</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f0e3"></span><a href="F0E3.html">F0E3</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F0E3.html">Face Fighters</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f13a"></span><a href="F13A.html">F13A</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F13A.html">Get Fighter Position</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f148"></span><a href="F148.html">F148</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F148.html">Get Opponent Number</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f151"></span><a href="F151.html">F151</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F151.html">Set Fighter Action</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f160"></span><a href="F160.html">F160</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F160.html">Count Down Opponent Delay</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f195"></span><a href="F195.html">F195</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F195.html">Read Controls</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f26a"></span><a href="F26A.html">F26A</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F26A.html">Read Direction Keys</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f2a2"></span><a href="F2A2.html">F2A2</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F2A2.html">Throw Projectile</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="f2f8"></span><a href="F2F8.html">F2F8</a></td>
+<td class="map-g-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F2F8.html">Projectile Directions</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f2fd"></span><a href="F2FD.html">F2FD</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F2FD.html">Move Fans</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-b"><span id="f3ad"></span><a href="F3AD.html">F3AD</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F3AD.html">Table: Fan Path</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f3f0"></span><a href="F3F0.html">F3F0</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F3F0.html">Print Game Over</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f437"></span><a href="F437.html">F437</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F437.html">Approach Player</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f490"></span><a href="F490.html">F490</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F490.html">Erase Hit Mark</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f4b4"></span><a href="F4B4.html">F4B4</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F4B4.html">Move Stars</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f56c"></span><a href="F56C.html">F56C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F56C.html">Draw Projectile</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f57a"></span><a href="F57A.html">F57A</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F57A.html">Erase Projectiles</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f5d7"></span><a href="F5D7.html">F5D7</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F5D7.html">Test Projectile Hit</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="f67d"></span><a href="F67D.html">F67D</a></td>
+<td class="map-g-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F67D.html">Projectile Variables</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f687"></span><a href="F687.html">F687</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F687.html">Wait For Key Press</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="f6a0"></span><a href="F6A0.html">F6A0</a></td>
+<td class="map-g-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F6A0.html">Attack Swap Delay</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f6a1"></span><a href="F6A1.html">F6A1</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F6A1.html">Get Pressed Key</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-t"><span id="f6cc"></span><a href="F6CC.html">F6CC</a></td>
+<td class="map-t-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F6CC.html">Table: Key Names</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="f6f4"></span><a href="F6F4.html">F6F4</a></td>
+<td class="map-g-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F6F4.html">Chosen Keys</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-w"><span id="f6fd"></span><a href="F6FD.html">F6FD</a></td>
+<td class="map-w-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F6FD.html">Table: Direction Names</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-t"><span id="f70f"></span><a href="F70F.html">F70F</a></td>
+<td class="map-t-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F70F.html">Messages: Redefine Keys</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-t"><span id="f7ea"></span><a href="F7EA.html">F7EA</a></td>
+<td class="map-t-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F7EA.html">Message: Chosen Key</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-w"><span id="f7ee"></span><a href="F7EE.html">F7EE</a></td>
+<td class="map-w-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F7EE.html">Table: Key Errors</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f7f8"></span><a href="F7F8.html">F7F8</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F7F8.html">Redefine Keys</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f8a1"></span><a href="F8A1.html">F8A1</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F8A1.html">Print Direction Name</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f8b1"></span><a href="F8B1.html">F8B1</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F8B1.html">Print Key Error</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f8e4"></span><a href="F8E4.html">F8E4</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F8E4.html">Update High Score</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f902"></span><a href="F902.html">F902</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F902.html">Compare Scores</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f90d"></span><a href="F90D.html">F90D</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F90D.html">Enter High Scores</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="f940"></span><a href="F940.html">F940</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="F940.html">Enter High Score</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="fa55"></span><a href="FA55.html">FA55</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="FA55.html">Next Letter</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="fa60"></span><a href="FA60.html">FA60</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="FA60.html">Pause Name Entry</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="fa66"></span><a href="FA66.html">FA66</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="FA66.html">Previous Letter</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="fa71"></span><a href="FA71.html">FA71</a></td>
+<td class="map-g-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="FA71.html">Name Entry Variables</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-b"><span id="fa7b"></span><a href="FA7B.html">FA7B</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="FA7B.html">Font</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-b"><span id="fbdb"></span><a href="FBDB.html">FBDB</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="FBDB.html">Graphics: Attack Icons</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-u"><span id="fc5b"></span><a href="FC5B.html">FC5B</a></td>
+<td class="map-u-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="FC5B.html">Unused</a></div>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank7/bank7.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

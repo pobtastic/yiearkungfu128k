@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 46552</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 46552. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 46552" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 46552. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/46552.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/46552.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 46552",
+"name": "Yie Ar Kung-Fu 128K: Routine at 46552",
+"description": "Yie Ar Kung-Fu 128K: Routine at 46552. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/46552.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 46552"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/46552.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46520.html">46520</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46552">Map</a></td>
+<td class="next">
+Next: <a href="47088.html">47088</a>
+</td>
+</tr>
+</table>
+<div class="description">46552: Draw Fighter</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="46115.html">DrawFighters</a>.
+</div>
+<div class="paragraph">
+Draws the frame at *<a href="47088.html">Frame_Pointer</a> for the current fighter, on the screen which isn't showing. Fighters move by multiples of 4 pixels, so there are 4 versions of the code: one for each direction, both with and without shifting the frame by 4 pixels.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighter</td>
+<td class="address-2"><span id="46552"></span>46552</td>
+<td class="instruction">LD HL,(48570)</td>
+<td class="comment-1" rowspan="6">Jump to <a href="46552.html#46813">DrawFighter_Left</a> if *<a href="48514.html#48526">Fighters_FrameDirection</a> shows that this fighter is facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46555"></span>46555</td>
+<td class="instruction">LD DE,48526</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46558"></span>46558</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46559"></span>46559</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46560"></span>46560</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46561"></span>46561</td>
+<td class="instruction">JP NZ,<a href="46552.html#46813">DrawFighter_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46564"></span>46564</td>
+<td class="instruction">LD HL,(48570)</td>
+<td class="comment-1" rowspan="4">Point <span class="register">HL</span> at the position of this fighter, in *<a href="48514.html#48553">Fighters_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46567"></span>46567</td>
+<td class="instruction">LD DE,48553</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46570"></span>46570</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46571"></span>46571</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46572"></span>46572</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46573"></span>46573</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46575"></span>46575</td>
+<td class="instruction">JP NZ,<a href="46552.html#46670">DrawFighter_RightShifted</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46552.html#46670">DrawFighter_RightShifted</a> if the position is part of the way across a column.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46578"></span>
+<div class="comments">
+<div class="paragraph">
+The fighter is facing right and lines up with a column, so draw the frame as it is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46578"></span>46578</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="3">Fetch the horizontal position into <span class="register">B</span> and the height into <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46579"></span>46579</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46580"></span>46580</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46581"></span>46581</td>
+<td class="instruction">LD HL,(47088)</td>
+<td class="comment-1" rowspan="6">Add the height of the frame, to find its top row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46584"></span>46584</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46585"></span>46585</td>
+<td class="instruction">ADD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46586"></span>46586</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46587"></span>46587</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46589"></span>46589</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46590"></span>46590</td>
+<td class="instruction">LD DE,27392</td>
+<td class="comment-1" rowspan="6">Look up the address of this row in <a href="27392.html">Table_ScreenRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46593"></span>46593</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46594"></span>46594</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46595"></span>46595</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46596"></span>46596</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46597"></span>46597</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46598"></span>46598</td>
+<td class="instruction">SRL B</td>
+<td class="comment-1" rowspan="3">Divide the horizontal position by 8 to make a column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46600"></span>46600</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46602"></span>46602</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46604"></span>46604</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="3">Add the column to the address of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46605"></span>46605</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46607"></span>46607</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46608"></span>46608</td>
+<td class="instruction">LD A,(48591)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="48514.html#48591">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46611"></span>46611</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="1">Keep only bit 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46613"></span>46613</td>
+<td class="instruction">JR Z,<a href="46552.html#46620">DrawFighter_Right_SetAddress</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46552.html#46620">DrawFighter_Right_SetAddress</a> if the first screen is showing, so this one is the second screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46615"></span>46615</td>
+<td class="instruction">LD DE,32768</td>
+<td class="comment-1" rowspan="2">Move the address to the first screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46618"></span>46618</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46620"></span>
+<div class="comments">
+<div class="paragraph">
+Store where the frame is drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighter_Right_SetAddress</td>
+<td class="address-2"><span id="46620"></span>46620</td>
+<td class="instruction">LD (48613),HL</td>
+<td class="comment-1" rowspan="1">Write the screen address to *<a href="48600.html#48613">Frame_ScreenAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46623"></span>46623</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Move the screen address to <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46624"></span>46624</td>
+<td class="instruction">LD HL,(47088)</td>
+<td class="comment-1" rowspan="5">Fetch the width and height of the frame, and write them to *<a href="48600.html#48615">Frame_Size</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46627"></span>46627</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46628"></span>46628</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46629"></span>46629</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46630"></span>46630</td>
+<td class="instruction">LD (48615),BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46634"></span>46634</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the first row of the frame.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46635"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the next row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighter_Right_Row</td>
+<td class="address-2"><span id="46635"></span>46635</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Stash the size and the screen address on the stack, and set a counter for the columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46636"></span>46636</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46637"></span>46637</td>
+<td class="instruction">LD B,C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46638"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the next column. Each one has a mask byte and then a graphic byte.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighter_Right_Column</td>
+<td class="address-2"><span id="46638"></span>46638</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="5">Cut the shape of the fighter out of the screen using the mask, and merge the graphic with it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46639"></span>46639</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46640"></span>46640</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46641"></span>46641</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46642"></span>46642</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46643"></span>46643</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move on to the next column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46644"></span>46644</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46645"></span>46645</td>
+<td class="instruction">DJNZ <a href="46552.html#46638">DrawFighter_Right_Column</a></td>
+<td class="comment-1" rowspan="1">Decrease the column counter and loop back to <a href="46552.html#46638">DrawFighter_Right_Column</a> until the row is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46647"></span>46647</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the screen address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46648"></span>46648</td>
+<td class="instruction">INC D</td>
+<td class="comment-1" rowspan="2">Move the screen address down one row of pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46649"></span>46649</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46650"></span>46650</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46652"></span>46652</td>
+<td class="instruction">JP NZ,<a href="46552.html#46666">DrawFighter_Right_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46552.html#46666">DrawFighter_Right_Next</a> if this is still in the same character row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46655"></span>46655</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="4">Move on to the next character row, and jump to <a href="46552.html#46666">DrawFighter_Right_Next</a> if this is in the next third of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46656"></span>46656</td>
+<td class="instruction">ADD A,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46658"></span>46658</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46659"></span>46659</td>
+<td class="instruction">JP C,<a href="46552.html#46666">DrawFighter_Right_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46662"></span>46662</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Move back to the right third.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46663"></span>46663</td>
+<td class="instruction">SUB 8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46665"></span>46665</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46666"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the next row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighter_Right_Next</td>
+<td class="address-2"><span id="46666"></span>46666</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the size from the stack, and loop back to <a href="46552.html#46635">DrawFighter_Right_Row</a> until the frame is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46667"></span>46667</td>
+<td class="instruction">DJNZ <a href="46552.html#46635">DrawFighter_Right_Row</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46669"></span>46669</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46670"></span>
+<div class="comments">
+<div class="paragraph">
+The fighter is facing right, but is 4 pixels into a column, so each row has to be shifted.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighter_RightShifted</td>
+<td class="address-2"><span id="46670"></span>46670</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="3">Fetch the horizontal position into <span class="register">B</span> and the height into <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46671"></span>46671</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46672"></span>46672</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46673"></span>46673</td>
+<td class="instruction">LD HL,(47088)</td>
+<td class="comment-1" rowspan="6">Add the height of the frame, to find its top row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46676"></span>46676</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46677"></span>46677</td>
+<td class="instruction">ADD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46678"></span>46678</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46679"></span>46679</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46681"></span>46681</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46682"></span>46682</td>
+<td class="instruction">LD DE,27392</td>
+<td class="comment-1" rowspan="6">Look up the address of this row in <a href="27392.html">Table_ScreenRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46685"></span>46685</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46686"></span>46686</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46687"></span>46687</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46688"></span>46688</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46689"></span>46689</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46690"></span>46690</td>
+<td class="instruction">SRL B</td>
+<td class="comment-1" rowspan="3">Divide the horizontal position by 8 to make a column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46692"></span>46692</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46694"></span>46694</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46696"></span>46696</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="3">Add the column to the address of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46697"></span>46697</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46699"></span>46699</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46700"></span>46700</td>
+<td class="instruction">LD A,(48591)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="48514.html#48591">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46703"></span>46703</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="1">Keep only bit 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46705"></span>46705</td>
+<td class="instruction">JR Z,<a href="46552.html#46712">DrawFighter_RightShifted_SetAddress</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46552.html#46712">DrawFighter_RightShifted_SetAddress</a> if the first screen is showing, so this one is the second screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46707"></span>46707</td>
+<td class="instruction">LD DE,32768</td>
+<td class="comment-1" rowspan="2">Move the address to the first screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46710"></span>46710</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46712"></span>
+<div class="comments">
+<div class="paragraph">
+Store where the frame is drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighter_RightShifted_SetAddress</td>
+<td class="address-2"><span id="46712"></span>46712</td>
+<td class="instruction">LD (48613),HL</td>
+<td class="comment-1" rowspan="1">Write the screen address to *<a href="48600.html#48613">Frame_ScreenAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46715"></span>46715</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Move the screen address to <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46716"></span>46716</td>
+<td class="instruction">LD HL,(47088)</td>
+<td class="comment-1" rowspan="6">Fetch the width and height of the frame, and write them to *<a href="48600.html#48615">Frame_Size</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46719"></span>46719</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46720"></span>46720</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46721"></span>46721</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46722"></span>46722</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46723"></span>46723</td>
+<td class="instruction">LD (48615),BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46727"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the next row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighter_RightShifted_Row</td>
+<td class="address-2"><span id="46727"></span>46727</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="6">Start the row with 15 in the buffer at *<a href="48514.html#48578">Shift_Buffer</a> for the mask, and 0 for the graphic, so that the first 4 pixels are empty.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46728"></span>46728</td>
+<td class="instruction">LD HL,48578</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46731"></span>46731</td>
+<td class="instruction">LD (HL),15</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46733"></span>46733</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46734"></span>46734</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46736"></span>46736</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46737"></span>46737</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Stash the size and the screen address on the stack, and set a counter for the columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46738"></span>46738</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46739"></span>46739</td>
+<td class="instruction">LD B,C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46740"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the next column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighter_RightShifted_Column</td>
+<td class="address-2"><span id="46740"></span>46740</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the column counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46741"></span>46741</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="3">Fetch the mask byte and the graphic byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46742"></span>46742</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46743"></span>46743</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46744"></span>46744</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the address in the frame on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46745"></span>46745</td>
+<td class="instruction">LD HL,48578</td>
+<td class="comment-1" rowspan="6">Join the last 4 pixels of the mask from the previous column to the first 4 of this one, and keep the rest in *<a href="48514.html#48578">Shift_Buffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46748"></span>46748</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46749"></span>46749</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46750"></span>46750</td>
+<td class="instruction">RRD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46752"></span>46752</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46753"></span>46753</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46754"></span>46754</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="6">Do the same with the graphic.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46755"></span>46755</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46756"></span>46756</td>
+<td class="instruction">LD (HL),C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46757"></span>46757</td>
+<td class="instruction">RRD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46759"></span>46759</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46760"></span>46760</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46761"></span>46761</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="4">Cut the shape of the fighter out of the screen using the mask, and merge the graphic with it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46762"></span>46762</td>
+<td class="instruction">AND B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46763"></span>46763</td>
+<td class="instruction">OR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46764"></span>46764</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46765"></span>46765</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the address in the frame and the column counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46766"></span>46766</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46767"></span>46767</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="2">Move on to the next column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46768"></span>46768</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46769"></span>46769</td>
+<td class="instruction">DJNZ <a href="46552.html#46740">DrawFighter_RightShifted_Column</a></td>
+<td class="comment-1" rowspan="1">Decrease the column counter and loop back to <a href="46552.html#46740">DrawFighter_RightShifted_Column</a> until the row is done.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46771"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the 4 pixels which are left over in one more column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46771"></span>46771</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the address in the frame on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46772"></span>46772</td>
+<td class="instruction">LD HL,48578</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at *<a href="48514.html#48578">Shift_Buffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46775"></span>46775</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="3">Move the last 4 pixels of the graphic to the left of the byte, and clear the others.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46776"></span>46776</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46777"></span>46777</td>
+<td class="instruction">RLD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46779"></span>46779</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Move back to the mask.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46780"></span>46780</td>
+<td class="instruction">LD A,15</td>
+<td class="comment-1" rowspan="2">Do the same with the mask, but set the others.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46782"></span>46782</td>
+<td class="instruction">RLD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46784"></span>46784</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="5">Cut the shape of the fighter out of the screen using the mask, and merge the graphic with it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46785"></span>46785</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46786"></span>46786</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46787"></span>46787</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46788"></span>46788</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46789"></span>46789</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the address in the frame from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46790"></span>46790</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the screen address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46791"></span>46791</td>
+<td class="instruction">INC D</td>
+<td class="comment-1" rowspan="2">Move the screen address down one row of pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46792"></span>46792</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46793"></span>46793</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46795"></span>46795</td>
+<td class="instruction">JP NZ,<a href="46552.html#46809">DrawFighter_RightShifted_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46552.html#46809">DrawFighter_RightShifted_Next</a> if this is still in the same character row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46798"></span>46798</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="4">Move on to the next character row, and jump to <a href="46552.html#46809">DrawFighter_RightShifted_Next</a> if this is in the next third of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46799"></span>46799</td>
+<td class="instruction">ADD A,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46801"></span>46801</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46802"></span>46802</td>
+<td class="instruction">JP C,<a href="46552.html#46809">DrawFighter_RightShifted_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46805"></span>46805</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Move back to the right third.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46806"></span>46806</td>
+<td class="instruction">SUB 8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46808"></span>46808</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46809"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the next row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighter_RightShifted_Next</td>
+<td class="address-2"><span id="46809"></span>46809</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the size from the stack, and loop back to <a href="46552.html#46727">DrawFighter_RightShifted_Row</a> until the frame is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46810"></span>46810</td>
+<td class="instruction">DJNZ <a href="46552.html#46727">DrawFighter_RightShifted_Row</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46812"></span>46812</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46813"></span>
+<div class="comments">
+<div class="paragraph">
+The fighter is facing left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighter_Left</td>
+<td class="address-2"><span id="46813"></span>46813</td>
+<td class="instruction">LD HL,(48570)</td>
+<td class="comment-1" rowspan="4">Point <span class="register">HL</span> at the position of this fighter, in *<a href="48514.html#48553">Fighters_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46816"></span>46816</td>
+<td class="instruction">LD DE,48553</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46819"></span>46819</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46820"></span>46820</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46821"></span>46821</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46822"></span>46822</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46824"></span>46824</td>
+<td class="instruction">JP Z,<a href="46552.html#46932">DrawFighter_LeftShifted</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46552.html#46932">DrawFighter_LeftShifted</a> if the position lines up with a column. A flipped frame is drawn 4 pixels further to the right, so this is the one which has to be shifted.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46827"></span>
+<div class="comments">
+<div class="paragraph">
+The fighter is 4 pixels into a column, so draw the frame without shifting it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46827"></span>46827</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="3">Fetch the horizontal position into <span class="register">B</span> and the height into <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46828"></span>46828</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46829"></span>46829</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46830"></span>46830</td>
+<td class="instruction">LD HL,(47088)</td>
+<td class="comment-1" rowspan="8">Add the height of the frame, to find its top row. Keep the width in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46833"></span>46833</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46834"></span>46834</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46835"></span>46835</td>
+<td class="instruction">ADD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46836"></span>46836</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46837"></span>46837</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46838"></span>46838</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46840"></span>46840</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46841"></span>46841</td>
+<td class="instruction">LD DE,27392</td>
+<td class="comment-1" rowspan="6">Look up the address of this row in <a href="27392.html">Table_ScreenRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46844"></span>46844</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46845"></span>46845</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46846"></span>46846</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46847"></span>46847</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46848"></span>46848</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46849"></span>46849</td>
+<td class="instruction">SRL B</td>
+<td class="comment-1" rowspan="3">Divide the horizontal position by 8 to make a column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46851"></span>46851</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46853"></span>46853</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46855"></span>46855</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="3">Add the column to the address of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46856"></span>46856</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46858"></span>46858</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46859"></span>46859</td>
+<td class="instruction">LD A,(48591)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="48514.html#48591">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46862"></span>46862</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="1">Keep only bit 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46864"></span>46864</td>
+<td class="instruction">JR Z,<a href="46552.html#46871">DrawFighter_Left_SetAddress</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46552.html#46871">DrawFighter_Left_SetAddress</a> if the first screen is showing, so this one is the second screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46866"></span>46866</td>
+<td class="instruction">LD DE,32768</td>
+<td class="comment-1" rowspan="2">Move the address to the first screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46869"></span>46869</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46871"></span>
+<div class="comments">
+<div class="paragraph">
+Store where the frame is drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighter_Left_SetAddress</td>
+<td class="address-2"><span id="46871"></span>46871</td>
+<td class="instruction">LD (48613),HL</td>
+<td class="comment-1" rowspan="1">Write the screen address to *<a href="48600.html#48613">Frame_ScreenAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46874"></span>46874</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="3">Move to the right of the frame, and copy the screen address to <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46876"></span>46876</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46877"></span>46877</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46878"></span>46878</td>
+<td class="instruction">LD HL,(47088)</td>
+<td class="comment-1" rowspan="5">Fetch the width and height of the frame, and write them to *<a href="48600.html#48615">Frame_Size</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46881"></span>46881</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46882"></span>46882</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46883"></span>46883</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46884"></span>46884</td>
+<td class="instruction">LD (48615),BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46888"></span>46888</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the first row of the frame.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46889"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the next row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighter_Left_Row</td>
+<td class="address-2"><span id="46889"></span>46889</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Stash the size and the screen address on the stack, and set a counter for the columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46890"></span>46890</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46891"></span>46891</td>
+<td class="instruction">LD B,C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46892"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the next column, flipping each byte with <a href="32768.html">Table_MirroredBytes</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighter_Left_Column</td>
+<td class="address-2"><span id="46892"></span>46892</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="1">Fetch the byte on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46893"></span>46893</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="5">Cut the shape of the fighter out of it, using the flipped mask.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46894"></span>46894</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46895"></span>46895</td>
+<td class="instruction">LD H,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46897"></span>46897</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46898"></span>46898</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46899"></span>46899</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="6">Merge the flipped graphic with it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46900"></span>46900</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46901"></span>46901</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46902"></span>46902</td>
+<td class="instruction">LD H,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46904"></span>46904</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46905"></span>46905</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46906"></span>46906</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1">Write the result to the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46907"></span>46907</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move on in the frame, and one column to the left on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46908"></span>46908</td>
+<td class="instruction">DEC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46909"></span>46909</td>
+<td class="instruction">DJNZ <a href="46552.html#46892">DrawFighter_Left_Column</a></td>
+<td class="comment-1" rowspan="1">Decrease the column counter and loop back to <a href="46552.html#46892">DrawFighter_Left_Column</a> until the row is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46911"></span>46911</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the screen address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46912"></span>46912</td>
+<td class="instruction">INC D</td>
+<td class="comment-1" rowspan="2">Move the screen address down one row of pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46913"></span>46913</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46914"></span>46914</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46916"></span>46916</td>
+<td class="instruction">JR NZ,<a href="46552.html#46928">DrawFighter_Left_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46552.html#46928">DrawFighter_Left_Next</a> if this is still in the same character row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46918"></span>46918</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="4">Move on to the next character row, and jump to <a href="46552.html#46928">DrawFighter_Left_Next</a> if this is in the next third of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46919"></span>46919</td>
+<td class="instruction">ADD A,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46921"></span>46921</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46922"></span>46922</td>
+<td class="instruction">JR C,<a href="46552.html#46928">DrawFighter_Left_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46924"></span>46924</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Move back to the right third.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46925"></span>46925</td>
+<td class="instruction">SUB 8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46927"></span>46927</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46928"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the next row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighter_Left_Next</td>
+<td class="address-2"><span id="46928"></span>46928</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the size from the stack, and loop back to <a href="46552.html#46889">DrawFighter_Left_Row</a> until the frame is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46929"></span>46929</td>
+<td class="instruction">DJNZ <a href="46552.html#46889">DrawFighter_Left_Row</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46931"></span>46931</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46932"></span>
+<div class="comments">
+<div class="paragraph">
+The fighter is facing left and lines up with a column, so each row has to be shifted.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighter_LeftShifted</td>
+<td class="address-2"><span id="46932"></span>46932</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="3">Fetch the horizontal position into <span class="register">B</span> and the height into <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46933"></span>46933</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46934"></span>46934</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46935"></span>46935</td>
+<td class="instruction">LD HL,(47088)</td>
+<td class="comment-1" rowspan="7">Add the height of the frame, to find its top row. Keep the width in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46938"></span>46938</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46939"></span>46939</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46940"></span>46940</td>
+<td class="instruction">ADD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46941"></span>46941</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46942"></span>46942</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46944"></span>46944</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46945"></span>46945</td>
+<td class="instruction">LD DE,27392</td>
+<td class="comment-1" rowspan="6">Look up the address of this row in <a href="27392.html">Table_ScreenRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46948"></span>46948</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46949"></span>46949</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46950"></span>46950</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46951"></span>46951</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46952"></span>46952</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46953"></span>46953</td>
+<td class="instruction">SRL B</td>
+<td class="comment-1" rowspan="3">Divide the horizontal position by 8 to make a column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46955"></span>46955</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46957"></span>46957</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46959"></span>46959</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="3">Add the column to the address of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46960"></span>46960</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46962"></span>46962</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46963"></span>46963</td>
+<td class="instruction">LD A,(48591)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="48514.html#48591">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46966"></span>46966</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="1">Keep only bit 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46968"></span>46968</td>
+<td class="instruction">JR Z,<a href="46552.html#46975">DrawFighter_LeftShifted_SetAddress</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46552.html#46975">DrawFighter_LeftShifted_SetAddress</a> if the first screen is showing, so this one is the second screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46970"></span>46970</td>
+<td class="instruction">LD DE,32768</td>
+<td class="comment-1" rowspan="2">Move the address to the first screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46973"></span>46973</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46975"></span>
+<div class="comments">
+<div class="paragraph">
+Store where the frame is drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighter_LeftShifted_SetAddress</td>
+<td class="address-2"><span id="46975"></span>46975</td>
+<td class="instruction">LD (48613),HL</td>
+<td class="comment-1" rowspan="1">Write the screen address to *<a href="48600.html#48613">Frame_ScreenAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46978"></span>46978</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="3">Move to the right of the frame, and copy the screen address to <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46980"></span>46980</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46981"></span>46981</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46982"></span>46982</td>
+<td class="instruction">LD HL,(47088)</td>
+<td class="comment-1" rowspan="5">Fetch the width and height of the frame, and write them to *<a href="48600.html#48615">Frame_Size</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46985"></span>46985</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46986"></span>46986</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46987"></span>46987</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46988"></span>46988</td>
+<td class="instruction">LD (48615),BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46992"></span>46992</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the first row of the frame.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46993"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the next row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighter_LeftShifted_Row</td>
+<td class="address-2"><span id="46993"></span>46993</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="6">Start the row with 15 in the buffer at *<a href="48514.html#48578">Shift_Buffer</a> for the mask, and 0 for the graphic, so that the first 4 pixels are empty.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46994"></span>46994</td>
+<td class="instruction">LD HL,48578</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46997"></span>46997</td>
+<td class="instruction">LD (HL),15</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46999"></span>46999</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47000"></span>47000</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47002"></span>47002</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47003"></span>47003</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Stash the size and the screen address on the stack, and set a counter for the columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47004"></span>47004</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47005"></span>47005</td>
+<td class="instruction">LD B,C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47006"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the next column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighter_LeftShifted_Column</td>
+<td class="address-2"><span id="47006"></span>47006</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the column counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47007"></span>47007</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="3">Fetch the mask byte and the graphic byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47008"></span>47008</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47009"></span>47009</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47010"></span>47010</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the address in the frame on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47011"></span>47011</td>
+<td class="instruction">LD HL,48578</td>
+<td class="comment-1" rowspan="6">Join the last 4 pixels of the mask from the previous column to the first 4 of this one, and keep the rest in *<a href="48514.html#48578">Shift_Buffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47014"></span>47014</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47015"></span>47015</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47016"></span>47016</td>
+<td class="instruction">RRD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47018"></span>47018</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47019"></span>47019</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47020"></span>47020</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="6">Do the same with the graphic.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47021"></span>47021</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47022"></span>47022</td>
+<td class="instruction">LD (HL),C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47023"></span>47023</td>
+<td class="instruction">RRD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47025"></span>47025</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47026"></span>47026</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47027"></span>47027</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="7">Flip both bytes with <a href="32768.html">Table_MirroredBytes</a>, then cut the shape of the fighter out of the screen and merge the graphic with it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47028"></span>47028</td>
+<td class="instruction">LD H,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47030"></span>47030</td>
+<td class="instruction">LD L,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47031"></span>47031</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47032"></span>47032</td>
+<td class="instruction">LD L,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47033"></span>47033</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47034"></span>47034</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47035"></span>47035</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the address in the frame and the column counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47036"></span>47036</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47037"></span>47037</td>
+<td class="instruction">DEC DE</td>
+<td class="comment-1" rowspan="2">Move on in the frame, and one column to the left on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47038"></span>47038</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47039"></span>47039</td>
+<td class="instruction">DJNZ <a href="46552.html#47006">DrawFighter_LeftShifted_Column</a></td>
+<td class="comment-1" rowspan="1">Decrease the column counter and loop back to <a href="46552.html#47006">DrawFighter_LeftShifted_Column</a> until the row is done.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47041"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the 4 pixels which are left over in one more column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47041"></span>47041</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Stash the address in the frame on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47042"></span>47042</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47043"></span>47043</td>
+<td class="instruction">LD HL,48578</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at *<a href="48514.html#48578">Shift_Buffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47046"></span>47046</td>
+<td class="instruction">LD A,15</td>
+<td class="comment-1" rowspan="2">Move the last 4 pixels of the mask to the left of the byte, and set the others.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47048"></span>47048</td>
+<td class="instruction">RLD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47050"></span>47050</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the mask.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47051"></span>47051</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Do the same with the graphic, but clear the others.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47052"></span>47052</td>
+<td class="instruction">XOR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47053"></span>47053</td>
+<td class="instruction">RLD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47055"></span>47055</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47056"></span>47056</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="7">Flip both bytes with <a href="32768.html">Table_MirroredBytes</a>, then cut the shape of the fighter out of the screen and merge the graphic with it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47057"></span>47057</td>
+<td class="instruction">LD H,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47059"></span>47059</td>
+<td class="instruction">LD L,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47060"></span>47060</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47061"></span>47061</td>
+<td class="instruction">LD L,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47062"></span>47062</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47063"></span>47063</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47064"></span>47064</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the address in the frame from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47065"></span>47065</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the screen address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47066"></span>47066</td>
+<td class="instruction">INC D</td>
+<td class="comment-1" rowspan="2">Move the screen address down one row of pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47067"></span>47067</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47068"></span>47068</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47070"></span>47070</td>
+<td class="instruction">JP NZ,<a href="46552.html#47084">DrawFighter_LeftShifted_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46552.html#47084">DrawFighter_LeftShifted_Next</a> if this is still in the same character row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47073"></span>47073</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="4">Move on to the next character row, and jump to <a href="46552.html#47084">DrawFighter_LeftShifted_Next</a> if this is in the next third of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47074"></span>47074</td>
+<td class="instruction">ADD A,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47076"></span>47076</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47077"></span>47077</td>
+<td class="instruction">JP C,<a href="46552.html#47084">DrawFighter_LeftShifted_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47080"></span>47080</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Move back to the right third.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47081"></span>47081</td>
+<td class="instruction">SUB 8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47083"></span>47083</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47084"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the next row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighter_LeftShifted_Next</td>
+<td class="address-2"><span id="47084"></span>47084</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the size from the stack, and loop back to <a href="46552.html#46993">DrawFighter_LeftShifted_Row</a> until the frame is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47085"></span>47085</td>
+<td class="instruction">DJNZ <a href="46552.html#46993">DrawFighter_LeftShifted_Row</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47087"></span>47087</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/59596.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46520.html">46520</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46552">Map</a></td>
+<td class="next">
+Next: <a href="47088.html">47088</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../asm/B5D8.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

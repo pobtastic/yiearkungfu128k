@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 61451</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 61451. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 61451" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 61451. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/61451.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/61451.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 61451",
+"name": "Yie Ar Kung-Fu 128K: Routine at 61451",
+"description": "Yie Ar Kung-Fu 128K: Routine at 61451. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/61451.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 61451"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/61451.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61355.html">61355</a>
+</td>
+<td class="up">Up: <a href="bank7.html#61451">Map</a></td>
+<td class="next">
+Next: <a href="61565.html">61565</a>
+</td>
+</tr>
+</table>
+<div class="description">61451: Choose Opponent Actions</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Picks a random action for each opponent who has finished their last one, then runs the actions for everybody. Feedle is a group of 3 attackers, and there is only one of anybody else. The actions come from the first half of the list for the opponent if they are close to the player, or the second half if not.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ChooseOpponentActions</td>
+<td class="address-2"><span id="61451"></span>61451</td>
+<td class="instruction">CALL <a href="61768.html">GetOpponentNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="61768.html">GetOpponentNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61454"></span>61454</td>
+<td class="instruction">LD HL,2</td>
+<td class="comment-1" rowspan="1">Start with 2 fighters.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61457"></span>61457</td>
+<td class="instruction">CP 4</td>
+<td class="comment-1" rowspan="2">Jump to <a href="61451.html#61465">ChooseOpponentActions_Start</a> if the opponent isn't Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61459"></span>61459</td>
+<td class="instruction">JP NZ,<a href="61451.html#61465">ChooseOpponentActions_Start</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61462"></span>61462</td>
+<td class="instruction">LD HL,4</td>
+<td class="comment-1" rowspan="1">Use 4 fighters for Feedle.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61465"></span>
+<div class="comments">
+<div class="paragraph">
+The fighters are counted down from the last one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ChooseOpponentActions_Start</td>
+<td class="address-2"><span id="61465"></span>61465</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the number of fighters on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61466"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="61608.html">RunActions</a>.
+</div>
+<div class="paragraph">
+Test if this opponent needs an action.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ChooseOpponentActions_Loop</td>
+<td class="address-2"><span id="61466"></span>61466</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="3">Stash the counter on the stack, and write one less than it to *<a href="../asm/48514.html#48570">Current_Fighter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61467"></span>61467</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61468"></span>61468</td>
+<td class="instruction">LD (48570),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61471"></span>61471</td>
+<td class="instruction">LD DE,47799</td>
+<td class="comment-1" rowspan="5">Jump to <a href="61608.html">RunActions</a> if *<a href="../asm/47799.html">Fighters_ActionFlag</a> shows that this opponent is part of the way through an action.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61474"></span>61474</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61475"></span>61475</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61476"></span>61476</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61477"></span>61477</td>
+<td class="instruction">JP NZ,<a href="61608.html">RunActions</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61480"></span>61480</td>
+<td class="instruction">CALL <a href="../asm/47531.html">47531</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../asm/47531.html">GetRandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61483"></span>61483</td>
+<td class="instruction">LD HL,(48570)</td>
+<td class="comment-1" rowspan="7">Clear the action for this opponent, in *<a href="../asm/47570.html#47577">Fighters_Action</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61486"></span>61486</td>
+<td class="instruction">LD DE,47577</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61489"></span>61489</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61490"></span>61490</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61491"></span>61491</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61493"></span>61493</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61494"></span>61494</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61496"></span>61496</td>
+<td class="instruction">CALL <a href="61792.html">CountDownOpponentDelay</a></td>
+<td class="comment-1" rowspan="2">Call <a href="61792.html">CountDownOpponentDelay</a>, and jump to <a href="61608.html">RunActions</a> if the opponent is still waiting.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61499"></span>61499</td>
+<td class="instruction">JP NZ,<a href="61608.html">RunActions</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61502"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent is ready. Test if there is a certain action to use.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61502"></span>61502</td>
+<td class="instruction">LD HL,(44435)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="61451.html#61525">ChooseOpponentActions_Random</a> if *<a href="../asm/44435.html">Opponent_NextAction</a> is empty.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61505"></span>61505</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61506"></span>61506</td>
+<td class="instruction">OR H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61507"></span>61507</td>
+<td class="instruction">JR Z,<a href="61451.html#61525">ChooseOpponentActions_Random</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61509"></span>61509</td>
+<td class="instruction">LD A,(47586)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="../asm/47570.html#47586">Random_Number</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61512"></span>61512</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61514"></span>61514</td>
+<td class="instruction">JR Z,<a href="61451.html#61525">ChooseOpponentActions_Random</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="61451.html#61525">ChooseOpponentActions_Random</a> if they are all clear, which ignores the action one time in 16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61516"></span>61516</td>
+<td class="instruction">LD DE,0</td>
+<td class="comment-1" rowspan="2">Clear *<a href="../asm/44435.html">Opponent_NextAction</a>, so that it is only used once.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61519"></span>61519</td>
+<td class="instruction">LD (44435),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61523"></span>61523</td>
+<td class="instruction">JR <a href="61451.html#61554">ChooseOpponentActions_SetAction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="61451.html#61554">ChooseOpponentActions_SetAction</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61525"></span>
+<div class="comments">
+<div class="paragraph">
+Choose an action at random.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ChooseOpponentActions_Random</td>
+<td class="address-2"><span id="61525"></span>61525</td>
+<td class="instruction">CALL <a href="61565.html">MeasureDistance</a></td>
+<td class="comment-1" rowspan="2">Call <a href="61565.html">MeasureDistance</a>, and jump to <a href="61451.html#61560">ChooseOpponentActions_Close</a> if the opponent is close to the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61528"></span>61528</td>
+<td class="instruction">JR C,<a href="61451.html#61560">ChooseOpponentActions_Close</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61530"></span>61530</td>
+<td class="instruction">LD DE,47611</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="../asm/47570.html#47611">Opponent_FarActions</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61533"></span>
+<div class="comments">
+<div class="paragraph">
+Pick one of the 16 actions in the list.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ChooseOpponentActions_Pick</td>
+<td class="address-2"><span id="61533"></span>61533</td>
+<td class="instruction">LD A,(47586)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="../asm/47570.html#47586">Random_Number</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61536"></span>61536</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61538"></span>61538</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at this entry in the list.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61539"></span>61539</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61541"></span>61541</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61542"></span>61542</td>
+<td class="instruction">LD L,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the number of the action.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61543"></span>61543</td>
+<td class="instruction">LD H,0</td>
+<td class="comment-1" rowspan="8">Fetch the address of the action from <a href="../asm/47633.html">Table_FighterRoutines</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61545"></span>61545</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61546"></span>61546</td>
+<td class="instruction">LD DE,47633</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61549"></span>61549</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61550"></span>61550</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61551"></span>61551</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61552"></span>61552</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61553"></span>61553</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61554"></span>
+<div class="comments">
+<div class="paragraph">
+Use this action.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ChooseOpponentActions_SetAction</td>
+<td class="address-2"><span id="61554"></span>61554</td>
+<td class="instruction">CALL <a href="61777.html">SetFighterAction</a></td>
+<td class="comment-1" rowspan="1">Call <a href="61777.html">SetFighterAction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61557"></span>61557</td>
+<td class="instruction">JP <a href="61608.html">RunActions</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="61608.html">RunActions</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61560"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent is close to the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ChooseOpponentActions_Close</td>
+<td class="address-2"><span id="61560"></span>61560</td>
+<td class="instruction">LD DE,47595</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="../asm/47570.html#47595">Opponent_CloseActions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61563"></span>61563</td>
+<td class="instruction">JR <a href="61451.html#61533">ChooseOpponentActions_Pick</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="61451.html#61533">ChooseOpponentActions_Pick</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/58618.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu2/dec/asm/45734.html">Yie Ar Kung Fu 2</a></li>
+<li><a href="/yiearkungfu2/dec/asm/49812.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61355.html">61355</a>
+</td>
+<td class="up">Up: <a href="bank7.html#61451">Map</a></td>
+<td class="next">
+Next: <a href="61565.html">61565</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank7/F00B.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at AD27</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at AD27. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at AD27" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at AD27. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/AD27.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/AD27.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at AD27",
+"name": "Yie Ar Kung-Fu 128K: Routine at AD27",
+"description": "Yie Ar Kung-Fu 128K: Routine at AD27. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/AD27.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at AD27"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/AD27.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AD26.html">AD26</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ad27">Map</a></td>
+<td class="next">
+Next: <a href="AD93.html">AD93</a>
+</td>
+</tr>
+</table>
+<div class="description">AD27: Test Opponents Hit</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="ABAA.html">PlayStage</a>.
+</div>
+<div class="paragraph">
+Takes energy from any opponent who has been hit. The three attackers in the Feedle fight share the same energy, and the player wins when it runs out.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TestOpponentsHit</td>
+<td class="address-2"><span id="ad27"></span>AD27</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Clear *<a href="AD26.html">Feedle_FightFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad28"></span>AD28</td>
+<td class="instruction">LD ($AD26),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad2b"></span>AD2B</td>
+<td class="instruction">CALL <a href="../bank7/F148.html">$F148</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../bank7/F148.html">GetOpponentNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad2e"></span>AD2E</td>
+<td class="instruction">CP $04</td>
+<td class="comment-1" rowspan="3">Start with one opponent, and jump to <a href="AD27.html#ad3b">TestOpponentsHit_Loop</a> unless this is Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad30"></span>AD30</td>
+<td class="instruction">LD HL,$0001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad33"></span>AD33</td>
+<td class="instruction">JR NZ,<a href="AD27.html#ad3b">TestOpponentsHit_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad35"></span>AD35</td>
+<td class="instruction">LD HL,$0003</td>
+<td class="comment-1" rowspan="2">Start with 03 opponents instead, and write this to *<a href="AD26.html">Feedle_FightFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad38"></span>AD38</td>
+<td class="instruction">LD ($AD26),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ad3b"></span>
+<div class="comments">
+<div class="paragraph">
+Test the next opponent.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TestOpponentsHit_Loop</td>
+<td class="address-2"><span id="ad3b"></span>AD3B</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the opponent counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad3c"></span>AD3C</td>
+<td class="instruction">LD ($BDBA),HL</td>
+<td class="comment-1" rowspan="1">Write the number of this opponent to *<a href="BD82.html#bdba">Current_Fighter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad3f"></span>AD3F</td>
+<td class="instruction">LD DE,$BD94</td>
+<td class="comment-1" rowspan="5">Jump to <a href="AD27.html#ad8c">TestOpponentsHit_Next</a> if *<a href="BD82.html#bd94">Fighters_Hit</a> shows that they haven't been hit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad42"></span>AD42</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad43"></span>AD43</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad44"></span>AD44</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad45"></span>AD45</td>
+<td class="instruction">JR Z,<a href="AD27.html#ad8c">TestOpponentsHit_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad47"></span>AD47</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1">Clear the flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad49"></span>AD49</td>
+<td class="instruction">LD A,($AD26)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="AD27.html#ad77">TestOpponentsHit_WalkForwards</a> if *<a href="AD26.html">Feedle_FightFlag</a> shows that this isn't Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad4c"></span>AD4C</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad4d"></span>AD4D</td>
+<td class="instruction">JR Z,<a href="AD27.html#ad77">TestOpponentsHit_WalkForwards</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ad4f"></span>
+<div class="comments">
+<div class="paragraph">
+Feedle is knocked back, whatever else they were doing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad4f"></span>AD4F</td>
+<td class="instruction">LD HL,($BDBA)</td>
+<td class="comment-1" rowspan="3">Fetch the number of this opponent, and stash it on the stack twice.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad52"></span>AD52</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad53"></span>AD53</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad54"></span>AD54</td>
+<td class="instruction">LD DE,$B9D9</td>
+<td class="comment-1" rowspan="7">Write <a href="../bank7/EC26.html">KnockBackFeedle</a> to *<a href="B9D2.html#b9d9">Fighters_Action</a> for this opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad57"></span>AD57</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad58"></span>AD58</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad59"></span>AD59</td>
+<td class="instruction">LD DE,$EC26</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad5c"></span>AD5C</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad5d"></span>AD5D</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad5e"></span>AD5E</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad5f"></span>AD5F</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the number of the opponent from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad60"></span>AD60</td>
+<td class="instruction">LD DE,$BAB7</td>
+<td class="comment-1" rowspan="3">Clear *<a href="BAB7.html">Fighters_ActionFlag</a> for this opponent, so that the action starts from the beginning.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad63"></span>AD63</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad64"></span>AD64</td>
+<td class="instruction">LD (HL),$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad66"></span>AD66</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the number of the opponent from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad67"></span>AD67</td>
+<td class="instruction">LD DE,$BD86</td>
+<td class="comment-1" rowspan="5">Turn this opponent around, using *<a href="BD82.html#bd86">Fighters_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad6a"></span>AD6A</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad6b"></span>AD6B</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad6c"></span>AD6C</td>
+<td class="instruction">XOR %00000001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad6e"></span>AD6E</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad6f"></span>AD6F</td>
+<td class="instruction">CALL <a href="../bank7/F13A.html">$F13A</a></td>
+<td class="comment-1" rowspan="2">Start the action, using <a href="../bank7/F13A.html">GetFighterPosition</a> and <a href="../bank7/EC26.html">KnockBackFeedle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad72"></span>AD72</td>
+<td class="instruction">CALL <a href="../bank7/EC26.html">$EC26</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad75"></span>AD75</td>
+<td class="instruction">JR <a href="AD27.html#ad7d">TestOpponentsHit_TakeEnergy</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="AD27.html#ad7d">TestOpponentsHit_TakeEnergy</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ad77"></span>
+<div class="comments">
+<div class="paragraph">
+This isn't Feedle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TestOpponentsHit_WalkForwards</td>
+<td class="address-2"><span id="ad77"></span>AD77</td>
+<td class="instruction">LD HL,$E39E</td>
+<td class="comment-1" rowspan="2">Write <a href="../bank7/E39E.html">WalkForwards</a> to *<a href="AD93.html">Opponent_NextAction</a>, so that the opponent comes back towards the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad7a"></span>AD7A</td>
+<td class="instruction">LD ($AD93),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ad7d"></span>
+<div class="comments">
+<div class="paragraph">
+Take some energy.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TestOpponentsHit_TakeEnergy</td>
+<td class="address-2"><span id="ad7d"></span>AD7D</td>
+<td class="instruction">LD HL,$BDCC</td>
+<td class="comment-1" rowspan="5">Take one off *<a href="BD82.html#bdcc">Opponent_Energy</a>, and jump to <a href="AD27.html#ad8c">TestOpponentsHit_Next</a> if there is any left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad80"></span>AD80</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad81"></span>AD81</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad82"></span>AD82</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad83"></span>AD83</td>
+<td class="instruction">JR NZ,<a href="AD27.html#ad8c">TestOpponentsHit_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad85"></span>AD85</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Drop the opponent counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad86"></span>AD86</td>
+<td class="instruction">CALL <a href="B7F4.html">DrawEnergyAndLives</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B7F4.html">DrawEnergyAndLives</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad89"></span>AD89</td>
+<td class="instruction">JP <a href="AD95.html">WinStage</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="AD95.html">WinStage</a>, as the player has won.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ad8c"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the next opponent.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TestOpponentsHit_Next</td>
+<td class="address-2"><span id="ad8c"></span>AD8C</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="3">Restore the opponent counter from the stack, and loop back to <a href="AD27.html#ad3b">TestOpponentsHit_Loop</a> until all of the opponents have been tested.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad8d"></span>AD8D</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad8e"></span>AD8E</td>
+<td class="instruction">JR NZ,<a href="AD27.html#ad3b">TestOpponentsHit_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad90"></span>AD90</td>
+<td class="instruction">JP <a href="ABAA.html#abb2">PlayStage_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="ABAA.html#abb2">PlayStage_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/EFE1.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu2/asm/C06C.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AD26.html">AD26</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ad27">Map</a></td>
+<td class="next">
+Next: <a href="AD93.html">AD93</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/asm/44327.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

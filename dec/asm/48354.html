@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Data at 48354</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Data at 48354. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Data at 48354" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Data at 48354. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/48354.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/48354.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Data at 48354",
+"name": "Yie Ar Kung-Fu 128K: Data at 48354",
+"description": "Yie Ar Kung-Fu 128K: Data at 48354. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/48354.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 48354"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/48354.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48266.html">48266</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#48354">Map</a></td>
+<td class="next">
+Next: <a href="48514.html">48514</a>
+</td>
+</tr>
+</table>
+<div class="description">48354: Table: Opponents</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Where to find everything for each of the first ten opponents. <a href="45093.html">PrepareStage</a> handles Blues separately, using the graphics for Oolong.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48354"></span>
+<div class="comments">
+<div class="paragraph">
+Each entry also has a second set of graphics, which is copied into the buffer after the first. Nothing uses these: every frame is in the first set, and the stars and fans are drawn from <a href="../bank7/57163.html">Graphics_Projectiles</a>.
+</div>
+<div class="paragraph">
+Buchu.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_Opponents</td>
+<td class="address-1"><span id="48354"></span>48354</td>
+<td class="instruction">DEFW 49152</td>
+<td class="comment-1" rowspan="1">Graphics, at <a href="../bank3/49152.html">49152</a> in bank 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48356"></span>48356</td>
+<td class="instruction">DEFW 2218</td>
+<td class="comment-1" rowspan="1">Length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48358"></span>48358</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="2">Bank, and an unused byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48359"></span>48359</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48360"></span>48360</td>
+<td class="instruction">DEFW <a href="47868.html">Table_OpponentActions</a></td>
+<td class="comment-1" rowspan="1">List of actions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48362"></span>48362</td>
+<td class="instruction">DEFW 49152</td>
+<td class="comment-1" rowspan="1">Second graphics, at <a href="../bank4/49152.html">49152</a> in bank 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48364"></span>48364</td>
+<td class="instruction">DEFW 500</td>
+<td class="comment-1" rowspan="1">Length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48366"></span>48366</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="2">Bank, and an unused byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48367"></span>48367</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48368"></span>48368</td>
+<td class="instruction">DEFW <a href="48266.html#48274">48274</a></td>
+<td class="comment-1" rowspan="1">List of frames.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48370"></span>
+<div class="comments">
+<div class="paragraph">
+Star.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48370"></span>48370</td>
+<td class="instruction">DEFW 51370</td>
+<td class="comment-1" rowspan="1">Graphics, at <a href="../bank3/51370.html">51370</a> in bank 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48372"></span>48372</td>
+<td class="instruction">DEFW 2644</td>
+<td class="comment-1" rowspan="1">Length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48374"></span>48374</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="2">Bank, and an unused byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48375"></span>48375</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48376"></span>48376</td>
+<td class="instruction">DEFW <a href="47868.html#47901">47901</a></td>
+<td class="comment-1" rowspan="1">List of actions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48378"></span>48378</td>
+<td class="instruction">DEFW 49152</td>
+<td class="comment-1" rowspan="1">Second graphics, at <a href="../bank4/49152.html">49152</a> in bank 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48380"></span>48380</td>
+<td class="instruction">DEFW 500</td>
+<td class="comment-1" rowspan="1">Length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48382"></span>48382</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="2">Bank, and an unused byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48383"></span>48383</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48384"></span>48384</td>
+<td class="instruction">DEFW <a href="48266.html#48282">48282</a></td>
+<td class="comment-1" rowspan="1">List of frames.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48386"></span>
+<div class="comments">
+<div class="paragraph">
+Nuncha.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48386"></span>48386</td>
+<td class="instruction">DEFW 54014</td>
+<td class="comment-1" rowspan="1">Graphics, at <a href="../bank3/54014.html">54014</a> in bank 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48388"></span>48388</td>
+<td class="instruction">DEFW 2764</td>
+<td class="comment-1" rowspan="1">Length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48390"></span>48390</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="2">Bank, and an unused byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48391"></span>48391</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48392"></span>48392</td>
+<td class="instruction">DEFW <a href="47868.html#47933">47933</a></td>
+<td class="comment-1" rowspan="1">List of actions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48394"></span>48394</td>
+<td class="instruction">DEFW 49152</td>
+<td class="comment-1" rowspan="1">Second graphics, at <a href="../bank4/49152.html">49152</a> in bank 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48396"></span>48396</td>
+<td class="instruction">DEFW 500</td>
+<td class="comment-1" rowspan="1">Length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48398"></span>48398</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="2">Bank, and an unused byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48399"></span>48399</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48400"></span>48400</td>
+<td class="instruction">DEFW <a href="48266.html#48290">48290</a></td>
+<td class="comment-1" rowspan="1">List of frames.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48402"></span>
+<div class="comments">
+<div class="paragraph">
+Pole.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48402"></span>48402</td>
+<td class="instruction">DEFW 56778</td>
+<td class="comment-1" rowspan="1">Graphics, at <a href="../bank3/56778.html">56778</a> in bank 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48404"></span>48404</td>
+<td class="instruction">DEFW 2154</td>
+<td class="comment-1" rowspan="1">Length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48406"></span>48406</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="2">Bank, and an unused byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48407"></span>48407</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48408"></span>48408</td>
+<td class="instruction">DEFW <a href="47868.html#47965">47965</a></td>
+<td class="comment-1" rowspan="1">List of actions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48410"></span>48410</td>
+<td class="instruction">DEFW 49152</td>
+<td class="comment-1" rowspan="1">Second graphics, at <a href="../bank4/49152.html">49152</a> in bank 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48412"></span>48412</td>
+<td class="instruction">DEFW 500</td>
+<td class="comment-1" rowspan="1">Length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48414"></span>48414</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="2">Bank, and an unused byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48415"></span>48415</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48416"></span>48416</td>
+<td class="instruction">DEFW <a href="48266.html#48298">48298</a></td>
+<td class="comment-1" rowspan="1">List of frames.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48418"></span>
+<div class="comments">
+<div class="paragraph">
+Feedle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48418"></span>48418</td>
+<td class="instruction">DEFW 49152</td>
+<td class="comment-1" rowspan="1">Graphics, at <a href="../bank4/49152.html">49152</a> in bank 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48420"></span>48420</td>
+<td class="instruction">DEFW 1932</td>
+<td class="comment-1" rowspan="1">Length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48422"></span>48422</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="2">Bank, and an unused byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48423"></span>48423</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48424"></span>48424</td>
+<td class="instruction">DEFW <a href="47868.html#47997">47997</a></td>
+<td class="comment-1" rowspan="1">List of actions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48426"></span>48426</td>
+<td class="instruction">DEFW 49152</td>
+<td class="comment-1" rowspan="1">Second graphics, at <a href="../bank4/49152.html">49152</a> in bank 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48428"></span>48428</td>
+<td class="instruction">DEFW 1</td>
+<td class="comment-1" rowspan="1">Length, which is only one byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48430"></span>48430</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="2">Bank, and an unused byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48431"></span>48431</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48432"></span>48432</td>
+<td class="instruction">DEFW <a href="48266.html#48306">48306</a></td>
+<td class="comment-1" rowspan="1">List of frames.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48434"></span>
+<div class="comments">
+<div class="paragraph">
+Chain.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48434"></span>48434</td>
+<td class="instruction">DEFW 51085</td>
+<td class="comment-1" rowspan="1">Graphics, at <a href="../bank4/51085.html">51085</a> in bank 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48436"></span>48436</td>
+<td class="instruction">DEFW 2892</td>
+<td class="comment-1" rowspan="1">Length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48438"></span>48438</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="2">Bank, and an unused byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48439"></span>48439</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48440"></span>48440</td>
+<td class="instruction">DEFW <a href="47868.html#48029">48029</a></td>
+<td class="comment-1" rowspan="1">List of actions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48442"></span>48442</td>
+<td class="instruction">DEFW 49152</td>
+<td class="comment-1" rowspan="1">Second graphics, at <a href="../bank4/49152.html">49152</a> in bank 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48444"></span>48444</td>
+<td class="instruction">DEFW 1</td>
+<td class="comment-1" rowspan="1">Length, which is only one byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48446"></span>48446</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="2">Bank, and an unused byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48447"></span>48447</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48448"></span>48448</td>
+<td class="instruction">DEFW <a href="48266.html#48314">48314</a></td>
+<td class="comment-1" rowspan="1">List of frames.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48450"></span>
+<div class="comments">
+<div class="paragraph">
+Club.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48450"></span>48450</td>
+<td class="instruction">DEFW 58932</td>
+<td class="comment-1" rowspan="1">Graphics, at <a href="../bank3/58932.html">58932</a> in bank 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48452"></span>48452</td>
+<td class="instruction">DEFW 1972</td>
+<td class="comment-1" rowspan="1">Length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48454"></span>48454</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="2">Bank, and an unused byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48455"></span>48455</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48456"></span>48456</td>
+<td class="instruction">DEFW <a href="47868.html#48061">48061</a></td>
+<td class="comment-1" rowspan="1">List of actions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48458"></span>48458</td>
+<td class="instruction">DEFW 49152</td>
+<td class="comment-1" rowspan="1">Second graphics, at <a href="../bank4/49152.html">49152</a> in bank 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48460"></span>48460</td>
+<td class="instruction">DEFW 1</td>
+<td class="comment-1" rowspan="1">Length, which is only one byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48462"></span>48462</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="2">Bank, and an unused byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48463"></span>48463</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48464"></span>48464</td>
+<td class="instruction">DEFW <a href="48266.html#48322">48322</a></td>
+<td class="comment-1" rowspan="1">List of frames.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48466"></span>
+<div class="comments">
+<div class="paragraph">
+Fan.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48466"></span>48466</td>
+<td class="instruction">DEFW 60904</td>
+<td class="comment-1" rowspan="1">Graphics, at <a href="../bank3/60904.html">60904</a> in bank 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48468"></span>48468</td>
+<td class="instruction">DEFW 2028</td>
+<td class="comment-1" rowspan="1">Length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48470"></span>48470</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="2">Bank, and an unused byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48471"></span>48471</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48472"></span>48472</td>
+<td class="instruction">DEFW <a href="47868.html#48093">48093</a></td>
+<td class="comment-1" rowspan="1">List of actions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48474"></span>48474</td>
+<td class="instruction">DEFW 49152</td>
+<td class="comment-1" rowspan="1">Second graphics, at <a href="../bank4/49152.html">49152</a> in bank 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48476"></span>48476</td>
+<td class="instruction">DEFW 50</td>
+<td class="comment-1" rowspan="1">Length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48478"></span>48478</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="2">Bank, and an unused byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48479"></span>48479</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48480"></span>48480</td>
+<td class="instruction">DEFW <a href="48266.html#48330">48330</a></td>
+<td class="comment-1" rowspan="1">List of frames.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48482"></span>
+<div class="comments">
+<div class="paragraph">
+Sword.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48482"></span>48482</td>
+<td class="instruction">DEFW 62932</td>
+<td class="comment-1" rowspan="1">Graphics, at <a href="../bank3/62932.html">62932</a> in bank 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48484"></span>48484</td>
+<td class="instruction">DEFW 2164</td>
+<td class="comment-1" rowspan="1">Length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48486"></span>48486</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="2">Bank, and an unused byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48487"></span>48487</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48488"></span>48488</td>
+<td class="instruction">DEFW <a href="47868.html#48125">48125</a></td>
+<td class="comment-1" rowspan="1">List of actions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48490"></span>48490</td>
+<td class="instruction">DEFW 49152</td>
+<td class="comment-1" rowspan="1">Second graphics, at <a href="../bank4/49152.html">49152</a> in bank 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48492"></span>48492</td>
+<td class="instruction">DEFW 50</td>
+<td class="comment-1" rowspan="1">Length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48494"></span>48494</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="2">Bank, and an unused byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48495"></span>48495</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48496"></span>48496</td>
+<td class="instruction">DEFW <a href="48266.html#48338">48338</a></td>
+<td class="comment-1" rowspan="1">List of frames.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48498"></span>
+<div class="comments">
+<div class="paragraph">
+Tonfun.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48498"></span>48498</td>
+<td class="instruction">DEFW 53977</td>
+<td class="comment-1" rowspan="1">Graphics, at <a href="../bank4/53977.html">53977</a> in bank 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48500"></span>48500</td>
+<td class="instruction">DEFW 2190</td>
+<td class="comment-1" rowspan="1">Length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48502"></span>48502</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="2">Bank, and an unused byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48503"></span>48503</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48504"></span>48504</td>
+<td class="instruction">DEFW <a href="47868.html#48157">48157</a></td>
+<td class="comment-1" rowspan="1">List of actions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48506"></span>48506</td>
+<td class="instruction">DEFW 40000</td>
+<td class="comment-1" rowspan="1">Second graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48508"></span>48508</td>
+<td class="instruction">DEFW 1</td>
+<td class="comment-1" rowspan="1">Length, which is only one byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48510"></span>48510</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="2">Bank, and an unused byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48511"></span>48511</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48512"></span>48512</td>
+<td class="instruction">DEFW <a href="48266.html#48346">48346</a></td>
+<td class="comment-1" rowspan="1">List of frames.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/47350.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48266.html">48266</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#48354">Map</a></td>
+<td class="next">
+Next: <a href="48514.html">48514</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../asm/BCE2.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

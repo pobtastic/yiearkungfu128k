@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at E342</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at E342. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at E342" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at E342. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/E342.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/E342.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at E342",
+"name": "Yie Ar Kung-Fu 128K: Routine at E342",
+"description": "Yie Ar Kung-Fu 128K: Routine at E342. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/E342.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at E342"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/E342.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E309.html">E309</a>
+</td>
+<td class="up">Up: <a href="bank7.html#e342">Map</a></td>
+<td class="next">
+Next: <a href="E39E.html">E39E</a>
+</td>
+</tr>
+</table>
+<div class="description">E342: Stand Fighter</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="E309.html">FinishAction</a>.
+</div>
+<div class="paragraph">
+Puts a fighter back on the ground in their current walking frame. After a low attack they are left crouching instead, for one more step.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StandFighter</td>
+<td class="address-2"><span id="e342"></span>E342</td>
+<td class="instruction">LD HL,($BDBA)</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the crouch flag for this fighter, starting from *<a href="../asm/BC5D.html">Fighters_CrouchFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e345"></span>E345</td>
+<td class="instruction">LD DE,$BC5D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e348"></span>E348</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e349"></span>E349</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E342.html#e355">StandFighter_Ground</a> if the flag isn't set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e34a"></span>E34A</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e34b"></span>E34B</td>
+<td class="instruction">JR Z,<a href="E342.html#e355">StandFighter_Ground</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e34d"></span>
+<div class="comments">
+<div class="paragraph">
+The fighter has just made a low attack, so go back to a crouch.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e34d"></span>E34D</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1">Clear the flag, so that they stand up next time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e34f"></span>E34F</td>
+<td class="instruction">LD HL,$9C87</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="../asm/8100.html#9c87">the crouching frame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e352"></span>E352</td>
+<td class="instruction">JP <a href="E0A6.html">SetFighterFrame</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E0A6.html">SetFighterFrame</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e355"></span>
+<div class="comments">
+<div class="paragraph">
+Put the fighter back on the ground.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StandFighter_Ground</td>
+<td class="address-2"><span id="e355"></span>E355</td>
+<td class="instruction">LD B,$02</td>
+<td class="comment-1" rowspan="1">Set the height to 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e357"></span>E357</td>
+<td class="instruction">LD HL,($BDBA)</td>
+<td class="comment-1" rowspan="6">Write this to the height of this fighter, starting from *<a href="../asm/BD82.html#bdaa">BDAA</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e35a"></span>E35A</td>
+<td class="instruction">LD DE,$BDAA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e35d"></span>E35D</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e35e"></span>E35E</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e35f"></span>E35F</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e360"></span>E360</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e361"></span>E361</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="E342.html#e37e">StandFighter_Opponent</a> if this isn't the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e362"></span>E362</td>
+<td class="instruction">JR NZ,<a href="E342.html#e37e">StandFighter_Opponent</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e364"></span>
+<div class="comments">
+<div class="paragraph">
+Find the walking frame for the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e364"></span>E364</td>
+<td class="instruction">LD DE,$BC82</td>
+<td class="comment-1" rowspan="7">Fetch the address of the list of frames from <a href="../asm/BC82.html">Table_CurrentFrames</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e367"></span>E367</td>
+<td class="instruction">LD HL,($BDBA)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e36a"></span>E36A</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e36b"></span>E36B</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e36c"></span>E36C</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e36d"></span>E36D</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e36e"></span>E36E</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e36f"></span>E36F</td>
+<td class="instruction">LD A,($BAC4)</td>
+<td class="comment-1" rowspan="5">Point <span class="register">HL</span> at one of the first two entries in the list, using *<a href="../asm/BAB7.html#bac4">Fighters_WalkingFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e372"></span>E372</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e373"></span>E373</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e375"></span>E375</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e376"></span>E376</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e377"></span>E377</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the address of the frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e378"></span>E378</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e379"></span>E379</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e37a"></span>E37A</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e37b"></span>E37B</td>
+<td class="instruction">JP <a href="E0A6.html">SetFighterFrame</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E0A6.html">SetFighterFrame</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e37e"></span>
+<div class="comments">
+<div class="paragraph">
+Do the same for an opponent, using their own entries.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StandFighter_Opponent</td>
+<td class="address-2"><span id="e37e"></span>E37E</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="8">Fetch the address of the list of frames from <a href="../asm/BC82.html">Table_CurrentFrames</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e37f"></span>E37F</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e381"></span>E381</td>
+<td class="instruction">LD DE,$BC82</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e384"></span>E384</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e385"></span>E385</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e386"></span>E386</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e387"></span>E387</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e388"></span>E388</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e389"></span>E389</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Stash this on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e38a"></span>E38A</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="6">Fetch the entry for this opponent, starting from *<a href="../asm/BAB7.html#bac4">Fighters_WalkingFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e38b"></span>E38B</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e38d"></span>E38D</td>
+<td class="instruction">LD DE,$BAC4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e390"></span>E390</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e391"></span>E391</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e392"></span>E392</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e394"></span>E394</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the address of the list from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e395"></span>E395</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at one of the first two entries in the list.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e396"></span>E396</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e397"></span>E397</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the address of the frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e398"></span>E398</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e399"></span>E399</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e39a"></span>E39A</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e39b"></span>E39B</td>
+<td class="instruction">JP <a href="E0A6.html">SetFighterFrame</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E0A6.html">SetFighterFrame</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/E5AA.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E309.html">E309</a>
+</td>
+<td class="up">Up: <a href="bank7.html#e342">Map</a></td>
+<td class="next">
+Next: <a href="E39E.html">E39E</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank7/58178.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at F2FD</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at F2FD. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at F2FD" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at F2FD. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/F2FD.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/F2FD.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at F2FD",
+"name": "Yie Ar Kung-Fu 128K: Routine at F2FD",
+"description": "Yie Ar Kung-Fu 128K: Routine at F2FD. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/F2FD.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at F2FD"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/F2FD.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F2F8.html">F2F8</a>
+</td>
+<td class="up">Up: <a href="bank7.html#f2fd">Map</a></td>
+<td class="next">
+Next: <a href="F3AD.html">F3AD</a>
+</td>
+</tr>
+</table>
+<div class="description">F2FD: Move Fans</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Moves each fan along the path at <a href="F3AD.html">Table_FanPath</a>, then draws them. A fan has 05 frames, but the last one is past the end of the graphics at <a href="DF4B.html">Graphics_Projectiles</a>, so the start of <a href="DF7B.html">Table_Controls</a> is drawn instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveFans</td>
+<td class="address-2"><span id="f2fd"></span>F2FD</td>
+<td class="instruction">LD B,$03</td>
+<td class="comment-1" rowspan="1">Set a counter for 03 fans.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f2ff"></span>F2FF</td>
+<td class="instruction">LD HL,$BDDC</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the last flag in *<a href="../asm/BDD8.html#bdda">Projectiles_Flag</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f302"></span>
+<div class="comments">
+<div class="paragraph">
+Test the next fan.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveFans_Loop</td>
+<td class="address-2"><span id="f302"></span>F302</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the counter on the stack, and turn it into the number of the fan.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f303"></span>F303</td>
+<td class="instruction">DEC B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f304"></span>F304</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the address of the flag on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f305"></span>F305</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F2FD.html#f396">MoveFans_Next</a> if this fan isn't in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f306"></span>F306</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f307"></span>F307</td>
+<td class="instruction">JP Z,<a href="F2FD.html#f396">MoveFans_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f30a"></span>F30A</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="7">Jump to <a href="F2FD.html#f361">MoveFans_TestLeft</a> if this fan is going to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f30b"></span>F30B</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f30d"></span>F30D</td>
+<td class="instruction">LD DE,$F2F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f310"></span>F310</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f311"></span>F311</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f312"></span>F312</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f313"></span>F313</td>
+<td class="instruction">JR NZ,<a href="F2FD.html#f361">MoveFans_TestLeft</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f315"></span>
+<div class="comments">
+<div class="paragraph">
+The fan is going to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f315"></span>F315</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="5">Fetch the place of this fan in the path from *<a href="F3AD.html">Table_FanPath</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f316"></span>F316</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f318"></span>F318</td>
+<td class="instruction">LD DE,$F3AD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f31b"></span>F31B</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f31c"></span>F31C</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f31d"></span>F31D</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1">Move on to the next place for the next step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f31e"></span>F31E</td>
+<td class="instruction">CP $1A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="F2FD.html#f324">MoveFans_Right</a> if this isn't the last place in the path.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f320"></span>F320</td>
+<td class="instruction">JR NZ,<a href="F2FD.html#f324">MoveFans_Right</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f322"></span>F322</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1">Go back to the beginning of the path.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f324"></span>
+<div class="comments">
+<div class="paragraph">
+Move the fan by one step.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveFans_Right</td>
+<td class="address-2"><span id="f324"></span>F324</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="5">Point <span class="register">HL</span> at this step in <a href="F3AD.html#f3b0">F3B0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f325"></span>F325</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f326"></span>F326</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f328"></span>F328</td>
+<td class="instruction">LD DE,$F3B0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f32b"></span>F32B</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f32c"></span>F32C</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the address of the step on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f32d"></span>F32D</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Fetch the height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f32e"></span>F32E</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f32f"></span>F32F</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="5">Point <span class="register">HL</span> at the height of this fan, starting from *<a href="../asm/BD82.html#bdb5">BDB5</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f330"></span>F330</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f332"></span>F332</td>
+<td class="instruction">LD DE,$BDB5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f335"></span>F335</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f336"></span>F336</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f337"></span>F337</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f338"></span>F338</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="2">Fetch the horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f339"></span>F339</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f33a"></span>F33A</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the address of the step from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f33b"></span>F33B</td>
+<td class="instruction">BIT 7,(HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="F2FD.html#f345">MoveFans_RightForwards</a> if bit 7 of the distance is reset, as this step goes forwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f33d"></span>F33D</td>
+<td class="instruction">JR Z,<a href="F2FD.html#f345">MoveFans_RightForwards</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f33f"></span>F33F</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="3">Move back to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f340"></span>F340</td>
+<td class="instruction">RES 7,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f342"></span>F342</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f343"></span>F343</td>
+<td class="instruction">JR <a href="F2FD.html#f356">MoveFans_SetPosition</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F2FD.html#f356">MoveFans_SetPosition</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f345"></span>
+<div class="comments">
+<div class="paragraph">
+This step goes to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveFans_RightForwards</td>
+<td class="address-2"><span id="f345"></span>F345</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">Add the distance.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f346"></span>F346</td>
+<td class="instruction">JR Z,<a href="F2FD.html#f34a">MoveFans_Remove</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F2FD.html#f34a">MoveFans_Remove</a> if the fan is exactly at the edge of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f348"></span>F348</td>
+<td class="instruction">JR NC,<a href="F2FD.html#f356">MoveFans_SetPosition</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F2FD.html#f356">MoveFans_SetPosition</a> if it hasn't gone off the edge.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f34a"></span>
+<div class="comments">
+<div class="paragraph">
+The fan has gone off the edge of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveFans_Remove</td>
+<td class="address-2"><span id="f34a"></span>F34A</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Set the position to 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f34b"></span>F34B</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="5">Clear the flag for this fan, in *<a href="../asm/BDD8.html#bdda">Projectiles_Flag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f34c"></span>F34C</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f34d"></span>F34D</td>
+<td class="instruction">LD DE,$BDDA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f350"></span>F350</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f351"></span>F351</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f352"></span>F352</td>
+<td class="instruction">LD HL,$B9D0</td>
+<td class="comment-1" rowspan="2">Take one off *<a href="../asm/B9BB.html#b9d0">Projectile_Count</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f355"></span>F355</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f356"></span>
+<div class="comments">
+<div class="paragraph">
+Store the new position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveFans_SetPosition</td>
+<td class="address-2"><span id="f356"></span>F356</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="5">Point <span class="register">HL</span> at the horizontal position of this fan, starting from *<a href="../asm/BD82.html#bdb4">Projectiles_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f357"></span>F357</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f359"></span>F359</td>
+<td class="instruction">LD DE,$BDB4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f35c"></span>F35C</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f35d"></span>F35D</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f35e"></span>F35E</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f35f"></span>F35F</td>
+<td class="instruction">JR <a href="F2FD.html#f396">MoveFans_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F2FD.html#f396">MoveFans_Next</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f361"></span>
+<div class="comments">
+<div class="paragraph">
+The fan is going to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveFans_TestLeft</td>
+<td class="address-2"><span id="f361"></span>F361</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="5">Fetch the place of this fan in the path from *<a href="F3AD.html">Table_FanPath</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f362"></span>F362</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f364"></span>F364</td>
+<td class="instruction">LD DE,$F3AD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f367"></span>F367</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f368"></span>F368</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f369"></span>F369</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1">Move on to the next place for the next step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f36a"></span>F36A</td>
+<td class="instruction">CP $1A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="F2FD.html#f370">MoveFans_Left</a> if this isn't the last place in the path.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f36c"></span>F36C</td>
+<td class="instruction">JR NZ,<a href="F2FD.html#f370">MoveFans_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f36e"></span>F36E</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1">Go back to the beginning of the path.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f370"></span>
+<div class="comments">
+<div class="paragraph">
+Move the fan by one step.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveFans_Left</td>
+<td class="address-2"><span id="f370"></span>F370</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="5">Point <span class="register">HL</span> at this step in <a href="F3AD.html#f3b0">F3B0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f371"></span>F371</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f372"></span>F372</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f374"></span>F374</td>
+<td class="instruction">LD DE,$F3B0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f377"></span>F377</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f378"></span>F378</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the address of the step on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f379"></span>F379</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Fetch the height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f37a"></span>F37A</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f37b"></span>F37B</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="5">Point <span class="register">HL</span> at the height of this fan, starting from *<a href="../asm/BD82.html#bdb5">BDB5</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f37c"></span>F37C</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f37e"></span>F37E</td>
+<td class="instruction">LD DE,$BDB5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f381"></span>F381</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f382"></span>F382</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f383"></span>F383</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f384"></span>F384</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="2">Fetch the horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f385"></span>F385</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f386"></span>F386</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the address of the step from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f387"></span>F387</td>
+<td class="instruction">BIT 7,(HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="F2FD.html#f390">MoveFans_LeftBackwards</a> if bit 7 of the distance is set, as this step goes backwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f389"></span>F389</td>
+<td class="instruction">JR NZ,<a href="F2FD.html#f390">MoveFans_LeftBackwards</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f38b"></span>F38B</td>
+<td class="instruction">SUB (HL)</td>
+<td class="comment-1" rowspan="1">Take away the distance.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f38c"></span>F38C</td>
+<td class="instruction">JR C,<a href="F2FD.html#f34a">MoveFans_Remove</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F2FD.html#f34a">MoveFans_Remove</a> if the fan has gone off the edge of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f38e"></span>F38E</td>
+<td class="instruction">JR <a href="F2FD.html#f356">MoveFans_SetPosition</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F2FD.html#f356">MoveFans_SetPosition</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f390"></span>
+<div class="comments">
+<div class="paragraph">
+This step goes back to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveFans_LeftBackwards</td>
+<td class="address-2"><span id="f390"></span>F390</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="3">Move back to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f391"></span>F391</td>
+<td class="instruction">RES 7,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f393"></span>F393</td>
+<td class="instruction">ADD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f394"></span>F394</td>
+<td class="instruction">JR <a href="F2FD.html#f356">MoveFans_SetPosition</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F2FD.html#f356">MoveFans_SetPosition</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f396"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the next fan.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveFans_Next</td>
+<td class="address-2"><span id="f396"></span>F396</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="3">Restore the address of the flag and the counter from the stack, and move on to the next flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f397"></span>F397</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f398"></span>F398</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f399"></span>F399</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="2">Decrease the counter and loop back to <a href="F2FD.html#f302">MoveFans_Loop</a> until all of the fans have been moved.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f39a"></span>F39A</td>
+<td class="instruction">JP NZ,<a href="F2FD.html#f302">MoveFans_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f39d"></span>
+<div class="comments">
+<div class="paragraph">
+Choose the next frame, so that the fans spin.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f39d"></span>F39D</td>
+<td class="instruction">LD A,($F680)</td>
+<td class="comment-1" rowspan="5">Add one to *<a href="F67D.html#f680">Projectile_Frame</a>, and go back to 02 if it has reached 07. This should be 06, as frame 06 is past the end of the graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3a0"></span>F3A0</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3a1"></span>F3A1</td>
+<td class="instruction">CP $07</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3a3"></span>F3A3</td>
+<td class="instruction">JR NZ,<a href="F2FD.html#f3a7">MoveFans_SetFrame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3a5"></span>F3A5</td>
+<td class="instruction">LD A,$02</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f3a7"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the fans.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveFans_SetFrame</td>
+<td class="address-2"><span id="f3a7"></span>F3A7</td>
+<td class="instruction">LD ($F680),A</td>
+<td class="comment-1" rowspan="1">Write the frame to *<a href="F67D.html#f680">Projectile_Frame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3aa"></span>F3AA</td>
+<td class="instruction">JP <a href="F4B4.html#f506">DrawProjectiles</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F4B4.html#f506">DrawProjectiles</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/E6CF.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu2/asm/B9DB.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F2F8.html">F2F8</a>
+</td>
+<td class="up">Up: <a href="bank7.html#f2fd">Map</a></td>
+<td class="next">
+Next: <a href="F3AD.html">F3AD</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank7/62205.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

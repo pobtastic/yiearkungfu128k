@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 51163</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 51163. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 51163" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 51163. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/51163.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/51163.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 51163",
+"name": "Yie Ar Kung-Fu 128K: Routine at 51163",
+"description": "Yie Ar Kung-Fu 128K: Routine at 51163. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/51163.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 51163"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/51163.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank1-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51162.html">51162</a>
+</td>
+<td class="up">Up: <a href="bank1.html#51163">Map</a></td>
+<td class="next">
+Next: <a href="51183.html">51183</a>
+</td>
+</tr>
+</table>
+<div class="description">51163: Set Pitch</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="50340.html">PlayChannelOne</a>, <a href="50856.html">PlayChannelTwo</a> and <a href="51368.html">PlayChannelThree</a>.
+</div>
+<div class="paragraph">
+Sends the pitch of a note to the sound chip, which keeps it in a pair of registers.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Sound register number for the low byte</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pitch</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetPitch</td>
+<td class="address-2"><span id="51163"></span>51163</td>
+<td class="instruction">LD E,L</td>
+<td class="comment-1" rowspan="1">Fetch the low byte of the pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51164"></span>51164</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the sound register number on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51165"></span>51165</td>
+<td class="instruction">CALL <a href="51163.html#51171">SetSoundRegister</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51163.html#51171">SetSoundRegister</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51168"></span>51168</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the sound register number from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51169"></span>51169</td>
+<td class="instruction">LD E,H</td>
+<td class="comment-1" rowspan="1">Fetch the high byte of the pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51170"></span>51170</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1">Move on to the next sound register.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51171"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="50340.html">PlayChannelOne</a>, <a href="50856.html">PlayChannelTwo</a>, <a href="51079.html">StartNote</a> and <a href="51368.html">PlayChannelThree</a>.
+</div>
+<div class="paragraph">
+Other routines use this part, to write to any sound register.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetSoundRegister</td>
+<td class="address-2"><span id="51171"></span>51171</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Fetch the sound register number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51172"></span>51172</td>
+<td class="instruction">LD BC,65533</td>
+<td class="comment-1" rowspan="2">Choose the sound register.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51175"></span>51175</td>
+<td class="instruction">OUT (C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51177"></span>51177</td>
+<td class="instruction">LD BC,49149</td>
+<td class="comment-1" rowspan="2">Write the value to it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51180"></span>51180</td>
+<td class="instruction">OUT (C),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51182"></span>51182</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51162.html">51162</a>
+</td>
+<td class="up">Up: <a href="bank1.html#51163">Map</a></td>
+<td class="next">
+Next: <a href="51183.html">51183</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank1/C7DB.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 62608</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 62608. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 62608" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 62608. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/62608.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/62608.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 62608",
+"name": "Yie Ar Kung-Fu 128K: Routine at 62608",
+"description": "Yie Ar Kung-Fu 128K: Routine at 62608. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/62608.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 62608"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/62608.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62519.html">62519</a>
+</td>
+<td class="up">Up: <a href="bank7.html#62608">Map</a></td>
+<td class="next">
+Next: <a href="62644.html">62644</a>
+</td>
+</tr>
+</table>
+<div class="description">62608: Erase Hit Mark</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Puts back the backdrop where a hit was marked, on both screens.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EraseHitMark</td>
+<td class="address-2"><span id="62608"></span>62608</td>
+<td class="instruction">LD DE,(47566)</td>
+<td class="comment-1" rowspan="1">Fetch the screen address of the mark from *<a href="../asm/47547.html#47566">HitMark_ScreenAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62612"></span>62612</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Stash the screen address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62613"></span>62613</td>
+<td class="instruction">LD HL,4864</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the same place in <a href="../asm/23296.html">BackdropBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62616"></span>62616</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62617"></span>62617</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="2">Set a counter for 8 rows of pixels, and stash it on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62619"></span>62619</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62620"></span>
+<div class="comments">
+<div class="paragraph">
+Put back one row on the first screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EraseHitMark_FirstScreen</td>
+<td class="address-2"><span id="62620"></span>62620</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Copy one byte of the backdrop to the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62621"></span>62621</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62622"></span>62622</td>
+<td class="instruction">INC D</td>
+<td class="comment-1" rowspan="2">Move down one row on both.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62623"></span>62623</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62624"></span>62624</td>
+<td class="instruction">DJNZ <a href="62608.html#62620">EraseHitMark_FirstScreen</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter and loop back to <a href="62608.html#62620">EraseHitMark_FirstScreen</a> until the mark is gone.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62626"></span>62626</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the row counter and the screen address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62627"></span>62627</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62628"></span>62628</td>
+<td class="instruction">LD DE,32768</td>
+<td class="comment-1" rowspan="3">Point <span class="register">DE</span> at the same place on the second screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62631"></span>62631</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62632"></span>62632</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62633"></span>62633</td>
+<td class="instruction">LD HL,37632</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the same place in <a href="../asm/23296.html">BackdropBuffer</a> again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62636"></span>62636</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62637"></span>
+<div class="comments">
+<div class="paragraph">
+Put back one row on the second screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EraseHitMark_SecondScreen</td>
+<td class="address-2"><span id="62637"></span>62637</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Copy one byte of the backdrop to the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62638"></span>62638</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62639"></span>62639</td>
+<td class="instruction">INC D</td>
+<td class="comment-1" rowspan="2">Move down one row on both.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62640"></span>62640</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62641"></span>62641</td>
+<td class="instruction">DJNZ <a href="62608.html#62637">EraseHitMark_SecondScreen</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter and loop back to <a href="62608.html#62637">EraseHitMark_SecondScreen</a> until the mark is gone.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62643"></span>62643</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62519.html">62519</a>
+</td>
+<td class="up">Up: <a href="bank7.html#62608">Map</a></td>
+<td class="next">
+Next: <a href="62644.html">62644</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank7/F490.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

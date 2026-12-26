@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at F57A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at F57A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at F57A" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at F57A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/F57A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/F57A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at F57A",
+"name": "Yie Ar Kung-Fu 128K: Routine at F57A",
+"description": "Yie Ar Kung-Fu 128K: Routine at F57A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/F57A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at F57A"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/F57A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F56C.html">F56C</a>
+</td>
+<td class="up">Up: <a href="bank7.html#f57a">Map</a></td>
+<td class="next">
+Next: <a href="F5D7.html">F5D7</a>
+</td>
+</tr>
+</table>
+<div class="description">F57A: Erase Projectiles</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Puts back the backdrop behind each of the stars or fans.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EraseProjectiles</td>
+<td class="address-2"><span id="f57a"></span>F57A</td>
+<td class="instruction">LD HL,$BDDC</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the last flag in *<a href="../asm/BDD8.html#bdda">Projectiles_Flag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f57d"></span>F57D</td>
+<td class="instruction">LD B,$03</td>
+<td class="comment-1" rowspan="1">Set a counter for 03 projectiles.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f57f"></span>
+<div class="comments">
+<div class="paragraph">
+Erase the next projectile.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EraseProjectiles_Loop</td>
+<td class="address-2"><span id="f57f"></span>F57F</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Stash the counter and the address of the flag on the stack, and turn the counter into the number of the projectile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f580"></span>F580</td>
+<td class="instruction">DEC B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f581"></span>F581</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f582"></span>F582</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F57A.html#f5d1">EraseProjectiles_Next</a> if it isn't in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f583"></span>F583</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f584"></span>F584</td>
+<td class="instruction">JR Z,<a href="F57A.html#f5d1">EraseProjectiles_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f586"></span>F586</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="5">Point <span class="register">HL</span> at the horizontal position of this projectile, starting from *<a href="../asm/BD82.html#bdb4">Projectiles_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f587"></span>F587</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f589"></span>F589</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f58a"></span>F58A</td>
+<td class="instruction">LD DE,$BDB4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f58d"></span>F58D</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f58e"></span>F58E</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Divide the horizontal position by 08 to make a column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f58f"></span>F58F</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f591"></span>F591</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f593"></span>F593</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f595"></span>F595</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="9">Look up the height in <a href="../asm/6B00.html">Table_ScreenRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f596"></span>F596</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f597"></span>F597</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f599"></span>F599</td>
+<td class="instruction">LD DE,$6B00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f59c"></span>F59C</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f59d"></span>F59D</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f59e"></span>F59E</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f59f"></span>F59F</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5a0"></span>F5A0</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5a1"></span>F5A1</td>
+<td class="instruction">ADD A,E</td>
+<td class="comment-1" rowspan="5">Add the column to the address of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5a2"></span>F5A2</td>
+<td class="instruction">JR NC,<a href="F57A.html#f5a5">EraseProjectiles_0</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5a4"></span>F5A4</td>
+<td class="instruction">INC D</td>
+</tr>
+<tr>
+<td class="asm-label">EraseProjectiles_0</td>
+<td class="address-2"><span id="f5a5"></span>F5A5</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5a6"></span>F5A6</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5a7"></span>F5A7</td>
+<td class="instruction">LD A,($BDCF)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="../asm/BD82.html#bdcf">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5aa"></span>F5AA</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="1">Keep only bit 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5ac"></span>F5AC</td>
+<td class="instruction">LD DE,$1300</td>
+<td class="comment-1" rowspan="2">Use the first screen, which is 1300 bytes before the backdrop at <a href="../asm/5B00.html">BackdropBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5af"></span>F5AF</td>
+<td class="instruction">LD BC,$8000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5b2"></span>F5B2</td>
+<td class="instruction">JR Z,<a href="F57A.html#f5ba">EraseProjectiles_Erase</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F57A.html#f5ba">EraseProjectiles_Erase</a> if the first screen is showing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5b4"></span>F5B4</td>
+<td class="instruction">LD DE,$9300</td>
+<td class="comment-1" rowspan="2">Use the second screen instead, which is 9300 bytes before it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5b7"></span>F5B7</td>
+<td class="instruction">LD BC,$0000</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f5ba"></span>
+<div class="comments">
+<div class="paragraph">
+The screen has been chosen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EraseProjectiles_Erase</td>
+<td class="address-2"><span id="f5ba"></span>F5BA</td>
+<td class="instruction">LD ($BE35),DE</td>
+<td class="comment-1" rowspan="1">Write the distance to *<a href="../asm/BDD8.html#be35">Temporary_Value</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5be"></span>F5BE</td>
+<td class="instruction">SBC HL,BC</td>
+<td class="comment-1" rowspan="1">Work out the screen address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5c0"></span>F5C0</td>
+<td class="instruction">LD B,$08</td>
+<td class="comment-1" rowspan="1">Set a counter for 08 rows of pixels.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f5c2"></span>
+<div class="comments">
+<div class="paragraph">
+Put back one row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EraseProjectiles_Row</td>
+<td class="address-2"><span id="f5c2"></span>F5C2</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the screen address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5c3"></span>F5C3</td>
+<td class="instruction">LD DE,($BE35)</td>
+<td class="comment-1" rowspan="3">Point <span class="register">DE</span> at the same place in the backdrop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5c7"></span>F5C7</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5c8"></span>F5C8</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5c9"></span>F5C9</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the screen address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5ca"></span>F5CA</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="2">Copy one byte of the backdrop to the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5cb"></span>F5CB</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5cc"></span>F5CC</td>
+<td class="instruction">CALL <a href="../asm/AB9B.html">$AB9B</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../asm/AB9B.html">NextPixelRow</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5cf"></span>F5CF</td>
+<td class="instruction">DJNZ <a href="F57A.html#f5c2">EraseProjectiles_Row</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter and loop back to <a href="F57A.html#f5c2">EraseProjectiles_Row</a> until the projectile is gone.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f5d1"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the next projectile.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EraseProjectiles_Next</td>
+<td class="address-2"><span id="f5d1"></span>F5D1</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="3">Restore the address of the flag and the counter from the stack, and move on to the next flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5d2"></span>F5D2</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5d3"></span>F5D3</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5d4"></span>F5D4</td>
+<td class="instruction">DJNZ <a href="F57A.html#f57f">EraseProjectiles_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter and loop back to <a href="F57A.html#f57f">EraseProjectiles_Loop</a> until they have all been erased.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f5d6"></span>F5D6</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F56C.html">F56C</a>
+</td>
+<td class="up">Up: <a href="bank7.html#f57a">Map</a></td>
+<td class="next">
+Next: <a href="F5D7.html">F5D7</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank7/62842.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

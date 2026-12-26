@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Data at 52848</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Data at 52848. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Data at 52848" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Data at 52848. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/52848.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/52848.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Data at 52848",
+"name": "Yie Ar Kung-Fu 128K: Data at 52848",
+"description": "Yie Ar Kung-Fu 128K: Data at 52848. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/52848.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 52848"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/52848.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank1-Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52652.html">52652</a>
+</td>
+<td class="up">Up: <a href="bank1.html#52848">Map</a></td>
+<td class="next">
+Next: <a href="52966.html">52966</a>
+</td>
+</tr>
+</table>
+<div class="description">52848: Music: Win</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Tune 3, for winning a fight.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52848"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/win.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/win.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+<div class="paragraph">
+Channel one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_Win</td>
+<td class="address-1"><span id="52848"></span>52848</td>
+<td class="instruction">DEFB 138,7,204</td>
+<td class="comment-1" rowspan="1">Use the envelope at <a href="51835.html#52231">Music_Envelope_Melody</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52851"></span>52851</td>
+<td class="instruction">DEFB 136,248,203</td>
+<td class="comment-1" rowspan="1">Use the pitch changes at <a href="51835.html#52216">Music_PitchChanges_Vibrato</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52854"></span>52854</td>
+<td class="instruction">DEFB 142,25,204</td>
+<td class="comment-1" rowspan="1">Use the note lengths at <a href="51835.html#52249">Music_NoteLengths_Fast</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52857"></span>52857</td>
+<td class="instruction">DEFB 55,4,53,2,53,2,51,1,53,1,55,1,53,1,51,2</td>
+<td class="comment-1" rowspan="2">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52873"></span>52873</td>
+<td class="instruction">DEFB 48,2,46,2,48,2,51,2,53,2,51,2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52885"></span>52885</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">The end of the music for this channel.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52886"></span>
+<div class="comments">
+<div class="paragraph">
+Channel two.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_Win_ChannelTwo</td>
+<td class="address-1"><span id="52886"></span>52886</td>
+<td class="instruction">DEFB 138,7,204</td>
+<td class="comment-1" rowspan="1">Use the envelope at <a href="51835.html#52231">Music_Envelope_Melody</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52889"></span>52889</td>
+<td class="instruction">DEFB 136,248,203</td>
+<td class="comment-1" rowspan="1">Use the pitch changes at <a href="51835.html#52216">Music_PitchChanges_Vibrato</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52892"></span>52892</td>
+<td class="instruction">DEFB 142,25,204</td>
+<td class="comment-1" rowspan="1">Use the note lengths at <a href="51835.html#52249">Music_NoteLengths_Fast</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52895"></span>52895</td>
+<td class="instruction">DEFB 43,4,41,2,41,2,39,1,41,1,43,1,41,1,39,2</td>
+<td class="comment-1" rowspan="2">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52911"></span>52911</td>
+<td class="instruction">DEFB 36,2,34,2,36,2,39,2,41,2,39,2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52923"></span>52923</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">The end of the music for this channel.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52924"></span>
+<div class="comments">
+<div class="paragraph">
+Channel three.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_Win_ChannelThree</td>
+<td class="address-1"><span id="52924"></span>52924</td>
+<td class="instruction">DEFB 138,16,204</td>
+<td class="comment-1" rowspan="1">Use the envelope at <a href="51835.html#52240">Music_Envelope_Bass</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52927"></span>52927</td>
+<td class="instruction">DEFB 136,248,203</td>
+<td class="comment-1" rowspan="1">Use the pitch changes at <a href="51835.html#52216">Music_PitchChanges_Vibrato</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52930"></span>52930</td>
+<td class="instruction">DEFB 142,25,204</td>
+<td class="comment-1" rowspan="1">Use the note lengths at <a href="51835.html#52249">Music_NoteLengths_Fast</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52933"></span>52933</td>
+<td class="instruction">DEFB 27,2,31,2,27,2,31,2,27,1,27,1,31,1,31,1</td>
+<td class="comment-1" rowspan="2">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52949"></span>52949</td>
+<td class="instruction">DEFB 24,2,31,2,22,1,22,1,24,2,27,2,29,2,27,1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52965"></span>52965</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">The end of the music for this channel.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/29357.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52652.html">52652</a>
+</td>
+<td class="up">Up: <a href="bank1.html#52848">Map</a></td>
+<td class="next">
+Next: <a href="52966.html">52966</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank1/CE70.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

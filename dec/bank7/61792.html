@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 61792</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 61792. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 61792" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 61792. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/61792.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/61792.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 61792",
+"name": "Yie Ar Kung-Fu 128K: Routine at 61792",
+"description": "Yie Ar Kung-Fu 128K: Routine at 61792. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/61792.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 61792"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/61792.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61777.html">61777</a>
+</td>
+<td class="up">Up: <a href="bank7.html#61792">Map</a></td>
+<td class="next">
+Next: <a href="61845.html">61845</a>
+</td>
+</tr>
+</table>
+<div class="description">61792: Count Down Opponent Delay</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="61451.html">ChooseOpponentActions</a>.
+</div>
+<div class="paragraph">
+Makes an opponent wait before they choose another action. The delay gets shorter with each opponent and as time runs out, and Feedle hardly waits at all.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Zero flag set when the opponent can choose an action</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CountDownOpponentDelay</td>
+<td class="address-2"><span id="61792"></span>61792</td>
+<td class="instruction">LD DE,(48570)</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the delay for this fighter, starting from *<a href="../asm/47570.html#47589">Fighters_ActionDelay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61796"></span>61796</td>
+<td class="instruction">LD HL,47589</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61799"></span>61799</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61800"></span>61800</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="1">Take one off the delay.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61801"></span>61801</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if the opponent is still waiting.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61802"></span>
+<div class="comments">
+<div class="paragraph">
+The wait is over, so work out how long the next one will be.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61802"></span>61802</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the address of the delay on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61803"></span>61803</td>
+<td class="instruction">LD HL,47570</td>
+<td class="comment-1" rowspan="3">Write 0 to *<a href="../asm/47570.html">Fighters_OffScreen</a> for this fighter, so that they can be hit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61806"></span>61806</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61807"></span>61807</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61809"></span>61809</td>
+<td class="instruction">LD A,(43406)</td>
+<td class="comment-1" rowspan="2">Fetch the high byte of the time left, from *<a href="../asm/43405.html#43406">43406</a>, and add one to it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61812"></span>61812</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61813"></span>61813</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="2">Divide this by 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61815"></span>61815</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61817"></span>61817</td>
+<td class="instruction">LD HL,(48572)</td>
+<td class="comment-1" rowspan="4">Take away the number of the opponent, from *<a href="../asm/48514.html#48530">Players_Opponent</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61820"></span>61820</td>
+<td class="instruction">LD DE,48530</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61823"></span>61823</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61824"></span>61824</td>
+<td class="instruction">SUB (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61825"></span>61825</td>
+<td class="instruction">JR NC,<a href="61792.html#61828">CountDownOpponentDelay_SetDelay</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="61792.html#61828">CountDownOpponentDelay_SetDelay</a> if the result isn't negative.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61827"></span>61827</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Use 0 instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61828"></span>
+<div class="comments">
+<div class="paragraph">
+Store the delay.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CountDownOpponentDelay_SetDelay</td>
+<td class="address-2"><span id="61828"></span>61828</td>
+<td class="instruction">OR %00000001</td>
+<td class="comment-1" rowspan="1">Set bit 0, so that the delay is never zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61830"></span>61830</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the address from the stack, and store the delay there.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61831"></span>61831</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61832"></span>61832</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="3">Call <a href="61768.html">GetOpponentNumber</a>, keeping the address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61833"></span>61833</td>
+<td class="instruction">CALL <a href="61768.html">GetOpponentNumber</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61836"></span>61836</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61837"></span>61837</td>
+<td class="instruction">CP 4</td>
+<td class="comment-1" rowspan="2">Jump to <a href="61792.html#61843">CountDownOpponentDelay_Ready</a> if the opponent isn't Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61839"></span>61839</td>
+<td class="instruction">JR NZ,<a href="61792.html#61843">CountDownOpponentDelay_Ready</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61841"></span>61841</td>
+<td class="instruction">LD (HL),1</td>
+<td class="comment-1" rowspan="1">Set the delay for Feedle to 1.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61843"></span>
+<div class="comments">
+<div class="paragraph">
+Show that the wait is over.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CountDownOpponentDelay_Ready</td>
+<td class="address-2"><span id="61843"></span>61843</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Set the zero flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61844"></span>61844</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu2/dec/asm/45946.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61777.html">61777</a>
+</td>
+<td class="up">Up: <a href="bank7.html#61792">Map</a></td>
+<td class="next">
+Next: <a href="61845.html">61845</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank7/F160.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

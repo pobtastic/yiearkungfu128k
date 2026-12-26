@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Text at 47263</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Text at 47263. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Text at 47263" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Text at 47263. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/47263.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/47263.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Text at 47263",
+"name": "Yie Ar Kung-Fu 128K: Text at 47263",
+"description": "Yie Ar Kung-Fu 128K: Text at 47263. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/47263.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Text at 47263"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/47263.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-t">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Messages</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47253.html">47253</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47263">Map</a></td>
+<td class="next">
+Next: <a href="47297.html">47297</a>
+</td>
+</tr>
+</table>
+<div class="description">47263: Messages: Status Panel</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The symbols for the lives, "KO" and the name of the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messages_StatusPanel</td>
+<td class="address-1"><span id="47263"></span>47263</td>
+<td class="instruction">DEFB 22,1</td>
+<td class="comment-1" rowspan="1">Row and column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47265"></span>47265</td>
+<td class="instruction">DEFM ":::::::"</td>
+<td class="comment-1" rowspan="1"><img alt="lives-1" src="../../images/font/lives-1.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47272"></span>47272</td>
+<td class="instruction">DEFB 13</td>
+<td class="comment-1" rowspan="1">New position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47273"></span>47273</td>
+<td class="instruction">DEFB 22,24</td>
+<td class="comment-1" rowspan="1">Row and column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47275"></span>47275</td>
+<td class="instruction">DEFM ":::::::"</td>
+<td class="comment-1" rowspan="1"><img alt="lives-2" src="../../images/font/lives-2.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47282"></span>47282</td>
+<td class="instruction">DEFB 13</td>
+<td class="comment-1" rowspan="1">New position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47283"></span>47283</td>
+<td class="instruction">DEFB 20,15</td>
+<td class="comment-1" rowspan="1">Row and column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47285"></span>47285</td>
+<td class="instruction">DEFM "KO"</td>
+<td class="comment-1" rowspan="1"><img alt="ko" src="../../images/font/ko.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47287"></span>47287</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47288"></span>47288</td>
+<td class="instruction">DEFB 20,0</td>
+<td class="comment-1" rowspan="1">Row and column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47290"></span>47290</td>
+<td class="instruction">DEFM "OOLONG"</td>
+<td class="comment-1" rowspan="1"><img alt="player-name" src="../../images/font/player-name.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47296"></span>47296</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu2/dec/asm/53988.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47253.html">47253</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47263">Map</a></td>
+<td class="next">
+Next: <a href="47297.html">47297</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../asm/B89F.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

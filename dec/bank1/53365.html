@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Data at 53365</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Data at 53365. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Data at 53365" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Data at 53365. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/53365.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/53365.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Data at 53365",
+"name": "Yie Ar Kung-Fu 128K: Data at 53365",
+"description": "Yie Ar Kung-Fu 128K: Data at 53365. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/53365.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 53365"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/53365.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank1-Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53251.html">53251</a>
+</td>
+<td class="up">Up: <a href="bank1.html#53365">Map</a></td>
+<td class="next">
+Next: <a href="53872.html">53872</a>
+</td>
+</tr>
+</table>
+<div class="description">53365: Music: Title Screen</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Tune 7, for the title screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53365"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/title-screen.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/title-screen.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+<div class="paragraph">
+Channel one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_TitleScreen</td>
+<td class="address-1"><span id="53365"></span>53365</td>
+<td class="instruction">DEFB 138,38,209</td>
+<td class="comment-1" rowspan="1">Use the envelope at <a href="53365.html#53542">Music_Envelope_TitleScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53368"></span>53368</td>
+<td class="instruction">DEFB 136,248,203</td>
+<td class="comment-1" rowspan="1">Use the pitch changes at <a href="51835.html#52216">Music_PitchChanges_Vibrato</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53371"></span>53371</td>
+<td class="instruction">DEFB 142,25,204</td>
+<td class="comment-1" rowspan="1">Use the note lengths at <a href="51835.html#52249">Music_NoteLengths_Fast</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53374"></span>
+<div class="comments">
+<div class="paragraph">
+The music repeats from here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53374"></span>53374</td>
+<td class="instruction">DEFB 104,24,104,20,46,1,47,2,50,16,52,3,46,2,45,3</td>
+<td class="comment-1" rowspan="4">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53390"></span>53390</td>
+<td class="instruction">DEFB 43,21,48,1,52,2,55,16,57,3,58,2,57,3,55,21</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53406"></span>53406</td>
+<td class="instruction">DEFB 46,1,47,1,50,1,52,1,53,3,52,3,50,3,52,2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53422"></span>53422</td>
+<td class="instruction">DEFB 50,1,46,2,45,3,43,3,38,1,41,2,43,15,57,1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53438"></span>53438</td>
+<td class="instruction">DEFB 146,3</td>
+<td class="comment-1" rowspan="1">Play this part 3 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53440"></span>53440</td>
+<td class="instruction">DEFB 53,1,54,1,57,1</td>
+<td class="comment-1" rowspan="1">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53446"></span>53446</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53447"></span>53447</td>
+<td class="instruction">DEFB 59,14,58,1,59,2,62,4,64,2,62,1,58,1,57,1</td>
+<td class="comment-1" rowspan="6">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53463"></span>53463</td>
+<td class="instruction">DEFB 55,1,53,2,55,19,67,2,67,2,65,2,62,2,62,2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53479"></span>53479</td>
+<td class="instruction">DEFB 60,2,58,2,58,2,55,2,53,2,53,2,50,2,49,2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53495"></span>53495</td>
+<td class="instruction">DEFB 49,2,48,2,46,2,46,2,43,2,41,2,41,2,38,2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53511"></span>53511</td>
+<td class="instruction">DEFB 43,8,44,1,45,2,50,4,48,2,50,1,55,2,55,2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53527"></span>53527</td>
+<td class="instruction">DEFB 53,1,50,1,53,3,55,1,55,23,104,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53539"></span>53539</td>
+<td class="instruction">DEFB 134,126,208</td>
+<td class="comment-1" rowspan="1">Jump to <a href="53365.html#53374">53374</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53542"></span>
+<div class="comments">
+<div class="paragraph">
+Envelope, for the melody on the title screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_Envelope_TitleScreen</td>
+<td class="address-1"><span id="53542"></span>53542</td>
+<td class="instruction">DEFB 16,2,20,120,60,127,72,50</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53550"></span>53550</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53551"></span>
+<div class="comments">
+<div class="paragraph">
+This phrase is called from the music.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53551"></span>53551</td>
+<td class="instruction">DEFB 146,2</td>
+<td class="comment-1" rowspan="1">Play this part 2 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53553"></span>53553</td>
+<td class="instruction">DEFB 26,2,26,1,28,2,28,1</td>
+<td class="comment-1" rowspan="1">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53561"></span>53561</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53562"></span>53562</td>
+<td class="instruction">DEFB 130</td>
+<td class="comment-1" rowspan="1">Return to where this was called.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53563"></span>
+<div class="comments">
+<div class="paragraph">
+This phrase is called from the music.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53563"></span>53563</td>
+<td class="instruction">DEFB 146,2</td>
+<td class="comment-1" rowspan="1">Play this part 2 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53565"></span>53565</td>
+<td class="instruction">DEFB 31,2,31,1,33,2,33,1</td>
+<td class="comment-1" rowspan="1">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53573"></span>53573</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53574"></span>53574</td>
+<td class="instruction">DEFB 130</td>
+<td class="comment-1" rowspan="1">Return to where this was called.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53575"></span>
+<div class="comments">
+<div class="paragraph">
+This phrase is called from the music.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53575"></span>53575</td>
+<td class="instruction">DEFB 146,2</td>
+<td class="comment-1" rowspan="1">Play this part 2 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53577"></span>53577</td>
+<td class="instruction">DEFB 33,2,33,1,35,2,35,1</td>
+<td class="comment-1" rowspan="1">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53585"></span>53585</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53586"></span>53586</td>
+<td class="instruction">DEFB 130</td>
+<td class="comment-1" rowspan="1">Return to where this was called.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53587"></span>
+<div class="comments">
+<div class="paragraph">
+Channel two.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_TitleScreen_ChannelTwo</td>
+<td class="address-1"><span id="53587"></span>53587</td>
+<td class="instruction">DEFB 138,16,204</td>
+<td class="comment-1" rowspan="1">Use the envelope at <a href="51835.html#52240">Music_Envelope_Bass</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53590"></span>53590</td>
+<td class="instruction">DEFB 136,248,203</td>
+<td class="comment-1" rowspan="1">Use the pitch changes at <a href="51835.html#52216">Music_PitchChanges_Vibrato</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53593"></span>53593</td>
+<td class="instruction">DEFB 142,25,204</td>
+<td class="comment-1" rowspan="1">Use the note lengths at <a href="51835.html#52249">Music_NoteLengths_Fast</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53596"></span>
+<div class="comments">
+<div class="paragraph">
+The music repeats from here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53596"></span>53596</td>
+<td class="instruction">DEFB 132,71,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53575">53575</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53599"></span>53599</td>
+<td class="instruction">DEFB 132,59,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53563">53563</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53602"></span>53602</td>
+<td class="instruction">DEFB 132,47,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53551">53551</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53605"></span>53605</td>
+<td class="instruction">DEFB 26,2,24,1,25,2,26,7</td>
+<td class="comment-1" rowspan="1">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53613"></span>53613</td>
+<td class="instruction">DEFB 146,4</td>
+<td class="comment-1" rowspan="1">Play this part 4 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53615"></span>53615</td>
+<td class="instruction">DEFB 132,47,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53551">53551</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53618"></span>53618</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53619"></span>53619</td>
+<td class="instruction">DEFB 146,2</td>
+<td class="comment-1" rowspan="1">Play this part 2 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53621"></span>53621</td>
+<td class="instruction">DEFB 132,59,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53563">53563</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53624"></span>53624</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53625"></span>53625</td>
+<td class="instruction">DEFB 146,2</td>
+<td class="comment-1" rowspan="1">Play this part 2 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53627"></span>53627</td>
+<td class="instruction">DEFB 132,47,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53551">53551</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53630"></span>53630</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53631"></span>53631</td>
+<td class="instruction">DEFB 132,71,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53575">53575</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53634"></span>53634</td>
+<td class="instruction">DEFB 132,59,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53563">53563</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53637"></span>53637</td>
+<td class="instruction">DEFB 132,47,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53551">53551</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53640"></span>53640</td>
+<td class="instruction">DEFB 26,2,33,1</td>
+<td class="comment-1" rowspan="1">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53644"></span>53644</td>
+<td class="instruction">DEFB 146,3</td>
+<td class="comment-1" rowspan="1">Play this part 3 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53646"></span>53646</td>
+<td class="instruction">DEFB 33,2,33,1</td>
+<td class="comment-1" rowspan="1">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53650"></span>53650</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53651"></span>53651</td>
+<td class="instruction">DEFB 146,3</td>
+<td class="comment-1" rowspan="1">Play this part 3 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53653"></span>53653</td>
+<td class="instruction">DEFB 132,47,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53551">53551</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53656"></span>53656</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53657"></span>53657</td>
+<td class="instruction">DEFB 26,2,26,1,28,2,28,1,29,2,29,1,30,2,30,1</td>
+<td class="comment-1" rowspan="1">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53673"></span>53673</td>
+<td class="instruction">DEFB 146,2</td>
+<td class="comment-1" rowspan="1">Play this part 2 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53675"></span>53675</td>
+<td class="instruction">DEFB 132,59,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53563">53563</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53678"></span>53678</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53679"></span>53679</td>
+<td class="instruction">DEFB 146,2</td>
+<td class="comment-1" rowspan="1">Play this part 2 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53681"></span>53681</td>
+<td class="instruction">DEFB 132,47,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53551">53551</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53684"></span>53684</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53685"></span>53685</td>
+<td class="instruction">DEFB 132,71,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53575">53575</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53688"></span>53688</td>
+<td class="instruction">DEFB 132,59,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53563">53563</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53691"></span>53691</td>
+<td class="instruction">DEFB 146,6</td>
+<td class="comment-1" rowspan="1">Play this part 6 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53693"></span>53693</td>
+<td class="instruction">DEFB 26,2,26,1</td>
+<td class="comment-1" rowspan="1">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53697"></span>53697</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53698"></span>53698</td>
+<td class="instruction">DEFB 104,3,104,32</td>
+<td class="comment-1" rowspan="1">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53702"></span>53702</td>
+<td class="instruction">DEFB 134,92,209</td>
+<td class="comment-1" rowspan="1">Jump to <a href="53365.html#53596">53596</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53705"></span>
+<div class="comments">
+<div class="paragraph">
+This phrase is called from the music.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53705"></span>53705</td>
+<td class="instruction">DEFB 146,4</td>
+<td class="comment-1" rowspan="1">Play this part 4 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53707"></span>53707</td>
+<td class="instruction">DEFB 19,2,19,1</td>
+<td class="comment-1" rowspan="1">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53711"></span>53711</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53712"></span>53712</td>
+<td class="instruction">DEFB 130</td>
+<td class="comment-1" rowspan="1">Return to where this was called.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53713"></span>
+<div class="comments">
+<div class="paragraph">
+This phrase is called from the music.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53713"></span>53713</td>
+<td class="instruction">DEFB 146,4</td>
+<td class="comment-1" rowspan="1">Play this part 4 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53715"></span>53715</td>
+<td class="instruction">DEFB 24,2,24,1</td>
+<td class="comment-1" rowspan="1">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53719"></span>53719</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53720"></span>53720</td>
+<td class="instruction">DEFB 130</td>
+<td class="comment-1" rowspan="1">Return to where this was called.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53721"></span>
+<div class="comments">
+<div class="paragraph">
+This phrase is called from the music.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53721"></span>53721</td>
+<td class="instruction">DEFB 146,4</td>
+<td class="comment-1" rowspan="1">Play this part 4 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53723"></span>53723</td>
+<td class="instruction">DEFB 26,2,26,1</td>
+<td class="comment-1" rowspan="1">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53727"></span>53727</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53728"></span>53728</td>
+<td class="instruction">DEFB 130</td>
+<td class="comment-1" rowspan="1">Return to where this was called.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53729"></span>
+<div class="comments">
+<div class="paragraph">
+Channel three.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_TitleScreen_ChannelThree</td>
+<td class="address-1"><span id="53729"></span>53729</td>
+<td class="instruction">DEFB 138,16,204</td>
+<td class="comment-1" rowspan="1">Use the envelope at <a href="51835.html#52240">Music_Envelope_Bass</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53732"></span>53732</td>
+<td class="instruction">DEFB 136,248,203</td>
+<td class="comment-1" rowspan="1">Use the pitch changes at <a href="51835.html#52216">Music_PitchChanges_Vibrato</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53735"></span>53735</td>
+<td class="instruction">DEFB 142,25,204</td>
+<td class="comment-1" rowspan="1">Use the note lengths at <a href="51835.html#52249">Music_NoteLengths_Fast</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53738"></span>
+<div class="comments">
+<div class="paragraph">
+The music repeats from here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53738"></span>53738</td>
+<td class="instruction">DEFB 132,217,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53721">53721</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53741"></span>53741</td>
+<td class="instruction">DEFB 132,209,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53713">53713</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53744"></span>53744</td>
+<td class="instruction">DEFB 132,201,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53705">53705</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53747"></span>53747</td>
+<td class="instruction">DEFB 19,2,12,1,13,2,14,7</td>
+<td class="comment-1" rowspan="1">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53755"></span>53755</td>
+<td class="instruction">DEFB 146,4</td>
+<td class="comment-1" rowspan="1">Play this part 4 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53757"></span>53757</td>
+<td class="instruction">DEFB 132,201,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53705">53705</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53760"></span>53760</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53761"></span>53761</td>
+<td class="instruction">DEFB 146,2</td>
+<td class="comment-1" rowspan="1">Play this part 2 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53763"></span>53763</td>
+<td class="instruction">DEFB 132,209,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53713">53713</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53766"></span>53766</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53767"></span>53767</td>
+<td class="instruction">DEFB 146,2</td>
+<td class="comment-1" rowspan="1">Play this part 2 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53769"></span>53769</td>
+<td class="instruction">DEFB 132,201,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53705">53705</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53772"></span>53772</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53773"></span>53773</td>
+<td class="instruction">DEFB 132,217,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53721">53721</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53776"></span>53776</td>
+<td class="instruction">DEFB 132,209,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53713">53713</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53779"></span>53779</td>
+<td class="instruction">DEFB 132,201,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53705">53705</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53782"></span>53782</td>
+<td class="instruction">DEFB 19,2,26,1</td>
+<td class="comment-1" rowspan="1">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53786"></span>53786</td>
+<td class="instruction">DEFB 146,3</td>
+<td class="comment-1" rowspan="1">Play this part 3 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53788"></span>53788</td>
+<td class="instruction">DEFB 26,2,26,1</td>
+<td class="comment-1" rowspan="1">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53792"></span>53792</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53793"></span>53793</td>
+<td class="instruction">DEFB 146,3</td>
+<td class="comment-1" rowspan="1">Play this part 3 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53795"></span>53795</td>
+<td class="instruction">DEFB 132,201,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53705">53705</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53798"></span>53798</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53799"></span>53799</td>
+<td class="instruction">DEFB 19,2,19,1,21,2,21,1,22,2,22,1,23,2,23,1</td>
+<td class="comment-1" rowspan="1">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53815"></span>53815</td>
+<td class="instruction">DEFB 146,2</td>
+<td class="comment-1" rowspan="1">Play this part 2 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53817"></span>53817</td>
+<td class="instruction">DEFB 132,209,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53713">53713</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53820"></span>53820</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53821"></span>53821</td>
+<td class="instruction">DEFB 146,2</td>
+<td class="comment-1" rowspan="1">Play this part 2 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53823"></span>53823</td>
+<td class="instruction">DEFB 132,201,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53705">53705</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53826"></span>53826</td>
+<td class="instruction">DEFB 148</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53827"></span>53827</td>
+<td class="instruction">DEFB 132,217,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53721">53721</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53830"></span>53830</td>
+<td class="instruction">DEFB 132,209,209</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="53365.html#53713">53713</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53833"></span>53833</td>
+<td class="instruction">DEFB 19,2,19,1,22,2,22,1,21,2,21,1,20,2,20,1</td>
+<td class="comment-1" rowspan="2">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53849"></span>53849</td>
+<td class="instruction">DEFB 19,2,17,1,18,2,19,4,7,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53859"></span>53859</td>
+<td class="instruction">DEFB 134,234,209</td>
+<td class="comment-1" rowspan="1">Jump to <a href="53365.html#53738">53738</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53862"></span>
+<div class="comments">
+<div class="paragraph">
+This phrase is called from the music.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53862"></span>53862</td>
+<td class="instruction">DEFB 136,193,210</td>
+<td class="comment-1" rowspan="1">Use the pitch changes at <a href="53872.html#53953">Music_PitchChanges_LowEnergy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53865"></span>53865</td>
+<td class="instruction">DEFB 138,16,204</td>
+<td class="comment-1" rowspan="1">Use the envelope at <a href="51835.html#52240">Music_Envelope_Bass</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53868"></span>53868</td>
+<td class="instruction">DEFB 142,78,207</td>
+<td class="comment-1" rowspan="1">Use the note lengths at <a href="52966.html#53070">Music_NoteLengths_Faster</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53871"></span>53871</td>
+<td class="instruction">DEFB 130</td>
+<td class="comment-1" rowspan="1">Return to where this was called.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53251.html">53251</a>
+</td>
+<td class="up">Up: <a href="bank1.html#53365">Map</a></td>
+<td class="next">
+Next: <a href="53872.html">53872</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank1/D075.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

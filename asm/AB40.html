@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at AB40</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at AB40. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at AB40" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at AB40. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/AB40.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/AB40.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at AB40",
+"name": "Yie Ar Kung-Fu 128K: Routine at AB40",
+"description": "Yie Ar Kung-Fu 128K: Routine at AB40. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/AB40.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at AB40"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/AB40.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AAE9.html">AAE9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ab40">Map</a></td>
+<td class="next">
+Next: <a href="AB7F.html">AB7F</a>
+</td>
+</tr>
+</table>
+<div class="description">AB40: Print Text</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="AA3D.html">PrintMenu</a>, <a href="AA54.html">PrintHighScoreTable</a>, <a href="ABAA.html">PlayStage</a>, <a href="AD95.html">WinStage</a>, <a href="B025.html">PrepareStage</a> and <a href="B32E.html">PrintFighterNames</a>.
+</div>
+<div class="paragraph">
+Prints a message using the font at <a href="../bank7/FA7B.html">Font</a>. Each message starts with a row and a column. 0D is followed by a new row and column, "=" is a space and 00 ends the message.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Address of the message</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintText</td>
+<td class="address-2"><span id="ab40"></span>AB40</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the address of the message on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab41"></span>AB41</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch the row, which counts up from the bottom of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab42"></span>AB42</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab43"></span>AB43</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1">Clear the high byte of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab45"></span>AB45</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="4">Multiply it by 10, as there are 08 rows of pixels and each one has a two byte address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab46"></span>AB46</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab47"></span>AB47</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab48"></span>AB48</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab49"></span>AB49</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="2">Move back by one row of pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab4a"></span>AB4A</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab4b"></span>AB4B</td>
+<td class="instruction">LD DE,$6B00</td>
+<td class="comment-1" rowspan="2">Add <a href="6B00.html">Table_ScreenRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab4e"></span>AB4E</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab4f"></span>AB4F</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="3">Fetch the screen address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab50"></span>AB50</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab51"></span>AB51</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab52"></span>AB52</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Move the screen address to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ab53"></span>
+<div class="comments">
+<div class="paragraph">
+The table is for the second screen. The routines which print things alter this number, so it is 8000 to print on the first screen, or 0000 for the second.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintText_Screen</td>
+<td class="address-1"><span id="ab53"></span>AB53</td>
+<td class="instruction">LD DE,$8000</td>
+<td class="comment-1" rowspan="3">Take the number away from the screen address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab56"></span>AB56</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab57"></span>AB57</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab59"></span>AB59</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Move the screen address to <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab5a"></span>AB5A</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the address of the message from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab5b"></span>AB5B</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move on to the column and fetch it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab5c"></span>AB5C</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab5d"></span>AB5D</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the first character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab5e"></span>AB5E</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the address of the message on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab5f"></span>AB5F</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="4">Add the column to the screen address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab60"></span>AB60</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab62"></span>AB62</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab63"></span>AB63</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab64"></span>AB64</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the address of the message from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ab65"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="B962.html">PrintScores</a> and <a href="B987.html">PrintScoresOnSecondScreen</a>.
+</div>
+<div class="paragraph">
+Print the next character.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintText_Loop</td>
+<td class="address-2"><span id="ab65"></span>AB65</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch a character, and move on to the next one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab66"></span>AB66</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab67"></span>AB67</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Return if this is the end of the message.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab68"></span>AB68</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab69"></span>AB69</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="2">Loop back to <a href="AB40.html#ab65">PrintText_Loop</a> if this is 01, which is skipped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab6b"></span>AB6B</td>
+<td class="instruction">JR Z,<a href="AB40.html#ab65">PrintText_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab6d"></span>AB6D</td>
+<td class="instruction">CP $0D</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="AB40.html">PrintText</a> for a new position if this is 0D.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab6f"></span>AB6F</td>
+<td class="instruction">JR Z,<a href="AB40.html#ab40">PrintText</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab71"></span>AB71</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="2">Do the same for FF.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab73"></span>AB73</td>
+<td class="instruction">JR Z,<a href="AB40.html#ab40">PrintText</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab75"></span>AB75</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the address of the message and the screen address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab76"></span>AB76</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab77"></span>AB77</td>
+<td class="instruction">CALL <a href="AB7F.html">PrintCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AB7F.html">PrintCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab7a"></span>AB7A</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore the screen address and the address of the message from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab7b"></span>AB7B</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab7c"></span>AB7C</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="2">Move right by one column, and jump back to <a href="AB40.html#ab65">PrintText_Loop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab7d"></span>AB7D</td>
+<td class="instruction">JR <a href="AB40.html#ab65">PrintText_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/B8F0.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu2/asm/D2D8.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AAE9.html">AAE9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ab40">Map</a></td>
+<td class="next">
+Next: <a href="AB7F.html">AB7F</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/asm/43840.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

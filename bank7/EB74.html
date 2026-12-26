@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at EB74</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at EB74. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at EB74" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at EB74. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/EB74.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/EB74.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at EB74",
+"name": "Yie Ar Kung-Fu 128K: Routine at EB74",
+"description": "Yie Ar Kung-Fu 128K: Routine at EB74. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/EB74.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at EB74"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/EB74.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="EB71.html">EB71</a>
+</td>
+<td class="up">Up: <a href="bank7.html#eb74">Map</a></td>
+<td class="next">
+Next: <a href="EBE3.html">EBE3</a>
+</td>
+</tr>
+</table>
+<div class="description">EB74: Run With Feedle</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Runs one of the attackers across the screen. When they reach the edge, they wait for a random time and then come back in from a random side.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Horizontal position</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RunWithFeedle</td>
+<td class="address-2"><span id="eb74"></span>EB74</td>
+<td class="instruction">CALL <a href="../asm/B9AB.html">$B9AB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../asm/B9AB.html">GetRandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb77"></span>EB77</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="../asm/BAB7.html#bae0">Edge_Flag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb78"></span>EB78</td>
+<td class="instruction">LD ($BAE0),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb7b"></span>EB7B</td>
+<td class="instruction">CALL <a href="E174.html">TestFighterDirection</a></td>
+<td class="comment-1" rowspan="2">Jump to <a href="EB74.html#eb8a">RunWithFeedle_Left</a> if the attacker is facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb7e"></span>EB7E</td>
+<td class="instruction">JR NZ,<a href="EB74.html#eb8a">RunWithFeedle_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb80"></span>EB80</td>
+<td class="instruction">CALL <a href="E4A9.html">RunRight</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E4A9.html">RunRight</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb83"></span>EB83</td>
+<td class="instruction">LD A,($BAE0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EB74.html#eb92">RunWithFeedle_Edge</a> if *<a href="../asm/BAB7.html#bae0">Edge_Flag</a> shows that they have reached the edge of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb86"></span>EB86</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb87"></span>EB87</td>
+<td class="instruction">JR NZ,<a href="EB74.html#eb92">RunWithFeedle_Edge</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb89"></span>EB89</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eb8a"></span>
+<div class="comments">
+<div class="paragraph">
+The attacker is facing left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RunWithFeedle_Left</td>
+<td class="address-2"><span id="eb8a"></span>EB8A</td>
+<td class="instruction">CALL <a href="E471.html">RunLeft</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E471.html">RunLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb8d"></span>EB8D</td>
+<td class="instruction">LD A,($BAE0)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="../asm/BAB7.html#bae0">Edge_Flag</a> shows that they aren't at the edge of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb90"></span>EB90</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb91"></span>EB91</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eb92"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="EC26.html">KnockBackFeedle</a>.
+</div>
+<div class="paragraph">
+The attacker has gone off the edge of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RunWithFeedle_Edge</td>
+<td class="address-2"><span id="eb92"></span>EB92</td>
+<td class="instruction">LD A,($BDCB)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EB74.html#eba3">RunWithFeedle_Return</a> if *<a href="../asm/BD82.html#bdcb">Player_Energy</a> shows that the player has some energy left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb95"></span>EB95</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb96"></span>EB96</td>
+<td class="instruction">JR NZ,<a href="EB74.html#eba3">RunWithFeedle_Return</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eb98"></span>
+<div class="comments">
+<div class="paragraph">
+The player has lost, so keep this attacker away.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb98"></span>EB98</td>
+<td class="instruction">LD DE,($BDBA)</td>
+<td class="comment-1" rowspan="4">Set *<a href="../asm/B9D2.html#b9e5">Fighters_ActionDelay</a> for this fighter to 00. This is taken down by one before it is tested, so it makes a very long delay.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb9c"></span>EB9C</td>
+<td class="instruction">LD HL,$B9E5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb9f"></span>EB9F</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eba0"></span>EBA0</td>
+<td class="instruction">LD (HL),$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eba2"></span>EBA2</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eba3"></span>
+<div class="comments">
+<div class="paragraph">
+Bring the attacker back in after a while.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RunWithFeedle_Return</td>
+<td class="address-2"><span id="eba3"></span>EBA3</td>
+<td class="instruction">CALL <a href="../asm/B9AB.html">$B9AB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../asm/B9AB.html">GetRandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eba6"></span>EBA6</td>
+<td class="instruction">LD DE,($BDBA)</td>
+<td class="comment-1" rowspan="4">Set *<a href="../asm/B9D2.html">Fighters_OffScreen</a> for this fighter, so that they can't be hit while they are waiting.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebaa"></span>EBAA</td>
+<td class="instruction">LD HL,$B9D2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebad"></span>EBAD</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebae"></span>EBAE</td>
+<td class="instruction">LD (HL),$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebb0"></span>EBB0</td>
+<td class="instruction">LD HL,$B9E5</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the delay for this fighter, starting from *<a href="../asm/B9D2.html#b9e5">Fighters_ActionDelay</a>, and fetch *<a href="../asm/B9D2.html#b9e2">Random_Number</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebb3"></span>EBB3</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebb4"></span>EBB4</td>
+<td class="instruction">LD A,($B9E2)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebb7"></span>EBB7</td>
+<td class="instruction">AND %00111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebb9"></span>EBB9</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the delay.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ebba"></span>
+<div class="comments">
+<div class="paragraph">
+Choose which side to come in from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebba"></span>EBBA</td>
+<td class="instruction">LD HL,$BD8E</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the entry for this fighter, starting from *<a href="../asm/BD82.html#bd8e">Fighters_FrameDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebbd"></span>EBBD</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebbe"></span>EBBE</td>
+<td class="instruction">LD A,($B9E2)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="../asm/B9D2.html#b9e2">Random_Number</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebc1"></span>EBC1</td>
+<td class="instruction">AND %00000101</td>
+<td class="comment-1" rowspan="1">Keep only bits 0 and 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebc3"></span>EBC3</td>
+<td class="instruction">JR NZ,<a href="EB74.html#ebd4">RunWithFeedle_FromLeft</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EB74.html#ebd4">RunWithFeedle_FromLeft</a> unless both are clear, which is three times out of four.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ebc5"></span>
+<div class="comments">
+<div class="paragraph">
+Come in from the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebc5"></span>EBC5</td>
+<td class="instruction">LD (HL),$01</td>
+<td class="comment-1" rowspan="1">Face left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebc7"></span>EBC7</td>
+<td class="instruction">LD HL,$BD86</td>
+<td class="comment-1" rowspan="3">Set *<a href="../asm/BD82.html#bd86">Fighters_Direction</a> for this fighter to 01, to move left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebca"></span>EBCA</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebcb"></span>EBCB</td>
+<td class="instruction">LD (HL),$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebcd"></span>EBCD</td>
+<td class="instruction">LD B,$DC</td>
+<td class="comment-1" rowspan="3">Start at the right edge, using <a href="E090.html">SetFighterPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebcf"></span>EBCF</td>
+<td class="instruction">LD C,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebd1"></span>EBD1</td>
+<td class="instruction">JP <a href="E090.html">SetFighterPosition</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ebd4"></span>
+<div class="comments">
+<div class="paragraph">
+Come in from the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RunWithFeedle_FromLeft</td>
+<td class="address-2"><span id="ebd4"></span>EBD4</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1">Face right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebd6"></span>EBD6</td>
+<td class="instruction">LD HL,$BD86</td>
+<td class="comment-1" rowspan="3">Set *<a href="../asm/BD82.html#bd86">Fighters_Direction</a> for this fighter to 00, to move right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebd9"></span>EBD9</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebda"></span>EBDA</td>
+<td class="instruction">LD (HL),$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebdc"></span>EBDC</td>
+<td class="instruction">LD B,$00</td>
+<td class="comment-1" rowspan="3">Start at the left edge, using <a href="E090.html">SetFighterPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebde"></span>EBDE</td>
+<td class="instruction">LD C,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebe0"></span>EBE0</td>
+<td class="instruction">JP <a href="E090.html">SetFighterPosition</a></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="EB71.html">EB71</a>
+</td>
+<td class="up">Up: <a href="bank7.html#eb74">Map</a></td>
+<td class="next">
+Next: <a href="EBE3.html">EBE3</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank7/60276.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

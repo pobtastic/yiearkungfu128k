@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Data at 47633</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Data at 47633. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Data at 47633" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Data at 47633. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/47633.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/47633.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Data at 47633",
+"name": "Yie Ar Kung-Fu 128K: Data at 47633",
+"description": "Yie Ar Kung-Fu 128K: Data at 47633. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/47633.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 47633"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/47633.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-w">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47570.html">47570</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47633">Map</a></td>
+<td class="next">
+Next: <a href="47799.html">47799</a>
+</td>
+</tr>
+</table>
+<div class="description">47633: Table: Fighter Routines</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The address of each routine which controls a fighter. All but one are in bank 7. Several of the entries for opponents are the same.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47633"></span>
+<div class="comments">
+<div class="paragraph">
+The actions for the player, which Blues also uses. These go clockwise through the directions, starting from up and left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_FighterRoutines</td>
+<td class="address-1"><span id="47633"></span>47633</td>
+<td class="instruction">DEFW <a href="../bank7/57801.html">57801</a></td>
+<td class="comment-1" rowspan="1">0: <a href="../bank7/57801.html">Jump Left</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47635"></span>47635</td>
+<td class="instruction">DEFW <a href="../bank7/58396.html">58396</a></td>
+<td class="comment-1" rowspan="1">1: <a href="../bank7/58396.html">Jump Up</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47637"></span>47637</td>
+<td class="instruction">DEFW <a href="../bank7/57936.html">57936</a></td>
+<td class="comment-1" rowspan="1">2: <a href="../bank7/57936.html">Jump Right</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47639"></span>47639</td>
+<td class="instruction">DEFW <a href="../bank7/58509.html">58509</a></td>
+<td class="comment-1" rowspan="1">3: <a href="../bank7/58509.html">Walk Right</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47641"></span>47641</td>
+<td class="instruction">DEFW <a href="../bank7/58447.html">58447</a></td>
+<td class="comment-1" rowspan="1">4: <a href="../bank7/58447.html">Crouch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47643"></span>47643</td>
+<td class="instruction">DEFW <a href="../bank7/58447.html">58447</a></td>
+<td class="comment-1" rowspan="1">5: <a href="../bank7/58447.html">Crouch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47645"></span>47645</td>
+<td class="instruction">DEFW <a href="../bank7/58447.html">58447</a></td>
+<td class="comment-1" rowspan="1">6: <a href="../bank7/58447.html">Crouch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47647"></span>47647</td>
+<td class="instruction">DEFW <a href="../bank7/58453.html">58453</a></td>
+<td class="comment-1" rowspan="1">7: <a href="../bank7/58453.html">Walk Left</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47649"></span>
+<div class="comments">
+<div class="paragraph">
+The same directions with the fire button, when it is set to punch.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47649"></span>47649</td>
+<td class="instruction">DEFW <a href="../bank7/58874.html">58874</a></td>
+<td class="comment-1" rowspan="1">8: <a href="../bank7/58874.html">Perform Up Left Punch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47651"></span>47651</td>
+<td class="instruction">DEFW <a href="../bank7/58609.html">58609</a></td>
+<td class="comment-1" rowspan="1">9: <a href="../bank7/58609.html">Perform Up Punch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47653"></span>47653</td>
+<td class="instruction">DEFW <a href="../bank7/59042.html">59042</a></td>
+<td class="comment-1" rowspan="1">10: <a href="../bank7/59042.html">Perform Up Right Punch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47655"></span>47655</td>
+<td class="instruction">DEFW <a href="../bank7/58688.html">58688</a></td>
+<td class="comment-1" rowspan="1">11: <a href="../bank7/58688.html">Perform Right Punch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47657"></span>47657</td>
+<td class="instruction">DEFW <a href="../bank7/59207.html">59207</a></td>
+<td class="comment-1" rowspan="1">12: <a href="../bank7/59207.html">Perform Down Right Punch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47659"></span>47659</td>
+<td class="instruction">DEFW <a href="../bank7/58956.html">58956</a></td>
+<td class="comment-1" rowspan="1">13: <a href="../bank7/58956.html">Perform Down Punch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47661"></span>47661</td>
+<td class="instruction">DEFW <a href="../bank7/58999.html">58999</a></td>
+<td class="comment-1" rowspan="1">14: <a href="../bank7/58999.html">Perform Down Left Punch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47663"></span>47663</td>
+<td class="instruction">DEFW <a href="../bank7/59250.html">59250</a></td>
+<td class="comment-1" rowspan="1">15: <a href="../bank7/59250.html">Perform Left Punch</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47665"></span>
+<div class="comments">
+<div class="paragraph">
+The same directions with the fire button, when it is set to kick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47665"></span>47665</td>
+<td class="instruction">DEFW <a href="../bank7/59349.html">59349</a></td>
+<td class="comment-1" rowspan="1">16: <a href="../bank7/59349.html">Perform Up Left Kick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47667"></span>47667</td>
+<td class="instruction">DEFW <a href="../bank7/58565.html">58565</a></td>
+<td class="comment-1" rowspan="1">17: <a href="../bank7/58565.html">Perform Up Kick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47669"></span>47669</td>
+<td class="instruction">DEFW <a href="../bank7/59513.html">59513</a></td>
+<td class="comment-1" rowspan="1">18: <a href="../bank7/59513.html">Perform Up Right Kick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47671"></span>47671</td>
+<td class="instruction">DEFW <a href="../bank7/58660.html">58660</a></td>
+<td class="comment-1" rowspan="1">19: <a href="../bank7/58660.html">Perform Right Kick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47673"></span>47673</td>
+<td class="instruction">DEFW <a href="../bank7/59306.html">59306</a></td>
+<td class="comment-1" rowspan="1">20: <a href="../bank7/59306.html">Perform Down Right Kick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47675"></span>47675</td>
+<td class="instruction">DEFW <a href="../bank7/58716.html">58716</a></td>
+<td class="comment-1" rowspan="1">21: <a href="../bank7/58716.html">Perform Down Kick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47677"></span>47677</td>
+<td class="instruction">DEFW <a href="../bank7/58744.html">58744</a></td>
+<td class="comment-1" rowspan="1">22: <a href="../bank7/58744.html">Perform Down Left Kick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47679"></span>47679</td>
+<td class="instruction">DEFW <a href="../bank7/58818.html">58818</a></td>
+<td class="comment-1" rowspan="1">23: <a href="../bank7/58818.html">Perform Left Kick</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47681"></span>
+<div class="comments">
+<div class="paragraph">
+The actions for the opponents, which the lists at <a href="47868.html">Table_OpponentActions</a> choose from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47681"></span>47681</td>
+<td class="instruction">DEFW <a href="../bank7/62519.html">62519</a></td>
+<td class="comment-1" rowspan="1">24: <a href="../bank7/62519.html">Approach Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47683"></span>47683</td>
+<td class="instruction">DEFW <a href="../bank7/59676.html">59676</a></td>
+<td class="comment-1" rowspan="1">25: <a href="../bank7/59676.html">Kick With Buchu</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47685"></span>47685</td>
+<td class="instruction">DEFW <a href="../bank7/59704.html">59704</a></td>
+<td class="comment-1" rowspan="1">26: <a href="../bank7/59704.html">Do Nothing With Buchu</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47687"></span>47687</td>
+<td class="instruction">DEFW <a href="../bank7/59705.html">59705</a></td>
+<td class="comment-1" rowspan="1">27: <a href="../bank7/59705.html">Punch Low With Buchu</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47689"></span>47689</td>
+<td class="instruction">DEFW <a href="../bank7/59723.html">59723</a></td>
+<td class="comment-1" rowspan="1">28: <a href="../bank7/59723.html">Fly High With Buchu</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47691"></span>47691</td>
+<td class="instruction">DEFW <a href="../bank7/59815.html">59815</a></td>
+<td class="comment-1" rowspan="1">29: <a href="../bank7/59815.html">Fly Low With Buchu</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47693"></span>47693</td>
+<td class="instruction">DEFW <a href="../bank7/59907.html">59907</a></td>
+<td class="comment-1" rowspan="1">30: <a href="../bank7/59907.html">Fly Middle With Buchu</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47695"></span>47695</td>
+<td class="instruction">DEFW <a href="../bank7/62519.html">62519</a></td>
+<td class="comment-1" rowspan="1">31: <a href="../bank7/62519.html">Approach Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47697"></span>47697</td>
+<td class="instruction">DEFW <a href="../bank7/59999.html">59999</a></td>
+<td class="comment-1" rowspan="1">32: <a href="../bank7/59999.html">Throw High Star</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47699"></span>47699</td>
+<td class="instruction">DEFW <a href="../bank7/60077.html">60077</a></td>
+<td class="comment-1" rowspan="1">33: <a href="../bank7/60077.html">Throw Low Star</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47701"></span>47701</td>
+<td class="instruction">DEFW <a href="../bank7/60112.html">60112</a></td>
+<td class="comment-1" rowspan="1">34: <a href="../bank7/60112.html">Walk Forwards With Star</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47703"></span>47703</td>
+<td class="instruction">DEFW <a href="../bank7/60115.html">60115</a></td>
+<td class="comment-1" rowspan="1">35: <a href="../bank7/60115.html">Kick High With Star</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47705"></span>47705</td>
+<td class="instruction">DEFW <a href="../bank7/60134.html">60134</a></td>
+<td class="comment-1" rowspan="1">36: <a href="../bank7/60134.html">Walk Forwards With Star</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47707"></span>47707</td>
+<td class="instruction">DEFW <a href="../bank7/60137.html">60137</a></td>
+<td class="comment-1" rowspan="1">37: <a href="../bank7/60137.html">Kick With Star</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47709"></span>47709</td>
+<td class="instruction">DEFW <a href="47569.html">DoNothing</a></td>
+<td class="comment-1" rowspan="1">38: <a href="47569.html">DoNothing</a>, which does nothing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47711"></span>47711</td>
+<td class="instruction">DEFW <a href="../bank7/62519.html">62519</a></td>
+<td class="comment-1" rowspan="1">39: <a href="../bank7/62519.html">Approach Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47713"></span>47713</td>
+<td class="instruction">DEFW <a href="../bank7/60156.html">60156</a></td>
+<td class="comment-1" rowspan="1">40: <a href="../bank7/60156.html">Strike High With Nuncha</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47715"></span>47715</td>
+<td class="instruction">DEFW <a href="../bank7/60175.html">60175</a></td>
+<td class="comment-1" rowspan="1">41: <a href="../bank7/60175.html">Strike With Nuncha</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47717"></span>47717</td>
+<td class="instruction">DEFW <a href="../bank7/60194.html">60194</a></td>
+<td class="comment-1" rowspan="1">42: <a href="../bank7/60194.html">Strike Low With Nuncha</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47719"></span>47719</td>
+<td class="instruction">DEFW <a href="../bank7/60213.html">60213</a></td>
+<td class="comment-1" rowspan="1">43: <a href="../bank7/60213.html">Walk Forwards With Nuncha</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47721"></span>47721</td>
+<td class="instruction">DEFW <a href="../bank7/62519.html">62519</a></td>
+<td class="comment-1" rowspan="1">44: <a href="../bank7/62519.html">Approach Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47723"></span>47723</td>
+<td class="instruction">DEFW <a href="../bank7/60216.html">60216</a></td>
+<td class="comment-1" rowspan="1">45: <a href="../bank7/60216.html">Strike High With Pole</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47725"></span>47725</td>
+<td class="instruction">DEFW <a href="../bank7/60235.html">60235</a></td>
+<td class="comment-1" rowspan="1">46: <a href="../bank7/60235.html">Strike With Pole</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47727"></span>47727</td>
+<td class="instruction">DEFW <a href="../bank7/60254.html">60254</a></td>
+<td class="comment-1" rowspan="1">47: <a href="../bank7/60254.html">Strike Low With Pole</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47729"></span>47729</td>
+<td class="instruction">DEFW <a href="../bank7/60273.html">60273</a></td>
+<td class="comment-1" rowspan="1">48: <a href="../bank7/60273.html">Walk Forwards With Pole</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47731"></span>47731</td>
+<td class="instruction">DEFW <a href="../bank7/62519.html">62519</a></td>
+<td class="comment-1" rowspan="1">49: <a href="../bank7/62519.html">Approach Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47733"></span>47733</td>
+<td class="instruction">DEFW <a href="../bank7/60387.html">60387</a></td>
+<td class="comment-1" rowspan="1">50: <a href="../bank7/60387.html">Punch High With Feedle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47735"></span>47735</td>
+<td class="instruction">DEFW <a href="../bank7/60416.html">60416</a></td>
+<td class="comment-1" rowspan="1">51: <a href="../bank7/60416.html">Punch Low With Feedle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47737"></span>47737</td>
+<td class="instruction">DEFW <a href="../bank7/60435.html">60435</a></td>
+<td class="comment-1" rowspan="1">52: <a href="../bank7/60435.html">Punch With Feedle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47739"></span>47739</td>
+<td class="instruction">DEFW <a href="../bank7/60454.html">60454</a></td>
+<td class="comment-1" rowspan="1">53: <a href="../bank7/60454.html">Knock Back Feedle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47741"></span>47741</td>
+<td class="instruction">DEFW <a href="../bank7/62519.html">62519</a></td>
+<td class="comment-1" rowspan="1">54: <a href="../bank7/62519.html">Approach Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47743"></span>47743</td>
+<td class="instruction">DEFW <a href="../bank7/57637.html">57637</a></td>
+<td class="comment-1" rowspan="1">55: <a href="../bank7/57637.html">Walk Away</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47745"></span>47745</td>
+<td class="instruction">DEFW <a href="../bank7/60649.html">60649</a></td>
+<td class="comment-1" rowspan="1">56: <a href="../bank7/60649.html">Throw Chain Low</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47747"></span>47747</td>
+<td class="instruction">DEFW <a href="../bank7/60488.html">60488</a></td>
+<td class="comment-1" rowspan="1">57: <a href="../bank7/60488.html">Throw Chain High</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47749"></span>47749</td>
+<td class="instruction">DEFW <a href="../bank7/60627.html">60627</a></td>
+<td class="comment-1" rowspan="1">58: <a href="../bank7/60627.html">Throw Chain Middle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47751"></span>47751</td>
+<td class="instruction">DEFW <a href="../bank7/60649.html">60649</a></td>
+<td class="comment-1" rowspan="1">59: <a href="../bank7/60649.html">Throw Chain Low</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47753"></span>47753</td>
+<td class="instruction">DEFW <a href="../bank7/62519.html">62519</a></td>
+<td class="comment-1" rowspan="1">60: <a href="../bank7/62519.html">Approach Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47755"></span>47755</td>
+<td class="instruction">DEFW <a href="../bank7/60671.html">60671</a></td>
+<td class="comment-1" rowspan="1">61: <a href="../bank7/60671.html">Do Nothing With Club</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47757"></span>47757</td>
+<td class="instruction">DEFW <a href="../bank7/60672.html">60672</a></td>
+<td class="comment-1" rowspan="1">62: <a href="../bank7/60672.html">Strike With Club</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47759"></span>47759</td>
+<td class="instruction">DEFW <a href="../bank7/60691.html">60691</a></td>
+<td class="comment-1" rowspan="1">63: <a href="../bank7/60691.html">Strike Low With Club</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47761"></span>47761</td>
+<td class="instruction">DEFW <a href="../bank7/60710.html">60710</a></td>
+<td class="comment-1" rowspan="1">64: <a href="../bank7/60710.html">Hold Shield</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47763"></span>47763</td>
+<td class="instruction">DEFW <a href="../bank7/62519.html">62519</a></td>
+<td class="comment-1" rowspan="1">65: <a href="../bank7/62519.html">Approach Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47765"></span>47765</td>
+<td class="instruction">DEFW <a href="../bank7/60727.html">60727</a></td>
+<td class="comment-1" rowspan="1">66: <a href="../bank7/60727.html">Kick High With Fan</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47767"></span>47767</td>
+<td class="instruction">DEFW <a href="../bank7/60746.html">60746</a></td>
+<td class="comment-1" rowspan="1">67: <a href="../bank7/60746.html">Walk Forwards With Fan</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47769"></span>47769</td>
+<td class="instruction">DEFW <a href="../bank7/60749.html">60749</a></td>
+<td class="comment-1" rowspan="1">68: <a href="../bank7/60749.html">Kick With Fan</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47771"></span>47771</td>
+<td class="instruction">DEFW <a href="../bank7/60768.html">60768</a></td>
+<td class="comment-1" rowspan="1">69: <a href="../bank7/60768.html">Throw Fan</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47773"></span>47773</td>
+<td class="instruction">DEFW <a href="../bank7/57637.html">57637</a></td>
+<td class="comment-1" rowspan="1">70: <a href="../bank7/57637.html">Walk Away</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47775"></span>47775</td>
+<td class="instruction">DEFW <a href="../bank7/62519.html">62519</a></td>
+<td class="comment-1" rowspan="1">71: <a href="../bank7/62519.html">Approach Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47777"></span>47777</td>
+<td class="instruction">DEFW <a href="../bank7/60856.html">60856</a></td>
+<td class="comment-1" rowspan="1">72: <a href="../bank7/60856.html">Swing High With Sword</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47779"></span>47779</td>
+<td class="instruction">DEFW <a href="../bank7/60875.html">60875</a></td>
+<td class="comment-1" rowspan="1">73: <a href="../bank7/60875.html">Swing With Sword</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47781"></span>47781</td>
+<td class="instruction">DEFW <a href="../bank7/60894.html">60894</a></td>
+<td class="comment-1" rowspan="1">74: <a href="../bank7/60894.html">Swing Low With Sword</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47783"></span>47783</td>
+<td class="instruction">DEFW <a href="../bank7/62519.html">62519</a></td>
+<td class="comment-1" rowspan="1">75: <a href="../bank7/62519.html">Approach Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47785"></span>47785</td>
+<td class="instruction">DEFW <a href="../bank7/60913.html">60913</a></td>
+<td class="comment-1" rowspan="1">76: <a href="../bank7/60913.html">Kick High With Tonfun</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47787"></span>47787</td>
+<td class="instruction">DEFW <a href="../bank7/60951.html">60951</a></td>
+<td class="comment-1" rowspan="1">77: <a href="../bank7/60951.html">Strike Low With Tonfun</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47789"></span>47789</td>
+<td class="instruction">DEFW <a href="../bank7/60932.html">60932</a></td>
+<td class="comment-1" rowspan="1">78: <a href="../bank7/60932.html">Strike With Tonfun</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47791"></span>47791</td>
+<td class="instruction">DEFW <a href="../bank7/58078.html">58078</a></td>
+<td class="comment-1" rowspan="1">79: <a href="../bank7/58078.html">Step On The Spot</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47793"></span>47793</td>
+<td class="instruction">DEFW <a href="../bank7/57637.html">57637</a></td>
+<td class="comment-1" rowspan="1">80: <a href="../bank7/57637.html">Walk Away</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47795"></span>47795</td>
+<td class="instruction">DEFW <a href="../bank7/60276.html">60276</a></td>
+<td class="comment-1" rowspan="1">81: <a href="../bank7/60276.html">Run With Feedle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47797"></span>47797</td>
+<td class="instruction">DEFW <a href="../bank7/58270.html">58270</a></td>
+<td class="comment-1" rowspan="1">82: <a href="../bank7/58270.html">Walk Forwards</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/30510.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu2/dec/asm/49447.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47570.html">47570</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47633">Map</a></td>
+<td class="next">
+Next: <a href="47799.html">47799</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../asm/BA11.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

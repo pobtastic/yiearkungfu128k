@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at F195</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at F195. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at F195" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at F195. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/F195.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/F195.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at F195",
+"name": "Yie Ar Kung-Fu 128K: Routine at F195",
+"description": "Yie Ar Kung-Fu 128K: Routine at F195. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/F195.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at F195"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/F195.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F160.html">F160</a>
+</td>
+<td class="up">Up: <a href="bank7.html#f195">Map</a></td>
+<td class="next">
+Next: <a href="F26A.html">F26A</a>
+</td>
+</tr>
+</table>
+<div class="description">F195: Read Controls</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="F940.html">EnterHighScore</a>.
+</div>
+<div class="paragraph">
+Reads the direction and the fire button from the keyboard or a joystick, and swaps between punching and kicking when SPACE is pressed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadControls</td>
+<td class="address-2"><span id="f195"></span>F195</td>
+<td class="instruction">LD A,($BD98)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F195.html#f19d">ReadControls_TestAttack</a> if *<a href="../asm/BD82.html#bd98">Fighters_ShakeTimer</a> shows that the player isn't shaking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f198"></span>F198</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f199"></span>F199</td>
+<td class="instruction">JR Z,<a href="F195.html#f19d">ReadControls_TestAttack</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f19b"></span>F19B</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f19c"></span>F19C</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f19d"></span>
+<div class="comments">
+<div class="paragraph">
+The player can move. Test if they want to swap between punching and kicking.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadControls_TestAttack</td>
+<td class="address-2"><span id="f19d"></span>F19D</td>
+<td class="instruction">LD A,($B9D6)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F195.html#f205">ReadControls_CountDown</a> if *<a href="../asm/B9D2.html#b9d6">Controls_NameEntry</a> shows that a name is being entered.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1a0"></span>F1A0</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1a1"></span>F1A1</td>
+<td class="instruction">JR NZ,<a href="F195.html#f205">ReadControls_CountDown</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1a3"></span>F1A3</td>
+<td class="instruction">LD A,$7F</td>
+<td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
+<tr>
+<th colspan="1" rowspan="2">Port Number</th>
+<th colspan="5" rowspan="1">Bit</th>
+</tr>
+<tr>
+<th colspan="1" rowspan="1">0</th>
+<th colspan="1" rowspan="1">1</th>
+<th colspan="1" rowspan="1">2</th>
+<th colspan="1" rowspan="1">3</th>
+<th colspan="1" rowspan="1">4</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">7F</td>
+<td class="centre" colspan="1" rowspan="1">SPACE</td>
+<td class="centre" colspan="1" rowspan="1">SYMBOL SHIFT</td>
+<td class="centre" colspan="1" rowspan="1">M</td>
+<td class="centre" colspan="1" rowspan="1">N</td>
+<td class="centre" colspan="1" rowspan="1">B</td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1a5"></span>F1A5</td>
+<td class="instruction">IN A,($FE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1a7"></span>F1A7</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="2">Jump to <a href="F195.html#f205">ReadControls_CountDown</a> if SPACE isn't pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1a8"></span>F1A8</td>
+<td class="instruction">JR C,<a href="F195.html#f205">ReadControls_CountDown</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1aa"></span>F1AA</td>
+<td class="instruction">LD A,($F6A0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F195.html#f205">ReadControls_CountDown</a> if *<a href="F6A0.html">Attack_SwapDelay</a> shows that it is too soon to swap again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1ad"></span>F1AD</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1ae"></span>F1AE</td>
+<td class="instruction">JR NZ,<a href="F195.html#f205">ReadControls_CountDown</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f1b0"></span>
+<div class="comments">
+<div class="paragraph">
+Swap between punching and kicking.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1b0"></span>F1B0</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="2">Write 05 to *<a href="F6A0.html">Attack_SwapDelay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1b2"></span>F1B2</td>
+<td class="instruction">LD ($F6A0),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1b5"></span>F1B5</td>
+<td class="instruction">LD A,($BD85)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="../asm/BD82.html#bd85">Attack_Type</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1b8"></span>F1B8</td>
+<td class="instruction">XOR %00000001</td>
+<td class="comment-1" rowspan="1">Flip bit 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1ba"></span>F1BA</td>
+<td class="instruction">LD ($BD85),A</td>
+<td class="comment-1" rowspan="1">Write this back to *<a href="../asm/BD82.html#bd85">Attack_Type</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f1bd"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the icon for this attack on both screens.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1bd"></span>F1BD</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="10">Point <span class="register">HL</span> at the icon, by multiplying the type of attack by 40 and adding <a href="FBDB.html">Graphics_AttackIcons</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1be"></span>F1BE</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1c0"></span>F1C0</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1c1"></span>F1C1</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1c2"></span>F1C2</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1c3"></span>F1C3</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1c4"></span>F1C4</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1c5"></span>F1C5</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1c6"></span>F1C6</td>
+<td class="instruction">LD DE,$FBDB</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1c9"></span>F1C9</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1ca"></span>F1CA</td>
+<td class="instruction">LD DE,$404E</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at 404E (screen buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1cd"></span>F1CD</td>
+<td class="instruction">LD B,$10</td>
+<td class="comment-1" rowspan="2">Set counters for 10 rows of 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1cf"></span>F1CF</td>
+<td class="instruction">LD C,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1d1"></span>F1D1</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the counters and the address of the icon on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1d2"></span>F1D2</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f1d3"></span>
+<div class="comments">
+<div class="paragraph">
+Draw one row on the first screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadControls_DrawFirst</td>
+<td class="address-2"><span id="f1d3"></span>F1D3</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the counters on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1d4"></span>F1D4</td>
+<td class="instruction">LD B,$00</td>
+<td class="comment-1" rowspan="4">Copy the row to the screen, keeping the screen address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1d6"></span>F1D6</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1d7"></span>F1D7</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1d9"></span>F1D9</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1da"></span>F1DA</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="3">Move down one row, using <a href="../asm/AB9B.html">NextPixelRow</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1db"></span>F1DB</td>
+<td class="instruction">CALL <a href="../asm/AB9B.html">$AB9B</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1de"></span>F1DE</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1df"></span>F1DF</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counters from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1e0"></span>F1E0</td>
+<td class="instruction">DJNZ <a href="F195.html#f1d3">ReadControls_DrawFirst</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter and loop back to <a href="F195.html#f1d3">ReadControls_DrawFirst</a> until the icon is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1e2"></span>F1E2</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the address of the icon and the counters from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1e3"></span>F1E3</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1e4"></span>F1E4</td>
+<td class="instruction">LD DE,$C04E</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the same place on the second screen.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f1e7"></span>
+<div class="comments">
+<div class="paragraph">
+Draw one row on the second screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadControls_DrawSecond</td>
+<td class="address-2"><span id="f1e7"></span>F1E7</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the counters on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1e8"></span>F1E8</td>
+<td class="instruction">LD B,$00</td>
+<td class="comment-1" rowspan="4">Copy the row to the screen, keeping the screen address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1ea"></span>F1EA</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1eb"></span>F1EB</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1ed"></span>F1ED</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1ee"></span>F1EE</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="3">Move down one row, using <a href="../asm/AB9B.html">NextPixelRow</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1ef"></span>F1EF</td>
+<td class="instruction">CALL <a href="../asm/AB9B.html">$AB9B</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1f2"></span>F1F2</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1f3"></span>F1F3</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counters from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1f4"></span>F1F4</td>
+<td class="instruction">DJNZ <a href="F195.html#f1e7">ReadControls_DrawSecond</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter and loop back to <a href="F195.html#f1e7">ReadControls_DrawSecond</a> until the icon is drawn.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f1f6"></span>
+<div class="comments">
+<div class="paragraph">
+Make a short buzz.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/swap-attack.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/swap-attack.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1f6"></span>F1F6</td>
+<td class="instruction">LD B,$C8</td>
+<td class="comment-1" rowspan="1">Set the length of the sound to C8.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f1f8"></span>
+<div class="comments">
+<div class="paragraph">
+Make one click.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadControls_Sound</td>
+<td class="address-2"><span id="f1f8"></span>F1F8</td>
+<td class="instruction">LD A,$10</td>
+<td class="comment-1" rowspan="2">Turn the speaker on. The same number sets how long to wait.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1fa"></span>F1FA</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f1fc"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for a moment.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadControls_SoundWait</td>
+<td class="address-2"><span id="f1fc"></span>F1FC</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease <span class="register">A</span> and loop back to <a href="F195.html#f1fc">ReadControls_SoundWait</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1fd"></span>F1FD</td>
+<td class="instruction">JR NZ,<a href="F195.html#f1fc">ReadControls_SoundWait</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1ff"></span>F1FF</td>
+<td class="instruction">OUT ($FE),A</td>
+<td class="comment-1" rowspan="1">Turn the speaker off.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f201"></span>F201</td>
+<td class="instruction">DJNZ <a href="F195.html#f1f8">ReadControls_Sound</a></td>
+<td class="comment-1" rowspan="1">Decrease the length and loop back to <a href="F195.html#f1f8">ReadControls_Sound</a> until the sound is over.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f203"></span>F203</td>
+<td class="instruction">JR <a href="F195.html#f20d">ReadControls_TestType</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F195.html#f20d">ReadControls_TestType</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f205"></span>
+<div class="comments">
+<div class="paragraph">
+The attack isn't being swapped.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadControls_CountDown</td>
+<td class="address-2"><span id="f205"></span>F205</td>
+<td class="instruction">LD HL,$F6A0</td>
+<td class="comment-1" rowspan="5">Take one off *<a href="F6A0.html">Attack_SwapDelay</a>, unless it is already zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f208"></span>F208</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f209"></span>F209</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f20a"></span>F20A</td>
+<td class="instruction">JR Z,<a href="F195.html#f20d">ReadControls_TestType</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f20c"></span>F20C</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f20d"></span>
+<div class="comments">
+<div class="paragraph">
+Now read the direction and the fire button.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadControls_TestType</td>
+<td class="address-2"><span id="f20d"></span>F20D</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="../asm/BD82.html#bd83">Controls_Fire</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f20e"></span>F20E</td>
+<td class="instruction">LD ($BD83),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f211"></span>F211</td>
+<td class="instruction">LD A,($BD84)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F195.html#f245">ReadControls_Keyboard</a> if *<a href="../asm/BD82.html#bd84">Controls_Selected</a> shows that the keyboard is being used.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f214"></span>F214</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f215"></span>F215</td>
+<td class="instruction">JR Z,<a href="F195.html#f245">ReadControls_Keyboard</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f217"></span>
+<div class="comments">
+<div class="paragraph">
+A joystick is being used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f217"></span>F217</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="6">Point <span class="register">HL</span> at the entry for this joystick in <a href="DF7B.html">Table_Controls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f218"></span>F218</td>
+<td class="instruction">LD HL,$DF7B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f21b"></span>F21B</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f21c"></span>F21C</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f21d"></span>F21D</td>
+<td class="instruction">JR NC,<a href="F195.html#f220">ReadControls_Joystick</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f21f"></span>F21F</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label">ReadControls_Joystick</td>
+<td class="address-2"><span id="f220"></span>F220</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the address of its list of controls.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f221"></span>F221</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f222"></span>F222</td>
+<td class="instruction">LD H,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f223"></span>F223</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f224"></span>F224</td>
+<td class="instruction">CALL $F270</td>
+<td class="comment-1" rowspan="1">Call <a href="F26A.html">F270</a>, which reads 05 controls.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f227"></span>F227</td>
+<td class="instruction">LD A,($BD82)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="../asm/BD82.html">Controls_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f22a"></span>F22A</td>
+<td class="instruction">AND %00010000</td>
+<td class="comment-1" rowspan="1">Keep only bit 4, which is the fire button.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f22c"></span>F22C</td>
+<td class="instruction">JR Z,<a href="F195.html#f233">ReadControls_JoystickDirection</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F195.html#f233">ReadControls_JoystickDirection</a> if it isn't pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f22e"></span>F22E</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="../asm/BD82.html#bd83">Controls_Fire</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f230"></span>F230</td>
+<td class="instruction">LD ($BD83),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f233"></span>
+<div class="comments">
+<div class="paragraph">
+Turn the other four controls into a direction.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadControls_JoystickDirection</td>
+<td class="address-2"><span id="f233"></span>F233</td>
+<td class="instruction">LD A,($BD82)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="../asm/BD82.html">Controls_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f236"></span>F236</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f238"></span>F238</td>
+<td class="instruction">LD HL,$DFBB</td>
+<td class="comment-1" rowspan="5">Point <span class="register">HL</span> at the entry for these in <a href="DF97.html#dfbb">Controls_JoystickDirections</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f23b"></span>F23B</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f23c"></span>F23C</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f23d"></span>F23D</td>
+<td class="instruction">JR NC,<a href="F195.html#f240">ReadControls_SetDirection</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f23f"></span>F23F</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label">ReadControls_SetDirection</td>
+<td class="address-2"><span id="f240"></span>F240</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Copy the direction to *<a href="../asm/BD82.html">Controls_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f241"></span>F241</td>
+<td class="instruction">LD ($BD82),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f244"></span>F244</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f245"></span>
+<div class="comments">
+<div class="paragraph">
+The keyboard is being used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadControls_Keyboard</td>
+<td class="address-2"><span id="f245"></span>F245</td>
+<td class="instruction">LD HL,$DF95</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the fire key, in <a href="DF83.html#df95">DF95</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f248"></span>F248</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Read from the keyboard, and test this key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f249"></span>F249</td>
+<td class="instruction">IN A,($FE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f24b"></span>F24B</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f24c"></span>F24C</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f24d"></span>F24D</td>
+<td class="instruction">JR NZ,<a href="F195.html#f254">ReadControls_Directions</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F195.html#f254">ReadControls_Directions</a> if it isn't pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f24f"></span>F24F</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="../asm/BD82.html#bd83">Controls_Fire</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f251"></span>F251</td>
+<td class="instruction">LD ($BD83),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f254"></span>
+<div class="comments">
+<div class="paragraph">
+Read the eight direction keys.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadControls_Directions</td>
+<td class="address-2"><span id="f254"></span>F254</td>
+<td class="instruction">CALL <a href="F26A.html">ReadDirectionKeys</a></td>
+<td class="comment-1" rowspan="1">Call <a href="F26A.html">ReadDirectionKeys</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f257"></span>F257</td>
+<td class="instruction">LD A,($BD82)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="../asm/BD82.html">Controls_Direction</a> shows that none of them are pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f25a"></span>F25A</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f25b"></span>F25B</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f25c"></span>F25C</td>
+<td class="instruction">LD C,$08</td>
+<td class="comment-1" rowspan="1">Start with direction 08.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f25e"></span>
+<div class="comments">
+<div class="paragraph">
+Turn the bit for the key into a direction, from 01 to 08.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadControls_FindDirection</td>
+<td class="address-2"><span id="f25e"></span>F25E</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="F195.html#f265">ReadControls_KeyDirection</a> if this is the key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f260"></span>F260</td>
+<td class="instruction">JR C,<a href="F195.html#f265">ReadControls_KeyDirection</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f262"></span>F262</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Move on to the next direction, and jump back to <a href="F195.html#f25e">ReadControls_FindDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f263"></span>F263</td>
+<td class="instruction">JR <a href="F195.html#f25e">ReadControls_FindDirection</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f265"></span>
+<div class="comments">
+<div class="paragraph">
+The key has been found.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadControls_KeyDirection</td>
+<td class="address-2"><span id="f265"></span>F265</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="2">Write the direction to *<a href="../asm/BD82.html">Controls_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f266"></span>F266</td>
+<td class="instruction">LD ($BD82),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f269"></span>F269</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/E459.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu/asm/ED0A.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu2/asm/D452.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F160.html">F160</a>
+</td>
+<td class="up">Up: <a href="bank7.html#f195">Map</a></td>
+<td class="next">
+Next: <a href="F26A.html">F26A</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank7/61845.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

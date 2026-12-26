@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at C787</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at C787. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at C787" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at C787. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/C787.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/C787.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at C787",
+"name": "Yie Ar Kung-Fu 128K: Routine at C787",
+"description": "Yie Ar Kung-Fu 128K: Routine at C787. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/C787.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at C787"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/C787.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank1-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C6A8.html">C6A8</a>
+</td>
+<td class="up">Up: <a href="bank1.html#c787">Map</a></td>
+<td class="next">
+Next: <a href="C7DA.html">C7DA</a>
+</td>
+</tr>
+</table>
+<div class="description">C787: Start Note</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="C4A4.html">PlayChannelOne</a>, <a href="C6A8.html">PlayChannelTwo</a> and <a href="C8A8.html">PlayChannelThree</a>.
+</div>
+<div class="paragraph">
+Copies the settings for a note into the variables for a channel, then turns the tone and the noise for that channel on or off.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Channel, from 00 to 02</td>
+</tr>
+<tr>
+<td class="register">E</td>
+<td class="register-desc">Mask for the noise bits, where a reset bit turns the noise on</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Address of the settings for the note</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartNote</td>
+<td class="address-2"><span id="c787"></span>C787</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">Copy the channel to <span class="register">D</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c788"></span>C788</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Stash the channel and the mask on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c789"></span>C789</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="3">Turn the channel into the page for its variables.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c78a"></span>C78A</td>
+<td class="instruction">ADD A,$C4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c78c"></span>C78C</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c78d"></span>C78D</td>
+<td class="instruction">LD E,$00</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the start of the page.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c78f"></span>C78F</td>
+<td class="instruction">LD BC,$001A</td>
+<td class="comment-1" rowspan="1">Set a counter for 1A bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c792"></span>C792</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="2">Copy <span class="register">DE</span> to <span class="register">IX</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c793"></span>C793</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c795"></span>C795</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1">Copy the settings for the note.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c797"></span>C797</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="2">Copy the last byte again, to start the counter for the speed of the envelope.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c798"></span>C798</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c79a"></span>C79A</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the stage of the envelope.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c79b"></span>C79B</td>
+<td class="instruction">LD (HL),$D7</td>
+<td class="comment-1" rowspan="1">Start with the attack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c79d"></span>C79D</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Start with stage 04 of the pitch changes. It uses the settings for stage 03, so that stage happens twice the first time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c79e"></span>C79E</td>
+<td class="instruction">LD (HL),$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7a0"></span>C7A0</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3">Copy the number of steps.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7a1"></span>C7A1</td>
+<td class="instruction">LD A,(IX+$03)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7a4"></span>C7A4</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7a5"></span>C7A5</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="6">Copy the change in pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7a6"></span>C7A6</td>
+<td class="instruction">LD A,(IX+$0A)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7a9"></span>C7A9</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7aa"></span>C7AA</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7ab"></span>C7AB</td>
+<td class="instruction">LD A,(IX+$0B)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7ae"></span>C7AE</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7af"></span>C7AF</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="6">Copy the pitch of the note.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7b0"></span>C7B0</td>
+<td class="instruction">LD A,(IX+$0F)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7b3"></span>C7B3</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7b4"></span>C7B4</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7b5"></span>C7B5</td>
+<td class="instruction">LD A,(IX+$10)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7b8"></span>C7B8</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7b9"></span>C7B9</td>
+<td class="instruction">LD A,(IX+$0D)</td>
+<td class="comment-1" rowspan="2">Start the counter for the speed of the pitch changes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7bc"></span>C7BC</td>
+<td class="instruction">LD (IX+$22),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c7bf"></span>
+<div class="comments">
+<div class="paragraph">
+Turn on the tone for this channel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7bf"></span>C7BF</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the channel and the mask from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7c0"></span>C7C0</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Count the channels from 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7c1"></span>C7C1</td>
+<td class="instruction">LD A,$09</td>
+<td class="comment-1" rowspan="2">Start with bits 0 and 3, using the carry flag for bit 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7c3"></span>C7C3</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c7c4"></span>
+<div class="comments">
+<div class="paragraph">
+Move to the bits for this channel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartNote_Loop</td>
+<td class="address-2"><span id="c7c4"></span>C7C4</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="2">Move the bits left by one place, and loop back to <a href="C787.html#c7c4">StartNote_Loop</a> until they are the ones for this channel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7c5"></span>C7C5</td>
+<td class="instruction">DJNZ <a href="C787.html#c7c4">StartNote_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7c7"></span>C7C7</td>
+<td class="instruction">LD HL,$C7DA</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at *<a href="C7DA.html">Mixer_Settings</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7ca"></span>C7CA</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="3">Clear both of the bits for this channel, and leave the others alone.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7cb"></span>C7CB</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7cc"></span>C7CC</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7cd"></span>C7CD</td>
+<td class="instruction">AND %00111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7cf"></span>C7CF</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Keep the result in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7d0"></span>C7D0</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="2">Use the mask to find the bit which turns the noise off.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7d1"></span>C7D1</td>
+<td class="instruction">AND C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7d2"></span>C7D2</td>
+<td class="instruction">OR B</td>
+<td class="comment-1" rowspan="1">Combine this with the other channels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7d3"></span>C7D3</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Write the result to *<a href="C7DA.html">Mixer_Settings</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7d4"></span>C7D4</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">Copy it to <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7d5"></span>C7D5</td>
+<td class="instruction">LD C,$07</td>
+<td class="comment-1" rowspan="1">Choose sound register 07, which is the mixer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c7d7"></span>C7D7</td>
+<td class="instruction">JP <a href="C7DB.html#c7e3">SetSoundRegister</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C7DB.html#c7e3">SetSoundRegister</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C6A8.html">C6A8</a>
+</td>
+<td class="up">Up: <a href="bank1.html#c787">Map</a></td>
+<td class="next">
+Next: <a href="C7DA.html">C7DA</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank1/51079.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

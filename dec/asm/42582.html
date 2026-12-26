@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 42582</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 42582. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 42582" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 42582. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/42582.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/42582.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 42582",
+"name": "Yie Ar Kung-Fu 128K: Routine at 42582",
+"description": "Yie Ar Kung-Fu 128K: Routine at 42582. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/42582.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 42582"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/42582.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42561.html">42561</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42582">Map</a></td>
+<td class="next">
+Next: <a href="42610.html">42610</a>
+</td>
+</tr>
+</table>
+<div class="description">42582: Measure Tape Signal</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="42561.html">TestTapeSignal</a>.
+</div>
+<div class="paragraph">
+Counts how many times the signal from the tape changes in a fixed time.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">E</td>
+<td class="register-desc">Number of changes</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MeasureTapeSignal</td>
+<td class="address-2"><span id="42582"></span>42582</td>
+<td class="instruction">LD E,0</td>
+<td class="comment-1" rowspan="2">Start with no changes, and the signal off.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42584"></span>42584</td>
+<td class="instruction">LD C,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42585"></span>42585</td>
+<td class="instruction">LD B,255</td>
+<td class="comment-1" rowspan="1">Set a counter to read the signal 255 times.</td>
+</tr>
+<tr>
+<td class="asm-label">MeasureTapeSignal_Loop</td>
+<td class="address-2"><span id="42587"></span>42587</td>
+<td class="instruction">LD A,127</td>
+<td class="comment-1" rowspan="2">Read the signal from the tape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42589"></span>42589</td>
+<td class="instruction">IN A,(254)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42591"></span>42591</td>
+<td class="instruction">AND %01000000</td>
+<td class="comment-1" rowspan="1">Keep only bit 6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42593"></span>42593</td>
+<td class="instruction">XOR C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="42582.html#42605">MeasureTapeSignal_NoChange</a> if the signal hasn't changed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42594"></span>42594</td>
+<td class="instruction">JR Z,<a href="42582.html#42605">MeasureTapeSignal_NoChange</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42596"></span>42596</td>
+<td class="instruction">INC E</td>
+<td class="comment-1" rowspan="1">Count this change.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42597"></span>42597</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="4">Store the new state of the signal in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42598"></span>42598</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42599"></span>42599</td>
+<td class="instruction">AND %01000000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42601"></span>42601</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42602"></span>
+<div class="comments">
+<div class="paragraph">
+Both paths meet here, whether the signal changed or not.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MeasureTapeSignal_Next</td>
+<td class="address-2"><span id="42602"></span>42602</td>
+<td class="instruction">DJNZ <a href="42582.html#42587">MeasureTapeSignal_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="42582.html#42587">MeasureTapeSignal_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42604"></span>42604</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42605"></span>
+<div class="comments">
+<div class="paragraph">
+The signal hasn't changed. Waste some time, so that this takes about as long as counting a change.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MeasureTapeSignal_NoChange</td>
+<td class="address-2"><span id="42605"></span>42605</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="2">Do nothing twice.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42606"></span>42606</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42607"></span>42607</td>
+<td class="instruction">JP <a href="42582.html#42602">MeasureTapeSignal_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="42582.html#42602">MeasureTapeSignal_Next</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/64806.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42561.html">42561</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42582">Map</a></td>
+<td class="next">
+Next: <a href="42610.html">42610</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../asm/A656.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

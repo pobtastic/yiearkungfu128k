@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at EE2A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at EE2A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at EE2A" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at EE2A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/EE2A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/EE2A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at EE2A",
+"name": "Yie Ar Kung-Fu 128K: Routine at EE2A",
+"description": "Yie Ar Kung-Fu 128K: Routine at EE2A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/EE2A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at EE2A"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/EE2A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="EE17.html">EE17</a>
+</td>
+<td class="up">Up: <a href="bank7.html#ee2a">Map</a></td>
+<td class="next">
+Next: <a href="EE9E.html">EE9E</a>
+</td>
+</tr>
+</table>
+<div class="description">EE2A: Throw Out Chain</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Finds where on the screen the chain starts and removes the last one drawn there, then makes a chain going to the right one step longer. Everything else is passed on to <a href="EEA1.html">PullBackChain</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ThrowOutChain</td>
+<td class="address-2"><span id="ee2a"></span>EE2A</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="../asm/B9D2.html#b9d7">Chain_PulledBack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee2b"></span>EE2B</td>
+<td class="instruction">LD ($B9D7),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee2e"></span>EE2E</td>
+<td class="instruction">LD A,($BDB2)</td>
+<td class="comment-1" rowspan="9">Look up the height of the chain, from *<a href="../asm/BD82.html#bdb2">Chain_Height</a>, in <a href="../asm/6B00.html">Table_ScreenRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee31"></span>EE31</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee32"></span>EE32</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee34"></span>EE34</td>
+<td class="instruction">LD DE,$6B00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee37"></span>EE37</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee38"></span>EE38</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee39"></span>EE39</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee3a"></span>EE3A</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee3b"></span>EE3B</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee3c"></span>EE3C</td>
+<td class="instruction">LD A,($BDAB)</td>
+<td class="comment-1" rowspan="5">Divide the position of the opponent by 08 to make a column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee3f"></span>EE3F</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee41"></span>EE41</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee43"></span>EE43</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee45"></span>EE45</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee46"></span>EE46</td>
+<td class="instruction">LD A,($BD8F)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EE2A.html#ee50">ThrowOutChain_FindAddress</a> if the opponent is facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee49"></span>EE49</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee4a"></span>EE4A</td>
+<td class="instruction">JR Z,<a href="EE2A.html#ee50">ThrowOutChain_FindAddress</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee4c"></span>EE4C</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="3">Move 05 columns to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee4d"></span>EE4D</td>
+<td class="instruction">ADD A,$05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee4f"></span>EE4F</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ee50"></span>
+<div class="comments">
+<div class="paragraph">
+Add the column to the address of the row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ThrowOutChain_FindAddress</td>
+<td class="address-2"><span id="ee50"></span>EE50</td>
+<td class="instruction">LD A,($B89E)</td>
+<td class="comment-1" rowspan="5">Add *<a href="../asm/B895.html#b89e">Chain_ColumnOffset</a> as well.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee53"></span>EE53</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee54"></span>EE54</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee55"></span>EE55</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee57"></span>EE57</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee58"></span>EE58</td>
+<td class="instruction">LD A,($BDCF)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="../asm/BD82.html#bdcf">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee5b"></span>EE5B</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="1">Keep only bit 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee5d"></span>EE5D</td>
+<td class="instruction">JR NZ,<a href="EE2A.html#ee64">ThrowOutChain_StoreAddress</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EE2A.html#ee64">ThrowOutChain_StoreAddress</a> if the second screen is showing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee5f"></span>EE5F</td>
+<td class="instruction">LD DE,$8000</td>
+<td class="comment-1" rowspan="2">Move the address to the first screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee62"></span>EE62</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ee64"></span>
+<div class="comments">
+<div class="paragraph">
+Store the address, and remove the last chain.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ThrowOutChain_StoreAddress</td>
+<td class="address-2"><span id="ee64"></span>EE64</td>
+<td class="instruction">LD ($BDE1),HL</td>
+<td class="comment-1" rowspan="1">Write the address to *<a href="../asm/BDD8.html#bde1">Chain_StartAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee67"></span>EE67</td>
+<td class="instruction">CALL <a href="EFAB.html">EraseChain</a></td>
+<td class="comment-1" rowspan="1">Call <a href="EFAB.html">EraseChain</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee6a"></span>EE6A</td>
+<td class="instruction">LD A,($BDDF)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EEA1.html#eecb">MoveChainLeft</a> if *<a href="../asm/BDD8.html#bddf">Chain_Direction</a> shows that the chain is going to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee6d"></span>EE6D</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee6e"></span>EE6E</td>
+<td class="instruction">JR NZ,<a href="EEA1.html#eecb">MoveChainLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee70"></span>EE70</td>
+<td class="instruction">LD A,($EE9E)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EEA1.html">PullBackChain</a> if the chain is being pulled back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee73"></span>EE73</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee74"></span>EE74</td>
+<td class="instruction">JR NZ,<a href="EEA1.html">PullBackChain</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ee76"></span>
+<div class="comments">
+<div class="paragraph">
+The chain is going out to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee76"></span>EE76</td>
+<td class="instruction">LD A,($BDDD)</td>
+<td class="comment-1" rowspan="6">Make the chain one step longer, in *<a href="../asm/BDD8.html#bdde">Chain_Length</a>. Keep the new length in <span class="register">C</span>, and fetch the full length into <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee79"></span>EE79</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee7a"></span>EE7A</td>
+<td class="instruction">LD A,($BDDE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee7d"></span>EE7D</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee7e"></span>EE7E</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee7f"></span>EE7F</td>
+<td class="instruction">LD ($BDDE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee82"></span>EE82</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="4">If the chain has reached its full length, write 01 to *<a href="EE9E.html">Chain_PullingBack</a> to start pulling it back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee83"></span>EE83</td>
+<td class="instruction">JR C,<a href="EE2A.html#ee8a">ThrowOutChain_SetEnd</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee85"></span>EE85</td>
+<td class="instruction">LD A,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee87"></span>EE87</td>
+<td class="instruction">LD ($EE9E),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ee8a"></span>
+<div class="comments">
+<div class="paragraph">
+Work out where the end of the chain is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ThrowOutChain_SetEnd</td>
+<td class="address-2"><span id="ee8a"></span>EE8A</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="5">Multiply the length by 08 to turn it into pixels, and store it in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee8b"></span>EE8B</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee8c"></span>EE8C</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee8d"></span>EE8D</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee8e"></span>EE8E</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee8f"></span>EE8F</td>
+<td class="instruction">LD A,($BDAB)</td>
+<td class="comment-1" rowspan="4">Add this to the position of the opponent, plus 29 pixels for where the chain starts, and write it to *<a href="../asm/BD82.html#bdb1">Chain_EndPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee92"></span>EE92</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee93"></span>EE93</td>
+<td class="instruction">ADD A,$29</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee95"></span>EE95</td>
+<td class="instruction">LD ($BDB1),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee98"></span>EE98</td>
+<td class="instruction">LD HL,($BDE1)</td>
+<td class="comment-1" rowspan="1">Fetch the screen address where the chain starts from *<a href="../asm/BDD8.html#bde1">Chain_StartAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee9b"></span>EE9B</td>
+<td class="instruction">JP <a href="EEA1.html#ef1e">DrawChain</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EEA1.html#ef1e">DrawChain</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="EE17.html">EE17</a>
+</td>
+<td class="up">Up: <a href="bank7.html#ee2a">Map</a></td>
+<td class="next">
+Next: <a href="EE9E.html">EE9E</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank7/60970.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

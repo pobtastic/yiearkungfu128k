@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Game status buffer entry at 48514</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Game status buffer entry at 48514. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Game status buffer entry at 48514" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Game status buffer entry at 48514. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/48514.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/48514.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Game status buffer entry at 48514",
+"name": "Yie Ar Kung-Fu 128K: Game status buffer entry at 48514",
+"description": "Yie Ar Kung-Fu 128K: Game status buffer entry at 48514. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/48514.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at 48514"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/48514.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48354.html">48354</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#48514">Map</a></td>
+<td class="next">
+Next: <a href="48592.html">48592</a>
+</td>
+</tr>
+</table>
+<div class="description">48514: Game Variables</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+This includes the controls, the position and frame of each fighter, and the energy and lives.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Controls_Direction</td>
+<td class="address-1"><span id="48514"></span>48514</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Direction which is pressed: 1 for up and left, then clockwise to 8 for left. This is 0 for none.</td>
+</tr>
+<tr>
+<td class="asm-label">Controls_Fire</td>
+<td class="address-1"><span id="48515"></span>48515</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Set if fire is pressed.</td>
+</tr>
+<tr>
+<td class="asm-label">Controls_Selected</td>
+<td class="address-1"><span id="48516"></span>48516</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">The controls chosen from the menu, as an entry in <a href="../bank7/57211.html">Table_Controls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Attack_Type</td>
+<td class="address-1"><span id="48517"></span>48517</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">What the fire button does: 0 to punch, or 1 to kick.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48518"></span>
+<div class="comments">
+<div class="paragraph">
+The way each fighter is moving: 0 for right, or 1 for left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighters_Direction</td>
+<td class="address-1"><span id="48518"></span>48518</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48519"></span>48519</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48520"></span>48520</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Second attacker, for Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48521"></span>48521</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Third attacker, for Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48522"></span>48522</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="asm-label">Stars_Flag</td>
+<td class="address-1"><span id="48523"></span>48523</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Set once Star has thrown something.</td>
+</tr>
+<tr>
+<td class="asm-label">Fans_Flag</td>
+<td class="address-1"><span id="48524"></span>48524</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Set once Fan has thrown something.</td>
+</tr>
+<tr>
+<td class="asm-label">Chain_FightFlag</td>
+<td class="address-1"><span id="48525"></span>48525</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Set if the opponent is Chain.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48526"></span>
+<div class="comments">
+<div class="paragraph">
+The way each fighter is drawn: 0 for facing right, or 1 for left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighters_FrameDirection</td>
+<td class="address-1"><span id="48526"></span>48526</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48527"></span>48527</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48528"></span>48528</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Second attacker, for Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48529"></span>48529</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Third attacker, for Feedle.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48530"></span>
+<div class="comments">
+<div class="paragraph">
+Number of the opponent which each player has reached.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Players_Opponent</td>
+<td class="address-1"><span id="48530"></span>48530</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Player one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48531"></span>48531</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Player two.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48532"></span>
+<div class="comments">
+<div class="paragraph">
+Set when a fighter has been hit, until their energy has been taken.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighters_Hit</td>
+<td class="address-1"><span id="48532"></span>48532</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48533"></span>48533</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48534"></span>48534</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Second attacker, for Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48535"></span>48535</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Third attacker, for Feedle.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48536"></span>
+<div class="comments">
+<div class="paragraph">
+Number of steps left for a fighter to shake after a hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighters_ShakeTimer</td>
+<td class="address-1"><span id="48536"></span>48536</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48537"></span>48537</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48538"></span>48538</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Second attacker, for Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48539"></span>48539</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Third attacker, for Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label">Chain_Pattern</td>
+<td class="address-1"><span id="48540"></span>48540</td>
+<td class="instruction">DEFB %01110111</td>
+<td class="comment-1" rowspan="5">Each row of pixels in the chain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48541"></span>48541</td>
+<td class="instruction">DEFB %10001000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48542"></span>48542</td>
+<td class="instruction">DEFB %10010100</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48543"></span>48543</td>
+<td class="instruction">DEFB %10001000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48544"></span>48544</td>
+<td class="instruction">DEFB %01110111</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48545"></span>
+<div class="comments">
+<div class="paragraph">
+Address of the frame which each fighter is drawn with.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighters_Frame</td>
+<td class="address-1"><span id="48545"></span>48545</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48547"></span>48547</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48549"></span>48549</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Second attacker, for Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48551"></span>48551</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Third attacker, for Feedle.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48553"></span>
+<div class="comments">
+<div class="paragraph">
+Horizontal position and height of each fighter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighters_Position</td>
+<td class="address-1"><span id="48553"></span>48553</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position of the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48554"></span>48554</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Height of the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48555"></span>48555</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position of the opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48556"></span>48556</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Height of the opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48557"></span>48557</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position of the second attacker, for Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48558"></span>48558</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Height of the second attacker.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48559"></span>48559</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position of the third attacker, for Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48560"></span>48560</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Height of the third attacker.</td>
+</tr>
+<tr>
+<td class="asm-label">Chain_EndPosition</td>
+<td class="address-1"><span id="48561"></span>48561</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Horizontal position of the end of the chain.</td>
+</tr>
+<tr>
+<td class="asm-label">Chain_Height</td>
+<td class="address-1"><span id="48562"></span>48562</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Height of the chain.</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_Side</td>
+<td class="address-1"><span id="48563"></span>48563</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">1 if the opponent is to the right of the player, or 0 if not.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48564"></span>
+<div class="comments">
+<div class="paragraph">
+Horizontal position and height of each star or fan.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Projectiles_Position</td>
+<td class="address-1"><span id="48564"></span>48564</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position of the first.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48565"></span>48565</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Height of the first.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48566"></span>48566</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="2">The second.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48567"></span>48567</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48568"></span>48568</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="2">The third.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48569"></span>48569</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label">Current_Fighter</td>
+<td class="address-1"><span id="48570"></span>48570</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Number of the fighter which is being updated: 0000 for the player, and higher for the opponents.</td>
+</tr>
+<tr>
+<td class="asm-label">Current_Player</td>
+<td class="address-1"><span id="48572"></span>48572</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">0000 for player one, or 0001 for player two.</td>
+</tr>
+<tr>
+<td class="asm-label">TwoPlayer_Flag</td>
+<td class="address-1"><span id="48574"></span>48574</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Set in a two player game.</td>
+</tr>
+<tr>
+<td class="asm-label">Feedle_DrawRocks</td>
+<td class="address-1"><span id="48575"></span>48575</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Not 0 if the opponent is Feedle, as the rocks at the sides have to be drawn over the fighters.</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_ToBank</td>
+<td class="address-1"><span id="48576"></span>48576</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Port value for the bank which <a href="44994.html">CopyBetweenBanks</a> copies to.</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_FromBank</td>
+<td class="address-1"><span id="48577"></span>48577</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Port value for the bank which it copies from.</td>
+</tr>
+<tr>
+<td class="asm-label">Shift_Buffer</td>
+<td class="address-1"><span id="48578"></span>48578</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Holds bits of the frame and its mask, while each row is shifted by 4 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48580"></span>48580</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48582"></span>
+<div class="comments">
+<div class="paragraph">
+Set for the fighter who landed the last hit, so that they are drawn in front.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighters_OnTop</td>
+<td class="address-1"><span id="48582"></span>48582</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48583"></span>48583</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48584"></span>48584</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="2">The other attackers, for Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48585"></span>48585</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label">Fighter_DrawLast</td>
+<td class="address-1"><span id="48586"></span>48586</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Number of the fighter to draw last, or 0 for none.</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Energy</td>
+<td class="address-1"><span id="48587"></span>48587</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Energy of the player.</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_Energy</td>
+<td class="address-1"><span id="48588"></span>48588</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Energy of the opponent.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48589"></span>
+<div class="comments">
+<div class="paragraph">
+Lives of each player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Players_Lives</td>
+<td class="address-1"><span id="48589"></span>48589</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Player one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48590"></span>48590</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Player two.</td>
+</tr>
+<tr>
+<td class="asm-label">Current_Bank</td>
+<td class="address-1"><span id="48591"></span>48591</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">The last value sent to port 32765. Bit 3 is set if the second screen is showing.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/31020.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu/dec/asm/31030.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu/dec/asm/62205.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48354.html">48354</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#48514">Map</a></td>
+<td class="next">
+Next: <a href="48592.html">48592</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../asm/BD82.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Data at 50688</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Data at 50688. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Data at 50688" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Data at 50688. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/50688.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/50688.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Data at 50688",
+"name": "Yie Ar Kung-Fu 128K: Data at 50688",
+"description": "Yie Ar Kung-Fu 128K: Data at 50688. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/50688.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 50688"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/50688.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank1-Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="50569.html">50569</a>
+</td>
+<td class="up">Up: <a href="bank1.html#50688">Map</a></td>
+<td class="next">
+Next: <a href="50856.html">50856</a>
+</td>
+</tr>
+</table>
+<div class="description">50688: Channel Two Data</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used while playing the second channel of the music.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50688"></span>
+<div class="comments">
+<div class="paragraph">
+The settings for the note which is playing. The pitch can change in four stages, which count down from the last one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwoData</td>
+<td class="address-1"><span id="50688"></span>50688</td>
+<td class="instruction">DEFB 2,4,1,1</td>
+<td class="comment-1" rowspan="1">Number of steps in each stage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50692"></span>50692</td>
+<td class="instruction">DEFW 1</td>
+<td class="comment-1" rowspan="4">Change in pitch for each step of each stage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50694"></span>50694</td>
+<td class="instruction">DEFW 65535</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50696"></span>50696</td>
+<td class="instruction">DEFW 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50698"></span>50698</td>
+<td class="instruction">DEFW 1</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_PitchDelay</td>
+<td class="address-1"><span id="50700"></span>50700</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Delay before the pitch starts to change.</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_PitchSpeed</td>
+<td class="address-1"><span id="50701"></span>50701</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Speed of the changes.</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_PitchRepeat</td>
+<td class="address-1"><span id="50702"></span>50702</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">What to do after the last stage: stop at 0, repeat if positive, or repeat from the first pitch if negative.</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_NotePitch</td>
+<td class="address-1"><span id="50703"></span>50703</td>
+<td class="instruction">DEFW 337</td>
+<td class="comment-1" rowspan="1">Pitch of the note.</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_DecayRate</td>
+<td class="address-1"><span id="50705"></span>50705</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">Rate for fading to the level below.</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_ReleaseRate</td>
+<td class="address-1"><span id="50706"></span>50706</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Rate for fading out.</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_ReleaseTime</td>
+<td class="address-1"><span id="50707"></span>50707</td>
+<td class="instruction">DEFB 16</td>
+<td class="comment-1" rowspan="1">Fetched for fading out, but not used.</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_HoldLevel</td>
+<td class="address-1"><span id="50708"></span>50708</td>
+<td class="instruction">DEFB 80</td>
+<td class="comment-1" rowspan="1">Level for holding the note.</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_Level</td>
+<td class="address-1"><span id="50709"></span>50709</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Level now, which is 8 times the volume.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50710"></span>50710</td>
+<td class="instruction">DEFB 80</td>
+<td class="comment-1" rowspan="1">Highest level.</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_Rate</td>
+<td class="address-1"><span id="50711"></span>50711</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">Rate of change, which starts with the attack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50712"></span>50712</td>
+<td class="instruction">DEFB 11</td>
+<td class="comment-1" rowspan="1">Steps left before fading out.</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_EnvelopeSpeed</td>
+<td class="address-1"><span id="50713"></span>50713</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Speed of the envelope.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50714"></span>
+<div class="comments">
+<div class="paragraph">
+How far the note has got.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_EnvelopeCounter</td>
+<td class="address-1"><span id="50714"></span>50714</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Frames until the next step of the envelope.</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_EnvelopeStage</td>
+<td class="address-1"><span id="50715"></span>50715</td>
+<td class="instruction">DEFB 242</td>
+<td class="comment-1" rowspan="1">Low byte of the code for this stage of the envelope.</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_PitchStage</td>
+<td class="address-1"><span id="50716"></span>50716</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">Stage of the pitch changes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50717"></span>50717</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Steps left in this stage.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50718"></span>50718</td>
+<td class="instruction">DEFW 1</td>
+<td class="comment-1" rowspan="1">Change in pitch for each step.</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_Pitch</td>
+<td class="address-1"><span id="50720"></span>50720</td>
+<td class="instruction">DEFW 337</td>
+<td class="comment-1" rowspan="1">Pitch now.</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_PitchCounter</td>
+<td class="address-1"><span id="50722"></span>50722</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Frames until the next change in pitch.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50723"></span>
+<div class="comments">
+<div class="paragraph">
+The settings for the next note, which are copied to the start of this data.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_NextNote</td>
+<td class="address-1"><span id="50723"></span>50723</td>
+<td class="instruction">DEFB 2,4,1,1,1,0,255,255</td>
+<td class="comment-1" rowspan="2">Pitch changes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50731"></span>50731</td>
+<td class="instruction">DEFB 1,0,1,0,5,1,1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50738"></span>50738</td>
+<td class="instruction">DEFW 337</td>
+<td class="comment-1" rowspan="1">Pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50740"></span>50740</td>
+<td class="instruction">DEFB 4,2,16,80,8,127,64,14</td>
+<td class="comment-1" rowspan="2">Envelope.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50748"></span>50748</td>
+<td class="instruction">DEFB 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50749"></span>50749</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="4">Unused.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50757"></span>50757</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50765"></span>50765</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50773"></span>50773</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_NoteLengths</td>
+<td class="address-1"><span id="50780"></span>50780</td>
+<td class="instruction">DEFB 5,10,15,20,25,30,35,40</td>
+<td class="comment-1" rowspan="4">Lengths of the notes, in frames.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50788"></span>50788</td>
+<td class="instruction">DEFB 45,50,55,60,65,70,75,80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50796"></span>50796</td>
+<td class="instruction">DEFB 85,90,95,100,105,110,115,120</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50804"></span>50804</td>
+<td class="instruction">DEFB 125,130,135,140,9,3,4,160</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50812"></span>50812</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="4">Stack for calls and loops.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50820"></span>50820</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50828"></span>50828</td>
+<td class="instruction">DEFB 0,0,0,0,103,199,9,1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50836"></span>50836</td>
+<td class="instruction">DEFB 103,199,5,2,69,209,2,1</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50844"></span>
+<div class="comments">
+<div class="paragraph">
+These are at the top of the stack.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_Depth</td>
+<td class="address-1"><span id="50844"></span>50844</td>
+<td class="instruction">DEFB 61</td>
+<td class="comment-1" rowspan="1">How deep the calls and loops are.</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_FramesLeft</td>
+<td class="address-1"><span id="50845"></span>50845</td>
+<td class="instruction">DEFB 209</td>
+<td class="comment-1" rowspan="1">Frames left before reading more music.</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_MusicAddress</td>
+<td class="address-1"><span id="50846"></span>50846</td>
+<td class="instruction">DEFW <a href="53365.html#53637">53637</a></td>
+<td class="comment-1" rowspan="1">Address of the music.</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_StackPointer</td>
+<td class="address-1"><span id="50848"></span>50848</td>
+<td class="instruction">DEFW 50838</td>
+<td class="comment-1" rowspan="1">Stack pointer.</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_NoteDelay</td>
+<td class="address-1"><span id="50850"></span>50850</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Holds back new notes, but it is always 0.</td>
+</tr>
+<tr>
+<td class="asm-label">ChannelTwo_FinishedFlag</td>
+<td class="address-1"><span id="50851"></span>50851</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Set when the music for this channel has finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50852"></span>50852</td>
+<td class="instruction">DEFB 0,0,0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="50569.html">50569</a>
+</td>
+<td class="up">Up: <a href="bank1.html#50688">Map</a></td>
+<td class="next">
+Next: <a href="50856.html">50856</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank1/C600.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

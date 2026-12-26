@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at EEA1</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at EEA1. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at EEA1" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at EEA1. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/EEA1.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/EEA1.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at EEA1",
+"name": "Yie Ar Kung-Fu 128K: Routine at EEA1",
+"description": "Yie Ar Kung-Fu 128K: Routine at EEA1. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/EEA1.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at EEA1"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/EEA1.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="EE9E.html">EE9E</a>
+</td>
+<td class="up">Up: <a href="bank7.html#eea1">Map</a></td>
+<td class="next">
+Next: <a href="EFAB.html">EFAB</a>
+</td>
+</tr>
+</table>
+<div class="description">EEA1: Pull Back Chain</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="EE2A.html">ThrowOutChain</a>.
+</div>
+<div class="paragraph">
+Makes a chain going to the right one step shorter, or moves a chain going to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PullBackChain</td>
+<td class="address-2"><span id="eea1"></span>EEA1</td>
+<td class="instruction">LD A,($BDDE)</td>
+<td class="comment-1" rowspan="4">Make the chain one step shorter, in *<a href="../asm/BDD8.html#bdde">Chain_Length</a>, and keep the new length in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eea4"></span>EEA4</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eea5"></span>EEA5</td>
+<td class="instruction">LD ($BDDE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eea8"></span>EEA8</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eea9"></span>EEA9</td>
+<td class="instruction">JR NZ,<a href="EEA1.html#eeb7">PullBackChain_SetEnd</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EEA1.html#eeb7">PullBackChain_SetEnd</a> if there is some of the chain left.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eeab"></span>
+<div class="comments">
+<div class="paragraph">
+The chain is all the way back. It goes out to the other side next time, so between throws it swings from side to side.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeab"></span>EEAB</td>
+<td class="instruction">LD ($EE9E),A</td>
+<td class="comment-1" rowspan="1">Write 00 to *<a href="EE9E.html">Chain_PullingBack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeae"></span>EEAE</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="../asm/BDD8.html#bddf">Chain_Direction</a>, for the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeaf"></span>EEAF</td>
+<td class="instruction">LD ($BDDF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeb2"></span>EEB2</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="2">Write FF to *<a href="../asm/B9D2.html#b9d7">Chain_PulledBack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeb4"></span>EEB4</td>
+<td class="instruction">LD ($B9D7),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eeb7"></span>
+<div class="comments">
+<div class="paragraph">
+Work out where the end of the chain is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PullBackChain_SetEnd</td>
+<td class="address-2"><span id="eeb7"></span>EEB7</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="5">Multiply the length by 08 to turn it into pixels, and store it in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeb8"></span>EEB8</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeb9"></span>EEB9</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeba"></span>EEBA</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eebb"></span>EEBB</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eebc"></span>EEBC</td>
+<td class="instruction">LD A,($BDAB)</td>
+<td class="comment-1" rowspan="4">Add this to the position of the opponent, plus 29 pixels for where the chain starts, and write it to *<a href="../asm/BD82.html#bdb1">Chain_EndPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eebf"></span>EEBF</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eec0"></span>EEC0</td>
+<td class="instruction">ADD A,$29</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eec2"></span>EEC2</td>
+<td class="instruction">LD ($BDB1),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eec5"></span>EEC5</td>
+<td class="instruction">LD HL,($BDE1)</td>
+<td class="comment-1" rowspan="1">Fetch the screen address where the chain starts from *<a href="../asm/BDD8.html#bde1">Chain_StartAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eec8"></span>EEC8</td>
+<td class="instruction">JP <a href="EEA1.html#ef1e">DrawChain</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EEA1.html#ef1e">DrawChain</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eecb"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="EE2A.html">ThrowOutChain</a>.
+</div>
+<div class="paragraph">
+The chain is going to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveChainLeft</td>
+<td class="address-2"><span id="eecb"></span>EECB</td>
+<td class="instruction">LD A,($EE9E)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EEA1.html#eef7">MoveChainLeft_PullBack</a> if the chain is being pulled back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eece"></span>EECE</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eecf"></span>EECF</td>
+<td class="instruction">JR NZ,<a href="EEA1.html#eef7">MoveChainLeft_PullBack</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eed1"></span>EED1</td>
+<td class="instruction">LD A,($BDDD)</td>
+<td class="comment-1" rowspan="6">Make the chain one step longer, in *<a href="../asm/BDD8.html#bdde">Chain_Length</a>. Keep the new length in <span class="register">C</span>, and fetch the full length into <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eed4"></span>EED4</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eed5"></span>EED5</td>
+<td class="instruction">LD A,($BDDE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eed8"></span>EED8</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eed9"></span>EED9</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeda"></span>EEDA</td>
+<td class="instruction">LD ($BDDE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eedd"></span>EEDD</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="4">If the chain has reached its full length, write 01 to *<a href="EE9E.html">Chain_PullingBack</a> to start pulling it back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eede"></span>EEDE</td>
+<td class="instruction">JR C,<a href="EEA1.html#eee5">MoveChainLeft_SetEnd</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eee0"></span>EEE0</td>
+<td class="instruction">LD A,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eee2"></span>EEE2</td>
+<td class="instruction">LD ($EE9E),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eee5"></span>
+<div class="comments">
+<div class="paragraph">
+Work out where the end of the chain is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveChainLeft_SetEnd</td>
+<td class="address-2"><span id="eee5"></span>EEE5</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="5">Multiply the length by 08 to turn it into pixels, and store it in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eee6"></span>EEE6</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eee7"></span>EEE7</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eee8"></span>EEE8</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eee9"></span>EEE9</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeea"></span>EEEA</td>
+<td class="instruction">LD A,($BDAB)</td>
+<td class="comment-1" rowspan="3">Take this away from the position of the opponent, and write it to *<a href="../asm/BD82.html#bdb1">Chain_EndPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeed"></span>EEED</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeee"></span>EEEE</td>
+<td class="instruction">LD ($BDB1),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eef1"></span>EEF1</td>
+<td class="instruction">LD HL,($BDE1)</td>
+<td class="comment-1" rowspan="1">Fetch the screen address where the chain starts from *<a href="../asm/BDD8.html#bde1">Chain_StartAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eef4"></span>EEF4</td>
+<td class="instruction">JP <a href="EEA1.html#ef1e">DrawChain</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EEA1.html#ef1e">DrawChain</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eef7"></span>
+<div class="comments">
+<div class="paragraph">
+The chain is being pulled back from the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveChainLeft_PullBack</td>
+<td class="address-2"><span id="eef7"></span>EEF7</td>
+<td class="instruction">LD A,($BDDE)</td>
+<td class="comment-1" rowspan="4">Make the chain one step shorter, in *<a href="../asm/BDD8.html#bdde">Chain_Length</a>, and keep the new length in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eefa"></span>EEFA</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eefb"></span>EEFB</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eefc"></span>EEFC</td>
+<td class="instruction">LD ($BDDE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeff"></span>EEFF</td>
+<td class="instruction">JR NZ,<a href="EEA1.html#ef0c">MoveChainLeft_SetPullBackEnd</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EEA1.html#ef0c">MoveChainLeft_SetPullBackEnd</a> if there is some of the chain left.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef01"></span>
+<div class="comments">
+<div class="paragraph">
+The chain is all the way back, so go out to the right next time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef01"></span>EF01</td>
+<td class="instruction">LD ($EE9E),A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="EE9E.html">Chain_PullingBack</a> and *<a href="../asm/BDD8.html#bddf">Chain_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef04"></span>EF04</td>
+<td class="instruction">LD ($BDDF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef07"></span>EF07</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="2">Write FF to *<a href="../asm/B9D2.html#b9d7">Chain_PulledBack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef09"></span>EF09</td>
+<td class="instruction">LD ($B9D7),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef0c"></span>
+<div class="comments">
+<div class="paragraph">
+Work out where the end of the chain is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveChainLeft_SetPullBackEnd</td>
+<td class="address-2"><span id="ef0c"></span>EF0C</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="5">Multiply the length by 08 to turn it into pixels, and store it in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef0d"></span>EF0D</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef0e"></span>EF0E</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef0f"></span>EF0F</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef10"></span>EF10</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef11"></span>EF11</td>
+<td class="instruction">LD A,($BDAB)</td>
+<td class="comment-1" rowspan="3">Take this away from the position of the opponent, and write it to *<a href="../asm/BD82.html#bdb1">Chain_EndPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef14"></span>EF14</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef15"></span>EF15</td>
+<td class="instruction">LD ($BDB1),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef18"></span>EF18</td>
+<td class="instruction">LD HL,($BDE1)</td>
+<td class="comment-1" rowspan="1">Fetch the screen address where the chain starts from *<a href="../asm/BDD8.html#bde1">Chain_StartAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef1b"></span>EF1B</td>
+<td class="instruction">JP <a href="EEA1.html#ef1e">DrawChain</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EEA1.html#ef1e">DrawChain</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef1e"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="EE2A.html">ThrowOutChain</a>.
+</div>
+<div class="paragraph">
+Draw the chain with XOR, making a buzz as it goes, then test if the end of it has hit the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawChain</td>
+<td class="address-2"><span id="ef1e"></span>EF1E</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Fetch the length of the chain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef1f"></span>EF1F</td>
+<td class="instruction">AND %00011111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef21"></span>EF21</td>
+<td class="instruction">LD ($B899),A</td>
+<td class="comment-1" rowspan="1">Write this to *<a href="../asm/B895.html#b899">Chain_DrawnLength</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef24"></span>EF24</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if there is nothing to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef25"></span>EF25</td>
+<td class="instruction">LD ($BDE3),HL</td>
+<td class="comment-1" rowspan="1">Write the address to *<a href="../asm/BDD8.html#bde3">Chain_DrawnAddress</a>, so that the chain can be removed later.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef28"></span>EF28</td>
+<td class="instruction">LD A,($BDDF)</td>
+<td class="comment-1" rowspan="2">Copy the direction to *<a href="EE9E.html#eea0">Chain_DrawnDirection</a>, for the same reason.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef2b"></span>EF2B</td>
+<td class="instruction">LD ($EEA0),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef2e"></span>EF2E</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EEA1.html#ef6e">DrawChain_Left</a> if the chain is going to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef2f"></span>EF2F</td>
+<td class="instruction">JR NZ,<a href="EEA1.html#ef6e">DrawChain_Left</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef31"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the chain from left to right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawChain_Right</td>
+<td class="address-2"><span id="ef31"></span>EF31</td>
+<td class="instruction">LD DE,$BD9C</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="../asm/BD82.html#bd9c">Chain_Pattern</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef34"></span>EF34</td>
+<td class="instruction">LD B,$05</td>
+<td class="comment-1" rowspan="1">Set a counter for 05 rows of pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef36"></span>EF36</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the screen address on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef37"></span>
+<div class="comments">
+<div class="paragraph">
+Draw one column of the chain.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawChain_Right_Row</td>
+<td class="address-2"><span id="ef37"></span>EF37</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="3">Merge this row of the pattern with the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef38"></span>EF38</td>
+<td class="instruction">XOR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef39"></span>EF39</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef3a"></span>EF3A</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1">Move on to the next row of the pattern.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef3b"></span>EF3B</td>
+<td class="instruction">CALL <a href="../asm/AB9B.html">$AB9B</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../asm/AB9B.html">NextPixelRow</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef3e"></span>EF3E</td>
+<td class="instruction">DJNZ <a href="EEA1.html#ef37">DrawChain_Right_Row</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter and loop back to <a href="EEA1.html#ef37">DrawChain_Right_Row</a> until the column is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef40"></span>EF40</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the screen address from the stack, and move one column to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef41"></span>EF41</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef42"></span>
+<div class="comments">
+<div class="paragraph">
+Make a buzz. It gets shorter as there are fewer columns left to draw.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/chain-swing.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/chain-swing.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef42"></span>EF42</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Fetch the number of columns left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef43"></span>EF43</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef45"></span>EF45</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="2">Double this, and use it as the length of the buzz.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef46"></span>EF46</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef47"></span>EF47</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Start with the speaker off, and a border of BLACK.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef48"></span>
+<div class="comments">
+<div class="paragraph">
+Flip the speaker, and wait a moment.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawChain_Right_Buzz</td>
+<td class="address-2"><span id="ef48"></span>EF48</td>
+<td class="instruction">XOR %00010000</td>
+<td class="comment-1" rowspan="1">Flip the speaker bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef4a"></span>EF4A</td>
+<td class="instruction">OUT ($FE),A</td>
+<td class="comment-1" rowspan="1">Send this to the speaker.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef4c"></span>EF4C</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="5">Do nothing, to set the pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef4d"></span>EF4D</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef4e"></span>EF4E</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef4f"></span>EF4F</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef50"></span>EF50</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef51"></span>EF51</td>
+<td class="instruction">DJNZ <a href="EEA1.html#ef48">DrawChain_Right_Buzz</a></td>
+<td class="comment-1" rowspan="1">Decrease the length and loop back to <a href="EEA1.html#ef48">DrawChain_Right_Buzz</a> until the buzz is over.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef53"></span>EF53</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the number of columns and loop back to <a href="EEA1.html#ef31">DrawChain_Right</a> until the chain is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef54"></span>EF54</td>
+<td class="instruction">JR NZ,<a href="EEA1.html#ef31">DrawChain_Right</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef56"></span>
+<div class="comments">
+<div class="paragraph">
+The chain is drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef56"></span>EF56</td>
+<td class="instruction">LD A,($B9D8)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="../asm/B9D2.html#b9d8">Chain_Thrown</a> shows that the chain is only swinging, as it can't hit anything.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef59"></span>EF59</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef5a"></span>EF5A</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef5b"></span>EF5B</td>
+<td class="instruction">LD HL,$F67D</td>
+<td class="comment-1" rowspan="4">Jump to <a href="EEA1.html#ef64">DrawChain_Right_TestHit</a> if *<a href="F67D.html">Chain_HitDelay</a> is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef5e"></span>EF5E</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef5f"></span>EF5F</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef60"></span>EF60</td>
+<td class="instruction">JR Z,<a href="EEA1.html#ef64">DrawChain_Right_TestHit</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef62"></span>EF62</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="1">Take one off the delay.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef63"></span>EF63</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef64"></span>
+<div class="comments">
+<div class="paragraph">
+Test if the end of the chain has hit the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawChain_Right_TestHit</td>
+<td class="address-2"><span id="ef64"></span>EF64</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="../asm/B9BB.html#b9cd">Projectile_Number</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef65"></span>EF65</td>
+<td class="instruction">LD ($B9CD),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef68"></span>EF68</td>
+<td class="instruction">LD HL,$BDB1</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at *<a href="../asm/BD82.html#bdb1">Chain_EndPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef6b"></span>EF6B</td>
+<td class="instruction">JP <a href="F5D7.html">TestProjectileHit</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F5D7.html">TestProjectileHit</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef6e"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the chain from right to left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawChain_Left</td>
+<td class="address-2"><span id="ef6e"></span>EF6E</td>
+<td class="instruction">LD DE,$BD9C</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="../asm/BD82.html#bd9c">Chain_Pattern</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef71"></span>EF71</td>
+<td class="instruction">LD B,$05</td>
+<td class="comment-1" rowspan="1">Set a counter for 05 rows of pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef73"></span>EF73</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the screen address on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef74"></span>
+<div class="comments">
+<div class="paragraph">
+Draw one column of the chain.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawChain_Left_Row</td>
+<td class="address-2"><span id="ef74"></span>EF74</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="3">Merge this row of the pattern with the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef75"></span>EF75</td>
+<td class="instruction">XOR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef76"></span>EF76</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef77"></span>EF77</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1">Move on to the next row of the pattern.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef78"></span>EF78</td>
+<td class="instruction">CALL <a href="../asm/AB9B.html">$AB9B</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../asm/AB9B.html">NextPixelRow</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef7b"></span>EF7B</td>
+<td class="instruction">DJNZ <a href="EEA1.html#ef74">DrawChain_Left_Row</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter and loop back to <a href="EEA1.html#ef74">DrawChain_Left_Row</a> until the column is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef7d"></span>EF7D</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the screen address from the stack, and move one column to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef7e"></span>EF7E</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef7f"></span>
+<div class="comments">
+<div class="paragraph">
+Make a buzz. It gets shorter as there are fewer columns left to draw.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/chain-swing.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/chain-swing.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef7f"></span>EF7F</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Fetch the number of columns left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef80"></span>EF80</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef82"></span>EF82</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="2">Double this, and use it as the length of the buzz.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef83"></span>EF83</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef84"></span>EF84</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Start with the speaker off, and a border of BLACK.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef85"></span>
+<div class="comments">
+<div class="paragraph">
+Flip the speaker, and wait a moment.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawChain_Left_Buzz</td>
+<td class="address-2"><span id="ef85"></span>EF85</td>
+<td class="instruction">XOR %00010000</td>
+<td class="comment-1" rowspan="1">Flip the speaker bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef87"></span>EF87</td>
+<td class="instruction">OUT ($FE),A</td>
+<td class="comment-1" rowspan="1">Send this to the speaker.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef89"></span>EF89</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="5">Do nothing, to set the pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef8a"></span>EF8A</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef8b"></span>EF8B</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef8c"></span>EF8C</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef8d"></span>EF8D</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef8e"></span>EF8E</td>
+<td class="instruction">DJNZ <a href="EEA1.html#ef85">DrawChain_Left_Buzz</a></td>
+<td class="comment-1" rowspan="1">Decrease the length and loop back to <a href="EEA1.html#ef85">DrawChain_Left_Buzz</a> until the buzz is over.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef90"></span>EF90</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the number of columns and loop back to <a href="EEA1.html#ef6e">DrawChain_Left</a> until the chain is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef91"></span>EF91</td>
+<td class="instruction">JR NZ,<a href="EEA1.html#ef6e">DrawChain_Left</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef93"></span>
+<div class="comments">
+<div class="paragraph">
+The chain is drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef93"></span>EF93</td>
+<td class="instruction">LD A,($B9D8)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="../asm/B9D2.html#b9d8">Chain_Thrown</a> shows that the chain is only swinging, as it can't hit anything.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef96"></span>EF96</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef97"></span>EF97</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef98"></span>EF98</td>
+<td class="instruction">LD HL,$F67D</td>
+<td class="comment-1" rowspan="4">Jump to <a href="EEA1.html#efa1">DrawChain_Left_TestHit</a> if *<a href="F67D.html">Chain_HitDelay</a> is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef9b"></span>EF9B</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef9c"></span>EF9C</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef9d"></span>EF9D</td>
+<td class="instruction">JR Z,<a href="EEA1.html#efa1">DrawChain_Left_TestHit</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef9f"></span>EF9F</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="1">Take one off the delay.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efa0"></span>EFA0</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="efa1"></span>
+<div class="comments">
+<div class="paragraph">
+Test if the end of the chain has hit the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawChain_Left_TestHit</td>
+<td class="address-2"><span id="efa1"></span>EFA1</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="../asm/B9BB.html#b9cd">Projectile_Number</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efa2"></span>EFA2</td>
+<td class="instruction">LD ($B9CD),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efa5"></span>EFA5</td>
+<td class="instruction">LD HL,$BDB1</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at *<a href="../asm/BD82.html#bdb1">Chain_EndPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efa8"></span>EFA8</td>
+<td class="instruction">JP <a href="F5D7.html">TestProjectileHit</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F5D7.html">TestProjectileHit</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="EE9E.html">EE9E</a>
+</td>
+<td class="up">Up: <a href="bank7.html#eea1">Map</a></td>
+<td class="next">
+Next: <a href="EFAB.html">EFAB</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank7/61089.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

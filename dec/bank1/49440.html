@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 49440</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 49440. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 49440" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 49440. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/49440.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/49440.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 49440",
+"name": "Yie Ar Kung-Fu 128K: Routine at 49440",
+"description": "Yie Ar Kung-Fu 128K: Routine at 49440. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/49440.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 49440"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/49440.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank1-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49314.html">49314</a>
+</td>
+<td class="up">Up: <a href="bank1.html#49440">Map</a></td>
+<td class="next">
+Next: <a href="49713.html">49713</a>
+</td>
+</tr>
+</table>
+<div class="description">49440: Read Music</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="50340.html">PlayChannelOne</a>, <a href="50856.html">PlayChannelTwo</a> and <a href="51368.html">PlayChannelThree</a>.
+</div>
+<div class="paragraph">
+Reads the music for one channel until there is something to play. Each channel has its own stack for this, which holds the address of the music along with any calls and loops.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">D</td>
+<td class="register-desc">Page which holds the variables for this channel</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Carry flag set if there is a new note</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49440"></span>
+<div class="comments">
+<div class="paragraph">
+The music is made of these. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Value</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0-103</td>
+<td class="left" colspan="1" rowspan="1">A note, from <a href="51583.html">Table_NotePitches</a>, and its length</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">104</td>
+<td class="left" colspan="1" rowspan="1">Let the last note carry on, and its length</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">105-127</td>
+<td class="left" colspan="1" rowspan="1">Silence, and its length</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">128</td>
+<td class="left" colspan="1" rowspan="1">End of the music</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">130</td>
+<td class="left" colspan="1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">132</td>
+<td class="left" colspan="1" rowspan="1">Call an address</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">134</td>
+<td class="left" colspan="1" rowspan="1">Jump to an address</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">136</td>
+<td class="left" colspan="1" rowspan="1">Address of the pitch changes</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">138</td>
+<td class="left" colspan="1" rowspan="1">Address of the envelope</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">140</td>
+<td class="left" colspan="1" rowspan="1">Address of both of these</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">142</td>
+<td class="left" colspan="1" rowspan="1">Address of the note lengths</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">144</td>
+<td class="left" colspan="1" rowspan="1">Write a byte to the variables</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">146</td>
+<td class="left" colspan="1" rowspan="1">Start a loop, and how many times to play it</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">148</td>
+<td class="left" colspan="1" rowspan="1">End of a loop</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic</td>
+<td class="address-2"><span id="49440"></span>49440</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="1">Fetch the return address into <span class="register">IX</span>, as the stack is used for other things here.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49442"></span>49442</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Fetch the number of steps left into <span class="register">B</span>, and how deep the calls and loops are into <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49443"></span>49443</td>
+<td class="instruction">DJNZ <a href="49440.html#49460">ReadMusic_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="49440.html#49460">ReadMusic_Finish</a> if there are any steps left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49445"></span>49445</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Fetch the address of the music.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49446"></span>
+<div class="comments">
+<div class="paragraph">
+Read the next byte.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_Next</td>
+<td class="address-2"><span id="49446"></span>49446</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch the byte, and move on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49447"></span>49447</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49448"></span>49448</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="49440.html#49656">ReadMusic_Note</a> if this is a note.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49449"></span>49449</td>
+<td class="instruction">JP NC,<a href="49440.html#49656">ReadMusic_Note</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49452"></span>49452</td>
+<td class="instruction">JR NZ,<a href="49440.html#49464">ReadMusic_Command</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="49440.html#49464">ReadMusic_Command</a> unless this is command 128.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49454"></span>
+<div class="comments">
+<div class="paragraph">
+Command 128: the end of the music for this channel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49454"></span>49454</td>
+<td class="instruction">LD E,163</td>
+<td class="comment-1" rowspan="3">Set the flag which shows that the channel has finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49456"></span>49456</td>
+<td class="instruction">LD A,255</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49458"></span>49458</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49459"></span>49459</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the address of the music on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49460"></span>
+<div class="comments">
+<div class="paragraph">
+There is nothing new to play in this step.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_Finish</td>
+<td class="address-2"><span id="49460"></span>49460</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag, to show this.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49461"></span>49461</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the number of steps and the depth on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49462"></span>49462</td>
+<td class="instruction">JP (IX)</td>
+<td class="comment-1" rowspan="1">Return, by jumping to the address in <span class="register">IX</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49464"></span>
+<div class="comments">
+<div class="paragraph">
+Find out which command this is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_Command</td>
+<td class="address-2"><span id="49464"></span>49464</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="2">Count the commands from 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49466"></span>49466</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49468"></span>49468</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="49440.html#49478">ReadMusic_Command_Call</a> unless this is command 130.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49469"></span>49469</td>
+<td class="instruction">JR NZ,<a href="49440.html#49478">ReadMusic_Command_Call</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49471"></span>
+<div class="comments">
+<div class="paragraph">
+Command 130: return from a call.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49471"></span>49471</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the address of the music from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49472"></span>49472</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Take away one level, and jump back to <a href="49440.html#49446">ReadMusic_Next</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49473"></span>49473</td>
+<td class="instruction">JP P,<a href="49440.html#49446">ReadMusic_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_0</td>
+<td class="address-2"><span id="49476"></span>49476</td>
+<td class="instruction">JR <a href="49440.html#49476">ReadMusic_0</a></td>
+<td class="comment-1" rowspan="1">This stops the game if there was nothing to return from.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49478"></span>
+<div class="comments">
+<div class="paragraph">
+Try the next command.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_Command_Call</td>
+<td class="address-2"><span id="49478"></span>49478</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="49440.html#49497">ReadMusic_Command_Jump</a> unless this is command 132.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49479"></span>49479</td>
+<td class="instruction">JR NZ,<a href="49440.html#49497">ReadMusic_Command_Jump</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49481"></span>
+<div class="comments">
+<div class="paragraph">
+Command 132: call another piece of music.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49481"></span>49481</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1">Add one level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49482"></span>49482</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Stop the game here if there are too many levels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49483"></span>49483</td>
+<td class="instruction">CP 16</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_1</td>
+<td class="address-2"><span id="49485"></span>49485</td>
+<td class="instruction">JR NC,<a href="49440.html#49485">ReadMusic_1</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49487"></span>49487</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="5">Fetch the address of the piece, keeping the page for this channel in <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49488"></span>49488</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49489"></span>49489</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49490"></span>49490</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49491"></span>49491</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49492"></span>49492</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the current address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49493"></span>49493</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="2">Switch to the new address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49494"></span>49494</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49495"></span>49495</td>
+<td class="instruction">JR <a href="49440.html#49446">ReadMusic_Next</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="49440.html#49446">ReadMusic_Next</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49497"></span>
+<div class="comments">
+<div class="paragraph">
+Try the next command.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_Command_Jump</td>
+<td class="address-2"><span id="49497"></span>49497</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="49440.html#49508">ReadMusic_Command_PitchChanges</a> unless this is command 134.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49498"></span>49498</td>
+<td class="instruction">JR NZ,<a href="49440.html#49508">ReadMusic_Command_PitchChanges</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49500"></span>
+<div class="comments">
+<div class="paragraph">
+Command 134: jump to another address.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49500"></span>49500</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the address, keeping the page for this channel in <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49501"></span>49501</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49502"></span>49502</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49503"></span>49503</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49504"></span>49504</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="2">Switch to the new address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49505"></span>49505</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49506"></span>49506</td>
+<td class="instruction">JR <a href="49440.html#49446">ReadMusic_Next</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="49440.html#49446">ReadMusic_Next</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49508"></span>
+<div class="comments">
+<div class="paragraph">
+Try the next command.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_Command_PitchChanges</td>
+<td class="address-2"><span id="49508"></span>49508</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="49440.html#49532">ReadMusic_Command_Envelope</a> unless this is command 136.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49509"></span>49509</td>
+<td class="instruction">JR NZ,<a href="49440.html#49532">ReadMusic_Command_Envelope</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49511"></span>
+<div class="comments">
+<div class="paragraph">
+Command 136: set how the pitch changes during each note.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49511"></span>49511</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="5">Fetch the address, keeping the page for this channel in <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49512"></span>49512</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49513"></span>49513</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49514"></span>49514</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49515"></span>49515</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49516"></span>49516</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the address of the music on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49517"></span>49517</td>
+<td class="instruction">LD H,A</td>
+<td class="comment-1" rowspan="3">Point <span class="register">DE</span> at the variables for this channel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49518"></span>49518</td>
+<td class="instruction">LD L,35</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49520"></span>49520</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49521"></span>49521</td>
+<td class="instruction">LD B,15</td>
+<td class="comment-1" rowspan="1">Set a counter for 15 bytes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49523"></span>
+<div class="comments">
+<div class="paragraph">
+Copy the next byte.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_Command_PitchChanges_Loop</td>
+<td class="address-2"><span id="49523"></span>49523</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="5">Copy one byte, and loop back to <a href="49440.html#49523">ReadMusic_Command_PitchChanges_Loop</a> until all of them have been copied.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49524"></span>49524</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49525"></span>49525</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49526"></span>49526</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49527"></span>49527</td>
+<td class="instruction">DJNZ <a href="49440.html#49523">ReadMusic_Command_PitchChanges_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49529"></span>49529</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the address of the music from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49530"></span>49530</td>
+<td class="instruction">JR <a href="49440.html#49446">ReadMusic_Next</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="49440.html#49446">ReadMusic_Next</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49532"></span>
+<div class="comments">
+<div class="paragraph">
+Try the next command.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_Command_Envelope</td>
+<td class="address-2"><span id="49532"></span>49532</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="49440.html#49556">ReadMusic_Command_AllSettings</a> unless this is command 138.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49533"></span>49533</td>
+<td class="instruction">JR NZ,<a href="49440.html#49556">ReadMusic_Command_AllSettings</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49535"></span>
+<div class="comments">
+<div class="paragraph">
+Command 138: set the envelope, which is how the volume changes during each note.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49535"></span>49535</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="5">Fetch the address, keeping the page for this channel in <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49536"></span>49536</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49537"></span>49537</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49538"></span>49538</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49539"></span>49539</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49540"></span>49540</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the address of the music on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49541"></span>49541</td>
+<td class="instruction">LD L,52</td>
+<td class="comment-1" rowspan="3">Point <span class="register">DE</span> at the variables for this channel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49543"></span>49543</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49544"></span>49544</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49545"></span>49545</td>
+<td class="instruction">LD B,9</td>
+<td class="comment-1" rowspan="1">Set a counter for 9 bytes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49547"></span>
+<div class="comments">
+<div class="paragraph">
+Copy the next byte.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_Command_Envelope_Loop</td>
+<td class="address-2"><span id="49547"></span>49547</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="5">Copy one byte, and loop back to <a href="49440.html#49547">ReadMusic_Command_Envelope_Loop</a> until all of them have been copied.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49548"></span>49548</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49549"></span>49549</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49550"></span>49550</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49551"></span>49551</td>
+<td class="instruction">DJNZ <a href="49440.html#49547">ReadMusic_Command_Envelope_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49553"></span>49553</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the address of the music from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49554"></span>49554</td>
+<td class="instruction">JR <a href="49440.html#49446">ReadMusic_Next</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="49440.html#49446">ReadMusic_Next</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49556"></span>
+<div class="comments">
+<div class="paragraph">
+Try the next command.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_Command_AllSettings</td>
+<td class="address-2"><span id="49556"></span>49556</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="49440.html#49581">ReadMusic_Command_NoteLengths</a> unless this is command 140.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49557"></span>49557</td>
+<td class="instruction">JR NZ,<a href="49440.html#49581">ReadMusic_Command_NoteLengths</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49559"></span>
+<div class="comments">
+<div class="paragraph">
+Command 140: set both of these at once. None of the tunes use this.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49559"></span>49559</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="5">Fetch the address, keeping the page for this channel in <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49560"></span>49560</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49561"></span>49561</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49562"></span>49562</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49563"></span>49563</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49564"></span>49564</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the address of the music on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49565"></span>49565</td>
+<td class="instruction">LD L,35</td>
+<td class="comment-1" rowspan="3">Point <span class="register">DE</span> at the variables for this channel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49567"></span>49567</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49568"></span>49568</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49569"></span>49569</td>
+<td class="instruction">LD B,28</td>
+<td class="comment-1" rowspan="1">Set a counter for 28 bytes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49571"></span>
+<div class="comments">
+<div class="paragraph">
+Copy the next byte.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_Command_AllSettings_Loop</td>
+<td class="address-2"><span id="49571"></span>49571</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="5">Copy one byte, and loop back to <a href="49440.html#49571">ReadMusic_Command_AllSettings_Loop</a> until all of them have been copied.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49572"></span>49572</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49573"></span>49573</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49574"></span>49574</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49575"></span>49575</td>
+<td class="instruction">DJNZ <a href="49440.html#49571">ReadMusic_Command_AllSettings_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49577"></span>49577</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the address of the music from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49578"></span>49578</td>
+<td class="instruction">JP <a href="49440.html#49446">ReadMusic_Next</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="49440.html#49446">ReadMusic_Next</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49581"></span>
+<div class="comments">
+<div class="paragraph">
+Try the next command.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_Command_NoteLengths</td>
+<td class="address-2"><span id="49581"></span>49581</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="49440.html#49606">ReadMusic_Command_Write</a> unless this is command 142.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49582"></span>49582</td>
+<td class="instruction">JR NZ,<a href="49440.html#49606">ReadMusic_Command_Write</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49584"></span>
+<div class="comments">
+<div class="paragraph">
+Command 142: set the lengths of the notes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49584"></span>49584</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="5">Fetch the address, keeping the page for this channel in <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49585"></span>49585</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49586"></span>49586</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49587"></span>49587</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49588"></span>49588</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49589"></span>49589</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the address of the music on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49590"></span>49590</td>
+<td class="instruction">LD L,92</td>
+<td class="comment-1" rowspan="3">Point <span class="register">DE</span> at the variables for this channel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49592"></span>49592</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49593"></span>49593</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49594"></span>49594</td>
+<td class="instruction">LD B,32</td>
+<td class="comment-1" rowspan="1">Set a counter for 32 bytes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49596"></span>
+<div class="comments">
+<div class="paragraph">
+Copy the next byte.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_Command_NoteLengths_Loop</td>
+<td class="address-2"><span id="49596"></span>49596</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="5">Copy one byte, and loop back to <a href="49440.html#49596">ReadMusic_Command_NoteLengths_Loop</a> until all of them have been copied.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49597"></span>49597</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49598"></span>49598</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49599"></span>49599</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49600"></span>49600</td>
+<td class="instruction">DJNZ <a href="49440.html#49596">ReadMusic_Command_NoteLengths_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49602"></span>49602</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the address of the music from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49603"></span>49603</td>
+<td class="instruction">JP <a href="49440.html#49446">ReadMusic_Next</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="49440.html#49446">ReadMusic_Next</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49606"></span>
+<div class="comments">
+<div class="paragraph">
+Try the next command.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_Command_Write</td>
+<td class="address-2"><span id="49606"></span>49606</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="49440.html#49615">ReadMusic_Command_Loop</a> unless this is command 144.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49607"></span>49607</td>
+<td class="instruction">JR NZ,<a href="49440.html#49615">ReadMusic_Command_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49609"></span>
+<div class="comments">
+<div class="paragraph">
+Command 144: write a byte to the variables for this channel. None of the tunes use this, and nothing sets <span class="register">E</span> to say where the byte should go.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49609"></span>49609</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Copy the byte, and move on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49610"></span>49610</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49611"></span>49611</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49612"></span>49612</td>
+<td class="instruction">JP <a href="49440.html#49446">ReadMusic_Next</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="49440.html#49446">ReadMusic_Next</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49615"></span>
+<div class="comments">
+<div class="paragraph">
+Try the next command.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_Command_Loop</td>
+<td class="address-2"><span id="49615"></span>49615</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="49440.html#49633">ReadMusic_Command_LoopEnd</a> unless this is command 146.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49616"></span>49616</td>
+<td class="instruction">JR NZ,<a href="49440.html#49633">ReadMusic_Command_LoopEnd</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49618"></span>
+<div class="comments">
+<div class="paragraph">
+Command 146: start a loop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49618"></span>49618</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch the number of times to play it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49619"></span>49619</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49620"></span>49620</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the address where the loop starts and the counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49621"></span>49621</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49622"></span>49622</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Add 4 levels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49623"></span>49623</td>
+<td class="instruction">ADD A,4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49625"></span>49625</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49626"></span>49626</td>
+<td class="instruction">CP 16</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="49440.html#49446">ReadMusic_Next</a> unless there are too many levels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49628"></span>49628</td>
+<td class="instruction">JP C,<a href="49440.html#49446">ReadMusic_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_2</td>
+<td class="address-2"><span id="49631"></span>49631</td>
+<td class="instruction">JR <a href="49440.html#49631">ReadMusic_2</a></td>
+<td class="comment-1" rowspan="1">Stop the game here.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49633"></span>
+<div class="comments">
+<div class="paragraph">
+Only one command is left. Any others stop the game here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_Command_LoopEnd</td>
+<td class="address-2"><span id="49633"></span>49633</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Stop the game unless this is command 148.</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_3</td>
+<td class="address-2"><span id="49634"></span>49634</td>
+<td class="instruction">JR NZ,<a href="49440.html#49634">ReadMusic_3</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49636"></span>
+<div class="comments">
+<div class="paragraph">
+Command 148: the end of a loop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49636"></span>49636</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="3">Take one off the counter, and jump to <a href="49440.html#49646">ReadMusic_Command_LoopOver</a> if the loop is over.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49637"></span>49637</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49638"></span>49638</td>
+<td class="instruction">JR Z,<a href="49440.html#49646">ReadMusic_Command_LoopOver</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49640"></span>49640</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="3">Go back to the address where the loop starts, and stash it and the counter on the stack again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49641"></span>49641</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49642"></span>49642</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49643"></span>49643</td>
+<td class="instruction">JP <a href="49440.html#49446">ReadMusic_Next</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="49440.html#49446">ReadMusic_Next</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49646"></span>
+<div class="comments">
+<div class="paragraph">
+The loop is over.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_Command_LoopOver</td>
+<td class="address-2"><span id="49646"></span>49646</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Drop the address where the loop starts from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49647"></span>49647</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Take away 4 levels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49648"></span>49648</td>
+<td class="instruction">SUB 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49650"></span>49650</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49651"></span>49651</td>
+<td class="instruction">JP P,<a href="49440.html#49446">ReadMusic_Next</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="49440.html#49446">ReadMusic_Next</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_4</td>
+<td class="address-2"><span id="49654"></span>49654</td>
+<td class="instruction">JR <a href="49440.html#49654">ReadMusic_4</a></td>
+<td class="comment-1" rowspan="1">This stops the game if there was no loop to finish.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49656"></span>
+<div class="comments">
+<div class="paragraph">
+This isn't a command. <span class="register">A</span> is double the value from the music.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_Note</td>
+<td class="address-2"><span id="49656"></span>49656</td>
+<td class="instruction">CP 208</td>
+<td class="comment-1" rowspan="2">Jump to <a href="49440.html#49682">ReadMusic_PlayNote</a> if this is a note, which is anything below 104.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49658"></span>49658</td>
+<td class="instruction">JR C,<a href="49440.html#49682">ReadMusic_PlayNote</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49660"></span>49660</td>
+<td class="instruction">JR NZ,<a href="49440.html#49674">ReadMusic_Silence</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="49440.html#49674">ReadMusic_Silence</a> if this is 105 or more.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49662"></span>
+<div class="comments">
+<div class="paragraph">
+The value 104 lets the last note carry on.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_Hold</td>
+<td class="address-2"><span id="49662"></span>49662</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="6">Look up the length in the list for this channel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49663"></span>49663</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49664"></span>49664</td>
+<td class="instruction">ADD A,91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49666"></span>49666</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49667"></span>49667</td>
+<td class="instruction">LD A,(DE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49668"></span>49668</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49669"></span>49669</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the address of the music, the number of steps and the depth on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49670"></span>49670</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49671"></span>49671</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag, to show that there isn't a new note.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49672"></span>49672</td>
+<td class="instruction">JP (IX)</td>
+<td class="comment-1" rowspan="1">Return, by jumping to the address in <span class="register">IX</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49674"></span>
+<div class="comments">
+<div class="paragraph">
+Anything from 105 to 127 is meant to silence the channel. This is a mistake, as it fetches a byte from the ROM instead of using the number 209, which is the low byte of the silent stage. None of the tunes use this.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_Silence</td>
+<td class="address-2"><span id="49674"></span>49674</td>
+<td class="instruction">LD A,(209)</td>
+<td class="comment-1" rowspan="3">Write the byte to the envelope stage for this channel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49677"></span>49677</td>
+<td class="instruction">LD E,27</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49679"></span>49679</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49680"></span>49680</td>
+<td class="instruction">JR <a href="49440.html#49662">ReadMusic_Hold</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="49440.html#49662">ReadMusic_Hold</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49682"></span>
+<div class="comments">
+<div class="paragraph">
+Play a note.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadMusic_PlayNote</td>
+<td class="address-2"><span id="49682"></span>49682</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the note on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49683"></span>49683</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="6">Look up the length in the list for this channel, and move on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49684"></span>49684</td>
+<td class="instruction">ADD A,91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49686"></span>49686</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49687"></span>49687</td>
+<td class="instruction">LD A,(DE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49688"></span>49688</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49689"></span>49689</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49690"></span>49690</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the note from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49691"></span>49691</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the address of the music, the number of steps and the depth on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49692"></span>49692</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49693"></span>49693</td>
+<td class="instruction">LD HL,51583</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the entry for this note in <a href="51583.html">Table_NotePitches</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49696"></span>49696</td>
+<td class="instruction">CALL <a href="49713.html">AddToAddress</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49699"></span>49699</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49700"></span>49700</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49701"></span>49701</td>
+<td class="instruction">LD H,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49702"></span>49702</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49703"></span>49703</td>
+<td class="instruction">LD E,50</td>
+<td class="comment-1" rowspan="5">Write this to the settings for the next note.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49705"></span>49705</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49706"></span>49706</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49707"></span>49707</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49708"></span>49708</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49709"></span>49709</td>
+<td class="instruction">SCF</td>
+<td class="comment-1" rowspan="1">Set the carry flag, to show that there is a new note.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49710"></span>49710</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> back at the variables for this channel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49711"></span>49711</td>
+<td class="instruction">JP (IX)</td>
+<td class="comment-1" rowspan="1">Return, by jumping to the address in <span class="register">IX</span>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49314.html">49314</a>
+</td>
+<td class="up">Up: <a href="bank1.html#49440">Map</a></td>
+<td class="next">
+Next: <a href="49713.html">49713</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank1/C120.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

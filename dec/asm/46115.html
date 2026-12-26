@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 46115</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 46115. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 46115" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 46115. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/46115.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/46115.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 46115",
+"name": "Yie Ar Kung-Fu 128K: Routine at 46115",
+"description": "Yie Ar Kung-Fu 128K: Routine at 46115. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/46115.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 46115"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/46115.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46030.html">46030</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46115">Map</a></td>
+<td class="next">
+Next: <a href="46520.html">46520</a>
+</td>
+</tr>
+</table>
+<div class="description">46115: Draw Fighters</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="46030.html">UpdateFightScreen</a>.
+</div>
+<div class="paragraph">
+Erases the fighters from the screen which isn't showing, then draws them there in their new positions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters</td>
+<td class="address-2"><span id="46115"></span>46115</td>
+<td class="instruction">LD HL,(48572)</td>
+<td class="comment-1" rowspan="4">Fetch the opponent for the current player, from *<a href="48514.html#48530">Players_Opponent</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46118"></span>46118</td>
+<td class="instruction">LD DE,48530</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46121"></span>46121</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46122"></span>46122</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46123"></span>46123</td>
+<td class="instruction">CP 4</td>
+<td class="comment-1" rowspan="3">Jump to <a href="46115.html#46136">DrawFighters_EraseLoop</a> with 2 fighters if the opponent isn't Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46125"></span>46125</td>
+<td class="instruction">LD HL,2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46128"></span>46128</td>
+<td class="instruction">JR NZ,<a href="46115.html#46136">DrawFighters_EraseLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46130"></span>46130</td>
+<td class="instruction">LD HL,4</td>
+<td class="comment-1" rowspan="1">Use 4 fighters for Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46133"></span>46133</td>
+<td class="instruction">LD (48575),A</td>
+<td class="comment-1" rowspan="1">Write this to *<a href="48514.html#48575">Feedle_DrawRocks</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46136"></span>
+<div class="comments">
+<div class="paragraph">
+Erase each fighter from the place where they were last drawn on this screen, which was two steps ago.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_EraseLoop</td>
+<td class="address-2"><span id="46136"></span>46136</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="3">Stash the fighter counter on the stack, and write one less than it to *<a href="48514.html#48570">Current_Fighter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46137"></span>46137</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46138"></span>46138</td>
+<td class="instruction">LD (48570),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46141"></span>46141</td>
+<td class="instruction">LD DE,48645</td>
+<td class="comment-1" rowspan="6">Fetch the screen address for this fighter from *<a href="48600.html#48645">Fighters_ScreenAddress_Copy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46144"></span>46144</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46145"></span>46145</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46146"></span>46146</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46147"></span>46147</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46148"></span>46148</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46149"></span>46149</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="46115.html#46235">DrawFighters_EraseNext</a> if this is zero, as they haven't been drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46150"></span>46150</td>
+<td class="instruction">OR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46151"></span>46151</td>
+<td class="instruction">JP Z,<a href="46115.html#46235">DrawFighters_EraseNext</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46154"></span>46154</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="2">Stash the screen address on the stack, and copy it to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46155"></span>46155</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46156"></span>46156</td>
+<td class="instruction">LD A,(48591)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="48514.html#48591">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46159"></span>46159</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="1">Keep only bit 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46161"></span>46161</td>
+<td class="instruction">JP Z,<a href="46115.html#46175">DrawFighters_EraseSecond</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46115.html#46175">DrawFighters_EraseSecond</a> if the first screen is showing, so this one is the second screen.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46164"></span>
+<div class="comments">
+<div class="paragraph">
+The first screen is 4864 bytes before the backdrop at <a href="23296.html">BackdropBuffer</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46164"></span>46164</td>
+<td class="instruction">LD DE,4864</td>
+<td class="comment-1" rowspan="2">Write this distance into the instruction at <a href="46115.html#46227">DrawFighters_Distance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46167"></span>46167</td>
+<td class="instruction">LD (46228),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46171"></span>46171</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the backdrop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46172"></span>46172</td>
+<td class="instruction">JP <a href="46115.html#46183">DrawFighters_EraseSize</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46115.html#46183">DrawFighters_EraseSize</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46175"></span>
+<div class="comments">
+<div class="paragraph">
+The second screen is 37632 bytes before it, as addresses wrap around.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_EraseSecond</td>
+<td class="address-2"><span id="46175"></span>46175</td>
+<td class="instruction">LD DE,37632</td>
+<td class="comment-1" rowspan="2">Write this distance into the instruction at <a href="46115.html#46227">DrawFighters_Distance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46178"></span>46178</td>
+<td class="instruction">LD (46228),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46182"></span>46182</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the backdrop.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46183"></span>
+<div class="comments">
+<div class="paragraph">
+Find out how much to erase.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_EraseSize</td>
+<td class="address-2"><span id="46183"></span>46183</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the address in the backdrop on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46184"></span>46184</td>
+<td class="instruction">LD HL,(48570)</td>
+<td class="comment-1" rowspan="7">Fetch the width and height for this fighter from *<a href="48600.html#48653">Fighters_FrameSize_Copy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46187"></span>46187</td>
+<td class="instruction">LD DE,48653</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46190"></span>46190</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46191"></span>46191</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46192"></span>46192</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46193"></span>46193</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46194"></span>46194</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46195"></span>46195</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1">Add one column, as a frame can be shifted into the next one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46196"></span>46196</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore both addresses from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46197"></span>46197</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46198"></span>
+<div class="comments">
+<div class="paragraph">
+Put back one row of the backdrop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_EraseRow</td>
+<td class="address-2"><span id="46198"></span>46198</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Stash the size and both addresses on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46199"></span>46199</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46200"></span>46200</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46201"></span>46201</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="2">Copy the row to the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46203"></span>46203</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46205"></span>46205</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore both addresses from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46206"></span>46206</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46207"></span>46207</td>
+<td class="instruction">INC D</td>
+<td class="comment-1" rowspan="2">Move the screen address down one row of pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46208"></span>46208</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46209"></span>46209</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46211"></span>46211</td>
+<td class="instruction">JP NZ,<a href="46115.html#46225">DrawFighters_EraseNextRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46115.html#46225">DrawFighters_EraseNextRow</a> if this is still in the same character row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46214"></span>46214</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="4">Move on to the next character row, and jump to <a href="46115.html#46225">DrawFighters_EraseNextRow</a> if this is in the next third of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46215"></span>46215</td>
+<td class="instruction">ADD A,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46217"></span>46217</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46218"></span>46218</td>
+<td class="instruction">JP C,<a href="46115.html#46225">DrawFighters_EraseNextRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46221"></span>46221</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Move back to the right third.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46222"></span>46222</td>
+<td class="instruction">SUB 8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46224"></span>46224</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46225"></span>
+<div class="comments">
+<div class="paragraph">
+Find this row in the backdrop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_EraseNextRow</td>
+<td class="address-2"><span id="46225"></span>46225</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="2">Stash the screen address on the stack, and copy it to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46226"></span>46226</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_Distance</td>
+<td class="address-1"><span id="46227"></span>46227</td>
+<td class="instruction">LD BC,4864</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the backdrop. The distance is written here at the start of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46230"></span>46230</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46231"></span>46231</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore the screen address and the size from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46232"></span>46232</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46233"></span>46233</td>
+<td class="instruction">DJNZ <a href="46115.html#46198">DrawFighters_EraseRow</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter and loop back to <a href="46115.html#46198">DrawFighters_EraseRow</a> until the fighter is gone.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46235"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the next fighter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_EraseNext</td>
+<td class="address-2"><span id="46235"></span>46235</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="3">Restore the fighter counter from the stack, and loop back to <a href="46115.html#46136">DrawFighters_EraseLoop</a> until all of the fighters have been erased.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46236"></span>46236</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46237"></span>46237</td>
+<td class="instruction">JP NZ,<a href="46115.html#46136">DrawFighters_EraseLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46240"></span>
+<div class="comments">
+<div class="paragraph">
+Keep where everything was drawn in the last step, as that is what has to be erased next time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46240"></span>46240</td>
+<td class="instruction">LD HL,48605</td>
+<td class="comment-1" rowspan="4">Copy 28 bytes from <a href="48600.html#48605">Chain_FullLength</a> to <a href="48600.html#48633">Drawing_Copy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46243"></span>46243</td>
+<td class="instruction">LD DE,48633</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46246"></span>46246</td>
+<td class="instruction">LD BC,28</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46249"></span>46249</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46251"></span>
+<div class="comments">
+<div class="paragraph">
+Now draw all of the fighters. The player is drawn last so that they are in front, unless an opponent landed the last hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46251"></span>46251</td>
+<td class="instruction">LD HL,(48572)</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the opponent for the current player, in *<a href="48514.html#48530">Players_Opponent</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46254"></span>46254</td>
+<td class="instruction">LD DE,48530</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46257"></span>46257</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46258"></span>46258</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="48514.html#48586">Fighter_DrawLast</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46259"></span>46259</td>
+<td class="instruction">LD (48586),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46262"></span>46262</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46263"></span>46263</td>
+<td class="instruction">LD DE,4</td>
+<td class="comment-1" rowspan="1">Use 4 fighters for Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46266"></span>46266</td>
+<td class="instruction">CP 4</td>
+<td class="comment-1" rowspan="1">Test if the opponent is Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46268"></span>46268</td>
+<td class="instruction">JR Z,<a href="46115.html#46273">DrawFighters_DrawLoop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46115.html#46273">DrawFighters_DrawLoop</a> if it is.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46270"></span>46270</td>
+<td class="instruction">LD DE,2</td>
+<td class="comment-1" rowspan="1">Use 2 fighters for everybody else.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46273"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the next fighter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_DrawLoop</td>
+<td class="address-2"><span id="46273"></span>46273</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="3">Stash the fighter counter on the stack, and write one less than it to *<a href="48514.html#48570">Current_Fighter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46274"></span>46274</td>
+<td class="instruction">DEC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46275"></span>46275</td>
+<td class="instruction">LD (48570),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46279"></span>46279</td>
+<td class="instruction">LD HL,48582</td>
+<td class="comment-1" rowspan="4">Test *<a href="48514.html#48582">Fighters_OnTop</a> for this fighter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46282"></span>46282</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46283"></span>46283</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46284"></span>46284</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46285"></span>46285</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">Fetch the number of the fighter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46286"></span>46286</td>
+<td class="instruction">JR Z,<a href="46115.html#46297">DrawFighters_DrawNow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46115.html#46297">DrawFighters_DrawNow</a> if they don't have to be in front.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46288"></span>46288</td>
+<td class="instruction">LD (48586),A</td>
+<td class="comment-1" rowspan="1">Write their number to *<a href="48514.html#48586">Fighter_DrawLast</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46291"></span>46291</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="46115.html#46297">DrawFighters_DrawNow</a> if this is the player, as they are drawn last anyway.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46292"></span>46292</td>
+<td class="instruction">JR Z,<a href="46115.html#46297">DrawFighters_DrawNow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46294"></span>46294</td>
+<td class="instruction">JP <a href="46115.html#46347">DrawFighters_DrawNext</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46115.html#46347">DrawFighters_DrawNext</a> to leave this fighter until the end.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46297"></span>
+<div class="comments">
+<div class="paragraph">
+Draw this fighter now.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_DrawNow</td>
+<td class="address-2"><span id="46297"></span>46297</td>
+<td class="instruction">LD HL,(48570)</td>
+<td class="comment-1" rowspan="7">Fetch the frame for this fighter from *<a href="48514.html#48545">Fighters_Frame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46300"></span>46300</td>
+<td class="instruction">LD DE,48545</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46303"></span>46303</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46304"></span>46304</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46305"></span>46305</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46306"></span>46306</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46307"></span>46307</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46308"></span>46308</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="46115.html#46347">DrawFighters_DrawNext</a> if they don't have one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46309"></span>46309</td>
+<td class="instruction">OR D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46310"></span>46310</td>
+<td class="instruction">JR Z,<a href="46115.html#46347">DrawFighters_DrawNext</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46312"></span>46312</td>
+<td class="instruction">LD (47088),DE</td>
+<td class="comment-1" rowspan="1">Write the address of the frame to *<a href="47088.html">Frame_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46316"></span>46316</td>
+<td class="instruction">CALL <a href="46552.html">DrawFighter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46552.html">DrawFighter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46319"></span>46319</td>
+<td class="instruction">LD HL,(48570)</td>
+<td class="comment-1" rowspan="5">Point <span class="register">HL</span> at the entry for this fighter in *<a href="48600.html#48617">Fighters_ScreenAddress</a>, keeping the offset on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46322"></span>46322</td>
+<td class="instruction">LD DE,48617</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46325"></span>46325</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46326"></span>46326</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46327"></span>46327</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46328"></span>46328</td>
+<td class="instruction">LD DE,(48613)</td>
+<td class="comment-1" rowspan="4">Copy the screen address from *<a href="48600.html#48613">Frame_ScreenAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46332"></span>46332</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46333"></span>46333</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46334"></span>46334</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46335"></span>46335</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="7">Copy the size from *<a href="48600.html#48615">Frame_Size</a> to the entry for this fighter in *<a href="48600.html#48625">Fighters_FrameSize</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46336"></span>46336</td>
+<td class="instruction">LD DE,48625</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46339"></span>46339</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46340"></span>46340</td>
+<td class="instruction">LD DE,(48615)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46344"></span>46344</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46345"></span>46345</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46346"></span>46346</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46347"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the next fighter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_DrawNext</td>
+<td class="address-2"><span id="46347"></span>46347</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="3">Restore the fighter counter from the stack, and loop back to <a href="46115.html#46273">DrawFighters_DrawLoop</a> until all of the fighters have been done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46348"></span>46348</td>
+<td class="instruction">DEC E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46349"></span>46349</td>
+<td class="instruction">JP NZ,<a href="46115.html#46273">DrawFighters_DrawLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46352"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the fighter who has to be in front.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46352"></span>46352</td>
+<td class="instruction">LD A,(48586)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="46115.html#46407">DrawFighters_DrawRocks</a> if *<a href="48514.html#48586">Fighter_DrawLast</a> is zero, as everybody has been drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46355"></span>46355</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46356"></span>46356</td>
+<td class="instruction">JR Z,<a href="46115.html#46407">DrawFighters_DrawRocks</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46358"></span>46358</td>
+<td class="instruction">LD (48570),A</td>
+<td class="comment-1" rowspan="1">Write the number of the fighter to *<a href="48514.html#48570">Current_Fighter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46361"></span>46361</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="8">Fetch the frame for this fighter from *<a href="48514.html#48545">Fighters_Frame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46362"></span>46362</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46364"></span>46364</td>
+<td class="instruction">LD DE,48545</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46367"></span>46367</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46368"></span>46368</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46369"></span>46369</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46370"></span>46370</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46371"></span>46371</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46372"></span>46372</td>
+<td class="instruction">LD (47088),DE</td>
+<td class="comment-1" rowspan="1">Write the address of the frame to *<a href="47088.html">Frame_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46376"></span>46376</td>
+<td class="instruction">CALL <a href="46552.html">DrawFighter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46552.html">DrawFighter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46379"></span>46379</td>
+<td class="instruction">LD HL,(48570)</td>
+<td class="comment-1" rowspan="5">Point <span class="register">HL</span> at the entry for this fighter in *<a href="48600.html#48617">Fighters_ScreenAddress</a>, keeping the offset on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46382"></span>46382</td>
+<td class="instruction">LD DE,48617</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46385"></span>46385</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46386"></span>46386</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46387"></span>46387</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46388"></span>46388</td>
+<td class="instruction">LD DE,(48613)</td>
+<td class="comment-1" rowspan="4">Copy the screen address from *<a href="48600.html#48613">Frame_ScreenAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46392"></span>46392</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46393"></span>46393</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46394"></span>46394</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46395"></span>46395</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="7">Copy the size from *<a href="48600.html#48615">Frame_Size</a> to the entry for this fighter in *<a href="48600.html#48625">Fighters_FrameSize</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46396"></span>46396</td>
+<td class="instruction">LD DE,48625</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46399"></span>46399</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46400"></span>46400</td>
+<td class="instruction">LD DE,(48615)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46404"></span>46404</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46405"></span>46405</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46406"></span>46406</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46407"></span>
+<div class="comments">
+<div class="paragraph">
+The stage for Feedle has a rock at each side, so that attackers can come out from behind them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_DrawRocks</td>
+<td class="address-2"><span id="46407"></span>46407</td>
+<td class="instruction">LD A,(48575)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="48514.html#48575">Feedle_DrawRocks</a> shows that the opponent isn't Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46410"></span>46410</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46411"></span>46411</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46412"></span>46412</td>
+<td class="instruction">LD A,(48591)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="48514.html#48591">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46415"></span>46415</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="1">Keep only bit 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46417"></span>46417</td>
+<td class="instruction">LD HL,20544</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 20544 (screen buffer), which is at the left edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46420"></span>46420</td>
+<td class="instruction">JR NZ,<a href="46115.html#46426">DrawFighters_DrawLeftRock</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46115.html#46426">DrawFighters_DrawLeftRock</a> if the second screen is showing, so this one is the first screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46422"></span>46422</td>
+<td class="instruction">LD DE,32768</td>
+<td class="comment-1" rowspan="2">Point to the same place on the second screen instead.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46425"></span>46425</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46426"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the rocks.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_DrawLeftRock</td>
+<td class="address-2"><span id="46426"></span>46426</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the screen address on the stack, and move it to <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46427"></span>46427</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46428"></span>46428</td>
+<td class="instruction">LD BC,10245</td>
+<td class="comment-1" rowspan="1">Set the size to 40 rows of 5 columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46431"></span>46431</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the size on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46432"></span>46432</td>
+<td class="instruction">LD HL,41500</td>
+<td class="comment-1" rowspan="2">Draw <a href="41500.html">Graphics_FeedleRockLeft</a> using <a href="46520.html">DrawRock</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46435"></span>46435</td>
+<td class="instruction">CALL <a href="46520.html">DrawRock</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46438"></span>46438</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the size and the screen address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46439"></span>46439</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46440"></span>46440</td>
+<td class="instruction">LD DE,27</td>
+<td class="comment-1" rowspan="3">Move 27 columns to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46443"></span>46443</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46444"></span>46444</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46445"></span>46445</td>
+<td class="instruction">LD HL,41741</td>
+<td class="comment-1" rowspan="2">Draw <a href="41741.html">Graphics_FeedleRockRight</a> using <a href="46520.html">DrawRock</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46448"></span>46448</td>
+<td class="instruction">CALL <a href="46520.html">DrawRock</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46451"></span>
+<div class="comments">
+<div class="paragraph">
+Draw a solid block under the left rock.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46451"></span>46451</td>
+<td class="instruction">LD BC,1541</td>
+<td class="comment-1" rowspan="1">Set the size to 6 rows of 5 columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46454"></span>46454</td>
+<td class="instruction">LD HL,22208</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 22208 (screen buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46457"></span>46457</td>
+<td class="instruction">LD A,(48591)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="48514.html#48591">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46460"></span>46460</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="1">Keep only bit 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46462"></span>46462</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to 255, for a solid row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46464"></span>46464</td>
+<td class="instruction">JR NZ,<a href="46115.html#46469">DrawFighters_LeftBase</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46115.html#46469">DrawFighters_LeftBase</a> if the second screen is showing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46466"></span>46466</td>
+<td class="instruction">LD HL,54976</td>
+<td class="comment-1" rowspan="1">Point to the same place on the second screen instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46469"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the next row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_LeftBase</td>
+<td class="address-2"><span id="46469"></span>46469</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Stash the size and the screen address on the stack, and set a counter for the columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46470"></span>46470</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46471"></span>46471</td>
+<td class="instruction">LD B,C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46472"></span>
+<div class="comments">
+<div class="paragraph">
+Fill the next column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_LeftBase_Column</td>
+<td class="address-2"><span id="46472"></span>46472</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="3">Fill this column, and loop back to <a href="46115.html#46472">DrawFighters_LeftBase_Column</a> until the row is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46473"></span>46473</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46474"></span>46474</td>
+<td class="instruction">DJNZ <a href="46115.html#46472">DrawFighters_LeftBase_Column</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46476"></span>46476</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the screen address from the stack, and move down one row using <a href="43931.html">NextPixelRow</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46477"></span>46477</td>
+<td class="instruction">CALL <a href="43931.html">NextPixelRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46480"></span>46480</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to 255 again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46482"></span>46482</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the size from the stack, and loop back to <a href="46115.html#46469">DrawFighters_LeftBase</a> until the block is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46483"></span>46483</td>
+<td class="instruction">DJNZ <a href="46115.html#46469">DrawFighters_LeftBase</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46485"></span>
+<div class="comments">
+<div class="paragraph">
+Draw a solid block under the right rock.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46485"></span>46485</td>
+<td class="instruction">LD BC,1541</td>
+<td class="comment-1" rowspan="1">Set the size to 6 rows of 5 columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46488"></span>46488</td>
+<td class="instruction">LD HL,22235</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 22235 (screen buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46491"></span>46491</td>
+<td class="instruction">LD A,(48591)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="48514.html#48591">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46494"></span>46494</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="1">Keep only bit 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46496"></span>46496</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to 255, for a solid row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46498"></span>46498</td>
+<td class="instruction">JR NZ,<a href="46115.html#46503">DrawFighters_RightBase</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46115.html#46503">DrawFighters_RightBase</a> if the second screen is showing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46500"></span>46500</td>
+<td class="instruction">LD HL,55003</td>
+<td class="comment-1" rowspan="1">Point to the same place on the second screen instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46503"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the next row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_RightBase</td>
+<td class="address-2"><span id="46503"></span>46503</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Stash the size and the screen address on the stack, and set a counter for the columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46504"></span>46504</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46505"></span>46505</td>
+<td class="instruction">LD B,C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46506"></span>
+<div class="comments">
+<div class="paragraph">
+Fill the next column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_RightBase_Column</td>
+<td class="address-2"><span id="46506"></span>46506</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="3">Fill this column, and loop back to <a href="46115.html#46506">DrawFighters_RightBase_Column</a> until the row is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46507"></span>46507</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46508"></span>46508</td>
+<td class="instruction">DJNZ <a href="46115.html#46506">DrawFighters_RightBase_Column</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46510"></span>46510</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the screen address from the stack, and move down one row using <a href="43931.html">NextPixelRow</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46511"></span>46511</td>
+<td class="instruction">CALL <a href="43931.html">NextPixelRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46514"></span>46514</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to 255 again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46516"></span>46516</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the size from the stack, and loop back to <a href="46115.html#46503">DrawFighters_RightBase</a> until the block is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46517"></span>46517</td>
+<td class="instruction">DJNZ <a href="46115.html#46503">DrawFighters_RightBase</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46519"></span>46519</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/59087.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu2/dec/asm/51929.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46030.html">46030</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46115">Map</a></td>
+<td class="next">
+Next: <a href="46520.html">46520</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../asm/B423.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

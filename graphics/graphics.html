@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Graphics</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Graphics. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Graphics" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Graphics. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/graphics/graphics.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/graphics/graphics.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Graphics",
+"name": "Yie Ar Kung-Fu 128K: Graphics",
+"description": "Yie Ar Kung-Fu 128K: Graphics. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/graphics/graphics.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Graphics"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/graphics/graphics.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Graphics">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Graphics</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#oolong">Oolong</a></li>
+<li><a href="#buchu">Buchu</a></li>
+<li><a href="#star">Star</a></li>
+<li><a href="#nuncha">Nuncha</a></li>
+<li><a href="#pole">Pole</a></li>
+<li><a href="#feedle">Feedle</a></li>
+<li><a href="#chain">Chain</a></li>
+<li><a href="#club">Club</a></li>
+<li><a href="#fan">Fan</a></li>
+<li><a href="#sword">Sword</a></li>
+<li><a href="#tonfun">Tonfun</a></li>
+<li><a href="#rocks">Rocks</a></li>
+<li><a href="#projectiles">Projectiles</a></li>
+<li><a href="#hit-mark">Hit Mark</a></li>
+<li><a href="#attack-icons">Attack Icons</a></li>
+</ul>
+<div><span id="oolong"></span></div>
+<div class="box box-1">
+<div class="box-title">Oolong</div>
+<div class="paragraph">
+The player, who has 22 frames at <a href="../asm/8100.html">Graphics_Oolong</a>. Blues, the last
+opponent, uses the same frames.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-1" src="../images/udgs/oolong-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-2" src="../images/udgs/oolong-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-3" src="../images/udgs/oolong-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-4" src="../images/udgs/oolong-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-5" src="../images/udgs/oolong-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-6" src="../images/udgs/oolong-6.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-7" src="../images/udgs/oolong-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-8" src="../images/udgs/oolong-8.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-9" src="../images/udgs/oolong-9.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-10" src="../images/udgs/oolong-10.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-11" src="../images/udgs/oolong-11.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-12" src="../images/udgs/oolong-12.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-13" src="../images/udgs/oolong-13.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-14" src="../images/udgs/oolong-14.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-15" src="../images/udgs/oolong-15.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-16" src="../images/udgs/oolong-16.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-17" src="../images/udgs/oolong-17.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-18" src="../images/udgs/oolong-18.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-19" src="../images/udgs/oolong-19.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-20" src="../images/udgs/oolong-20.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-21" src="../images/udgs/oolong-21.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-22" src="../images/udgs/oolong-22.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Walking:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="oolong-walk" src="../images/udgs/oolong-walk.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="buchu"></span></div>
+<div class="box box-2">
+<div class="box-title">Buchu</div>
+<div class="paragraph">
+The six frames at <a href="../bank3/C000.html">Graphics_Buchu</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="buchu-1" src="../images/udgs/buchu-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="buchu-2" src="../images/udgs/buchu-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="buchu-3" src="../images/udgs/buchu-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="buchu-4" src="../images/udgs/buchu-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="buchu-5" src="../images/udgs/buchu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="buchu-6" src="../images/udgs/buchu-6.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Walking:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="buchu-walk" src="../images/udgs/buchu-walk.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="star"></span></div>
+<div class="box box-1">
+<div class="box-title">Star</div>
+<div class="paragraph">
+The first six frames are at <a href="../bank3/C8AA.html">Graphics_Star</a>, and the last one is at
+<a href="../bank3/D1D9.html">Graphics_StarLowThrow</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="star-1" src="../images/udgs/star-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="star-2" src="../images/udgs/star-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="star-3" src="../images/udgs/star-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="star-4" src="../images/udgs/star-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="star-5" src="../images/udgs/star-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="star-6" src="../images/udgs/star-6.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="star-7" src="../images/udgs/star-7.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Walking:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="star-walk" src="../images/udgs/star-walk.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="nuncha"></span></div>
+<div class="box box-2">
+<div class="box-title">Nuncha</div>
+<div class="paragraph">
+The six frames at <a href="../bank3/D2FE.html">Graphics_Nuncha</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="nuncha-1" src="../images/udgs/nuncha-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="nuncha-2" src="../images/udgs/nuncha-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="nuncha-3" src="../images/udgs/nuncha-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="nuncha-4" src="../images/udgs/nuncha-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="nuncha-5" src="../images/udgs/nuncha-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="nuncha-6" src="../images/udgs/nuncha-6.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Walking:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="nuncha-walk" src="../images/udgs/nuncha-walk.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="pole"></span></div>
+<div class="box box-1">
+<div class="box-title">Pole</div>
+<div class="paragraph">
+The six frames at <a href="../bank3/DDCA.html">Graphics_Pole</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="pole-1" src="../images/udgs/pole-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="pole-2" src="../images/udgs/pole-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="pole-3" src="../images/udgs/pole-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="pole-4" src="../images/udgs/pole-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="pole-5" src="../images/udgs/pole-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="pole-6" src="../images/udgs/pole-6.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Walking:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="pole-walk" src="../images/udgs/pole-walk.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="feedle"></span></div>
+<div class="box box-2">
+<div class="box-title">Feedle</div>
+<div class="paragraph">
+The six frames at <a href="../bank4/C000.html">Graphics_Feedle</a>. Feedle is a
+group of attackers, who run across the screen from both sides.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="feedle-1" src="../images/udgs/feedle-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="feedle-2" src="../images/udgs/feedle-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="feedle-3" src="../images/udgs/feedle-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="feedle-4" src="../images/udgs/feedle-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="feedle-5" src="../images/udgs/feedle-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="feedle-6" src="../images/udgs/feedle-6.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Running:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="feedle-walk" src="../images/udgs/feedle-walk.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="chain"></span></div>
+<div class="box box-1">
+<div class="box-title">Chain</div>
+<div class="paragraph">
+The six frames at <a href="../bank4/C78D.html">Graphics_Chain</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="chain-1" src="../images/udgs/chain-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="chain-2" src="../images/udgs/chain-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="chain-3" src="../images/udgs/chain-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="chain-4" src="../images/udgs/chain-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="chain-5" src="../images/udgs/chain-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="chain-6" src="../images/udgs/chain-6.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Walking:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="chain-walk" src="../images/udgs/chain-walk.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="club"></span></div>
+<div class="box box-2">
+<div class="box-title">Club</div>
+<div class="paragraph">
+The six frames at <a href="../bank3/E634.html">Graphics_Club</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="club-1" src="../images/udgs/club-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="club-2" src="../images/udgs/club-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="club-3" src="../images/udgs/club-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="club-4" src="../images/udgs/club-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="club-5" src="../images/udgs/club-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="club-6" src="../images/udgs/club-6.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Walking:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="club-walk" src="../images/udgs/club-walk.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="fan"></span></div>
+<div class="box box-1">
+<div class="box-title">Fan</div>
+<div class="paragraph">
+The six frames at <a href="../bank3/EDE8.html">Graphics_Fan</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="fan-1" src="../images/udgs/fan-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="fan-2" src="../images/udgs/fan-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="fan-3" src="../images/udgs/fan-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="fan-4" src="../images/udgs/fan-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="fan-5" src="../images/udgs/fan-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="fan-6" src="../images/udgs/fan-6.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Walking:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="fan-walk" src="../images/udgs/fan-walk.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="sword"></span></div>
+<div class="box box-2">
+<div class="box-title">Sword</div>
+<div class="paragraph">
+The six frames at <a href="../bank3/F5D4.html">Graphics_Sword</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sword-1" src="../images/udgs/sword-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sword-2" src="../images/udgs/sword-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sword-3" src="../images/udgs/sword-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sword-4" src="../images/udgs/sword-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sword-5" src="../images/udgs/sword-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sword-6" src="../images/udgs/sword-6.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Walking:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sword-walk" src="../images/udgs/sword-walk.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="tonfun"></span></div>
+<div class="box box-1">
+<div class="box-title">Tonfun</div>
+<div class="paragraph">
+The six frames at <a href="../bank4/D2D9.html">Graphics_Tonfun</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tonfun-1" src="../images/udgs/tonfun-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tonfun-2" src="../images/udgs/tonfun-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tonfun-3" src="../images/udgs/tonfun-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tonfun-4" src="../images/udgs/tonfun-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tonfun-5" src="../images/udgs/tonfun-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tonfun-6" src="../images/udgs/tonfun-6.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Walking:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tonfun-walk" src="../images/udgs/tonfun-walk.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="rocks"></span></div>
+<div class="box box-2">
+<div class="box-title">Rocks</div>
+<div class="paragraph">
+Drawn by <a href="../asm/B423.html">DrawFighters</a> at each side of the stage where Feedle is the opponent.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="rock-left" src="../images/udgs/rock-left.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="rock-right" src="../images/udgs/rock-right.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="projectiles"></span></div>
+<div class="box box-1">
+<div class="box-title">Projectiles</div>
+<div class="paragraph">
+The projectiles at <a href="../bank7/DF4B.html">Graphics_Projectiles</a>. The first two make the
+star spin as it moves, and the others are the fan.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="projectile-star-1" src="../images/udgs/projectile-star-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="projectile-star-2" src="../images/udgs/projectile-star-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="projectile-fan-1" src="../images/udgs/projectile-fan-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="projectile-fan-2" src="../images/udgs/projectile-fan-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="projectile-fan-3" src="../images/udgs/projectile-fan-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="projectile-fan-4" src="../images/udgs/projectile-fan-4.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+The star:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="projectile-star" src="../images/udgs/projectile-star.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="hit-mark"></span></div>
+<div class="box box-2">
+<div class="box-title">Hit Mark</div>
+<div class="paragraph">
+Shown by <a href="../asm/B8C2.html">ShowHitMark</a> where an attack lands. It's INK:RED, PAPER:CYAN when the opponent is
+hit, and INK:WHITE, PAPER:CYAN when the player is hit.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="hit-mark-opponent" src="../images/udgs/hit-mark-opponent.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="hit-mark-player" src="../images/udgs/hit-mark-player.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="attack-icons"></span></div>
+<div class="box box-1">
+<div class="box-title">Attack Icons</div>
+<div class="paragraph">
+Shown by <a href="../bank7/F195.html">ReadControls</a>, for whether the fire button punches or
+kicks.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="attack-1" src="../images/udgs/attack-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="attack-2" src="../images/udgs/attack-2.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/graphics/graphics.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

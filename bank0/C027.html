@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at C027</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at C027. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at C027" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at C027. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank0/C027.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank0/C027.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at C027",
+"name": "Yie Ar Kung-Fu 128K: Routine at C027",
+"description": "Yie Ar Kung-Fu 128K: Routine at C027. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank0/C027.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at C027"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank0/C027.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank0-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C000.html">C000</a>
+</td>
+<td class="up">Up: <a href="bank0.html#c027">Map</a></td>
+<td class="next">
+Next: <a href="C18B.html">C18B</a>
+</td>
+</tr>
+</table>
+<div class="description">C027: Test Opponent Attack</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="C000.html">TestHits</a>.
+</div>
+<div class="paragraph">
+Tests if an attack by an opponent hits the player.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">One more than the number of the fighter</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TestOpponentAttack</td>
+<td class="address-2"><span id="c027"></span>C027</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C1D9.html">TestPlayerAttack</a> if this is the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c028"></span>C028</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c029"></span>C029</td>
+<td class="instruction">JP Z,<a href="C1D9.html">TestPlayerAttack</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c02c"></span>C02C</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="1">Switch to the shadow <span class="register">AF</span> register, to keep the number of the fighter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c02d"></span>C02D</td>
+<td class="instruction">LD A,($BDCB)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="../asm/BD82.html#bdcb">Player_Energy</a> shows that the player has no energy left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c030"></span>C030</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c031"></span>C031</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c032"></span>C032</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="1">Switch back to the number of the fighter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c033"></span>C033</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="2">Copy the number of the fighter to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c034"></span>C034</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c036"></span>C036</td>
+<td class="instruction">LD ($BDBA),A</td>
+<td class="comment-1" rowspan="1">Write it to *<a href="../asm/BD82.html#bdba">Current_Fighter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c039"></span>C039</td>
+<td class="instruction">LD DE,$B9C3</td>
+<td class="comment-1" rowspan="5">Jump to <a href="C027.html#c043">TestOpponentAttack_FindAttack</a> if *<a href="../asm/B9BB.html#b9c3">Fighters_HitDelay</a> shows that this fighter doesn't have to wait.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c03c"></span>C03C</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c03d"></span>C03D</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c03e"></span>C03E</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c03f"></span>C03F</td>
+<td class="instruction">JR Z,<a href="C027.html#c043">TestOpponentAttack_FindAttack</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c041"></span>
+<div class="comments">
+<div class="paragraph">
+The fighter has landed a hit recently, so they can't land another one yet.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c041"></span>C041</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="1">Take one off the delay.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c042"></span>C042</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c043"></span>
+<div class="comments">
+<div class="paragraph">
+Work out where the attack lands.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TestOpponentAttack_FindAttack</td>
+<td class="address-2"><span id="c043"></span>C043</td>
+<td class="instruction">LD A,($B9BF)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="../asm/B9BB.html#b9bf">Hit_Landed</a> shows that somebody else has just hit the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c046"></span>C046</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c047"></span>C047</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c048"></span>C048</td>
+<td class="instruction">CALL <a href="C18B.html">FindDrawnPositions</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C18B.html">FindDrawnPositions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c04b"></span>C04B</td>
+<td class="instruction">LD HL,($BDBA)</td>
+<td class="comment-1" rowspan="9">Point <span class="register">HL</span> at the entry in <a href="C3C6.html">Table_HitPoints</a> for this attack, from *<a href="../asm/B895.html">Fighters_AttackNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c04e"></span>C04E</td>
+<td class="instruction">LD DE,$B895</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c051"></span>C051</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c052"></span>C052</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c053"></span>C053</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c055"></span>C055</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c056"></span>C056</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c057"></span>C057</td>
+<td class="instruction">LD DE,$C3C6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c05a"></span>C05A</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c05b"></span>C05B</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash this address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c05c"></span>C05C</td>
+<td class="instruction">CALL <a href="../asm/B958.html">$B958</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../asm/B958.html">GetFighterDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c05f"></span>C05F</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c060"></span>C060</td>
+<td class="instruction">JR Z,<a href="C027.html#c064">TestOpponentAttack_TestAcross</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C027.html#c064">TestOpponentAttack_TestAcross</a> if the attacker is facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c062"></span>C062</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move on to the second half of the entry, for facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c063"></span>C063</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c064"></span>
+<div class="comments">
+<div class="paragraph">
+Test if the attack is level with the player from side to side.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TestOpponentAttack_TestAcross</td>
+<td class="address-2"><span id="c064"></span>C064</td>
+<td class="instruction">LD ($BE35),HL</td>
+<td class="comment-1" rowspan="1">Keep the address of the entry in *<a href="../asm/BDD8.html#be35">Temporary_Value</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c067"></span>C067</td>
+<td class="instruction">LD A,($B9BC)</td>
+<td class="comment-1" rowspan="4">Add the distance from the entry to the position in *<a href="../asm/B9BB.html#b9bc">Opponent_HitPosition</a>, and write it to *<a href="C3C4.html">Attack_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c06a"></span>C06A</td>
+<td class="instruction">ADD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c06b"></span>C06B</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c06c"></span>C06C</td>
+<td class="instruction">LD ($C3C4),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c06f"></span>C06F</td>
+<td class="instruction">LD HL,($BDA1)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the frame for the player, from *<a href="../asm/BD82.html#bda1">Fighters_Frame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c072"></span>C072</td>
+<td class="instruction">LD A,($B9BB)</td>
+<td class="comment-1" rowspan="1">Fetch the position of the player from *<a href="../asm/B9BB.html">Player_HitPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c075"></span>C075</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the width of the frame, and multiply it by 08 to turn it into pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c076"></span>C076</td>
+<td class="instruction">SLA D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c078"></span>C078</td>
+<td class="instruction">SLA D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c07a"></span>C07A</td>
+<td class="instruction">SLA D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c07c"></span>C07C</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">Keep the position of the player in <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c07d"></span>C07D</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="2">Write the width to *<a href="../asm/B9BB.html#b9c0">Hit_FrameWidth</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c07e"></span>C07E</td>
+<td class="instruction">LD ($B9C0),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c081"></span>C081</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="2">Test a single pixel, at the position of the attack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c082"></span>C082</td>
+<td class="instruction">LD H,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c084"></span>C084</td>
+<td class="instruction">CALL <a href="../asm/B88C.html">$B88C</a></td>
+<td class="comment-1" rowspan="2">Call <a href="../asm/B88C.html">TestOverlap</a>, and return if the attack doesn't reach the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c087"></span>C087</td>
+<td class="instruction">RET C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c088"></span>C088</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="4">Work out how far across the frame the attack is, and return if it is before the start.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c089"></span>C089</td>
+<td class="instruction">SUB E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c08a"></span>C08A</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c08b"></span>C08B</td>
+<td class="instruction">RET C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c08c"></span>
+<div class="comments">
+<div class="paragraph">
+Find the column and the pixel in the frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c08c"></span>C08C</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, for the pixel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c08e"></span>C08E</td>
+<td class="instruction">LD ($B9BD),A</td>
+<td class="comment-1" rowspan="1">Write this to *<a href="../asm/B9BB.html#b9bd">Hit_Pixel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c091"></span>C091</td>
+<td class="instruction">LD A,($BD8E)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C027.html#c0a3">TestOpponentAttack_FindColumn</a> if *<a href="../asm/BD82.html#bd8e">Fighters_FrameDirection</a> shows that the player is facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c094"></span>C094</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c095"></span>C095</td>
+<td class="instruction">JR Z,<a href="C027.html#c0a3">TestOpponentAttack_FindColumn</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c097"></span>C097</td>
+<td class="instruction">LD A,($B9C0)</td>
+<td class="comment-1" rowspan="3">Count from the other side of the frame, as it is flipped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c09a"></span>C09A</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c09b"></span>C09B</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c09c"></span>C09C</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, for the pixel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c09e"></span>C09E</td>
+<td class="instruction">XOR %00000111</td>
+<td class="comment-1" rowspan="1">Count this from the other side as well.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0a0"></span>C0A0</td>
+<td class="instruction">LD ($B9BD),A</td>
+<td class="comment-1" rowspan="1">Write this to *<a href="../asm/B9BB.html#b9bd">Hit_Pixel</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c0a3"></span>
+<div class="comments">
+<div class="paragraph">
+Each column has a mask byte and a graphic byte, so there are two bytes for every 08 pixels.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TestOpponentAttack_FindColumn</td>
+<td class="address-2"><span id="c0a3"></span>C0A3</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Fetch the distance across the frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0a4"></span>C0A4</td>
+<td class="instruction">AND %11111000</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-7, for the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0a6"></span>C0A6</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="2">Divide this by 04, to make an offset in the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0a8"></span>C0A8</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0aa"></span>C0AA</td>
+<td class="instruction">LD ($B9BE),A</td>
+<td class="comment-1" rowspan="1">Write this to *<a href="../asm/B9BB.html#b9be">Hit_Column</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ad"></span>C0AD</td>
+<td class="instruction">LD A,($B9BD)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="../asm/B9BB.html#b9bd">Hit_Pixel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0b0"></span>C0B0</td>
+<td class="instruction">XOR %00000111</td>
+<td class="comment-1" rowspan="1">Flip the pixel number to make a bit number, as bit 7 is on the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0b2"></span>C0B2</td>
+<td class="instruction">LD ($B9BD),A</td>
+<td class="comment-1" rowspan="1">Write this back to *<a href="../asm/B9BB.html#b9bd">Hit_Pixel</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c0b5"></span>
+<div class="comments">
+<div class="paragraph">
+Test if the attack is level with the player from top to bottom.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0b5"></span>C0B5</td>
+<td class="instruction">LD HL,($BDA1)</td>
+<td class="comment-1" rowspan="3">Fetch the height of the frame for the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0b8"></span>C0B8</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0b9"></span>C0B9</td>
+<td class="instruction">LD H,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ba"></span>C0BA</td>
+<td class="instruction">LD A,($BDAA)</td>
+<td class="comment-1" rowspan="2">Fetch the height of the player from *<a href="../asm/BD82.html#bdaa">BDAA</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0bd"></span>C0BD</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0be"></span>C0BE</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash both on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0bf"></span>C0BF</td>
+<td class="instruction">LD HL,($BE35)</td>
+<td class="comment-1" rowspan="5">Fetch the height of the attack from the entry, and write it to *<a href="C3C4.html#c3c5">Attack_Height</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0c2"></span>C0C2</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0c3"></span>C0C3</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0c4"></span>C0C4</td>
+<td class="instruction">LD ($C3C5),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0c7"></span>C0C7</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0c8"></span>C0C8</td>
+<td class="instruction">LD D,$01</td>
+<td class="comment-1" rowspan="1">Test a single row, at the height of the attack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ca"></span>C0CA</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore both heights from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0cb"></span>C0CB</td>
+<td class="instruction">CALL <a href="../asm/B88C.html">$B88C</a></td>
+<td class="comment-1" rowspan="2">Call <a href="../asm/B88C.html">TestOverlap</a>, and return if the attack goes over or under the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ce"></span>C0CE</td>
+<td class="instruction">RET C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0cf"></span>C0CF</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Work out how far up the frame the attack is, and return if it is at the bottom.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0d0"></span>C0D0</td>
+<td class="instruction">SUB L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0d1"></span>C0D1</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0d2"></span>C0D2</td>
+<td class="instruction">CP $04</td>
+<td class="comment-1" rowspan="2">Return if it is less than 04 rows up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0d4"></span>C0D4</td>
+<td class="instruction">RET C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c0d5"></span>
+<div class="comments">
+<div class="paragraph">
+Find this place in the frame, and test if the player is really there.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0d5"></span>C0D5</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Keep the number of rows in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0d6"></span>C0D6</td>
+<td class="instruction">LD HL,($BDA1)</td>
+<td class="comment-1" rowspan="6">Take this away from the height of the frame, to count the rows down from the top.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0d9"></span>C0D9</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0da"></span>C0DA</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0db"></span>C0DB</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0dc"></span>C0DC</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0dd"></span>C0DD</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0df"></span>C0DF</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="5">Double the width of the frame to find the length of a row, and write it to *<a href="../asm/BDD8.html#be35">Temporary_Value</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0e0"></span>C0E0</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0e1"></span>C0E1</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0e2"></span>C0E2</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0e3"></span>C0E3</td>
+<td class="instruction">LD ($BE35),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0e6"></span>C0E6</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Clear the high byte of this.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0e7"></span>C0E7</td>
+<td class="instruction">LD ($BE36),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ea"></span>C0EA</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Skip the width and the height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0eb"></span>C0EB</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c0ec"></span>
+<div class="comments">
+<div class="paragraph">
+Move down one row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TestOpponentAttack_FindRow</td>
+<td class="address-2"><span id="c0ec"></span>C0EC</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="2">Add the length of a row, and loop back to <a href="C027.html#c0ec">TestOpponentAttack_FindRow</a> until this is the right one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ed"></span>C0ED</td>
+<td class="instruction">DJNZ <a href="C027.html#c0ec">TestOpponentAttack_FindRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0ef"></span>C0EF</td>
+<td class="instruction">LD DE,($B9BE)</td>
+<td class="comment-1" rowspan="3">Add the offset for the column, from *<a href="../asm/B9BB.html#b9be">Hit_Column</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0f3"></span>C0F3</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0f5"></span>C0F5</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0f6"></span>C0F6</td>
+<td class="instruction">LD A,($B9BD)</td>
+<td class="comment-1" rowspan="5">Move the bit number at *<a href="../asm/B9BB.html#b9bd">Hit_Pixel</a> into bits 3-5, where it goes in the instruction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0f9"></span>C0F9</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0fa"></span>C0FA</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0fb"></span>C0FB</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0fc"></span>C0FC</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c0fd"></span>C0FD</td>
+<td class="instruction">LD A,($C10D)</td>
+<td class="comment-1" rowspan="1">Fetch the second byte of the instruction at <a href="C027.html#c10c">TestOpponentAttack_TestPixel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c100"></span>C100</td>
+<td class="instruction">AND %11000111</td>
+<td class="comment-1" rowspan="1">Clear the bit number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c102"></span>C102</td>
+<td class="instruction">OR B</td>
+<td class="comment-1" rowspan="1">Put in the new bit number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c103"></span>C103</td>
+<td class="instruction">LD ($C10D),A</td>
+<td class="comment-1" rowspan="1">Write this back to the instruction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c106"></span>C106</td>
+<td class="instruction">LD B,$03</td>
+<td class="comment-1" rowspan="1">Set a counter for 03 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c108"></span>C108</td>
+<td class="instruction">LD DE,($BE35)</td>
+<td class="comment-1" rowspan="1">Fetch the length of a row from *<a href="../asm/BDD8.html#be35">Temporary_Value</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c10c"></span>
+<div class="comments">
+<div class="paragraph">
+The mask has a reset bit wherever the fighter is solid. The instruction which tests it is altered above to test the right bit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TestOpponentAttack_TestPixel</td>
+<td class="address-2"><span id="c10c"></span>C10C</td>
+<td class="instruction">BIT 0,(HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C027.html#c11a">TestOpponentAttack_Hit</a> if the player is solid here.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c10e"></span>C10E</td>
+<td class="instruction">JR Z,<a href="C027.html#c11a">TestOpponentAttack_Hit</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c110"></span>C110</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="2">Move down one row and loop back to <a href="C027.html#c10c">TestOpponentAttack_TestPixel</a> until 03 rows have been tested.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c111"></span>C111</td>
+<td class="instruction">DJNZ <a href="C027.html#c10c">TestOpponentAttack_TestPixel</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c113"></span>
+<div class="comments">
+<div class="paragraph">
+The attack has missed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c113"></span>C113</td>
+<td class="instruction">LD HL,$F437</td>
+<td class="comment-1" rowspan="2">Write <a href="../bank7/F437.html">ApproachPlayer</a> to *<a href="../asm/AD93.html">Opponent_NextAction</a>, so that the opponent moves closer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c116"></span>C116</td>
+<td class="instruction">LD ($AD93),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c119"></span>C119</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c11a"></span>
+<div class="comments">
+<div class="paragraph">
+The attack has hit the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TestOpponentAttack_Hit</td>
+<td class="address-2"><span id="c11a"></span>C11A</td>
+<td class="instruction">LD HL,$BDC6</td>
+<td class="comment-1" rowspan="9">Clear all 04 flags at *<a href="../asm/BD82.html#bdc6">Fighters_OnTop</a>, keeping the address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c11d"></span>C11D</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c11e"></span>C11E</td>
+<td class="instruction">LD (HL),$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c120"></span>C120</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c121"></span>C121</td>
+<td class="instruction">LD (HL),$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c123"></span>C123</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c124"></span>C124</td>
+<td class="instruction">LD (HL),$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c126"></span>C126</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c127"></span>C127</td>
+<td class="instruction">LD (HL),$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c129"></span>C129</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="4">Set the flag for this fighter, so that they are drawn in front.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c12a"></span>C12A</td>
+<td class="instruction">LD DE,($BDBA)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c12e"></span>C12E</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c12f"></span>C12F</td>
+<td class="instruction">LD (HL),$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c131"></span>C131</td>
+<td class="instruction">LD HL,$B9E5</td>
+<td class="comment-1" rowspan="3">Write 02 to *<a href="../asm/B9D2.html#b9e5">Fighters_ActionDelay</a> for this fighter. This is replaced below.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c134"></span>C134</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c135"></span>C135</td>
+<td class="instruction">LD (HL),$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c137"></span>C137</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="3">Write FF to *<a href="../asm/BD82.html#bd94">Fighters_Hit</a> for the player, and *<a href="../asm/B9BB.html#b9bf">Hit_Landed</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c139"></span>C139</td>
+<td class="instruction">LD ($BD94),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c13c"></span>C13C</td>
+<td class="instruction">LD ($B9BF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c13f"></span>C13F</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="4">Clear the same flag for each of the opponents.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c140"></span>C140</td>
+<td class="instruction">LD ($BD95),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c143"></span>C143</td>
+<td class="instruction">LD ($BD96),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c146"></span>C146</td>
+<td class="instruction">LD ($BD97),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c149"></span>C149</td>
+<td class="instruction">LD ($B9C7),A</td>
+<td class="comment-1" rowspan="1">Clear *<a href="../asm/B9BB.html#b9c7">Buchu_Flying</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c14c"></span>C14C</td>
+<td class="instruction">LD HL,$B9C3</td>
+<td class="comment-1" rowspan="3">Write 0F to *<a href="../asm/B9BB.html#b9c3">Fighters_HitDelay</a> for this fighter, so that they can't hit again straight away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c14f"></span>C14F</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c150"></span>C150</td>
+<td class="instruction">LD (HL),$0F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c152"></span>C152</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Write 07 to *<a href="../asm/BD82.html#bd98">Fighters_ShakeTimer</a>, to make the player shake.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c154"></span>C154</td>
+<td class="instruction">LD ($BD98),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c157"></span>
+<div class="comments">
+<div class="paragraph">
+Choose how long this fighter waits before their next action.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c157"></span>C157</td>
+<td class="instruction">CALL <a href="../asm/B9AB.html">$B9AB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../asm/B9AB.html">GetRandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c15a"></span>C15A</td>
+<td class="instruction">AND %00000011</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c15c"></span>C15C</td>
+<td class="instruction">OR %00000001</td>
+<td class="comment-1" rowspan="1">Set bit 0, which leaves either 01 or 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c15e"></span>C15E</td>
+<td class="instruction">LD HL,$B9E5</td>
+<td class="comment-1" rowspan="3">Write this to *<a href="../asm/B9D2.html#b9e5">Fighters_ActionDelay</a> for this fighter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c161"></span>C161</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c162"></span>C162</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c163"></span>C163</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="8">Jump to <a href="C027.html#c173">TestOpponentAttack_SetMark</a> if *<a href="../asm/BD82.html#bd92">Players_Opponent</a> shows that the opponent isn't Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c164"></span>C164</td>
+<td class="instruction">LD A,($BDBC)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c167"></span>C167</td>
+<td class="instruction">LD DE,$BD92</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c16a"></span>C16A</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c16b"></span>C16B</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c16c"></span>C16C</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c16d"></span>C16D</td>
+<td class="instruction">CP $04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c16f"></span>C16F</td>
+<td class="instruction">JR NZ,<a href="C027.html#c173">TestOpponentAttack_SetMark</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c171"></span>C171</td>
+<td class="instruction">LD (HL),$01</td>
+<td class="comment-1" rowspan="1">Always use 01 for Feedle.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c173"></span>
+<div class="comments">
+<div class="paragraph">
+Get ready to mark the hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TestOpponentAttack_SetMark</td>
+<td class="address-2"><span id="c173"></span>C173</td>
+<td class="instruction">LD A,($BACC)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="../asm/BAB7.html#bacc">Fighters_ActionTimer</a> to *<a href="../asm/B9BB.html#b9c3">Fighters_HitDelay</a> for the player, so that the attack which they were making can't land.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c176"></span>C176</td>
+<td class="instruction">LD ($B9C3),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c179"></span>C179</td>
+<td class="instruction">LD A,$2F</td>
+<td class="comment-1" rowspan="2">Write INK:WHITE, PAPER:CYAN to *<a href="../asm/B9BB.html#b9c8">HitMark_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c17b"></span>C17B</td>
+<td class="instruction">LD ($B9C8),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c17e"></span>C17E</td>
+<td class="instruction">LD A,($C3C4)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="C3C4.html">Attack_Position</a> to *<a href="../asm/B9BB.html#b9c1">HitMark_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c181"></span>C181</td>
+<td class="instruction">LD ($B9C1),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c184"></span>C184</td>
+<td class="instruction">LD A,($C3C5)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="C3C4.html#c3c5">Attack_Height</a> to *<a href="../asm/B9BB.html#b9c2">HitMark_Height</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c187"></span>C187</td>
+<td class="instruction">LD ($B9C2),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c18a"></span>C18A</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/EDD3.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu2/asm/C428.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C000.html">C000</a>
+</td>
+<td class="up">Up: <a href="bank0.html#c027">Map</a></td>
+<td class="next">
+Next: <a href="C18B.html">C18B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank0/49191.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

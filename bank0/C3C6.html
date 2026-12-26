@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Data at C3C6</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Data at C3C6. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Data at C3C6" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Data at C3C6. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank0/C3C6.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank0/C3C6.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Data at C3C6",
+"name": "Yie Ar Kung-Fu 128K: Data at C3C6",
+"description": "Yie Ar Kung-Fu 128K: Data at C3C6. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank0/C3C6.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at C3C6"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank0/C3C6.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank0-Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C3C4.html">C3C4</a>
+</td>
+<td class="up">Up: <a href="bank0.html#c3c6">Map</a></td>
+<td class="next">
+Next: <a href="C482.html">C482</a>
+</td>
+</tr>
+</table>
+<div class="description">C3C6: Table: Hit Points</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Where each attack lands: the distance from the left of the fighter in pixels, and the height above their feet. There are two of each, for facing right and then facing left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c3c6"></span>
+<div class="comments">
+<div class="paragraph">
+These are for the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_HitPoints</td>
+<td class="address-1"><span id="c3c6"></span>C3C6</td>
+<td class="instruction">DEFB $26,$26,$02,$26</td>
+<td class="comment-1" rowspan="1">00: <a href="../bank7/E5FA.html">Perform Up Left Punch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3ca"></span>C3CA</td>
+<td class="instruction">DEFB $27,$1F,$01,$1F</td>
+<td class="comment-1" rowspan="1">01: <a href="../bank7/E4F1.html">Perform Up Punch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3ce"></span>C3CE</td>
+<td class="instruction">DEFB $1D,$1F,$03,$1F</td>
+<td class="comment-1" rowspan="1">02: <a href="../bank7/E6A2.html">Perform Up Right Punch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3d2"></span>C3D2</td>
+<td class="instruction">DEFB $1F,$25,$01,$25</td>
+<td class="comment-1" rowspan="1">03: <a href="../bank7/E772.html">Perform Left Punch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3d6"></span>C3D6</td>
+<td class="instruction">DEFB $27,$1B,$01,$1B</td>
+<td class="comment-1" rowspan="1">04: <a href="../bank7/E540.html">Perform Right Punch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3da"></span>C3DA</td>
+<td class="instruction">DEFB $23,$1B,$05,$1B</td>
+<td class="comment-1" rowspan="1">05: <a href="../bank7/E747.html">Perform Down Right Punch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3de"></span>C3DE</td>
+<td class="instruction">DEFB $24,$09,$01,$09</td>
+<td class="comment-1" rowspan="1">06: <a href="../bank7/E64C.html">Perform Down Punch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3e2"></span>C3E2</td>
+<td class="instruction">DEFB $11,$20,$13,$20</td>
+<td class="comment-1" rowspan="1">07: <a href="../bank7/E677.html">Perform Down Left Punch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3e6"></span>C3E6</td>
+<td class="instruction">DEFB $2C,$28,$09,$28</td>
+<td class="comment-1" rowspan="1">08: <a href="../bank7/E7D5.html">Perform Up Left Kick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3ea"></span>C3EA</td>
+<td class="instruction">DEFB $27,$23,$01,$23</td>
+<td class="comment-1" rowspan="1">09: <a href="../bank7/E4C5.html">Perform Up Kick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3ee"></span>C3EE</td>
+<td class="instruction">DEFB $27,$1B,$01,$1B</td>
+<td class="comment-1" rowspan="1">0A: <a href="../bank7/E524.html">Perform Right Kick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3f2"></span>C3F2</td>
+<td class="instruction">DEFB $27,$06,$01,$06</td>
+<td class="comment-1" rowspan="1">0B: <a href="../bank7/E7AA.html">Perform Down Right Kick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3f6"></span>C3F6</td>
+<td class="instruction">DEFB $27,$06,$01,$06</td>
+<td class="comment-1" rowspan="1">0C: <a href="../bank7/E55C.html">Perform Down Kick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3fa"></span>C3FA</td>
+<td class="instruction">DEFB $1D,$23,$0B,$23</td>
+<td class="comment-1" rowspan="1">0D: <a href="../bank7/E578.html">Perform Down Left Kick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3fe"></span>C3FE</td>
+<td class="instruction">DEFB $27,$22,$01,$22</td>
+<td class="comment-1" rowspan="1">0E: <a href="../bank7/E5C2.html">Perform Left Kick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c402"></span>C402</td>
+<td class="instruction">DEFB $1C,$20,$04,$20</td>
+<td class="comment-1" rowspan="1">0F: <a href="../bank7/E879.html">Perform Up Right Kick</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c406"></span>
+<div class="comments">
+<div class="paragraph">
+The rest are for the opponents, starting with Buchu.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c406"></span>C406</td>
+<td class="instruction">DEFB $24,$21,$09,$21</td>
+<td class="comment-1" rowspan="1">10: <a href="../bank7/E91C.html">Kick With Buchu</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c40a"></span>C40A</td>
+<td class="instruction">DEFB $23,$06,$0A,$06</td>
+<td class="comment-1" rowspan="1">11: <a href="../bank7/E939.html">Punch Low With Buchu</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c40e"></span>C40E</td>
+<td class="instruction">DEFB $24,$19,$09,$19</td>
+<td class="comment-1" rowspan="1">12: Unused.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c412"></span>C412</td>
+<td class="instruction">DEFB $30,$2F,$03,$2F</td>
+<td class="comment-1" rowspan="1">13: <a href="../bank7/E94B.html">Fly High With Buchu</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c416"></span>C416</td>
+<td class="instruction">DEFB $30,$20,$03,$20</td>
+<td class="comment-1" rowspan="1">14: <a href="../bank7/EA03.html">Fly Middle With Buchu</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c41a"></span>C41A</td>
+<td class="instruction">DEFB $30,$14,$03,$14</td>
+<td class="comment-1" rowspan="1">15: <a href="../bank7/E9A7.html">Fly Low With Buchu</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c41e"></span>
+<div class="comments">
+<div class="paragraph">
+These are for Star.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c41e"></span>C41E</td>
+<td class="instruction">DEFB $25,$21,$08,$21</td>
+<td class="comment-1" rowspan="1">16: <a href="../bank7/EAD3.html">Kick High With Star</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c422"></span>C422</td>
+<td class="instruction">DEFB $26,$06,$02,$06</td>
+<td class="comment-1" rowspan="1">17: Unused.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c426"></span>C426</td>
+<td class="instruction">DEFB $27,$19,$08,$19</td>
+<td class="comment-1" rowspan="1">18: <a href="../bank7/EAE9.html">Kick With Star</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c42a"></span>
+<div class="comments">
+<div class="paragraph">
+These are for Nuncha.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c42a"></span>C42A</td>
+<td class="instruction">DEFB $28,$21,$02,$21</td>
+<td class="comment-1" rowspan="1">19: <a href="../bank7/EAFC.html">Strike High With Nuncha</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c42e"></span>C42E</td>
+<td class="instruction">DEFB $25,$19,$02,$19</td>
+<td class="comment-1" rowspan="1">1A: <a href="../bank7/EB0F.html">Strike With Nuncha</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c432"></span>C432</td>
+<td class="instruction">DEFB $25,$06,$02,$06</td>
+<td class="comment-1" rowspan="1">1B: <a href="../bank7/EB22.html">Strike Low With Nuncha</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c436"></span>
+<div class="comments">
+<div class="paragraph">
+These are for Pole.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c436"></span>C436</td>
+<td class="instruction">DEFB $2F,$21,$08,$21</td>
+<td class="comment-1" rowspan="1">1C: <a href="../bank7/EB38.html">Strike High With Pole</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c43a"></span>C43A</td>
+<td class="instruction">DEFB $2F,$19,$08,$19</td>
+<td class="comment-1" rowspan="1">1D: <a href="../bank7/EB4B.html">Strike With Pole</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c43e"></span>C43E</td>
+<td class="instruction">DEFB $2F,$06,$08,$06</td>
+<td class="comment-1" rowspan="1">1E: <a href="../bank7/EB5E.html">Strike Low With Pole</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c442"></span>
+<div class="comments">
+<div class="paragraph">
+These are for Feedle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c442"></span>C442</td>
+<td class="instruction">DEFB $1F,$27,$00,$27</td>
+<td class="comment-1" rowspan="1">1F: <a href="../bank7/EBE3.html">Punch High With Feedle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c446"></span>C446</td>
+<td class="instruction">DEFB $1F,$06,$01,$06</td>
+<td class="comment-1" rowspan="1">20: <a href="../bank7/EC00.html">Punch Low With Feedle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c44a"></span>C44A</td>
+<td class="instruction">DEFB $1F,$1A,$00,$1A</td>
+<td class="comment-1" rowspan="1">21: <a href="../bank7/EC13.html">Punch With Feedle</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c44e"></span>
+<div class="comments">
+<div class="paragraph">
+No attack uses these two entries.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c44e"></span>C44E</td>
+<td class="instruction">DEFB $00,$19,$00,$19</td>
+<td class="comment-1" rowspan="1">22: Unused.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c452"></span>C452</td>
+<td class="instruction">DEFB $00,$21,$00,$21</td>
+<td class="comment-1" rowspan="1">23: Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c456"></span>
+<div class="comments">
+<div class="paragraph">
+These are for Club.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c456"></span>C456</td>
+<td class="instruction">DEFB $26,$19,$02,$19</td>
+<td class="comment-1" rowspan="1">24: <a href="../bank7/ED00.html">Strike With Club</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c45a"></span>C45A</td>
+<td class="instruction">DEFB $26,$06,$02,$06</td>
+<td class="comment-1" rowspan="1">25: <a href="../bank7/ED13.html">Strike Low With Club</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c45e"></span>
+<div class="comments">
+<div class="paragraph">
+These are for Fan.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c45e"></span>C45E</td>
+<td class="instruction">DEFB $25,$23,$02,$23</td>
+<td class="comment-1" rowspan="1">26: <a href="../bank7/ED37.html">Kick High With Fan</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c462"></span>C462</td>
+<td class="instruction">DEFB $25,$19,$02,$19</td>
+<td class="comment-1" rowspan="1">27: <a href="../bank7/ED4D.html">Kick With Fan</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c466"></span>C466</td>
+<td class="instruction">DEFB $00,$06,$00,$06</td>
+<td class="comment-1" rowspan="1">28: Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c46a"></span>
+<div class="comments">
+<div class="paragraph">
+These are for Sword.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c46a"></span>C46A</td>
+<td class="instruction">DEFB $2F,$21,$02,$21</td>
+<td class="comment-1" rowspan="1">29: <a href="../bank7/EDB8.html">Swing High With Sword</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c46e"></span>C46E</td>
+<td class="instruction">DEFB $2F,$18,$02,$18</td>
+<td class="comment-1" rowspan="1">2A: <a href="../bank7/EDCB.html">Swing With Sword</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c472"></span>C472</td>
+<td class="instruction">DEFB $2F,$06,$02,$06</td>
+<td class="comment-1" rowspan="1">2B: <a href="../bank7/EDDE.html">Swing Low With Sword</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c476"></span>
+<div class="comments">
+<div class="paragraph">
+These are for Tonfun.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c476"></span>C476</td>
+<td class="instruction">DEFB $27,$21,$02,$21</td>
+<td class="comment-1" rowspan="1">2C: <a href="../bank7/EDF1.html">Kick High With Tonfun</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c47a"></span>C47A</td>
+<td class="instruction">DEFB $27,$18,$02,$18</td>
+<td class="comment-1" rowspan="1">2D: <a href="../bank7/EE04.html">Strike With Tonfun</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c47e"></span>C47E</td>
+<td class="instruction">DEFB $27,$06,$02,$06</td>
+<td class="comment-1" rowspan="1">2E: <a href="../bank7/EE17.html">Strike Low With Tonfun</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu/asm/7940.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu2/asm/BE51.html">Yie Ar Kung Fu 2</a></li>
+<li><a href="/yiearkungfu2/asm/C81C.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C3C4.html">C3C4</a>
+</td>
+<td class="up">Up: <a href="bank0.html#c3c6">Map</a></td>
+<td class="next">
+Next: <a href="C482.html">C482</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank0/50118.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

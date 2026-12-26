@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at C18B</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at C18B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at C18B" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at C18B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank0/C18B.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank0/C18B.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at C18B",
+"name": "Yie Ar Kung-Fu 128K: Routine at C18B",
+"description": "Yie Ar Kung-Fu 128K: Routine at C18B. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank0/C18B.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at C18B"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank0/C18B.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank0-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C027.html">C027</a>
+</td>
+<td class="up">Up: <a href="bank0.html#c18b">Map</a></td>
+<td class="next">
+Next: <a href="C1D9.html">C1D9</a>
+</td>
+</tr>
+</table>
+<div class="description">C18B: Find Drawn Positions</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="C027.html">TestOpponentAttack</a> and <a href="C1D9.html">TestPlayerAttack</a>.
+</div>
+<div class="paragraph">
+Works out where the player and the current opponent are drawn, as a fighter who is facing left isn't drawn exactly at their position. This goes wrong for one who is facing left and part of the way across a column, as the result is 08 pixels too far to the left. A fighter at 64 is drawn from 68, but this gives 60.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindDrawnPositions</td>
+<td class="address-2"><span id="c18b"></span>C18B</td>
+<td class="instruction">CALL <a href="../asm/B94A.html">$B94A</a></td>
+<td class="comment-1" rowspan="2">Call <a href="../asm/B94A.html">GetHorizontalPosition</a>, and keep the position in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c18e"></span>C18E</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c18f"></span>C18F</td>
+<td class="instruction">CALL <a href="../asm/B958.html">$B958</a></td>
+<td class="comment-1" rowspan="2">Call <a href="../asm/B958.html">GetFighterDirection</a>, and jump to <a href="C18B.html#c1ab">FindDrawnPositions_OpponentRight</a> if the opponent is facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c192"></span>C192</td>
+<td class="instruction">JR Z,<a href="C18B.html#c1ab">FindDrawnPositions_OpponentRight</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c194"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent is facing left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c194"></span>C194</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Fetch the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c195"></span>C195</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c197"></span>C197</td>
+<td class="instruction">JR NZ,<a href="C18B.html#c1a1">FindDrawnPositions_OpponentStart</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C18B.html#c1a1">FindDrawnPositions_OpponentStart</a> if this is part of the way across a column. This is a mistake, as <a href="../asm/B5D8.html">DrawFighter</a> draws the frame at the next column and not this one.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c199"></span>
+<div class="comments">
+<div class="paragraph">
+Move to the middle of the column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindDrawnPositions_OpponentMiddle</td>
+<td class="address-2"><span id="c199"></span>C199</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Fetch the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c19a"></span>C19A</td>
+<td class="instruction">AND %11111000</td>
+<td class="comment-1" rowspan="1">Move to the start of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c19c"></span>C19C</td>
+<td class="instruction">ADD A,$04</td>
+<td class="comment-1" rowspan="1">Add 04 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c19e"></span>C19E</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Keep the new position in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c19f"></span>C19F</td>
+<td class="instruction">JR <a href="C18B.html#c1a5">FindDrawnPositions_SetOpponent</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C18B.html#c1a5">FindDrawnPositions_SetOpponent</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c1a1"></span>
+<div class="comments">
+<div class="paragraph">
+Move to the start of the column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindDrawnPositions_OpponentStart</td>
+<td class="address-2"><span id="c1a1"></span>C1A1</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Fetch the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1a2"></span>C1A2</td>
+<td class="instruction">AND %11111000</td>
+<td class="comment-1" rowspan="1">Move to the start of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1a4"></span>C1A4</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Keep the new position in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c1a5"></span>
+<div class="comments">
+<div class="paragraph">
+Store the position of the opponent.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindDrawnPositions_SetOpponent</td>
+<td class="address-2"><span id="c1a5"></span>C1A5</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Write the position to *<a href="../asm/B9BB.html#b9bc">Opponent_HitPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1a6"></span>C1A6</td>
+<td class="instruction">LD ($B9BC),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1a9"></span>C1A9</td>
+<td class="instruction">JR <a href="C18B.html#c1b2">FindDrawnPositions_Player</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C18B.html#c1b2">FindDrawnPositions_Player</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c1ab"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent is facing right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindDrawnPositions_OpponentRight</td>
+<td class="address-2"><span id="c1ab"></span>C1AB</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Fetch the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1ac"></span>C1AC</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1ae"></span>C1AE</td>
+<td class="instruction">JR NZ,<a href="C18B.html#c199">FindDrawnPositions_OpponentMiddle</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C18B.html#c199">FindDrawnPositions_OpponentMiddle</a> if this is part of the way across a column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1b0"></span>C1B0</td>
+<td class="instruction">JR <a href="C18B.html#c1a1">FindDrawnPositions_OpponentStart</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C18B.html#c1a1">FindDrawnPositions_OpponentStart</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c1b2"></span>
+<div class="comments">
+<div class="paragraph">
+Now do the same for the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindDrawnPositions_Player</td>
+<td class="address-2"><span id="c1b2"></span>C1B2</td>
+<td class="instruction">LD A,($BDA9)</td>
+<td class="comment-1" rowspan="2">Fetch the position of the player from *<a href="../asm/BD82.html#bda9">Fighters_Position</a>, and keep it in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1b5"></span>C1B5</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1b6"></span>C1B6</td>
+<td class="instruction">LD A,($BD8E)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C18B.html#c1d2">FindDrawnPositions_PlayerRight</a> if *<a href="../asm/BD82.html#bd8e">Fighters_FrameDirection</a> shows that the player is facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1b9"></span>C1B9</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1ba"></span>C1BA</td>
+<td class="instruction">JR Z,<a href="C18B.html#c1d2">FindDrawnPositions_PlayerRight</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c1bc"></span>
+<div class="comments">
+<div class="paragraph">
+The player is facing left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1bc"></span>C1BC</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Fetch the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1bd"></span>C1BD</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1bf"></span>C1BF</td>
+<td class="instruction">JR NZ,<a href="C18B.html#c1c9">FindDrawnPositions_PlayerStart</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C18B.html#c1c9">FindDrawnPositions_PlayerStart</a> if this is part of the way across a column, which is the same mistake as above.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c1c1"></span>
+<div class="comments">
+<div class="paragraph">
+Move to the middle of the column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindDrawnPositions_PlayerMiddle</td>
+<td class="address-2"><span id="c1c1"></span>C1C1</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Fetch the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1c2"></span>C1C2</td>
+<td class="instruction">AND %11111000</td>
+<td class="comment-1" rowspan="1">Move to the start of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1c4"></span>C1C4</td>
+<td class="instruction">ADD A,$04</td>
+<td class="comment-1" rowspan="1">Add 04 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1c6"></span>C1C6</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Keep the new position in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1c7"></span>C1C7</td>
+<td class="instruction">JR <a href="C18B.html#c1cd">FindDrawnPositions_SetPlayer</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C18B.html#c1cd">FindDrawnPositions_SetPlayer</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c1c9"></span>
+<div class="comments">
+<div class="paragraph">
+Move to the start of the column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindDrawnPositions_PlayerStart</td>
+<td class="address-2"><span id="c1c9"></span>C1C9</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Fetch the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1ca"></span>C1CA</td>
+<td class="instruction">AND %11111000</td>
+<td class="comment-1" rowspan="1">Move to the start of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1cc"></span>C1CC</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Keep the new position in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c1cd"></span>
+<div class="comments">
+<div class="paragraph">
+Store the position of the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindDrawnPositions_SetPlayer</td>
+<td class="address-2"><span id="c1cd"></span>C1CD</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Write the position to *<a href="../asm/B9BB.html">Player_HitPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1ce"></span>C1CE</td>
+<td class="instruction">LD ($B9BB),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1d1"></span>C1D1</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c1d2"></span>
+<div class="comments">
+<div class="paragraph">
+The player is facing right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindDrawnPositions_PlayerRight</td>
+<td class="address-2"><span id="c1d2"></span>C1D2</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Fetch the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1d3"></span>C1D3</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1d5"></span>C1D5</td>
+<td class="instruction">JR NZ,<a href="C18B.html#c1c1">FindDrawnPositions_PlayerMiddle</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C18B.html#c1c1">FindDrawnPositions_PlayerMiddle</a> if this is part of the way across a column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1d7"></span>C1D7</td>
+<td class="instruction">JR <a href="C18B.html#c1c9">FindDrawnPositions_PlayerStart</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C18B.html#c1c9">FindDrawnPositions_PlayerStart</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C027.html">C027</a>
+</td>
+<td class="up">Up: <a href="bank0.html#c18b">Map</a></td>
+<td class="next">
+Next: <a href="C1D9.html">C1D9</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank0/49547.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

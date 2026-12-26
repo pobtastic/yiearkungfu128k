@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at EC48</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at EC48. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at EC48" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at EC48. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/EC48.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/EC48.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at EC48",
+"name": "Yie Ar Kung-Fu 128K: Routine at EC48",
+"description": "Yie Ar Kung-Fu 128K: Routine at EC48. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/EC48.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at EC48"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/EC48.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="EC26.html">EC26</a>
+</td>
+<td class="up">Up: <a href="bank7.html#ec48">Map</a></td>
+<td class="next">
+Next: <a href="ECD3.html">ECD3</a>
+</td>
+</tr>
+</table>
+<div class="description">EC48: Throw Chain High</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+A special attack used by Chain, with <a href="../bank4/C78D.html#cf15">this frame</a>. The chain is only as long as the distance to the player, and <a href="EE2A.html">ThrowOutChain</a> moves it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ThrowChainHigh</td>
+<td class="address-2"><span id="ec48"></span>EC48</td>
+<td class="instruction">CALL <a href="E0B4.html">StartAction</a></td>
+<td class="comment-1" rowspan="2">Jump to <a href="EC48.html#eca9">ThrowChain_Strike</a> if the attack has already started.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec4b"></span>EC4B</td>
+<td class="instruction">JR NZ,<a href="EC48.html#eca9">ThrowChain_Strike</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec4d"></span>EC4D</td>
+<td class="instruction">LD HL,$7408</td>
+<td class="comment-1" rowspan="2">Set the frame to <a href="../bank4/C78D.html#cf15">this one</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec50"></span>EC50</td>
+<td class="instruction">LD ($BDA3),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec53"></span>EC53</td>
+<td class="instruction">LD A,$23</td>
+<td class="comment-1" rowspan="3">Write 23 to *<a href="../asm/BD82.html#bdb2">Chain_Height</a>, for the height of the chain, and *<a href="../asm/B9D2.html#b9d8">Chain_Thrown</a>, to show that it is out.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec55"></span>EC55</td>
+<td class="instruction">LD ($BDB2),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec58"></span>EC58</td>
+<td class="instruction">LD ($B9D8),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ec5b"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="ECD3.html">ThrowChainMiddle</a> and <a href="ECE9.html">ThrowChainLow</a>.
+</div>
+<div class="paragraph">
+All of the chain attacks carry on from here. Work out which way the chain goes and how long it will be.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ThrowChain_Start</td>
+<td class="address-2"><span id="ec5b"></span>EC5B</td>
+<td class="instruction">LD A,($BD8F)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="EC48.html#ec65">ThrowChain_SetOffset</a> with an offset of 05 columns if *<a href="../asm/BD82.html#bd8f">BD8F</a> shows that Chain is facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec5e"></span>EC5E</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec5f"></span>EC5F</td>
+<td class="instruction">LD A,$05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec61"></span>EC61</td>
+<td class="instruction">JR Z,<a href="EC48.html#ec65">ThrowChain_SetOffset</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec63"></span>EC63</td>
+<td class="instruction">LD A,$FB</td>
+<td class="comment-1" rowspan="1">Use an offset of minus 05 columns for the left.</td>
+</tr>
+<tr>
+<td class="asm-label">ThrowChain_SetOffset</td>
+<td class="address-2"><span id="ec65"></span>EC65</td>
+<td class="instruction">LD ($B89E),A</td>
+<td class="comment-1" rowspan="1">Write the offset to *<a href="../asm/B895.html#b89e">Chain_ColumnOffset</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec68"></span>EC68</td>
+<td class="instruction">LD A,($BDA9)</td>
+<td class="comment-1" rowspan="4">Subtract the position of the player from the position of Chain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec6b"></span>EC6B</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec6c"></span>EC6C</td>
+<td class="instruction">LD A,($BDAB)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec6f"></span>EC6F</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec70"></span>EC70</td>
+<td class="instruction">JR NC,<a href="EC48.html#ec8f">ThrowChain_GoLeft</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EC48.html#ec8f">ThrowChain_GoLeft</a> if Chain is to the right of the player.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ec72"></span>
+<div class="comments">
+<div class="paragraph">
+Chain is on the left, so the chain goes to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec72"></span>EC72</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="5">Make the distance positive, then take one off it and divide it by 08 to make a number of columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec74"></span>EC74</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec75"></span>EC75</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec77"></span>EC77</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec79"></span>EC79</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec7b"></span>EC7B</td>
+<td class="instruction">OR %00000001</td>
+<td class="comment-1" rowspan="1">Set bit 0, so that the length is never zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec7d"></span>EC7D</td>
+<td class="instruction">AND %00011111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec7f"></span>EC7F</td>
+<td class="instruction">LD ($BDDD),A</td>
+<td class="comment-1" rowspan="1">Write the length to *<a href="../asm/BDD8.html#bddd">Chain_FullLength</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec82"></span>EC82</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="3">Write 00 to *<a href="../asm/BDD8.html#bddf">Chain_Direction</a>, for the right, and *<a href="EE9E.html">Chain_PullingBack</a>, as the chain is on its way out.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec83"></span>EC83</td>
+<td class="instruction">LD ($BDDF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec86"></span>EC86</td>
+<td class="instruction">LD ($EE9E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec89"></span>EC89</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Start with a length of 01, in *<a href="../asm/BDD8.html#bdde">Chain_Length</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec8b"></span>EC8B</td>
+<td class="instruction">LD ($BDDE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec8e"></span>EC8E</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ec8f"></span>
+<div class="comments">
+<div class="paragraph">
+Chain is on the right, so the chain goes to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ThrowChain_GoLeft</td>
+<td class="address-2"><span id="ec8f"></span>EC8F</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="3">Divide the distance by 08 to make a number of columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec91"></span>EC91</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec93"></span>EC93</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec95"></span>EC95</td>
+<td class="instruction">OR %00000001</td>
+<td class="comment-1" rowspan="1">Set bit 0, so that the length is never zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec97"></span>EC97</td>
+<td class="instruction">AND %00011111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec99"></span>EC99</td>
+<td class="instruction">LD ($BDDD),A</td>
+<td class="comment-1" rowspan="1">Write the length to *<a href="../asm/BDD8.html#bddd">Chain_FullLength</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec9c"></span>EC9C</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="3">Write 01 to *<a href="../asm/BDD8.html#bddf">Chain_Direction</a>, for the left, and *<a href="../asm/BDD8.html#bdde">Chain_Length</a>, to start with a length of 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec9e"></span>EC9E</td>
+<td class="instruction">LD ($BDDF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eca1"></span>ECA1</td>
+<td class="instruction">LD ($BDDE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eca4"></span>ECA4</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="EE9E.html">Chain_PullingBack</a>, as the chain is on its way out.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eca5"></span>ECA5</td>
+<td class="instruction">LD ($EE9E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eca8"></span>ECA8</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eca9"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="ECD3.html">ThrowChainMiddle</a> and <a href="ECE9.html">ThrowChainLow</a>.
+</div>
+<div class="paragraph">
+The chain is on its way, so keep striking until it has been pulled back.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ThrowChain_Strike</td>
+<td class="address-2"><span id="eca9"></span>ECA9</td>
+<td class="instruction">LD A,$80</td>
+<td class="comment-1" rowspan="2">Strike with attack 80, using <a href="E17E.html">Strike</a>. This is past the end of the hit table, as <a href="F5D7.html">TestProjectileHit</a> tests the end of the chain instead.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecab"></span>ECAB</td>
+<td class="instruction">CALL <a href="E17E.html">Strike</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecae"></span>ECAE</td>
+<td class="instruction">LD A,($B9D7)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="../asm/B9D2.html#b9d7">Chain_PulledBack</a> shows that the chain is still out.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecb1"></span>ECB1</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecb2"></span>ECB2</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ecb3"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="E3DA.html">ShakeFighter</a>.
+</div>
+<div class="paragraph">
+The chain is back, so tidy up. <a href="E3DA.html">ShakeFighter</a> also uses this when Chain is hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ThrowChain_Finish</td>
+<td class="address-2"><span id="ecb3"></span>ECB3</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="3">Write 00 to *<a href="../asm/B9D2.html#b9d8">Chain_Thrown</a> and *<a href="../asm/B895.html#b89e">Chain_ColumnOffset</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecb4"></span>ECB4</td>
+<td class="instruction">LD ($B9D8),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecb7"></span>ECB7</td>
+<td class="instruction">LD ($B89E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecba"></span>ECBA</td>
+<td class="instruction">LD A,$2D</td>
+<td class="comment-1" rowspan="2">Put the chain back to its normal height, by writing 2D to *<a href="../asm/BD82.html#bdb2">Chain_Height</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecbc"></span>ECBC</td>
+<td class="instruction">LD ($BDB2),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecbf"></span>ECBF</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="2">Put it back to its normal length, by writing 04 to *<a href="../asm/BDD8.html#bddd">Chain_FullLength</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecc1"></span>ECC1</td>
+<td class="instruction">LD ($BDDD),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecc4"></span>ECC4</td>
+<td class="instruction">LD A,($BD8F)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E309.html">FinishAction</a> if *<a href="../asm/BD82.html#bd8f">BD8F</a> shows that Chain is facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecc7"></span>ECC7</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecc8"></span>ECC8</td>
+<td class="instruction">JP Z,<a href="E309.html">FinishAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eccb"></span>ECCB</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="../asm/B895.html#b89e">Chain_ColumnOffset</a>. This is the wrong offset for facing left, but <a href="F0E3.html">FaceFighters</a> puts it right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eccd"></span>ECCD</td>
+<td class="instruction">LD ($B89E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecd0"></span>ECD0</td>
+<td class="instruction">JP <a href="E309.html">FinishAction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E309.html">FinishAction</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="EC26.html">EC26</a>
+</td>
+<td class="up">Up: <a href="bank7.html#ec48">Map</a></td>
+<td class="next">
+Next: <a href="ECD3.html">ECD3</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank7/60488.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

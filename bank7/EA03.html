@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at EA03</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at EA03. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at EA03" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at EA03. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/EA03.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/EA03.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at EA03",
+"name": "Yie Ar Kung-Fu 128K: Routine at EA03",
+"description": "Yie Ar Kung-Fu 128K: Routine at EA03. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/EA03.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at EA03"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/EA03.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E9A7.html">E9A7</a>
+</td>
+<td class="up">Up: <a href="bank7.html#ea03">Map</a></td>
+<td class="next">
+Next: <a href="EA5F.html">EA5F</a>
+</td>
+</tr>
+</table>
+<div class="description">EA03: Fly Middle With Buchu</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The same as <a href="E94B.html">FlyHighWithBuchu</a>, at a height of 16.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Horizontal position</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FlyMiddleWithBuchu</td>
+<td class="address-2"><span id="ea03"></span>EA03</td>
+<td class="instruction">CALL <a href="E0B4.html">StartAction</a></td>
+<td class="comment-1" rowspan="2">Jump to <a href="EA03.html#ea2f">FlyMiddleWithBuchu_Move</a> if the attack has already started.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea06"></span>EA06</td>
+<td class="instruction">JR NZ,<a href="EA03.html#ea2f">FlyMiddleWithBuchu_Move</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ea08"></span>
+<div class="comments">
+<div class="paragraph">
+Launch into the air.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea08"></span>EA08</td>
+<td class="instruction">LD HL,$6E59</td>
+<td class="comment-1" rowspan="2">Set the frame to <a href="../bank3/C000.html#c1d9">this one</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea0b"></span>EA0B</td>
+<td class="instruction">CALL <a href="E0A6.html">SetFighterFrame</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ea0e"></span>
+<div class="comments">
+<div class="paragraph">
+Choose how long to fly for.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea0e"></span>EA0E</td>
+<td class="instruction">CALL <a href="F07D.html">MeasureDistance</a></td>
+<td class="comment-1" rowspan="1">Call <a href="F07D.html">MeasureDistance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea11"></span>EA11</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Keep the distance in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea12"></span>EA12</td>
+<td class="instruction">LD A,($B9E2)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="../asm/B9D2.html#b9e2">Random_Number</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea15"></span>EA15</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea17"></span>EA17</td>
+<td class="instruction">JR NZ,<a href="EA03.html#ea24">FlyMiddleWithBuchu_Far</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EA03.html#ea24">FlyMiddleWithBuchu_Far</a> unless they are all clear.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ea19"></span>
+<div class="comments">
+<div class="paragraph">
+One time in eight, only fly as far as the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea19"></span>EA19</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="4">Divide the distance by 08, which is how far Buchu flies in each step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea1a"></span>EA1A</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea1c"></span>EA1C</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea1e"></span>EA1E</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea20"></span>EA20</td>
+<td class="instruction">ADD A,$03</td>
+<td class="comment-1" rowspan="1">Add 03 more steps, to end up just past the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea22"></span>EA22</td>
+<td class="instruction">JR <a href="EA03.html#ea26">FlyMiddleWithBuchu_SetTimer</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EA03.html#ea26">FlyMiddleWithBuchu_SetTimer</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ea24"></span>
+<div class="comments">
+<div class="paragraph">
+Otherwise fly for as long as possible.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FlyMiddleWithBuchu_Far</td>
+<td class="address-2"><span id="ea24"></span>EA24</td>
+<td class="instruction">LD A,$32</td>
+<td class="comment-1" rowspan="1">Fly for 32 steps, which is enough to cross the whole screen.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ea26"></span>
+<div class="comments">
+<div class="paragraph">
+Both times carry on from here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FlyMiddleWithBuchu_SetTimer</td>
+<td class="address-2"><span id="ea26"></span>EA26</td>
+<td class="instruction">CALL <a href="E0F2.html">SetActionTimer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E0F2.html">SetActionTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea29"></span>EA29</td>
+<td class="instruction">OR %11111111</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to FF.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea2b"></span>EA2B</td>
+<td class="instruction">LD ($B9C7),A</td>
+<td class="comment-1" rowspan="1">Write this to *<a href="../asm/B9BB.html#b9c7">Buchu_Flying</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea2e"></span>EA2E</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ea2f"></span>
+<div class="comments">
+<div class="paragraph">
+Buchu is flying, so move them along.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FlyMiddleWithBuchu_Move</td>
+<td class="address-2"><span id="ea2f"></span>EA2F</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the position on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea30"></span>EA30</td>
+<td class="instruction">LD C,$08</td>
+<td class="comment-1" rowspan="2">Move 08 pixels forwards, using <a href="E1A7.html">MoveFighterForwards</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea32"></span>EA32</td>
+<td class="instruction">CALL <a href="E1A7.html">MoveFighterForwards</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea35"></span>EA35</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the position from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea36"></span>EA36</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="3">Set the new position, with the height at 16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea37"></span>EA37</td>
+<td class="instruction">LD C,$16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea39"></span>EA39</td>
+<td class="instruction">CALL <a href="E090.html">SetFighterPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea3c"></span>EA3C</td>
+<td class="instruction">LD HL,$7437</td>
+<td class="comment-1" rowspan="2">Set the frame to <a href="../bank3/C000.html#c7b7">this one</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea3f"></span>EA3F</td>
+<td class="instruction">CALL <a href="E0A6.html">SetFighterFrame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea42"></span>EA42</td>
+<td class="instruction">LD A,$14</td>
+<td class="comment-1" rowspan="2">Strike with attack 14, using <a href="E17E.html">Strike</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea44"></span>EA44</td>
+<td class="instruction">CALL <a href="E17E.html">Strike</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea47"></span>EA47</td>
+<td class="instruction">LD A,($B9C7)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E309.html">FinishAction</a> if *<a href="../asm/B9BB.html#b9c7">Buchu_Flying</a> has been cleared, as somebody has been hit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea4a"></span>EA4A</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea4b"></span>EA4B</td>
+<td class="instruction">JP Z,<a href="E309.html">FinishAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea4e"></span>EA4E</td>
+<td class="instruction">LD A,($BAE0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EA03.html#ea58">FlyMiddleWithBuchu_Finish</a> if *<a href="../asm/BAB7.html#bae0">Edge_Flag</a> shows that Buchu has reached the edge of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea51"></span>EA51</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea52"></span>EA52</td>
+<td class="instruction">JR NZ,<a href="EA03.html#ea58">FlyMiddleWithBuchu_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea54"></span>EA54</td>
+<td class="instruction">CALL <a href="E0FB.html">CountDownActionTimer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E0FB.html">CountDownActionTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea57"></span>EA57</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if there is time left.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ea58"></span>
+<div class="comments">
+<div class="paragraph">
+The flight is over.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FlyMiddleWithBuchu_Finish</td>
+<td class="address-2"><span id="ea58"></span>EA58</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="../asm/B9BB.html#b9c7">Buchu_Flying</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea59"></span>EA59</td>
+<td class="instruction">LD ($B9C7),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ea5c"></span>EA5C</td>
+<td class="instruction">JP <a href="E309.html">FinishAction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E309.html">FinishAction</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/F0D4.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E9A7.html">E9A7</a>
+</td>
+<td class="up">Up: <a href="bank7.html#ea03">Map</a></td>
+<td class="next">
+Next: <a href="EA5F.html">EA5F</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank7/59907.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

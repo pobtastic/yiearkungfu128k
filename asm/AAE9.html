@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at AAE9</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at AAE9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at AAE9" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at AAE9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/AAE9.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/AAE9.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at AAE9",
+"name": "Yie Ar Kung-Fu 128K: Routine at AAE9",
+"description": "Yie Ar Kung-Fu 128K: Routine at AAE9. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/AAE9.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at AAE9"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/AAE9.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AACE.html">AACE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#aae9">Map</a></td>
+<td class="next">
+Next: <a href="AB40.html">AB40</a>
+</td>
+</tr>
+</table>
+<div class="description">AAE9: Wipe Second Screen</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="A991.html">TitleScreen</a>, <a href="ABAA.html">PlayStage</a> and <a href="B025.html">PrepareStage</a>.
+</div>
+<div class="paragraph">
+The same as <a href="AAAF.html">WipeScreen</a>, for the second screen at <a href="../bank7/C000.html">SecondScreen</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">WipeSecondScreen</td>
+<td class="address-2"><span id="aae9"></span>AAE9</td>
+<td class="instruction">LD A,($BDCF)</td>
+<td class="comment-1" rowspan="2">Keep a copy of *<a href="BD82.html#bdcf">Current_Bank</a> in *<a href="BDD8.html#be35">Temporary_Value</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaec"></span>AAEC</td>
+<td class="instruction">LD ($BE35),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaef"></span>AAEF</td>
+<td class="instruction">LD A,$1F</td>
+<td class="comment-1" rowspan="4">Page in bank 7 and show the second screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaf1"></span>AAF1</td>
+<td class="instruction">LD ($BDCF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaf4"></span>AAF4</td>
+<td class="instruction">LD BC,$7FFD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaf7"></span>AAF7</td>
+<td class="instruction">OUT (C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aaf9"></span>AAF9</td>
+<td class="instruction">LD HL,$DAFF</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the last attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aafc"></span>AAFC</td>
+<td class="instruction">LD C,$20</td>
+<td class="comment-1" rowspan="1">Set a counter for 20 columns.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="aafe"></span>
+<div class="comments">
+<div class="paragraph">
+Wipe the next column, from the bottom to the top.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">WipeSecondScreen_Column</td>
+<td class="address-2"><span id="aafe"></span>AAFE</td>
+<td class="instruction">LD DE,$0020</td>
+<td class="comment-1" rowspan="1">Set <span class="register">DE</span> to the length of a row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab01"></span>AB01</td>
+<td class="instruction">LD B,$18</td>
+<td class="comment-1" rowspan="1">Set a counter for 18 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab03"></span>AB03</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next frame.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ab04"></span>
+<div class="comments">
+<div class="paragraph">
+Wipe the next attribute.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">WipeSecondScreen_Row</td>
+<td class="address-2"><span id="ab04"></span>AB04</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1">Write INK:BLACK, PAPER:BLACK to the attributes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab06"></span>AB06</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Move up one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab07"></span>AB07</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab09"></span>AB09</td>
+<td class="instruction">DJNZ <a href="AAE9.html#ab04">WipeSecondScreen_Row</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter and loop back to <a href="AAE9.html#ab04">WipeSecondScreen_Row</a> until the column has gone.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab0b"></span>AB0B</td>
+<td class="instruction">LD DE,$0800</td>
+<td class="comment-1" rowspan="1">Set a counter for a short delay.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ab0e"></span>
+<div class="comments">
+<div class="paragraph">
+Slow the wipe down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">WipeSecondScreen_Wait</td>
+<td class="address-2"><span id="ab0e"></span>AB0E</td>
+<td class="instruction">DEC DE</td>
+<td class="comment-1" rowspan="4">Decrease the counter and loop back to <a href="AAE9.html#ab0e">WipeSecondScreen_Wait</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab0f"></span>AB0F</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab10"></span>AB10</td>
+<td class="instruction">OR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab11"></span>AB11</td>
+<td class="instruction">JR NZ,<a href="AAE9.html#ab0e">WipeSecondScreen_Wait</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab13"></span>AB13</td>
+<td class="instruction">LD DE,$02FF</td>
+<td class="comment-1" rowspan="2">Move to the bottom of the column on the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab16"></span>AB16</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab17"></span>AB17</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the column counter and loop back to <a href="AAE9.html#aafe">WipeSecondScreen_Column</a> until the screen has gone.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab18"></span>AB18</td>
+<td class="instruction">JR NZ,<a href="AAE9.html#aafe">WipeSecondScreen_Column</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ab1a"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="A991.html">TitleScreen</a>.
+</div>
+<div class="paragraph">
+<a href="A991.html">TitleScreen</a> joins in here, to clear the screen without the wipe.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">WipeSecondScreen_Clear</td>
+<td class="address-2"><span id="ab1a"></span>AB1A</td>
+<td class="instruction">LD HL,$C000</td>
+<td class="comment-1" rowspan="5">Clear all of the pixels on the second screen, from <a href="../bank7/C000.html">SecondScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab1d"></span>AB1D</td>
+<td class="instruction">LD DE,$C001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab20"></span>AB20</td>
+<td class="instruction">LD BC,$1AFF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab23"></span>AB23</td>
+<td class="instruction">LD (HL),$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab25"></span>AB25</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab27"></span>AB27</td>
+<td class="instruction">LD HL,$D800</td>
+<td class="comment-1" rowspan="5">Write INK:WHITE, PAPER:BLACK to all of the attributes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab2a"></span>AB2A</td>
+<td class="instruction">LD DE,$D801</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab2d"></span>AB2D</td>
+<td class="instruction">LD BC,$02FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab30"></span>AB30</td>
+<td class="instruction">LD (HL),$07</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab32"></span>AB32</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab34"></span>AB34</td>
+<td class="instruction">LD A,($BE35)</td>
+<td class="comment-1" rowspan="4">Put back the bank and the screen from *<a href="BDD8.html#be35">Temporary_Value</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab37"></span>AB37</td>
+<td class="instruction">LD ($BDCF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab3a"></span>AB3A</td>
+<td class="instruction">LD BC,$7FFD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab3d"></span>AB3D</td>
+<td class="instruction">OUT (C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ab3f"></span>AB3F</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/B9E1.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AACE.html">AACE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#aae9">Map</a></td>
+<td class="next">
+Next: <a href="AB40.html">AB40</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/asm/43753.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Data at CA35</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Data at CA35. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Data at CA35" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Data at CA35. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/CA35.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/CA35.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Data at CA35",
+"name": "Yie Ar Kung-Fu 128K: Data at CA35",
+"description": "Yie Ar Kung-Fu 128K: Data at CA35. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/CA35.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at CA35"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/CA35.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank1-Asm-w">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C97F.html">C97F</a>
+</td>
+<td class="up">Up: <a href="bank1.html#ca35">Map</a></td>
+<td class="next">
+Next: <a href="CA7B.html">CA7B</a>
+</td>
+</tr>
+</table>
+<div class="description">CA35: Table: Tunes</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Where the music for each of the three channels starts. The spare word after each tune is missing from the last one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_Tunes</td>
+<td class="address-1"><span id="ca35"></span>CA35</td>
+<td class="instruction">DEFW <a href="CA7B.html">Music_FirstFight</a></td>
+<td class="comment-1" rowspan="4">00: <a href="CA7B.html">Music_FirstFight</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca37"></span>CA37</td>
+<td class="instruction">DEFW <a href="CA7B.html#cb02">Music_FirstFight_ChannelTwo</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca39"></span>CA39</td>
+<td class="instruction">DEFW <a href="CA7B.html#cb89">Music_FirstFight_ChannelThree</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca3b"></span>CA3B</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca3d"></span>CA3D</td>
+<td class="instruction">DEFW <a href="CC39.html">Music_SecondFight</a></td>
+<td class="comment-1" rowspan="4">01: <a href="CC39.html">Music_SecondFight</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca3f"></span>CA3F</td>
+<td class="instruction">DEFW <a href="CC39.html#ccb6">Music_SecondFight_ChannelTwo</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca41"></span>CA41</td>
+<td class="instruction">DEFW <a href="CC39.html#cd33">Music_SecondFight_ChannelThree</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca43"></span>CA43</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca45"></span>CA45</td>
+<td class="instruction">DEFW <a href="CDAC.html">Music_HighScores</a></td>
+<td class="comment-1" rowspan="4">02: <a href="CDAC.html">Music_HighScores</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca47"></span>CA47</td>
+<td class="instruction">DEFW <a href="CDAC.html#cdfe">Music_HighScores_ChannelTwo</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca49"></span>CA49</td>
+<td class="instruction">DEFW <a href="CDAC.html#ce50">Music_HighScores_ChannelThree</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca4b"></span>CA4B</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca4d"></span>CA4D</td>
+<td class="instruction">DEFW <a href="CE70.html">Music_Win</a></td>
+<td class="comment-1" rowspan="4">03: <a href="CE70.html">Music_Win</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca4f"></span>CA4F</td>
+<td class="instruction">DEFW <a href="CE70.html#ce96">Music_Win_ChannelTwo</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca51"></span>CA51</td>
+<td class="instruction">DEFW <a href="CE70.html#cebc">Music_Win_ChannelThree</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca53"></span>CA53</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca55"></span>CA55</td>
+<td class="instruction">DEFW <a href="CEE6.html">Music_Lose</a></td>
+<td class="comment-1" rowspan="4">04: <a href="CEE6.html">Music_Lose</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca57"></span>CA57</td>
+<td class="instruction">DEFW <a href="CEE6.html#cf0e">Music_Lose_ChannelTwo</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca59"></span>CA59</td>
+<td class="instruction">DEFW <a href="CEE6.html#cf36">Music_Lose_ChannelThree</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca5b"></span>CA5B</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca5d"></span>CA5D</td>
+<td class="instruction">DEFW <a href="CF6E.html">Music_GameOver</a></td>
+<td class="comment-1" rowspan="4">05: <a href="CF6E.html">Music_GameOver</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca5f"></span>CA5F</td>
+<td class="instruction">DEFW <a href="CF6E.html#cf94">Music_GameOver_ChannelTwo</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca61"></span>CA61</td>
+<td class="instruction">DEFW <a href="CF6E.html#cfba">Music_GameOver_ChannelThree</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca63"></span>CA63</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca65"></span>CA65</td>
+<td class="instruction">DEFW <a href="D003.html">Music_StartStage</a></td>
+<td class="comment-1" rowspan="4">06: <a href="D003.html">Music_StartStage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca67"></span>CA67</td>
+<td class="instruction">DEFW <a href="D003.html#d029">Music_StartStage_ChannelTwo</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca69"></span>CA69</td>
+<td class="instruction">DEFW <a href="D003.html#d04f">Music_StartStage_ChannelThree</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca6b"></span>CA6B</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca6d"></span>CA6D</td>
+<td class="instruction">DEFW <a href="D075.html">Music_TitleScreen</a></td>
+<td class="comment-1" rowspan="4">07: <a href="D075.html">Music_TitleScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca6f"></span>CA6F</td>
+<td class="instruction">DEFW <a href="D075.html#d153">Music_TitleScreen_ChannelTwo</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca71"></span>CA71</td>
+<td class="instruction">DEFW <a href="D075.html#d1e1">Music_TitleScreen_ChannelThree</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca73"></span>CA73</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca75"></span>CA75</td>
+<td class="instruction">DEFW <a href="D270.html">Music_LowEnergy</a></td>
+<td class="comment-1" rowspan="3">08: <a href="D270.html">Music_LowEnergy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca77"></span>CA77</td>
+<td class="instruction">DEFW <a href="D270.html#d28e">Music_LowEnergy_ChannelTwo</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca79"></span>CA79</td>
+<td class="instruction">DEFW <a href="D270.html#d2ac">Music_LowEnergy_ChannelThree</a></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C97F.html">C97F</a>
+</td>
+<td class="up">Up: <a href="bank1.html#ca35">Map</a></td>
+<td class="next">
+Next: <a href="CA7B.html">CA7B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank1/51765.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

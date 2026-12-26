@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Data at CA7B</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Data at CA7B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Data at CA7B" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Data at CA7B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/CA7B.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/CA7B.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Data at CA7B",
+"name": "Yie Ar Kung-Fu 128K: Data at CA7B",
+"description": "Yie Ar Kung-Fu 128K: Data at CA7B. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/CA7B.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at CA7B"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/CA7B.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank1-Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CA35.html">CA35</a>
+</td>
+<td class="up">Up: <a href="bank1.html#ca7b">Map</a></td>
+<td class="next">
+Next: <a href="CC39.html">CC39</a>
+</td>
+</tr>
+</table>
+<div class="description">CA7B: Music: First Fight</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Tune 00, for a fight against one of the first five opponents.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ca7b"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/first-fight.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/first-fight.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+<div class="paragraph">
+Channel one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_FirstFight</td>
+<td class="address-1"><span id="ca7b"></span>CA7B</td>
+<td class="instruction">DEFB $8E,$19,$CC</td>
+<td class="comment-1" rowspan="1">Use the note lengths at <a href="CA7B.html#cc19">Music_NoteLengths_Fast</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca7e"></span>CA7E</td>
+<td class="instruction">DEFB $8A,$07,$CC</td>
+<td class="comment-1" rowspan="1">Use the envelope at <a href="CA7B.html#cc07">Music_Envelope_Melody</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca81"></span>CA81</td>
+<td class="instruction">DEFB $88,$F8,$CB</td>
+<td class="comment-1" rowspan="1">Use the pitch changes at <a href="CA7B.html#cbf8">Music_PitchChanges_Vibrato</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ca84"></span>
+<div class="comments">
+<div class="paragraph">
+The music repeats from here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca84"></span>CA84</td>
+<td class="instruction">DEFB $3C,$01,$3A,$01,$3C,$01,$3A,$01,$3C,$02,$3A,$02,$37,$02,$3A,$02</td>
+<td class="comment-1" rowspan="3">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca94"></span>CA94</td>
+<td class="instruction">DEFB $35,$02,$33,$02,$35,$06,$37,$01,$33,$01,$35,$04,$30,$04,$35,$03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caa4"></span>CAA4</td>
+<td class="instruction">DEFB $35,$01,$33,$02,$35,$02,$37,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caac"></span>CAAC</td>
+<td class="instruction">DEFB $84,$FB,$CA</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="CA7B.html#cafb">CAFB</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caaf"></span>CAAF</td>
+<td class="instruction">DEFB $33,$02,$37,$02,$2B,$02,$2E,$02,$30,$02,$33,$02,$30,$04,$2E,$02</td>
+<td class="comment-1" rowspan="2">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cabf"></span>CABF</td>
+<td class="instruction">DEFB $30,$02,$33,$06,$35,$02,$37,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cac7"></span>CAC7</td>
+<td class="instruction">DEFB $84,$FB,$CA</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="CA7B.html#cafb">CAFB</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caca"></span>CACA</td>
+<td class="instruction">DEFB $33,$02,$37,$02,$30,$02,$33,$02,$30,$02,$2E,$02,$30,$08,$3C,$02</td>
+<td class="comment-1" rowspan="3">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cada"></span>CADA</td>
+<td class="instruction">DEFB $3C,$01,$3C,$01,$3A,$02,$3A,$01,$3A,$01,$37,$02,$37,$02,$3A,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caea"></span>CAEA</td>
+<td class="instruction">DEFB $3C,$01,$3F,$01,$3C,$01,$3A,$01,$3C,$02,$3C,$02,$3C,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caf8"></span>CAF8</td>
+<td class="instruction">DEFB $86,$84,$CA</td>
+<td class="comment-1" rowspan="1">Jump to <a href="CA7B.html#ca84">CA84</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cafb"></span>
+<div class="comments">
+<div class="paragraph">
+This phrase is called from the music.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cafb"></span>CAFB</td>
+<td class="instruction">DEFB $35,$1E,$37,$1E,$35,$1F</td>
+<td class="comment-1" rowspan="1">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb01"></span>CB01</td>
+<td class="instruction">DEFB $82</td>
+<td class="comment-1" rowspan="1">Return to where this was called.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cb02"></span>
+<div class="comments">
+<div class="paragraph">
+Channel two.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_FirstFight_ChannelTwo</td>
+<td class="address-1"><span id="cb02"></span>CB02</td>
+<td class="instruction">DEFB $8E,$19,$CC</td>
+<td class="comment-1" rowspan="1">Use the note lengths at <a href="CA7B.html#cc19">Music_NoteLengths_Fast</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb05"></span>CB05</td>
+<td class="instruction">DEFB $8A,$07,$CC</td>
+<td class="comment-1" rowspan="1">Use the envelope at <a href="CA7B.html#cc07">Music_Envelope_Melody</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb08"></span>CB08</td>
+<td class="instruction">DEFB $88,$F8,$CB</td>
+<td class="comment-1" rowspan="1">Use the pitch changes at <a href="CA7B.html#cbf8">Music_PitchChanges_Vibrato</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cb0b"></span>
+<div class="comments">
+<div class="paragraph">
+The music repeats from here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb0b"></span>CB0B</td>
+<td class="instruction">DEFB $30,$01,$2E,$01,$30,$01,$2E,$01,$30,$02,$2E,$02,$2B,$02,$2E,$02</td>
+<td class="comment-1" rowspan="3">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb1b"></span>CB1B</td>
+<td class="instruction">DEFB $29,$02,$27,$02,$29,$06,$2B,$01,$27,$01,$29,$04,$24,$04,$29,$03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb2b"></span>CB2B</td>
+<td class="instruction">DEFB $29,$01,$27,$02,$29,$02,$2B,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb33"></span>CB33</td>
+<td class="instruction">DEFB $84,$82,$CB</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="CA7B.html#cb82">CB82</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb36"></span>CB36</td>
+<td class="instruction">DEFB $27,$02,$2B,$02,$1F,$02,$22,$02,$24,$02,$27,$02,$24,$04,$22,$02</td>
+<td class="comment-1" rowspan="2">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb46"></span>CB46</td>
+<td class="instruction">DEFB $24,$02,$27,$06,$29,$02,$2B,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb4e"></span>CB4E</td>
+<td class="instruction">DEFB $84,$82,$CB</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="CA7B.html#cb82">CB82</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb51"></span>CB51</td>
+<td class="instruction">DEFB $27,$02,$2B,$02,$24,$02,$27,$02,$24,$02,$22,$02,$24,$08,$30,$02</td>
+<td class="comment-1" rowspan="3">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb61"></span>CB61</td>
+<td class="instruction">DEFB $30,$01,$30,$01,$2E,$02,$2E,$01,$2E,$01,$2B,$02,$2B,$02,$2E,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb71"></span>CB71</td>
+<td class="instruction">DEFB $30,$01,$33,$01,$30,$01,$2E,$01,$30,$02,$30,$02,$30,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb7f"></span>CB7F</td>
+<td class="instruction">DEFB $86,$0B,$CB</td>
+<td class="comment-1" rowspan="1">Jump to <a href="CA7B.html#cb0b">CB0B</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cb82"></span>
+<div class="comments">
+<div class="paragraph">
+This phrase is called from the music.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb82"></span>CB82</td>
+<td class="instruction">DEFB $29,$1E,$2B,$1E,$29,$1F</td>
+<td class="comment-1" rowspan="1">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb88"></span>CB88</td>
+<td class="instruction">DEFB $82</td>
+<td class="comment-1" rowspan="1">Return to where this was called.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cb89"></span>
+<div class="comments">
+<div class="paragraph">
+Channel three.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_FirstFight_ChannelThree</td>
+<td class="address-1"><span id="cb89"></span>CB89</td>
+<td class="instruction">DEFB $8E,$19,$CC</td>
+<td class="comment-1" rowspan="1">Use the note lengths at <a href="CA7B.html#cc19">Music_NoteLengths_Fast</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb8c"></span>CB8C</td>
+<td class="instruction">DEFB $8A,$10,$CC</td>
+<td class="comment-1" rowspan="1">Use the envelope at <a href="CA7B.html#cc10">Music_Envelope_Bass</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb8f"></span>CB8F</td>
+<td class="instruction">DEFB $88,$F8,$CB</td>
+<td class="comment-1" rowspan="1">Use the pitch changes at <a href="CA7B.html#cbf8">Music_PitchChanges_Vibrato</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cb92"></span>
+<div class="comments">
+<div class="paragraph">
+The music repeats from here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb92"></span>CB92</td>
+<td class="instruction">DEFB $92,$03</td>
+<td class="comment-1" rowspan="1">Play this part 03 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb94"></span>CB94</td>
+<td class="instruction">DEFB $84,$E5,$CB</td>
+<td class="comment-1" rowspan="1">Play the phrase at <a href="CA7B.html#cbe5">CBE5</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb97"></span>CB97</td>
+<td class="instruction">DEFB $94</td>
+<td class="comment-1" rowspan="1">The end of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb98"></span>CB98</td>
+<td class="instruction">DEFB $18,$02,$1B,$02,$1D,$02,$1F,$02,$18,$02,$16,$02,$13,$02,$11,$02</td>
+<td class="comment-1" rowspan="5">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cba8"></span>CBA8</td>
+<td class="instruction">DEFB $1F,$06,$22,$02,$24,$02,$22,$1E,$24,$1E,$22,$1F,$1F,$02,$1B,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbb8"></span>CBB8</td>
+<td class="instruction">DEFB $1D,$02,$1F,$02,$1D,$02,$1B,$02,$18,$08,$2B,$02,$2B,$01,$2B,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbc8"></span>CBC8</td>
+<td class="instruction">DEFB $29,$02,$29,$01,$29,$01,$27,$02,$27,$02,$29,$04,$2B,$01,$2E,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbd8"></span>CBD8</td>
+<td class="instruction">DEFB $2B,$01,$29,$01,$2B,$02,$2B,$02,$2B,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbe2"></span>CBE2</td>
+<td class="instruction">DEFB $86,$92,$CB</td>
+<td class="comment-1" rowspan="1">Jump to <a href="CA7B.html#cb92">CB92</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cbe5"></span>
+<div class="comments">
+<div class="paragraph">
+This phrase is called from the music.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbe5"></span>CBE5</td>
+<td class="instruction">DEFB $18,$01,$18,$01,$13,$02,$16,$02,$18,$02,$1B,$02,$18,$02,$16,$02</td>
+<td class="comment-1" rowspan="2">Play these notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbf5"></span>CBF5</td>
+<td class="instruction">DEFB $18,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbf7"></span>CBF7</td>
+<td class="instruction">DEFB $82</td>
+<td class="comment-1" rowspan="1">Return to where this was called.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cbf8"></span>
+<div class="comments">
+<div class="paragraph">
+Pitch changes, which make the note wobble.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_PitchChanges_Vibrato</td>
+<td class="address-1"><span id="cbf8"></span>CBF8</td>
+<td class="instruction">DEFB $02,$04,$01,$01,$01,$00,$FF,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc00"></span>CC00</td>
+<td class="instruction">DEFB $01,$00,$01,$00,$05,$01,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cc07"></span>
+<div class="comments">
+<div class="paragraph">
+Envelope, for most of the melodies.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_Envelope_Melody</td>
+<td class="address-1"><span id="cc07"></span>CC07</td>
+<td class="instruction">DEFB $10,$02,$14,$64,$3C,$7F,$48,$14</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc0f"></span>CC0F</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cc10"></span>
+<div class="comments">
+<div class="paragraph">
+Envelope, for the bass.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_Envelope_Bass</td>
+<td class="address-1"><span id="cc10"></span>CC10</td>
+<td class="instruction">DEFB $04,$02,$10,$50,$08,$7F,$40,$0E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc18"></span>CC18</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cc19"></span>
+<div class="comments">
+<div class="paragraph">
+Note lengths, in steps of 05 frames apart from the last four.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_NoteLengths_Fast</td>
+<td class="address-1"><span id="cc19"></span>CC19</td>
+<td class="instruction">DEFB $05,$0A,$0F,$14,$19,$1E,$23,$28,$2D,$32,$37,$3C,$41,$46,$4B,$50</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc29"></span>CC29</td>
+<td class="instruction">DEFB $55,$5A,$5F,$64,$69,$6E,$73,$78,$7D,$82,$87,$8C,$09,$03,$04,$A0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CA35.html">CA35</a>
+</td>
+<td class="up">Up: <a href="bank1.html#ca7b">Map</a></td>
+<td class="next">
+Next: <a href="CC39.html">CC39</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank1/51835.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

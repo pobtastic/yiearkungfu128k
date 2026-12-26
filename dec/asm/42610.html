@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 42610</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 42610. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 42610" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 42610. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/42610.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/42610.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 42610",
+"name": "Yie Ar Kung-Fu 128K: Routine at 42610",
+"description": "Yie Ar Kung-Fu 128K: Routine at 42610. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/42610.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 42610"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/42610.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42582.html">42582</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42610">Map</a></td>
+<td class="next">
+Next: <a href="42670.html">42670</a>
+</td>
+</tr>
+</table>
+<div class="description">42610: Compare Measurements</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="42561.html">TestTapeSignal</a>.
+</div>
+<div class="paragraph">
+Sets *<a href="42670.html">TapeLoaderFlag</a> if the signal was not much the same at the start and the end of the measurements.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CompareMeasurements</td>
+<td class="address-2"><span id="42610"></span>42610</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="1">Start the total at 0000.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42613"></span>42613</td>
+<td class="instruction">LD DE,36914</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at measurement 50, at <a href="33024.html">36914</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42616"></span>42616</td>
+<td class="instruction">LD B,50</td>
+<td class="comment-1" rowspan="1">Set a counter for 50 measurements.</td>
+</tr>
+<tr>
+<td class="asm-label">CompareMeasurements_First_Loop</td>
+<td class="address-2"><span id="42618"></span>42618</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42619"></span>42619</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="4">Add this measurement to the total.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42620"></span>42620</td>
+<td class="instruction">LD B,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42622"></span>42622</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42623"></span>42623</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42624"></span>42624</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1">Move on to the next measurement.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42625"></span>42625</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42626"></span>42626</td>
+<td class="instruction">DJNZ <a href="42610.html#42618">CompareMeasurements_First_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="42610.html#42618">CompareMeasurements_First_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42628"></span>42628</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the first total on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42629"></span>
+<div class="comments">
+<div class="paragraph">
+Do the same for the last 50 measurements.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42629"></span>42629</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="1">Start the total at 0000.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42632"></span>42632</td>
+<td class="instruction">LD DE,37069</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the first one of these, at <a href="33024.html">37069</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42635"></span>42635</td>
+<td class="instruction">LD B,50</td>
+<td class="comment-1" rowspan="1">Set a counter for 50 measurements.</td>
+</tr>
+<tr>
+<td class="asm-label">CompareMeasurements_Last_Loop</td>
+<td class="address-2"><span id="42637"></span>42637</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42638"></span>42638</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="4">Add this measurement to the total.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42639"></span>42639</td>
+<td class="instruction">LD B,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42641"></span>42641</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42642"></span>42642</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42643"></span>42643</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1">Move on to the next measurement.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42644"></span>42644</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42645"></span>42645</td>
+<td class="instruction">DJNZ <a href="42610.html#42637">CompareMeasurements_Last_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="42610.html#42637">CompareMeasurements_Last_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42647"></span>42647</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the first total from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42648"></span>42648</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Jump to <a href="42610.html#42666">CompareMeasurements_Fail</a> if the last total is 256 or more.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42649"></span>42649</td>
+<td class="instruction">CP 13</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42651"></span>42651</td>
+<td class="instruction">JR NC,<a href="42610.html#42666">CompareMeasurements_Fail</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42653"></span>42653</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Subtract the first total from the last total.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42654"></span>42654</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42656"></span>42656</td>
+<td class="instruction">RET C</td>
+<td class="comment-1" rowspan="1">Return if the last total is lower than the first.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42657"></span>42657</td>
+<td class="instruction">LD BC,50</td>
+<td class="comment-1" rowspan="4">Return if the last total is higher by less than 50.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42660"></span>42660</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42661"></span>42661</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42663"></span>42663</td>
+<td class="instruction">RET C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42664"></span>42664</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">The totals are too far apart, so use 1 to show this.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42666"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> isn't zero, which makes the loading fail.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CompareMeasurements_Fail</td>
+<td class="address-2"><span id="42666"></span>42666</td>
+<td class="instruction">LD (42670),A</td>
+<td class="comment-1" rowspan="1">Write the result to *<a href="42670.html">TapeLoaderFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42669"></span>42669</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/64834.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42582.html">42582</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42610">Map</a></td>
+<td class="next">
+Next: <a href="42670.html">42670</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../asm/A672.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

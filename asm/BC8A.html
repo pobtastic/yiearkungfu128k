@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Data at BC8A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Data at BC8A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Data at BC8A" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Data at BC8A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/BC8A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/BC8A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Data at BC8A",
+"name": "Yie Ar Kung-Fu 128K: Data at BC8A",
+"description": "Yie Ar Kung-Fu 128K: Data at BC8A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/BC8A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at BC8A"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/BC8A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-w">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BC82.html">BC82</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#bc8a">Map</a></td>
+<td class="next">
+Next: <a href="BCE2.html">BCE2</a>
+</td>
+</tr>
+</table>
+<div class="description">BC8A: Table: Frame Lists</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The addresses of four frames for the player, then for each opponent (in the buffer at <a href="6C80.html">OpponentGraphicsBuffer</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_FrameLists</td>
+<td class="address-1"><span id="bc8a"></span>BC8A</td>
+<td class="instruction">DEFW <a href="8100.html">Graphics_Oolong</a></td>
+<td class="comment-1" rowspan="4">Oolong.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bc8c"></span>BC8C</td>
+<td class="instruction">DEFW <a href="8100.html#8275">Graphics_Oolong_FrameOne</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bc8e"></span>BC8E</td>
+<td class="instruction">DEFW <a href="8100.html#83ea">Graphics_Oolong_FrameTwo</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bc90"></span>BC90</td>
+<td class="instruction">DEFW <a href="8100.html#84c9">Graphics_Oolong_FrameThree</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bc92"></span>BC92</td>
+<td class="instruction">DEFW <a href="6C80.html">OpponentGraphicsBuffer</a></td>
+<td class="comment-1" rowspan="4">Buchu.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bc94"></span>BC94</td>
+<td class="instruction">DEFW $6E59</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bc96"></span>BC96</td>
+<td class="instruction">DEFW $7032</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bc98"></span>BC98</td>
+<td class="instruction">DEFW $7032</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bc9a"></span>BC9A</td>
+<td class="instruction">DEFW <a href="6C80.html">OpponentGraphicsBuffer</a></td>
+<td class="comment-1" rowspan="4">Star.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bc9c"></span>BC9C</td>
+<td class="instruction">DEFW $6DF5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bc9e"></span>BC9E</td>
+<td class="instruction">DEFW $6F6A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bca0"></span>BCA0</td>
+<td class="instruction">DEFW $6F6A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bca2"></span>BCA2</td>
+<td class="instruction">DEFW <a href="6C80.html">OpponentGraphicsBuffer</a></td>
+<td class="comment-1" rowspan="4">Nuncha.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bca4"></span>BCA4</td>
+<td class="instruction">DEFW $6DFF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bca6"></span>BCA6</td>
+<td class="instruction">DEFW $6F7E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bca8"></span>BCA8</td>
+<td class="instruction">DEFW $6F7E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcaa"></span>BCAA</td>
+<td class="instruction">DEFW <a href="6C80.html">OpponentGraphicsBuffer</a></td>
+<td class="comment-1" rowspan="4">Pole.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcac"></span>BCAC</td>
+<td class="instruction">DEFW $6DF5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcae"></span>BCAE</td>
+<td class="instruction">DEFW $6F6A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcb0"></span>BCB0</td>
+<td class="instruction">DEFW $6F6A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcb2"></span>BCB2</td>
+<td class="instruction">DEFW <a href="6C80.html">OpponentGraphicsBuffer</a></td>
+<td class="comment-1" rowspan="4">Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcb4"></span>BCB4</td>
+<td class="instruction">DEFW $6DC2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcb6"></span>BCB6</td>
+<td class="instruction">DEFW $72CA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcb8"></span>BCB8</td>
+<td class="instruction">DEFW $72CA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcba"></span>BCBA</td>
+<td class="instruction">DEFW <a href="6C80.html">OpponentGraphicsBuffer</a></td>
+<td class="comment-1" rowspan="4">Chain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcbc"></span>BCBC</td>
+<td class="instruction">DEFW $6E62</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcbe"></span>BCBE</td>
+<td class="instruction">DEFW $75EA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcc0"></span>BCC0</td>
+<td class="instruction">DEFW $75EA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcc2"></span>BCC2</td>
+<td class="instruction">DEFW <a href="6C80.html">OpponentGraphicsBuffer</a></td>
+<td class="comment-1" rowspan="4">Club.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcc4"></span>BCC4</td>
+<td class="instruction">DEFW $6DF5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcc6"></span>BCC6</td>
+<td class="instruction">DEFW $6F6A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcc8"></span>BCC8</td>
+<td class="instruction">DEFW $6F6A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcca"></span>BCCA</td>
+<td class="instruction">DEFW <a href="6C80.html">OpponentGraphicsBuffer</a></td>
+<td class="comment-1" rowspan="4">Fan.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bccc"></span>BCCC</td>
+<td class="instruction">DEFW $6DF5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcce"></span>BCCE</td>
+<td class="instruction">DEFW $6F6A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcd0"></span>BCD0</td>
+<td class="instruction">DEFW $6F6A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcd2"></span>BCD2</td>
+<td class="instruction">DEFW <a href="6C80.html">OpponentGraphicsBuffer</a></td>
+<td class="comment-1" rowspan="4">Sword.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcd4"></span>BCD4</td>
+<td class="instruction">DEFW $6DFF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcd6"></span>BCD6</td>
+<td class="instruction">DEFW $6F7E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcd8"></span>BCD8</td>
+<td class="instruction">DEFW $6F7E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcda"></span>BCDA</td>
+<td class="instruction">DEFW <a href="6C80.html">OpponentGraphicsBuffer</a></td>
+<td class="comment-1" rowspan="4">Tonfun.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcdc"></span>BCDC</td>
+<td class="instruction">DEFW $6E09</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcde"></span>BCDE</td>
+<td class="instruction">DEFW $6F92</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bce0"></span>BCE0</td>
+<td class="instruction">DEFW $6F92</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu/asm/7898.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu2/asm/BCD9.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BC82.html">BC82</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#bc8a">Map</a></td>
+<td class="next">
+Next: <a href="BCE2.html">BCE2</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/asm/48266.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

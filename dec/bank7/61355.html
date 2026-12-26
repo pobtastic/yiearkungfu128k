@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 61355</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 61355. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 61355" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 61355. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/61355.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/61355.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 61355",
+"name": "Yie Ar Kung-Fu 128K: Routine at 61355",
+"description": "Yie Ar Kung-Fu 128K: Routine at 61355. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/61355.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 61355"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/61355.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61089.html">61089</a>
+</td>
+<td class="up">Up: <a href="bank7.html#61355">Map</a></td>
+<td class="next">
+Next: <a href="61451.html">61451</a>
+</td>
+</tr>
+</table>
+<div class="description">61355: Erase Chain</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="60970.html">ThrowOutChain</a>.
+</div>
+<div class="paragraph">
+Puts back the backdrop behind the chain.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EraseChain</td>
+<td class="address-2"><span id="61355"></span>61355</td>
+<td class="instruction">LD HL,(48611)</td>
+<td class="comment-1" rowspan="4">Return if *<a href="../asm/48600.html#48611">Chain_DrawnAddress</a> is zero, as no chain has been drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61358"></span>61358</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61359"></span>61359</td>
+<td class="instruction">OR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61360"></span>61360</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61361"></span>61361</td>
+<td class="instruction">LD A,(47257)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="../asm/47253.html#47257">Chain_DrawnLength</a> shows that the chain had no length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61364"></span>61364</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61365"></span>61365</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61366"></span>61366</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Copy one more column than the length of the chain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61367"></span>61367</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61368"></span>61368</td>
+<td class="instruction">LD B,5</td>
+<td class="comment-1" rowspan="1">Set a counter for 5 rows of pixels.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61370"></span>
+<div class="comments">
+<div class="paragraph">
+The screens have been swapped since the chain was drawn, so it is on the one which isn't showing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61370"></span>61370</td>
+<td class="instruction">LD A,(48591)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="../asm/48514.html#48591">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61373"></span>61373</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="1">Keep only bit 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61375"></span>61375</td>
+<td class="instruction">LD DE,4864</td>
+<td class="comment-1" rowspan="2">Write 4864 to *<a href="../asm/48600.html#48693">Temporary_Value</a>, which is the distance from the first screen to <a href="../asm/23296.html">BackdropBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61378"></span>61378</td>
+<td class="instruction">LD (48693),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61382"></span>61382</td>
+<td class="instruction">JR NZ,<a href="61355.html#61391">EraseChain_TestDirection</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="61355.html#61391">EraseChain_TestDirection</a> if the second screen is showing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61384"></span>61384</td>
+<td class="instruction">LD DE,37632</td>
+<td class="comment-1" rowspan="2">Write 37632 to *<a href="../asm/48600.html#48693">Temporary_Value</a> instead, which is the distance from the second screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61387"></span>61387</td>
+<td class="instruction">LD (48693),DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61391"></span>
+<div class="comments">
+<div class="paragraph">
+Test which way the chain was going.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EraseChain_TestDirection</td>
+<td class="address-2"><span id="61391"></span>61391</td>
+<td class="instruction">LD A,(61088)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="61355.html#61424">EraseChain_Left</a> if *<a href="61086.html#61088">Chain_DrawnDirection</a> shows that it was going to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61394"></span>61394</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61395"></span>61395</td>
+<td class="instruction">JR NZ,<a href="61355.html#61424">EraseChain_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61397"></span>61397</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the backdrop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61398"></span>61398</td>
+<td class="instruction">LD DE,(48611)</td>
+<td class="comment-1" rowspan="1">Fetch the screen address from *<a href="../asm/48600.html#48611">Chain_DrawnAddress</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61402"></span>
+<div class="comments">
+<div class="paragraph">
+Put back one row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EraseChain_Right_Loop</td>
+<td class="address-2"><span id="61402"></span>61402</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the counters and the screen address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61403"></span>61403</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61404"></span>61404</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="2">Copy the row, from left to right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61406"></span>61406</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61408"></span>61408</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="3">Restore the screen address from the stack, and move down one row using <a href="../asm/43931.html">NextPixelRow</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61409"></span>61409</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61410"></span>61410</td>
+<td class="instruction">CALL <a href="../asm/43931.html">43931</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61413"></span>61413</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the screen address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61414"></span>61414</td>
+<td class="instruction">LD DE,(48693)</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the backdrop for this row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61418"></span>61418</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61419"></span>61419</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore the screen address and the counters from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61420"></span>61420</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61421"></span>61421</td>
+<td class="instruction">DJNZ <a href="61355.html#61402">EraseChain_Right_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter and loop back to <a href="61355.html#61402">EraseChain_Right_Loop</a> until the chain is gone.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61423"></span>61423</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61424"></span>
+<div class="comments">
+<div class="paragraph">
+The chain was going to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EraseChain_Left</td>
+<td class="address-2"><span id="61424"></span>61424</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the backdrop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61425"></span>61425</td>
+<td class="instruction">LD DE,(48611)</td>
+<td class="comment-1" rowspan="1">Fetch the screen address from *<a href="../asm/48600.html#48611">Chain_DrawnAddress</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61429"></span>
+<div class="comments">
+<div class="paragraph">
+Put back one row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EraseChain_Left_Loop</td>
+<td class="address-2"><span id="61429"></span>61429</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the counters and the screen address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61430"></span>61430</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61431"></span>61431</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="2">Copy the row, from right to left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61433"></span>61433</td>
+<td class="instruction">LDDR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61435"></span>61435</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="3">Restore the screen address from the stack, and move down one row using <a href="../asm/43931.html">NextPixelRow</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61436"></span>61436</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61437"></span>61437</td>
+<td class="instruction">CALL <a href="../asm/43931.html">43931</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61440"></span>61440</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the screen address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61441"></span>61441</td>
+<td class="instruction">LD DE,(48693)</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the backdrop for this row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61445"></span>61445</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61446"></span>61446</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore the screen address and the counters from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61447"></span>61447</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61448"></span>61448</td>
+<td class="instruction">DJNZ <a href="61355.html#61429">EraseChain_Left_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter and loop back to <a href="61355.html#61429">EraseChain_Left_Loop</a> until the chain is gone.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61450"></span>61450</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61089.html">61089</a>
+</td>
+<td class="up">Up: <a href="bank7.html#61355">Map</a></td>
+<td class="next">
+Next: <a href="61451.html">61451</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank7/EFAB.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

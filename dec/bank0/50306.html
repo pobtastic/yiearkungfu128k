@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Data at 50306</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Data at 50306. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Data at 50306" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Data at 50306. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank0/50306.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank0/50306.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Data at 50306",
+"name": "Yie Ar Kung-Fu 128K: Data at 50306",
+"description": "Yie Ar Kung-Fu 128K: Data at 50306. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank0/50306.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 50306"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank0/50306.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank0-Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="50118.html">50118</a>
+</td>
+<td class="up">Up: <a href="bank0.html#50306">Map</a></td>
+<td class="next">
+Next: <a href="50370.html">50370</a>
+</td>
+</tr>
+</table>
+<div class="description">50306: Table: Points</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The points for each attack by the player. There are two amounts to add, and each one is followed by the digit of the score to add it to.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_Points</td>
+<td class="address-1"><span id="50306"></span>50306</td>
+<td class="instruction">DEFB 5,5,1,4</td>
+<td class="comment-1" rowspan="1">Up left punch: 1,500 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50310"></span>50310</td>
+<td class="instruction">DEFB 0,5,2,4</td>
+<td class="comment-1" rowspan="1">Up punch: 2,000 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50314"></span>50314</td>
+<td class="instruction">DEFB 5,5,1,4</td>
+<td class="comment-1" rowspan="1">Up right punch: 1,500 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50318"></span>50318</td>
+<td class="instruction">DEFB 5,5,0,4</td>
+<td class="comment-1" rowspan="1">Left punch: 500 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50322"></span>50322</td>
+<td class="instruction">DEFB 5,5,0,4</td>
+<td class="comment-1" rowspan="1">Right punch: 500 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50326"></span>50326</td>
+<td class="instruction">DEFB 0,5,1,4</td>
+<td class="comment-1" rowspan="1">Down right punch: 1,000 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50330"></span>50330</td>
+<td class="instruction">DEFB 0,5,1,4</td>
+<td class="comment-1" rowspan="1">Down punch: 1,000 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50334"></span>50334</td>
+<td class="instruction">DEFB 5,5,1,4</td>
+<td class="comment-1" rowspan="1">Down left punch: 1,500 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50338"></span>50338</td>
+<td class="instruction">DEFB 0,5,1,4</td>
+<td class="comment-1" rowspan="1">Up left kick: 1,000 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50342"></span>50342</td>
+<td class="instruction">DEFB 0,5,2,4</td>
+<td class="comment-1" rowspan="1">Up kick: 2,000 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50346"></span>50346</td>
+<td class="instruction">DEFB 5,5,0,4</td>
+<td class="comment-1" rowspan="1">Right kick: 500 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50350"></span>50350</td>
+<td class="instruction">DEFB 0,5,1,4</td>
+<td class="comment-1" rowspan="1">Down right kick: 1,000 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50354"></span>50354</td>
+<td class="instruction">DEFB 5,5,0,4</td>
+<td class="comment-1" rowspan="1">Down kick: 500 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50358"></span>50358</td>
+<td class="instruction">DEFB 0,5,1,4</td>
+<td class="comment-1" rowspan="1">Down left kick: 1,000 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50362"></span>50362</td>
+<td class="instruction">DEFB 5,5,1,4</td>
+<td class="comment-1" rowspan="1">Left kick: 1,500 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50366"></span>50366</td>
+<td class="instruction">DEFB 0,5,1,4</td>
+<td class="comment-1" rowspan="1">Up right kick: 1,000 points.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/44652.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="50118.html">50118</a>
+</td>
+<td class="up">Up: <a href="bank0.html#50306">Map</a></td>
+<td class="next">
+Next: <a href="50370.html">50370</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank0/C482.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

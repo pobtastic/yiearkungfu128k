@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 45831</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 45831. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 45831" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 45831. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/45831.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/45831.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 45831",
+"name": "Yie Ar Kung-Fu 128K: Routine at 45831",
+"description": "Yie Ar Kung-Fu 128K: Routine at 45831. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/45831.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 45831"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/45831.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45823.html">45823</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45831">Map</a></td>
+<td class="next">
+Next: <a href="45870.html">45870</a>
+</td>
+</tr>
+</table>
+<div class="description">45831: Reveal Stage</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="45093.html">PrepareStage</a>.
+</div>
+<div class="paragraph">
+Copies the attributes from the second screen to the first, one column at a time from left to right. The pixels are already there, so this makes the stage appear.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RevealStage</td>
+<td class="address-2"><span id="45831"></span>45831</td>
+<td class="instruction">LD HL,55296</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the attributes for the second screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45834"></span>45834</td>
+<td class="instruction">LD DE,22528</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at 22528 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45837"></span>45837</td>
+<td class="instruction">LD B,32</td>
+<td class="comment-1" rowspan="1">Set a counter for 32 columns.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45839"></span>
+<div class="comments">
+<div class="paragraph">
+Reveal the next column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RevealStage_Column</td>
+<td class="address-2"><span id="45839"></span>45839</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Stash the column counter and both addresses on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45840"></span>45840</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45841"></span>45841</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45842"></span>45842</td>
+<td class="instruction">LD B,24</td>
+<td class="comment-1" rowspan="1">Set a counter for 24 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45844"></span>45844</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next frame.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45845"></span>
+<div class="comments">
+<div class="paragraph">
+Copy the attribute for the next row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RevealStage_Row</td>
+<td class="address-2"><span id="45845"></span>45845</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Copy one attribute to the first screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45846"></span>45846</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45847"></span>45847</td>
+<td class="instruction">LD DE,32</td>
+<td class="comment-1" rowspan="3">Move down one row on the second screen, and stash the address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45850"></span>45850</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45851"></span>45851</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45852"></span>45852</td>
+<td class="instruction">LD DE,32768</td>
+<td class="comment-1" rowspan="3">Take away 32768 to find the same place on the first screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45855"></span>45855</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45856"></span>45856</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45858"></span>45858</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="2">Move this to <span class="register">DE</span>, and restore the address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45859"></span>45859</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45860"></span>45860</td>
+<td class="instruction">DJNZ <a href="45831.html#45845">RevealStage_Row</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter and loop back to <a href="45831.html#45845">RevealStage_Row</a> until the column is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45862"></span>45862</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore both addresses from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45863"></span>45863</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45864"></span>45864</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move on to the next column of both screens.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45865"></span>45865</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45866"></span>45866</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the column counter from the stack, and loop back to <a href="45831.html#45839">RevealStage_Column</a> until the whole stage is showing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45867"></span>45867</td>
+<td class="instruction">DJNZ <a href="45831.html#45839">RevealStage_Column</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45869"></span>45869</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45823.html">45823</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45831">Map</a></td>
+<td class="next">
+Next: <a href="45870.html">45870</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../asm/B307.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

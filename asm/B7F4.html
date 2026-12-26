@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at B7F4</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at B7F4. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at B7F4" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at B7F4. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/B7F4.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/B7F4.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at B7F4",
+"name": "Yie Ar Kung-Fu 128K: Routine at B7F4",
+"description": "Yie Ar Kung-Fu 128K: Routine at B7F4. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/B7F4.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B7F4"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/B7F4.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B7F0.html">B7F0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b7f4">Map</a></td>
+<td class="next">
+Next: <a href="B88B.html">B88B</a>
+</td>
+</tr>
+</table>
+<div class="description">B7F4: Draw Energy And Lives</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="AD27.html">TestOpponentsHit</a>, <a href="AD95.html">WinStage</a> and <a href="B3CE.html">UpdateFightScreen</a>.
+</div>
+<div class="paragraph">
+The energy bars are drawn on both screens, but the lives are only drawn on the one which is showing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawEnergyAndLives</td>
+<td class="address-2"><span id="b7f4"></span>B7F4</td>
+<td class="instruction">LD HL,$D886</td>
+<td class="comment-1" rowspan="1">This has no effect, as the next instruction replaces it.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b7f7"></span>
+<div class="comments">
+<div class="paragraph">
+The bars are always full. Losing a unit changes its colours to match the sky behind it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7f7"></span>B7F7</td>
+<td class="instruction">LD HL,$5886</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the first bar, at 5886 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7fa"></span>B7FA</td>
+<td class="instruction">LD A,($BDCB)</td>
+<td class="comment-1" rowspan="7">Add the number of units which the player has lost, from *<a href="BD82.html#bdcb">Player_Energy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7fd"></span>B7FD</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7fe"></span>B7FE</td>
+<td class="instruction">LD A,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b800"></span>B800</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b801"></span>B801</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b802"></span>B802</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b804"></span>B804</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b805"></span>B805</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="3">Call <a href="../bank7/F148.html">GetOpponentNumber</a>, keeping the address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b806"></span>B806</td>
+<td class="instruction">CALL <a href="../bank7/F148.html">$F148</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b809"></span>B809</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b80a"></span>B80A</td>
+<td class="instruction">CP $05</td>
+<td class="comment-1" rowspan="3">Use INK:BLACK, PAPER:WHITE, and jump to <a href="B7F4.html#b812">DrawEnergyAndLives_PlayerEnergy</a> if this is one of the first five opponents.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b80c"></span>B80C</td>
+<td class="instruction">LD A,$38</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b80e"></span>B80E</td>
+<td class="instruction">JR C,<a href="B7F4.html#b812">DrawEnergyAndLives_PlayerEnergy</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b810"></span>B810</td>
+<td class="instruction">LD A,$28</td>
+<td class="comment-1" rowspan="1">Use INK:BLACK, PAPER:CYAN for the others.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b812"></span>
+<div class="comments">
+<div class="paragraph">
+Hide this unit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawEnergyAndLives_PlayerEnergy</td>
+<td class="address-2"><span id="b812"></span>B812</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Write the colour to the first screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b813"></span>B813</td>
+<td class="instruction">LD DE,$8000</td>
+<td class="comment-1" rowspan="3">Write it to the same place on the second screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b816"></span>B816</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b817"></span>B817</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b818"></span>
+<div class="comments">
+<div class="paragraph">
+Do the same for the opponent, whose bar goes the other way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b818"></span>B818</td>
+<td class="instruction">LD HL,$5891</td>
+<td class="comment-1" rowspan="5">Point <span class="register">HL</span> after the units which are left, using *<a href="BD82.html#bdcc">Opponent_Energy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b81b"></span>B81B</td>
+<td class="instruction">LD A,($BDCC)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b81e"></span>B81E</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b81f"></span>B81F</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b821"></span>B821</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b822"></span>B822</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="3">Call <a href="../bank7/F148.html">GetOpponentNumber</a>, keeping the address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b823"></span>B823</td>
+<td class="instruction">CALL <a href="../bank7/F148.html">$F148</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b826"></span>B826</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b827"></span>B827</td>
+<td class="instruction">CP $05</td>
+<td class="comment-1" rowspan="5">Use INK:BLACK, PAPER:CYAN for the lives and INK:BLACK, PAPER:WHITE for the bar, and jump to <a href="B7F4.html#b839">DrawEnergyAndLives_OpponentEnergy</a> if this is one of the first five opponents.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b829"></span>B829</td>
+<td class="instruction">LD A,$28</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b82b"></span>B82B</td>
+<td class="instruction">LD ($B88B),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b82e"></span>B82E</td>
+<td class="instruction">LD A,$38</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b830"></span>B830</td>
+<td class="instruction">JR C,<a href="B7F4.html#b839">DrawEnergyAndLives_OpponentEnergy</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b832"></span>B832</td>
+<td class="instruction">LD A,$32</td>
+<td class="comment-1" rowspan="2">Use INK:RED, PAPER:YELLOW for the lives with the others.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b834"></span>B834</td>
+<td class="instruction">LD ($B88B),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b837"></span>B837</td>
+<td class="instruction">LD A,$28</td>
+<td class="comment-1" rowspan="1">Use INK:BLACK, PAPER:CYAN for the bar.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b839"></span>
+<div class="comments">
+<div class="paragraph">
+Hide this unit and the one after it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawEnergyAndLives_OpponentEnergy</td>
+<td class="address-2"><span id="b839"></span>B839</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="4">Write the colour to the first screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b83a"></span>B83A</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b83b"></span>B83B</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b83c"></span>B83C</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b83d"></span>B83D</td>
+<td class="instruction">LD DE,$8000</td>
+<td class="comment-1" rowspan="2">Find the same place on the second screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b840"></span>B840</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b841"></span>B841</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="3">Write the colour there as well.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b842"></span>B842</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b843"></span>B843</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b844"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the lives for player one. The symbols are already on the screen, and this gives a colour to one for each spare life.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b844"></span>B844</td>
+<td class="instruction">LD HL,$5841</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the first symbol, at 5841 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b847"></span>B847</td>
+<td class="instruction">LD A,($BDCF)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="BD82.html#bdcf">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b84a"></span>B84A</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="1">Keep only bit 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b84c"></span>B84C</td>
+<td class="instruction">JR Z,<a href="B7F4.html#b851">DrawEnergyAndLives_PlayerOneLives</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B7F4.html#b851">DrawEnergyAndLives_PlayerOneLives</a> if the first screen is showing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b84e"></span>B84E</td>
+<td class="instruction">LD HL,$D841</td>
+<td class="comment-1" rowspan="1">Use the second screen instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b851"></span>
+<div class="comments">
+<div class="paragraph">
+Work out how many to draw.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawEnergyAndLives_PlayerOneLives</td>
+<td class="address-2"><span id="b851"></span>B851</td>
+<td class="instruction">LD A,($BDCD)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B7F4.html#b868">DrawEnergyAndLives_PlayerTwoLives</a> if *<a href="BD82.html#bdcd">Players_Lives</a> shows that player one has no lives.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b854"></span>B854</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b855"></span>B855</td>
+<td class="instruction">JR Z,<a href="B7F4.html#b868">DrawEnergyAndLives_PlayerTwoLives</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b857"></span>B857</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Don't count the life which is being used, and jump to <a href="B7F4.html#b868">DrawEnergyAndLives_PlayerTwoLives</a> if there are no others.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b858"></span>B858</td>
+<td class="instruction">JR Z,<a href="B7F4.html#b868">DrawEnergyAndLives_PlayerTwoLives</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b85a"></span>B85A</td>
+<td class="instruction">CP $06</td>
+<td class="comment-1" rowspan="3">Start with 06 symbols, and jump to <a href="B7F4.html#b861">DrawEnergyAndLives_PlayerOneSymbols</a> if there are at least this many lives.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b85c"></span>B85C</td>
+<td class="instruction">LD B,$06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b85e"></span>B85E</td>
+<td class="instruction">JR NC,<a href="B7F4.html#b861">DrawEnergyAndLives_PlayerOneSymbols</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b860"></span>B860</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Use the number of lives instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b861"></span>
+<div class="comments">
+<div class="paragraph">
+Colour the symbols from left to right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawEnergyAndLives_PlayerOneSymbols</td>
+<td class="address-2"><span id="b861"></span>B861</td>
+<td class="instruction">LD A,($B88B)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="B88B.html">Lives_Colour</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b864"></span>
+<div class="comments">
+<div class="paragraph">
+Colour the next symbol.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawEnergyAndLives_PlayerOne_Loop</td>
+<td class="address-2"><span id="b864"></span>B864</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="3">Write the colour, move right, and loop back to <a href="B7F4.html#b864">DrawEnergyAndLives_PlayerOne_Loop</a> until all of the lives are showing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b865"></span>B865</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b866"></span>B866</td>
+<td class="instruction">DJNZ <a href="B7F4.html#b864">DrawEnergyAndLives_PlayerOne_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b868"></span>
+<div class="comments">
+<div class="paragraph">
+Do the same for player two, from right to left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawEnergyAndLives_PlayerTwoLives</td>
+<td class="address-2"><span id="b868"></span>B868</td>
+<td class="instruction">LD HL,$585E</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the last symbol, at 585E (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b86b"></span>B86B</td>
+<td class="instruction">LD A,($BDCF)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="BD82.html#bdcf">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b86e"></span>B86E</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="1">Keep only bit 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b870"></span>B870</td>
+<td class="instruction">JR Z,<a href="B7F4.html#b875">DrawEnergyAndLives_PlayerTwoCount</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B7F4.html#b875">DrawEnergyAndLives_PlayerTwoCount</a> if the first screen is showing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b872"></span>B872</td>
+<td class="instruction">LD HL,$D85E</td>
+<td class="comment-1" rowspan="1">Use the second screen instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b875"></span>
+<div class="comments">
+<div class="paragraph">
+Work out how many to draw.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawEnergyAndLives_PlayerTwoCount</td>
+<td class="address-2"><span id="b875"></span>B875</td>
+<td class="instruction">LD A,($BDCE)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="BD82.html#bdcd">Players_Lives</a> shows that player two has no lives.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b878"></span>B878</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b879"></span>B879</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b87a"></span>B87A</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Don't count the life which is being used, and return if there are no others.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b87b"></span>B87B</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b87c"></span>B87C</td>
+<td class="instruction">CP $06</td>
+<td class="comment-1" rowspan="3">Start with 06 symbols, and jump to <a href="B7F4.html#b883">DrawEnergyAndLives_PlayerTwoSymbols</a> if there are at least this many lives.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b87e"></span>B87E</td>
+<td class="instruction">LD B,$06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b880"></span>B880</td>
+<td class="instruction">JR NC,<a href="B7F4.html#b883">DrawEnergyAndLives_PlayerTwoSymbols</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b882"></span>B882</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Use the number of lives instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b883"></span>
+<div class="comments">
+<div class="paragraph">
+Colour the symbols from right to left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawEnergyAndLives_PlayerTwoSymbols</td>
+<td class="address-2"><span id="b883"></span>B883</td>
+<td class="instruction">LD A,($B88B)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="B88B.html">Lives_Colour</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b886"></span>
+<div class="comments">
+<div class="paragraph">
+Colour the next symbol.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawEnergyAndLives_PlayerTwo_Loop</td>
+<td class="address-2"><span id="b886"></span>B886</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="3">Write the colour, move left, and loop back to <a href="B7F4.html#b886">DrawEnergyAndLives_PlayerTwo_Loop</a> until all of the lives are showing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b887"></span>B887</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b888"></span>B888</td>
+<td class="instruction">DJNZ <a href="B7F4.html#b886">DrawEnergyAndLives_PlayerTwo_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b88a"></span>B88A</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/752F.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu2/asm/B188.html">Yie Ar Kung Fu 2</a></li>
+<li><a href="/yiearkungfu2/asm/CF86.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B7F0.html">B7F0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b7f4">Map</a></td>
+<td class="next">
+Next: <a href="B88B.html">B88B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/asm/47092.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

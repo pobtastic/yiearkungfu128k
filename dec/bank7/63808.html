@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 63808</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 63808. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 63808" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 63808. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/63808.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/63808.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 63808",
+"name": "Yie Ar Kung-Fu 128K: Routine at 63808",
+"description": "Yie Ar Kung-Fu 128K: Routine at 63808. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/63808.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 63808"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/63808.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63757.html">63757</a>
+</td>
+<td class="up">Up: <a href="bank7.html#63808">Map</a></td>
+<td class="next">
+Next: <a href="64085.html">64085</a>
+</td>
+</tr>
+</table>
+<div class="description">63808: Enter High Score</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="63757.html">EnterHighScores</a>.
+</div>
+<div class="paragraph">
+Puts a score in the high score table if it is high enough, then lets the player enter their name. The lowest entry has a score of 1, so a score of zero never gets in.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63808"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="enter-high-score" src="../../images/scr/enter-high-score.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EnterHighScore</td>
+<td class="address-2"><span id="63808"></span>63808</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">Set a counter for 8 entries in the table.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63810"></span>
+<div class="comments">
+<div class="paragraph">
+Compare the score with the next entry, starting at the bottom of the table.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EnterHighScore_TestEntry</td>
+<td class="address-2"><span id="63810"></span>63810</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the entry counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63811"></span>63811</td>
+<td class="instruction">LD A,8</td>
+<td class="comment-1" rowspan="8">Point <span class="register">HL</span> at this entry in <a href="56860.html">Table_HighScoreEntries</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63813"></span>63813</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63814"></span>63814</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63815"></span>63815</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63817"></span>63817</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63818"></span>63818</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63819"></span>63819</td>
+<td class="instruction">LD DE,56860</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63822"></span>63822</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63823"></span>63823</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash this address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63824"></span>63824</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="3">Fetch the address of the name.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63825"></span>63825</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63826"></span>63826</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63827"></span>63827</td>
+<td class="instruction">LD (64119),DE</td>
+<td class="comment-1" rowspan="1">Write it to *<a href="64113.html#64119">NameEntry_LetterAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63831"></span>63831</td>
+<td class="instruction">LD HL,16</td>
+<td class="comment-1" rowspan="3">Write the address of the score, which is 16 bytes further on, to *<a href="64113.html#64117">NameEntry_ScoreAddress</a>. Nothing reads this.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63834"></span>63834</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63835"></span>63835</td>
+<td class="instruction">LD (64117),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63838"></span>63838</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Move the address of the score to <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63839"></span>63839</td>
+<td class="instruction">LD HL,(64121)</td>
+<td class="comment-1" rowspan="1">Fetch the address of the player's score from *<a href="64113.html#64121">NameEntry_PlayerScore</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63842"></span>63842</td>
+<td class="instruction">CALL <a href="63746.html">CompareScores</a></td>
+<td class="comment-1" rowspan="1">Call <a href="63746.html">CompareScores</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63845"></span>63845</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63846"></span>63846</td>
+<td class="instruction">JR NC,<a href="63808.html#63881">EnterHighScore_FindPlace</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="63808.html#63881">EnterHighScore_FindPlace</a> if the player hasn't beaten this entry.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63848"></span>
+<div class="comments">
+<div class="paragraph">
+The player has beaten this entry, so move it down one place. The bottom entry goes to <a href="56831.html">DroppedHighScore</a>, which drops it from the table.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63848"></span>63848</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="5">Fetch the address of the entry below this one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63849"></span>63849</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63850"></span>63850</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63851"></span>63851</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63852"></span>63852</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63853"></span>63853</td>
+<td class="instruction">LD BC,13</td>
+<td class="comment-1" rowspan="3">Copy the 13 letters of the name.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63856"></span>63856</td>
+<td class="instruction">LD HL,(64119)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63859"></span>63859</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63861"></span>63861</td>
+<td class="instruction">LD BC,3</td>
+<td class="comment-1" rowspan="2">Skip the new position after the name.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63864"></span>63864</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63865"></span>63865</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="3">Skip it in the entry below as well.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63866"></span>63866</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63867"></span>63867</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63868"></span>63868</td>
+<td class="instruction">LD BC,8</td>
+<td class="comment-1" rowspan="2">Copy the 8 digits of the score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63871"></span>63871</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63873"></span>63873</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the entry counter from the stack, and loop back to <a href="63808.html#63810">EnterHighScore_TestEntry</a> until every entry has been compared.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63874"></span>63874</td>
+<td class="instruction">DJNZ <a href="63808.html#63810">EnterHighScore_TestEntry</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63876"></span>
+<div class="comments">
+<div class="paragraph">
+The player has beaten everybody.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63876"></span>63876</td>
+<td class="instruction">LD DE,56561</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the name at the top of the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63879"></span>63879</td>
+<td class="instruction">JR <a href="63808.html#63891">EnterHighScore_NewEntry</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="63808.html#63891">EnterHighScore_NewEntry</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63881"></span>
+<div class="comments">
+<div class="paragraph">
+The player goes in the place below this entry.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EnterHighScore_FindPlace</td>
+<td class="address-2"><span id="63881"></span>63881</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Take the entry counter off the stack, as it isn't needed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63882"></span>63882</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="6">Fetch the address of the entry below, which is the entry before this one in <a href="56860.html">Table_HighScoreEntries</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63883"></span>63883</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63884"></span>63884</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63885"></span>63885</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63886"></span>63886</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63887"></span>63887</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63888"></span>63888</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Return if there isn't one, as the score is too low for the table. The bytes before the first entry are zero for this test.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63889"></span>63889</td>
+<td class="instruction">OR D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63890"></span>63890</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63891"></span>
+<div class="comments">
+<div class="paragraph">
+Put the score in the table, with a blank name.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EnterHighScore_NewEntry</td>
+<td class="address-2"><span id="63891"></span>63891</td>
+<td class="instruction">LD B,13</td>
+<td class="comment-1" rowspan="1">Set a counter for 13 letters.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63893"></span>63893</td>
+<td class="instruction">LD A,61</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to "=", which is drawn as a space.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63895"></span>63895</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Stash the address of the name on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63896"></span>
+<div class="comments">
+<div class="paragraph">
+Clear the next letter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EnterHighScore_ClearName</td>
+<td class="address-2"><span id="63896"></span>63896</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="3">Write the space, and loop back to <a href="63808.html#63896">EnterHighScore_ClearName</a> until the name is blank.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63897"></span>63897</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63898"></span>63898</td>
+<td class="instruction">DJNZ <a href="63808.html#63896">EnterHighScore_ClearName</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63900"></span>63900</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="3">Skip the new position after the name.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63901"></span>63901</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63902"></span>63902</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63903"></span>63903</td>
+<td class="instruction">LD HL,(64121)</td>
+<td class="comment-1" rowspan="1">Fetch the address of the player's score from *<a href="64113.html#64121">NameEntry_PlayerScore</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63906"></span>63906</td>
+<td class="instruction">LD BC,8</td>
+<td class="comment-1" rowspan="2">Copy the 8 digits of the score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63909"></span>63909</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63911"></span>63911</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the address of the name from the stack, and write it to *<a href="64113.html#64119">NameEntry_LetterAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63912"></span>63912</td>
+<td class="instruction">LD (64119),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63915"></span>63915</td>
+<td class="instruction">LD DE,16</td>
+<td class="comment-1" rowspan="3">Write the address of the score to *<a href="64113.html#64117">NameEntry_ScoreAddress</a>. Nothing reads this.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63918"></span>63918</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63919"></span>63919</td>
+<td class="instruction">LD (64117),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63922"></span>63922</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> back at the name.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63923"></span>63923</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63925"></span>63925</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="3">Copy the column of the name to *<a href="64113.html#64114">NameEntry_Column</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63926"></span>63926</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63927"></span>63927</td>
+<td class="instruction">LD (64114),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63930"></span>63930</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="3">Copy the row of the name to *<a href="64113.html">NameEntry_Cursor</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63931"></span>63931</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63932"></span>63932</td>
+<td class="instruction">LD (64113),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63935"></span>63935</td>
+<td class="instruction">LD A,60</td>
+<td class="comment-1" rowspan="2">Write "&lt;" to *<a href="64113.html#64115">NameEntry_Letter</a>, which is drawn as "END".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63937"></span>63937</td>
+<td class="instruction">LD (64115),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63940"></span>
+<div class="comments">
+<div class="paragraph">
+Show the table.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63940"></span>63940</td>
+<td class="instruction">CALL <a href="../asm/43726.html">43726</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../asm/43726.html">ClearScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63943"></span>63943</td>
+<td class="instruction">CALL <a href="../asm/45065.html">45065</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../asm/45065.html">ShowMainScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63946"></span>63946</td>
+<td class="instruction">CALL <a href="../asm/43604.html">43604</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../asm/43604.html">PrintHighScoreTable</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63949"></span>63949</td>
+<td class="instruction">LD B,13</td>
+<td class="comment-1" rowspan="1">Set a counter for 13 letters.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63951"></span>
+<div class="comments">
+<div class="paragraph">
+Choose the next letter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EnterHighScore_NextLetter</td>
+<td class="address-2"><span id="63951"></span>63951</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the letter counter on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63952"></span>
+<div class="comments">
+<div class="paragraph">
+Left and right change the letter, and the fire button picks it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EnterHighScore_Loop</td>
+<td class="address-2"><span id="63952"></span>63952</td>
+<td class="instruction">LD HL,64113</td>
+<td class="comment-1" rowspan="2">Print the letter at <a href="64113.html">NameEntry_Cursor</a>, using <a href="../asm/43840.html">PrintText</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63955"></span>63955</td>
+<td class="instruction">CALL <a href="../asm/43840.html">43840</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63958"></span>63958</td>
+<td class="instruction">CALL <a href="64096.html">PauseNameEntry</a></td>
+<td class="comment-1" rowspan="1">Call <a href="64096.html">PauseNameEntry</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63961"></span>63961</td>
+<td class="instruction">CALL <a href="61845.html">ReadControls</a></td>
+<td class="comment-1" rowspan="1">Call <a href="61845.html">ReadControls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63964"></span>63964</td>
+<td class="instruction">CP 4</td>
+<td class="comment-1" rowspan="2">Call <a href="64085.html">NextLetter</a> if right is pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63966"></span>63966</td>
+<td class="instruction">CALL Z,<a href="64085.html">NextLetter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63969"></span>63969</td>
+<td class="instruction">CP 8</td>
+<td class="comment-1" rowspan="2">Call <a href="64102.html">PreviousLetter</a> if left is pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63971"></span>63971</td>
+<td class="instruction">CALL Z,<a href="64102.html">PreviousLetter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63974"></span>63974</td>
+<td class="instruction">LD A,(48515)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="63808.html#63952">EnterHighScore_Loop</a> if *<a href="../asm/48514.html#48515">Controls_Fire</a> shows that the fire button isn't pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63977"></span>63977</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63978"></span>63978</td>
+<td class="instruction">JR Z,<a href="63808.html#63952">EnterHighScore_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63980"></span>63980</td>
+<td class="instruction">LD HL,(64119)</td>
+<td class="comment-1" rowspan="1">Fetch the address of this letter in the table from *<a href="64113.html#64119">NameEntry_LetterAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63983"></span>63983</td>
+<td class="instruction">LD A,(64115)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="63808.html#64039">EnterHighScore_TestEnd</a> if the letter at *<a href="64113.html#64115">NameEntry_Letter</a> isn't "?", which is drawn as an arrow pointing back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63986"></span>63986</td>
+<td class="instruction">CP 63</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63988"></span>63988</td>
+<td class="instruction">JR NZ,<a href="63808.html#64039">EnterHighScore_TestEnd</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63990"></span>
+<div class="comments">
+<div class="paragraph">
+Go back to the last letter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63990"></span>63990</td>
+<td class="instruction">LD A,61</td>
+<td class="comment-1" rowspan="2">Write "=" to *<a href="64113.html#64115">NameEntry_Letter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63992"></span>63992</td>
+<td class="instruction">LD (64115),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63995"></span>63995</td>
+<td class="instruction">LD HL,64113</td>
+<td class="comment-1" rowspan="2">Print this at <a href="64113.html">NameEntry_Cursor</a> to clear the arrow, using <a href="../asm/43840.html">PrintText</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63998"></span>63998</td>
+<td class="instruction">CALL <a href="../asm/43840.html">43840</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64001"></span>64001</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="3">Fetch the letter counter, but leave it on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64002"></span>64002</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64003"></span>64003</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64004"></span>64004</td>
+<td class="instruction">CP 13</td>
+<td class="comment-1" rowspan="2">Jump to <a href="63808.html#64018">EnterHighScore_GoBack</a> if there is a letter to go back to.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64006"></span>64006</td>
+<td class="instruction">JR NZ,<a href="63808.html#64018">EnterHighScore_GoBack</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64008"></span>
+<div class="comments">
+<div class="paragraph">
+This is the first letter, so there is nothing to go back to.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64008"></span>64008</td>
+<td class="instruction">CALL <a href="64096.html">PauseNameEntry</a></td>
+<td class="comment-1" rowspan="1">Call <a href="64096.html">PauseNameEntry</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64011"></span>64011</td>
+<td class="instruction">LD A,60</td>
+<td class="comment-1" rowspan="2">Write "&lt;" to *<a href="64113.html#64115">NameEntry_Letter</a>, which is drawn as "END".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64013"></span>64013</td>
+<td class="instruction">LD (64115),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64016"></span>64016</td>
+<td class="instruction">JR <a href="63808.html#63952">EnterHighScore_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="63808.html#63952">EnterHighScore_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64018"></span>
+<div class="comments">
+<div class="paragraph">
+Take back one letter. It isn't cleared from the table, so if the player chooses "END" now it comes back the next time that the table is printed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EnterHighScore_GoBack</td>
+<td class="address-2"><span id="64018"></span>64018</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="3">Add one to the letter counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64019"></span>64019</td>
+<td class="instruction">INC B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64020"></span>64020</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64021"></span>64021</td>
+<td class="instruction">LD HL,(64119)</td>
+<td class="comment-1" rowspan="3">Move *<a href="64113.html#64119">NameEntry_LetterAddress</a> back to the last letter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64024"></span>64024</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64025"></span>64025</td>
+<td class="instruction">LD (64119),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64028"></span>64028</td>
+<td class="instruction">LD HL,64114</td>
+<td class="comment-1" rowspan="2">Move the column at *<a href="64113.html#64114">NameEntry_Column</a> back as well.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64031"></span>64031</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64032"></span>64032</td>
+<td class="instruction">LD A,60</td>
+<td class="comment-1" rowspan="2">Write "&lt;" to *<a href="64113.html#64115">NameEntry_Letter</a>, which is drawn as "END".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64034"></span>64034</td>
+<td class="instruction">LD (64115),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64037"></span>64037</td>
+<td class="instruction">JR <a href="63808.html#63952">EnterHighScore_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="63808.html#63952">EnterHighScore_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64039"></span>
+<div class="comments">
+<div class="paragraph">
+Test if the player has finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EnterHighScore_TestEnd</td>
+<td class="address-2"><span id="64039"></span>64039</td>
+<td class="instruction">CP 60</td>
+<td class="comment-1" rowspan="2">Jump to <a href="63808.html#64057">EnterHighScore_StoreLetter</a> if the letter isn't "END".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64041"></span>64041</td>
+<td class="instruction">JR NZ,<a href="63808.html#64057">EnterHighScore_StoreLetter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64043"></span>64043</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Take the letter counter off the stack, as it isn't needed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64044"></span>64044</td>
+<td class="instruction">LD A,61</td>
+<td class="comment-1" rowspan="2">Write "=" to *<a href="64113.html#64115">NameEntry_Letter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64046"></span>64046</td>
+<td class="instruction">LD (64115),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64049"></span>64049</td>
+<td class="instruction">LD HL,64113</td>
+<td class="comment-1" rowspan="2">Print this at <a href="64113.html">NameEntry_Cursor</a> to clear "END", using <a href="../asm/43840.html">PrintText</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64052"></span>64052</td>
+<td class="instruction">CALL <a href="../asm/43840.html">43840</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64055"></span>64055</td>
+<td class="instruction">JR <a href="63808.html#64079">EnterHighScore_Wait</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="63808.html#64079">EnterHighScore_Wait</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64057"></span>
+<div class="comments">
+<div class="paragraph">
+The player has picked a letter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EnterHighScore_StoreLetter</td>
+<td class="address-2"><span id="64057"></span>64057</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it in the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64058"></span>64058</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move *<a href="64113.html#64119">NameEntry_LetterAddress</a> on to the next letter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64059"></span>64059</td>
+<td class="instruction">LD (64119),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64062"></span>64062</td>
+<td class="instruction">LD HL,64114</td>
+<td class="comment-1" rowspan="2">Move the column at *<a href="64113.html#64114">NameEntry_Column</a> on as well.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64065"></span>64065</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64066"></span>64066</td>
+<td class="instruction">LD A,60</td>
+<td class="comment-1" rowspan="2">Write "&lt;" to *<a href="64113.html#64115">NameEntry_Letter</a>, which is drawn as "END".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64068"></span>64068</td>
+<td class="instruction">LD (64115),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64071"></span>64071</td>
+<td class="instruction">CALL <a href="63808.html#64079">EnterHighScore_Wait</a></td>
+<td class="comment-1" rowspan="1">Call <a href="63808.html#64079">EnterHighScore_Wait</a>, so that the fire button isn't read again straight away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64074"></span>64074</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="3">Restore the letter counter from the stack, and loop back to <a href="63808.html#63951">EnterHighScore_NextLetter</a> until the name is full.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64075"></span>64075</td>
+<td class="instruction">DEC B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64076"></span>64076</td>
+<td class="instruction">JP NZ,<a href="63808.html#63951">EnterHighScore_NextLetter</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64079"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for about a second.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EnterHighScore_Wait</td>
+<td class="address-2"><span id="64079"></span>64079</td>
+<td class="instruction">LD B,50</td>
+<td class="comment-1" rowspan="1">Set a counter for 50 frames.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64081"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the next frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">EnterHighScore_Wait_Loop</td>
+<td class="address-2"><span id="64081"></span>64081</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="2">Decrease the counter and loop back to <a href="63808.html#64081">EnterHighScore_Wait_Loop</a> until the time is up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64082"></span>64082</td>
+<td class="instruction">DJNZ <a href="63808.html#64081">EnterHighScore_Wait_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64084"></span>64084</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63757.html">63757</a>
+</td>
+<td class="up">Up: <a href="bank7.html#63808">Map</a></td>
+<td class="next">
+Next: <a href="64085.html">64085</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank7/F940.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Game status buffer entry at BDD8</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Game status buffer entry at BDD8. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Game status buffer entry at BDD8" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Game status buffer entry at BDD8. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/BDD8.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/BDD8.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Game status buffer entry at BDD8",
+"name": "Yie Ar Kung-Fu 128K: Game status buffer entry at BDD8",
+"description": "Yie Ar Kung-Fu 128K: Game status buffer entry at BDD8. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/BDD8.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at BDD8"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/BDD8.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BDD0.html">BDD0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#bdd8">Map</a></td>
+<td class="next">
+Next: <a href="BE39.html">BE39</a>
+</td>
+</tr>
+</table>
+<div class="description">BDD8: Drawing Variables</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Where everything has been drawn, so that it can be erased. Most of this is cleared at the start of each fight.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Random_Pointer</td>
+<td class="address-1"><span id="bdd8"></span>BDD8</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Address which <a href="B9AB.html">GetRandomNumber</a> fetches the next number from.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bdda"></span>
+<div class="comments">
+<div class="paragraph">
+Set for each star or fan which is in the air.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Projectiles_Flag</td>
+<td class="address-1"><span id="bdda"></span>BDDA</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">First.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bddb"></span>BDDB</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Second.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bddc"></span>BDDC</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Third.</td>
+</tr>
+<tr>
+<td class="asm-label">Chain_FullLength</td>
+<td class="address-1"><span id="bddd"></span>BDDD</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">How long the chain will get before it is pulled back.</td>
+</tr>
+<tr>
+<td class="asm-label">Chain_Length</td>
+<td class="address-1"><span id="bdde"></span>BDDE</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">How long the chain is now.</td>
+</tr>
+<tr>
+<td class="asm-label">Chain_Direction</td>
+<td class="address-1"><span id="bddf"></span>BDDF</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">00 if the chain is going to the right, or 01 for the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bde0"></span>BDE0</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="asm-label">Chain_StartAddress</td>
+<td class="address-1"><span id="bde1"></span>BDE1</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Screen address where the chain starts.</td>
+</tr>
+<tr>
+<td class="asm-label">Chain_DrawnAddress</td>
+<td class="address-1"><span id="bde3"></span>BDE3</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Screen address where the chain was drawn last.</td>
+</tr>
+<tr>
+<td class="asm-label">Frame_ScreenAddress</td>
+<td class="address-1"><span id="bde5"></span>BDE5</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Screen address of the frame which is being drawn.</td>
+</tr>
+<tr>
+<td class="asm-label">Frame_Size</td>
+<td class="address-1"><span id="bde7"></span>BDE7</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Width in bytes, then height, of the frame which is being drawn.</td>
+</tr>
+<tr>
+<td class="asm-label">Fighters_ScreenAddress</td>
+<td class="address-1"><span id="bde9"></span>BDE9</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="4">Screen address of each fighter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bdeb"></span>BDEB</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bded"></span>BDED</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bdef"></span>BDEF</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label">Fighters_FrameSize</td>
+<td class="address-1"><span id="bdf1"></span>BDF1</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="4">Width and height of the frame for each fighter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bdf3"></span>BDF3</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bdf5"></span>BDF5</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bdf7"></span>BDF7</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bdf9"></span>
+<div class="comments">
+<div class="paragraph">
+<a href="B423.html">DrawFighters</a> copies everything from <a href="BDD8.html#bddd">Chain_FullLength</a> to here after each step. The screens are used in turn, so this is what has to be erased from the screen which is drawn next.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Drawing_Copy</td>
+<td class="address-1"><span id="bdf9"></span>BDF9</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="2">Copy of <a href="BDD8.html#bddd">Chain_FullLength</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be01"></span>BE01</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label">Fighters_ScreenAddress_Copy</td>
+<td class="address-1"><span id="be05"></span>BE05</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="4">Copy of <a href="BDD8.html#bde9">Fighters_ScreenAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be07"></span>BE07</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be09"></span>BE09</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be0b"></span>BE0B</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label">Fighters_FrameSize_Copy</td>
+<td class="address-1"><span id="be0d"></span>BE0D</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="4">Copy of <a href="BDD8.html#bdf1">Fighters_FrameSize</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be0f"></span>BE0F</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be11"></span>BE11</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be13"></span>BE13</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be15"></span>BE15</td>
+<td class="instruction">DEFB $67,$70,$67,$70,$67,$70,$67,$70</td>
+<td class="comment-1" rowspan="4">Unused.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be1d"></span>BE1D</td>
+<td class="instruction">DEFB $67,$70,$67,$70,$67,$70,$67,$70</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be25"></span>BE25</td>
+<td class="instruction">DEFB $67,$70,$67,$70,$67,$70,$67,$70</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be2d"></span>BE2D</td>
+<td class="instruction">DEFB $67,$70,$67,$70,$67,$70,$67,$70</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="be35"></span>
+<div class="comments">
+<div class="paragraph">
+Used by several routines to hold a value for a moment.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Temporary_Value</td>
+<td class="address-1"><span id="be35"></span>BE35</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Low byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be36"></span>BE36</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">High byte.</td>
+</tr>
+<tr>
+<td class="asm-label">Projectile_HitFlag</td>
+<td class="address-1"><span id="be37"></span>BE37</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Set if a star or a fan has just hit the player. <a href="../bank7/F7F8.html">RedefineKeys</a> also keeps the number of the control here.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be38"></span>BE38</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BDD0.html">BDD0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#bdd8">Map</a></td>
+<td class="next">
+Next: <a href="BE39.html">BE39</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/asm/48600.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

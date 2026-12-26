@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at A8E8</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at A8E8. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at A8E8" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at A8E8. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/A8E8.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/A8E8.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at A8E8",
+"name": "Yie Ar Kung-Fu 128K: Routine at A8E8",
+"description": "Yie Ar Kung-Fu 128K: Routine at A8E8. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/A8E8.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at A8E8"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/A8E8.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A754.html">A754</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a8e8">Map</a></td>
+<td class="next">
+Next: <a href="A913.html">A913</a>
+</td>
+</tr>
+</table>
+<div class="description">A8E8: Initialise Game</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="A6E6.html">GameEntryPoint</a>.
+</div>
+<div class="paragraph">
+Sets up the stack and a table of interrupt vectors at <a href="A4C3.html">A500</a>, over what was the tape loader. Every vector points to <a href="A672.html">A6A6</a>, where there is a jump to <a href="A93F.html">InterruptHandler</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">InitialiseGame</td>
+<td class="address-2"><span id="a8e8"></span>A8E8</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Set the border colour to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8e9"></span>A8E9</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8eb"></span>A8EB</td>
+<td class="instruction">LD SP,$BFFE</td>
+<td class="comment-1" rowspan="1">Set the stack pointer to the end of <a href="BE63.html">Stack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8ee"></span>A8EE</td>
+<td class="instruction">LD A,$10</td>
+<td class="comment-1" rowspan="2">Write 10 to *<a href="BD82.html#bdcf">Current_Bank</a>, which is bank 0 with the first screen showing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8f0"></span>A8F0</td>
+<td class="instruction">LD ($BDCF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8f3"></span>A8F3</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Page in bank 7 using <a href="AFF1.html">SelectBank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8f5"></span>A8F5</td>
+<td class="instruction">CALL <a href="AFF1.html">SelectBank</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a8f8"></span>
+<div class="comments">
+<div class="paragraph">
+Every byte of the table is the same, so it doesn't matter which vector the interrupt uses.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8f8"></span>A8F8</td>
+<td class="instruction">LD HL,$A500</td>
+<td class="comment-1" rowspan="5">Write A6 to 0101 bytes, starting from <a href="A4C3.html">A500</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8fb"></span>A8FB</td>
+<td class="instruction">LD DE,$A501</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8fe"></span>A8FE</td>
+<td class="instruction">LD (HL),$A6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a900"></span>A900</td>
+<td class="instruction">LD BC,$0101</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a903"></span>A903</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a905"></span>A905</td>
+<td class="instruction">LD A,$C3</td>
+<td class="comment-1" rowspan="2">Write a JP instruction to <a href="A672.html">A6A6</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a907"></span>A907</td>
+<td class="instruction">LD ($A6A6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a90a"></span>A90A</td>
+<td class="instruction">LD HL,$A93F</td>
+<td class="comment-1" rowspan="2">Make it jump to <a href="A93F.html">InterruptHandler</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a90d"></span>A90D</td>
+<td class="instruction">LD ($A6A7),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a910"></span>A910</td>
+<td class="instruction">JP <a href="A991.html">TitleScreen</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A991.html">TitleScreen</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/6A80.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu2/asm/ACA8.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A754.html">A754</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a8e8">Map</a></td>
+<td class="next">
+Next: <a href="A913.html">A913</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/asm/43240.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

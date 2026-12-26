@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at A6AF</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at A6AF. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at A6AF" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at A6AF. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/A6AF.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/A6AF.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at A6AF",
+"name": "Yie Ar Kung-Fu 128K: Routine at A6AF",
+"description": "Yie Ar Kung-Fu 128K: Routine at A6AF. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/A6AF.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at A6AF"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/A6AF.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A6AE.html">A6AE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a6af">Map</a></td>
+<td class="next">
+Next: <a href="A6E6.html">A6E6</a>
+</td>
+</tr>
+</table>
+<div class="description">A6AF: Start Tape Loader</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Tests the tape, then loads the loading screen and the game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartTapeLoader</td>
+<td class="address-2"><span id="a6af"></span>A6AF</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6b0"></span>A6B0</td>
+<td class="instruction">LD SP,$A8DE</td>
+<td class="comment-1" rowspan="1">Set the stack pointer to <a href="A754.html">A8DE</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6b3"></span>A6B3</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Clear the interrupt register.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6b4"></span>A6B4</td>
+<td class="instruction">LD I,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a6b6"></span>
+<div class="comments">
+<div class="paragraph">
+Hide the whole screen until it has loaded.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6b6"></span>A6B6</td>
+<td class="instruction">LD HL,$5800</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 5800 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6b9"></span>A6B9</td>
+<td class="instruction">LD BC,$0003</td>
+<td class="comment-1" rowspan="1">Set counters for 0300 attributes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a6bc"></span>
+<div class="comments">
+<div class="paragraph">
+Hide one attribute.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartTapeLoader_Loop</td>
+<td class="address-2"><span id="a6bc"></span>A6BC</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1">Write INK:BLACK, PAPER:BLACK to the attribute buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6be"></span>A6BE</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6bf"></span>A6BF</td>
+<td class="instruction">DJNZ <a href="A6AF.html#a6bc">StartTapeLoader_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the low counter and loop back to <a href="A6AF.html#a6bc">StartTapeLoader_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6c1"></span>A6C1</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the high counter and loop back to <a href="A6AF.html#a6bc">StartTapeLoader_Loop</a> until the screen is hidden.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6c2"></span>A6C2</td>
+<td class="instruction">JR NZ,<a href="A6AF.html#a6bc">StartTapeLoader_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a6c4"></span>
+<div class="comments">
+<div class="paragraph">
+Test the tape.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6c4"></span>A6C4</td>
+<td class="instruction">LD IX,$A000</td>
+<td class="comment-1" rowspan="3">Load 11 bytes to <a href="8100.html">A000</a>, and test the signal, using <a href="A641.html">TestTapeSignal</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6c8"></span>A6C8</td>
+<td class="instruction">LD DE,$0011</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6cb"></span>A6CB</td>
+<td class="instruction">CALL <a href="A641.html">TestTapeSignal</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a6ce"></span>
+<div class="comments">
+<div class="paragraph">
+The whole game is a single block, which starts with the loading screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6ce"></span>A6CE</td>
+<td class="instruction">LD IX,$4000</td>
+<td class="comment-1" rowspan="2">Load 1B00 bytes to 4000 (screen buffer). The last one is left out of the length, as <a href="A5B4.html">LoadNextPart</a> stores it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6d2"></span>A6D2</td>
+<td class="instruction">LD DE,$1AFF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6d5"></span>A6D5</td>
+<td class="instruction">LD HL,$A5B4</td>
+<td class="comment-1" rowspan="2">Alter the jump at <a href="A4C3.html#a5b1">LoadBlock_Finished</a>, so that <a href="A5B4.html">LoadNextPart</a> loads the rest of the game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6d8"></span>A6D8</td>
+<td class="instruction">LD ($A5B2),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6db"></span>A6DB</td>
+<td class="instruction">CALL <a href="A4C3.html">LoadBlock</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A4C3.html">LoadBlock</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a6de"></span>
+<div class="comments">
+<div class="paragraph">
+A tape which failed a test still loads all the way to the end, before the memory is wiped.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6de"></span>A6DE</td>
+<td class="instruction">LD A,($A6AE)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A49C.html">WipeMemory</a> if *<a href="A6AE.html">TapeLoaderFlag</a> is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6e1"></span>A6E1</td>
+<td class="instruction">CP $00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6e3"></span>A6E3</td>
+<td class="instruction">JP NZ,<a href="A49C.html">WipeMemory</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+Continue on to <a href="A6E6.html">GameEntryPoint</a>.
+</div>
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/FD85.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A6AE.html">A6AE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a6af">Map</a></td>
+<td class="next">
+Next: <a href="A6E6.html">A6E6</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/asm/42671.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

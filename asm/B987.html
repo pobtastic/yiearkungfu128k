@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at B987</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at B987. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at B987" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at B987. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/B987.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/B987.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at B987",
+"name": "Yie Ar Kung-Fu 128K: Routine at B987",
+"description": "Yie Ar Kung-Fu 128K: Routine at B987. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/B987.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B987"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/B987.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B962.html">B962</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b987">Map</a></td>
+<td class="next">
+Next: <a href="B9AB.html">B9AB</a>
+</td>
+</tr>
+</table>
+<div class="description">B987: Print Scores On Second Screen</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="AD95.html">WinStage</a> and <a href="B962.html">PrintScores</a>.
+</div>
+<div class="paragraph">
+Prints the scores for both players on the second screen. The high score goes on the first screen instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b987"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="scores-second-screen" src="../images/scr/scores-second-screen.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintScoresOnSecondScreen</td>
+<td class="address-2"><span id="b987"></span>B987</td>
+<td class="instruction">LD HL,$BE39</td>
+<td class="comment-1" rowspan="3">Print the score for player one, from <a href="BE39.html">Messages_Scores</a>, using <a href="AB40.html#ab65">PrintText_Loop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b98a"></span>B98A</td>
+<td class="instruction">LD DE,$C000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b98d"></span>B98D</td>
+<td class="instruction">CALL <a href="AB40.html#ab65">PrintText_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b990"></span>B990</td>
+<td class="instruction">LD HL,$BE47</td>
+<td class="comment-1" rowspan="3">Print the score for player two.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b993"></span>B993</td>
+<td class="instruction">LD DE,$C013</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b996"></span>B996</td>
+<td class="instruction">CALL <a href="AB40.html#ab65">PrintText_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b999"></span>B999</td>
+<td class="instruction">LD DE,$C00E</td>
+<td class="comment-1" rowspan="3">Print the label for the high score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b99c"></span>B99C</td>
+<td class="instruction">LD HL,$BE55</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b99f"></span>B99F</td>
+<td class="instruction">CALL <a href="AB40.html#ab65">PrintText_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9a2"></span>B9A2</td>
+<td class="instruction">LD DE,$402C</td>
+<td class="comment-1" rowspan="3">Print the high score and return. This goes to 402C (screen buffer), which is on the first screen, so the second screen never gets one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9a5"></span>B9A5</td>
+<td class="instruction">LD HL,$BE5A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9a8"></span>B9A8</td>
+<td class="instruction">JP <a href="AB40.html#ab65">PrintText_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/752F.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu2/asm/D0C9.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B962.html">B962</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b987">Map</a></td>
+<td class="next">
+Next: <a href="B9AB.html">B9AB</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/asm/47495.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

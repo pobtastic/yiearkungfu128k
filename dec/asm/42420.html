@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 42420</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 42420. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 42420" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 42420. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/42420.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/42420.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 42420",
+"name": "Yie Ar Kung-Fu 128K: Routine at 42420",
+"description": "Yie Ar Kung-Fu 128K: Routine at 42420. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/42420.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 42420"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/42420.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42179.html">42179</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42420">Map</a></td>
+<td class="next">
+Next: <a href="42561.html">42561</a>
+</td>
+</tr>
+</table>
+<div class="description">42420: Load Next Part</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Joined on to the end of <a href="42179.html">LoadBlock</a> by changing the jump at <a href="42179.html#42417">LoadBlock_Finished</a>, so that the whole game loads as one long block. Each time a part has loaded, this looks up the next one in <a href="42781.html">Table_GameParts</a> and pages in its bank.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LoadNextPart</td>
+<td class="address-2"><span id="42420"></span>42420</td>
+<td class="instruction">LD A,96</td>
+<td class="comment-1" rowspan="4">Store the last byte, in the same way as <a href="42179.html#42364">LoadBlock_StoreByte</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42422"></span>42422</td>
+<td class="instruction">XOR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42423"></span>42423</td>
+<td class="instruction">ADD A,174</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42425"></span>42425</td>
+<td class="instruction">LD (IX+0),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42428"></span>42428</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move on to the next address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42430"></span>42430</td>
+<td class="instruction">DEC DE</td>
+<td class="comment-1" rowspan="1">Decrease the number of bytes left by one, although it is replaced below.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42431"></span>
+<div class="comments">
+<div class="paragraph">
+There are three groups of seven bits between the parts of the game. <span class="register">L</span> starts with bit 1 set, which comes out at the other end when all seven have been read.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42431"></span>42431</td>
+<td class="instruction">LD L,2</td>
+<td class="comment-1" rowspan="1">Set up <span class="register">L</span> to receive seven bits.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42433"></span>42433</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="2">Set the delay and the time counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42435"></span>42435</td>
+<td class="instruction">LD B,179</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42437"></span>42437</td>
+<td class="instruction">CALL <a href="42420.html#42539">LoadNextPart_ReadGroup</a></td>
+<td class="comment-1" rowspan="2">Read the first group using <a href="42420.html#42539">LoadNextPart_ReadGroup</a>, and return if the signal has stopped. Nothing looks at these bits.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42440"></span>42440</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42441"></span>
+<div class="comments">
+<div class="paragraph">
+Get the address of the next part ready while the tape is still moving.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42441"></span>42441</td>
+<td class="instruction">LD A,(IY+4)</td>
+<td class="comment-1" rowspan="3">Fetch the bank for this part from <a href="42781.html">Table_GameParts</a>, and jump to <a href="42420.html#42533">LoadNextPart_EndOfTable</a> if this is the end of the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42444"></span>42444</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42445"></span>42445</td>
+<td class="instruction">JR Z,<a href="42420.html#42533">LoadNextPart_EndOfTable</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42447"></span>42447</td>
+<td class="instruction">LD L,C</td>
+<td class="comment-1" rowspan="1">Keep the state of the signal in <span class="register">L</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42448"></span>42448</td>
+<td class="instruction">LD BC,32765</td>
+<td class="comment-1" rowspan="2">Page in the bank.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42451"></span>42451</td>
+<td class="instruction">OUT (C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42453"></span>42453</td>
+<td class="instruction">LD C,(IY+0)</td>
+<td class="comment-1" rowspan="4">Point <span class="register">IX</span> at the address for this part.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42456"></span>42456</td>
+<td class="instruction">LD B,(IY+1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42459"></span>42459</td>
+<td class="instruction">LD IX,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42463"></span>42463</td>
+<td class="instruction">ADD IX,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42465"></span>42465</td>
+<td class="instruction">LD C,L</td>
+<td class="comment-1" rowspan="1">Restore the state of the signal to <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42466"></span>42466</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">Set a very short delay, as all of that took some time.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42468"></span>
+<div class="comments">
+<div class="paragraph">
+Read the second group, which has to be right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LoadNextPart_SecondGroup</td>
+<td class="address-2"><span id="42468"></span>42468</td>
+<td class="instruction">LD L,2</td>
+<td class="comment-1" rowspan="1">Set up <span class="register">L</span> to receive seven bits.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42470"></span>42470</td>
+<td class="instruction">LD B,179</td>
+<td class="comment-1" rowspan="1">Set the time counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42472"></span>42472</td>
+<td class="instruction">CALL <a href="42420.html#42539">LoadNextPart_ReadGroup</a></td>
+<td class="comment-1" rowspan="2">Read the bits using <a href="42420.html#42539">LoadNextPart_ReadGroup</a>, and return if the signal has stopped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42475"></span>42475</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42476"></span>42476</td>
+<td class="instruction">LD A,127</td>
+<td class="comment-1" rowspan="3">Jump to <a href="42420.html#42484">LoadNextPart_ThirdGroup</a> if this is 127, so all of the bits are set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42478"></span>42478</td>
+<td class="instruction">CP L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42479"></span>42479</td>
+<td class="instruction">JR Z,<a href="42420.html#42484">LoadNextPart_ThirdGroup</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42481"></span>42481</td>
+<td class="instruction">LD (42670),A</td>
+<td class="comment-1" rowspan="1">Set *<a href="42670.html">TapeLoaderFlag</a>, which makes the loading fail.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42484"></span>
+<div class="comments">
+<div class="paragraph">
+Read the third group.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LoadNextPart_ThirdGroup</td>
+<td class="address-2"><span id="42484"></span>42484</td>
+<td class="instruction">LD L,2</td>
+<td class="comment-1" rowspan="1">Set up <span class="register">L</span> to receive seven bits.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42486"></span>42486</td>
+<td class="instruction">LD A,8</td>
+<td class="comment-1" rowspan="2">Set the delay and the time counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42488"></span>42488</td>
+<td class="instruction">LD B,179</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42490"></span>42490</td>
+<td class="instruction">CALL <a href="42420.html#42539">LoadNextPart_ReadGroup</a></td>
+<td class="comment-1" rowspan="2">Read the bits using <a href="42420.html#42539">LoadNextPart_ReadGroup</a>, and return if the signal has stopped. Nothing looks at these either.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42493"></span>42493</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42494"></span>
+<div class="comments">
+<div class="paragraph">
+Fetch the length of the next part, which leaves out its last byte.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42494"></span>42494</td>
+<td class="instruction">LD E,(IY+2)</td>
+<td class="comment-1" rowspan="2">Fetch the length from <a href="42781.html">Table_GameParts</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42497"></span>42497</td>
+<td class="instruction">LD D,(IY+3)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42500"></span>42500</td>
+<td class="instruction">LD L,C</td>
+<td class="comment-1" rowspan="1">Keep the state of the signal in <span class="register">L</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42501"></span>42501</td>
+<td class="instruction">LD BC,5</td>
+<td class="comment-1" rowspan="2">Move on to the next entry in the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42504"></span>42504</td>
+<td class="instruction">ADD IY,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42506"></span>42506</td>
+<td class="instruction">LD C,L</td>
+<td class="comment-1" rowspan="1">Restore the state of the signal to <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42507"></span>42507</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="2">Test if the length is zero, without changing it until after the next steps.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42508"></span>42508</td>
+<td class="instruction">OR D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42509"></span>42509</td>
+<td class="instruction">LD B,196</td>
+<td class="comment-1" rowspan="1">Set the time counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42511"></span>42511</td>
+<td class="instruction">LD L,1</td>
+<td class="comment-1" rowspan="1">Set up <span class="register">L</span> to receive eight bits.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42513"></span>42513</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="1">Set the delay for the first pulse.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42515"></span>42515</td>
+<td class="instruction">JP NZ,<a href="42179.html#42386">LoadBlock_ReadBit</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="42179.html#42386">LoadBlock_ReadBit</a> to load this part, unless this is the end of the table.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42518"></span>
+<div class="comments">
+<div class="paragraph">
+Everything in the table has been loaded. The last 912 bytes carry on from the end of the last part, and this time the byte after them is for the error check.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42518"></span>42518</td>
+<td class="instruction">LD DE,42759</td>
+<td class="comment-1" rowspan="2">Put the jump at <a href="42179.html#42417">LoadBlock_Finished</a> back to <a href="42759.html">RestoreBorder</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42521"></span>42521</td>
+<td class="instruction">LD (42418),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42525"></span>42525</td>
+<td class="instruction">LD DE,912</td>
+<td class="comment-1" rowspan="1">Load 912 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42528"></span>42528</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">Set the delay for the first pulse.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42530"></span>42530</td>
+<td class="instruction">JP <a href="42179.html#42386">LoadBlock_ReadBit</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="42179.html#42386">LoadBlock_ReadBit</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42533"></span>
+<div class="comments">
+<div class="paragraph">
+This is the end of the table, so there isn't a bank to page in.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LoadNextPart_EndOfTable</td>
+<td class="address-2"><span id="42533"></span>42533</td>
+<td class="instruction">LD A,6</td>
+<td class="comment-1" rowspan="1">Set a longer delay instead.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42535"></span>42535</td>
+<td class="instruction">JR <a href="42420.html#42468">LoadNextPart_SecondGroup</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="42420.html#42468">LoadNextPart_SecondGroup</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42537"></span>
+<div class="comments">
+<div class="paragraph">
+Read the next bit, which is made of two pulses.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LoadNextPart_ReadGroup_Loop</td>
+<td class="address-2"><span id="42537"></span>42537</td>
+<td class="instruction">LD A,12</td>
+<td class="comment-1" rowspan="1">Set the delay for the first pulse.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42539"></span>
+<div class="comments">
+<div class="paragraph">
+The first bit joins here, with its own delay.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LoadNextPart_ReadGroup</td>
+<td class="address-2"><span id="42539"></span>42539</td>
+<td class="instruction">CALL <a href="42152.html">FindTapeEdge</a></td>
+<td class="comment-1" rowspan="1">Time the first pulse using <a href="42152.html">FindTapeEdge</a>. This doesn't test if the signal has stopped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42542"></span>42542</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="2">These only take up time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42543"></span>42543</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42544"></span>42544</td>
+<td class="instruction">LD A,14</td>
+<td class="comment-1" rowspan="3">Time the second pulse using <a href="42152.html">FindTapeEdge</a>, and return if the signal has stopped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42546"></span>42546</td>
+<td class="instruction">CALL <a href="42152.html">FindTapeEdge</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42549"></span>42549</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42550"></span>42550</td>
+<td class="instruction">LD A,219</td>
+<td class="comment-1" rowspan="2">Compare the time with 219, which sets the carry flag for a long bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42552"></span>42552</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42553"></span>42553</td>
+<td class="instruction">RL L</td>
+<td class="comment-1" rowspan="1">Move the bit into <span class="register">L</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42555"></span>42555</td>
+<td class="instruction">LD B,179</td>
+<td class="comment-1" rowspan="2">Set the time counter again, and loop back to <a href="42420.html#42537">LoadNextPart_ReadGroup_Loop</a> until there are seven bits.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42557"></span>42557</td>
+<td class="instruction">JP NC,<a href="42420.html#42537">LoadNextPart_ReadGroup_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42560"></span>42560</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42179.html">42179</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42420">Map</a></td>
+<td class="next">
+Next: <a href="42561.html">42561</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../asm/A5B4.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

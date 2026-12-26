@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at B34C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at B34C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at B34C" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at B34C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/B34C.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/B34C.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at B34C",
+"name": "Yie Ar Kung-Fu 128K: Routine at B34C",
+"description": "Yie Ar Kung-Fu 128K: Routine at B34C. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/B34C.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B34C"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/B34C.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B32E.html">B32E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b34c">Map</a></td>
+<td class="next">
+Next: <a href="B3CE.html">B3CE</a>
+</td>
+</tr>
+</table>
+<div class="description">B34C: Choose Menu Option</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="A991.html">TitleScreen</a>.
+</div>
+<div class="paragraph">
+Resets the scores, energy and lives, then acts on the menu until a game starts.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ChooseMenuOption</td>
+<td class="address-2"><span id="b34c"></span>B34C</td>
+<td class="instruction">LD HL,$BD94</td>
+<td class="comment-1" rowspan="6">Write 00 to all 04 bytes of *<a href="BD82.html#bd94">Fighters_Hit</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b34f"></span>B34F</td>
+<td class="instruction">LD (HL),$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b351"></span>B351</td>
+<td class="instruction">LD DE,$BD95</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b354"></span>B354</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b356"></span>B356</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b358"></span>B358</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b35a"></span>B35A</td>
+<td class="instruction">LD HL,$BDCB</td>
+<td class="comment-1" rowspan="5">Write 08 to *<a href="BD82.html#bdcb">Player_Energy</a> and *<a href="BD82.html#bdcc">Opponent_Energy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b35d"></span>B35D</td>
+<td class="instruction">LD A,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b35f"></span>B35F</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b360"></span>B360</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b361"></span>B361</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b362"></span>B362</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="2">Write 05 to *<a href="BD82.html#bdcd">Players_Lives</a>, for the lives of player one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b364"></span>B364</td>
+<td class="instruction">LD ($BDCD),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b367"></span>B367</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="BD82.html#bdce">BDCE</a>, for the lives of player two.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b368"></span>B368</td>
+<td class="instruction">LD ($BDCE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b36b"></span>B36B</td>
+<td class="instruction">LD ($BD92),A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="BD82.html#bd92">Players_Opponent</a> and *<a href="BD82.html#bd93">BD93</a>, so that both players start with the first opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b36e"></span>B36E</td>
+<td class="instruction">LD ($BD93),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b371"></span>B371</td>
+<td class="instruction">LD ($BDBE),A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="BD82.html#bdbe">TwoPlayer_Flag</a> and *<a href="BD82.html#bdbc">Current_Player</a>, to start with a one player game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b374"></span>B374</td>
+<td class="instruction">LD ($BDBC),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b377"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the player to choose an option.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ChooseMenuOption_ReadKey</td>
+<td class="address-2"><span id="b377"></span>B377</td>
+<td class="instruction">CALL <a href="AA6C.html">ReadMenuKey</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AA6C.html">ReadMenuKey</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b37a"></span>B37A</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="AAAF.html">WipeScreen</a> if "1" was pressed, to start a one player game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b37b"></span>B37B</td>
+<td class="instruction">JP Z,<a href="AAAF.html">WipeScreen</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b37e"></span>B37E</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B34C.html#b3c1">ChooseMenuOption_TwoPlayers</a> if "2" was pressed, to start a two player game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b37f"></span>B37F</td>
+<td class="instruction">JR Z,<a href="B34C.html#b3c1">ChooseMenuOption_TwoPlayers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b381"></span>B381</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B34C.html#b38a">ChooseMenuOption_TestKempston</a> if "3" wasn't pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b382"></span>B382</td>
+<td class="instruction">JR NZ,<a href="B34C.html#b38a">ChooseMenuOption_TestKempston</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b384"></span>
+<div class="comments">
+<div class="paragraph">
+Option 3 uses the keyboard.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b384"></span>B384</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="BD82.html#bd84">Controls_Selected</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b385"></span>B385</td>
+<td class="instruction">LD ($BD84),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b388"></span>B388</td>
+<td class="instruction">JR <a href="B34C.html#b377">ChooseMenuOption_ReadKey</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B34C.html#b377">ChooseMenuOption_ReadKey</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b38a"></span>
+<div class="comments">
+<div class="paragraph">
+Test for option 4.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ChooseMenuOption_TestKempston</td>
+<td class="address-2"><span id="b38a"></span>B38A</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B34C.html#b394">ChooseMenuOption_TestSinclair</a> if "4" wasn't pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b38b"></span>B38B</td>
+<td class="instruction">JR NZ,<a href="B34C.html#b394">ChooseMenuOption_TestSinclair</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b38d"></span>
+<div class="comments">
+<div class="paragraph">
+Option 4 uses a Kempston joystick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b38d"></span>B38D</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="BD82.html#bd84">Controls_Selected</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b38f"></span>B38F</td>
+<td class="instruction">LD ($BD84),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b392"></span>B392</td>
+<td class="instruction">JR <a href="B34C.html#b377">ChooseMenuOption_ReadKey</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B34C.html#b377">ChooseMenuOption_ReadKey</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b394"></span>
+<div class="comments">
+<div class="paragraph">
+Test for option 5.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ChooseMenuOption_TestSinclair</td>
+<td class="address-2"><span id="b394"></span>B394</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B34C.html#b39e">ChooseMenuOption_TestRedefine</a> if "5" wasn't pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b395"></span>B395</td>
+<td class="instruction">JR NZ,<a href="B34C.html#b39e">ChooseMenuOption_TestRedefine</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b397"></span>
+<div class="comments">
+<div class="paragraph">
+Option 5 uses a Sinclair joystick. This skips entry 02 in <a href="../bank7/DF7B.html">Table_Controls</a>, which is a cursor joystick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b397"></span>B397</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="2">Write 03 to *<a href="BD82.html#bd84">Controls_Selected</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b399"></span>B399</td>
+<td class="instruction">LD ($BD84),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b39c"></span>B39C</td>
+<td class="instruction">JR <a href="B34C.html#b377">ChooseMenuOption_ReadKey</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B34C.html#b377">ChooseMenuOption_ReadKey</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b39e"></span>
+<div class="comments">
+<div class="paragraph">
+Test for option 6.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ChooseMenuOption_TestRedefine</td>
+<td class="address-2"><span id="b39e"></span>B39E</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B34C.html#b3ad">ChooseMenuOption_TestDefault</a> if "6" wasn't pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b39f"></span>B39F</td>
+<td class="instruction">JR NZ,<a href="B34C.html#b3ad">ChooseMenuOption_TestDefault</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b3a1"></span>
+<div class="comments">
+<div class="paragraph">
+Option 6 redefines the keys, and then uses the keyboard.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3a1"></span>B3A1</td>
+<td class="instruction">CALL <a href="../bank7/F7F8.html">$F7F8</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../bank7/F7F8.html">RedefineKeys</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3a4"></span>B3A4</td>
+<td class="instruction">CALL <a href="AA3D.html">PrintMenu</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AA3D.html">PrintMenu</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3a7"></span>B3A7</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="BD82.html#bd84">Controls_Selected</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3a8"></span>B3A8</td>
+<td class="instruction">LD ($BD84),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3ab"></span>B3AB</td>
+<td class="instruction">JR <a href="B34C.html#b377">ChooseMenuOption_ReadKey</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B34C.html#b377">ChooseMenuOption_ReadKey</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b3ad"></span>
+<div class="comments">
+<div class="paragraph">
+Test for option 7.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ChooseMenuOption_TestDefault</td>
+<td class="address-2"><span id="b3ad"></span>B3AD</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B34C.html#b377">ChooseMenuOption_ReadKey</a> if "7" wasn't pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3ae"></span>B3AE</td>
+<td class="instruction">JR NZ,<a href="B34C.html#b377">ChooseMenuOption_ReadKey</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b3b0"></span>
+<div class="comments">
+<div class="paragraph">
+Option 7 puts back the default keys, and then uses the keyboard.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3b0"></span>B3B0</td>
+<td class="instruction">LD HL,$DFC8</td>
+<td class="comment-1" rowspan="4">Copy 14 bytes from <a href="../bank7/DFC8.html">Controls_DefaultKeys</a> to <a href="../bank7/DF83.html">Controls_CurrentKeys</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3b3"></span>B3B3</td>
+<td class="instruction">LD DE,$DF83</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3b6"></span>B3B6</td>
+<td class="instruction">LD BC,$0014</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3b9"></span>B3B9</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3bb"></span>B3BB</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="BD82.html#bd84">Controls_Selected</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3bc"></span>B3BC</td>
+<td class="instruction">LD ($BD84),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3bf"></span>B3BF</td>
+<td class="instruction">JR <a href="B34C.html#b377">ChooseMenuOption_ReadKey</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B34C.html#b377">ChooseMenuOption_ReadKey</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b3c1"></span>
+<div class="comments">
+<div class="paragraph">
+Start a two player game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ChooseMenuOption_TwoPlayers</td>
+<td class="address-2"><span id="b3c1"></span>B3C1</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="BD82.html#bdbe">TwoPlayer_Flag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3c3"></span>B3C3</td>
+<td class="instruction">LD ($BDBE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3c6"></span>B3C6</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="2">Write 05 to *<a href="BD82.html#bdce">BDCE</a>, for the lives of player two.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3c8"></span>B3C8</td>
+<td class="instruction">LD ($BDCE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b3cb"></span>B3CB</td>
+<td class="instruction">JP <a href="AAAF.html">WipeScreen</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="AAAF.html">WipeScreen</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/B7AA.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu/asm/B816.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu/asm/B81A.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu2/asm/B4C6.html">Yie Ar Kung Fu 2</a></li>
+<li><a href="/yiearkungfu2/asm/B4E4.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B32E.html">B32E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b34c">Map</a></td>
+<td class="next">
+Next: <a href="B3CE.html">B3CE</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/asm/45900.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

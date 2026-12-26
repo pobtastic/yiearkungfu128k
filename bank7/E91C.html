@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at E91C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at E91C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at E91C" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at E91C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/E91C.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/E91C.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at E91C",
+"name": "Yie Ar Kung-Fu 128K: Routine at E91C",
+"description": "Yie Ar Kung-Fu 128K: Routine at E91C. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/E91C.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at E91C"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/E91C.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E879.html">E879</a>
+</td>
+<td class="up">Up: <a href="bank7.html#e91c">Map</a></td>
+<td class="next">
+Next: <a href="E938.html">E938</a>
+</td>
+</tr>
+</table>
+<div class="description">E91C: Kick With Buchu</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+An attack used by Buchu, with <a href="../bank3/C000.html#c49b">this frame</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">KickWithBuchu</td>
+<td class="address-2"><span id="e91c"></span>E91C</td>
+<td class="instruction">CALL <a href="E0B4.html">StartAction</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E0B4.html">StartAction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e91f"></span>E91F</td>
+<td class="instruction">LD A,$10</td>
+<td class="comment-1" rowspan="2">Jump to <a href="E91C.html#e92e">Finish_OpponentAttack</a> with attack 10 if the attack has already started.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e921"></span>E921</td>
+<td class="instruction">JR NZ,<a href="E91C.html#e92e">Finish_OpponentAttack</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e923"></span>
+<div class="comments">
+<div class="paragraph">
+Get ready to attack.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e923"></span>E923</td>
+<td class="instruction">LD HL,$711B</td>
+<td class="comment-1" rowspan="2">Set the frame to <a href="../bank3/C000.html#c49b">this one</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e926"></span>E926</td>
+<td class="instruction">LD ($BDA3),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e929"></span>E929</td>
+<td class="instruction">LD A,$14</td>
+<td class="comment-1" rowspan="2">Set the timer to 14 steps, using <a href="E0F2.html">SetActionTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e92b"></span>E92B</td>
+<td class="instruction">JP <a href="E0F2.html">SetActionTimer</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e92e"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="E939.html">PunchLowWithBuchu</a>, <a href="EAD3.html">KickHighWithStar</a>, <a href="EAE9.html">KickWithStar</a>, <a href="EAFC.html">StrikeHighWithNuncha</a>, <a href="EB0F.html">StrikeWithNuncha</a>, <a href="EB22.html">StrikeLowWithNuncha</a>, <a href="EB38.html">StrikeHighWithPole</a>, <a href="EB4B.html">StrikeWithPole</a>, <a href="EB5E.html">StrikeLowWithPole</a>, <a href="ED00.html">StrikeWithClub</a>, <a href="ED13.html">StrikeLowWithClub</a>, <a href="ED37.html">KickHighWithFan</a>, <a href="ED4D.html">KickWithFan</a>, <a href="EDB8.html">SwingHighWithSword</a>, <a href="EDCB.html">SwingWithSword</a>, <a href="EDDE.html">SwingLowWithSword</a>, <a href="EDF1.html">KickHighWithTonfun</a>, <a href="EE04.html">StrikeWithTonfun</a> and <a href="EE17.html">StrikeLowWithTonfun</a>.
+</div>
+<div class="paragraph">
+Most of the attacks by opponents join in here to strike.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Finish_OpponentAttack</td>
+<td class="address-2"><span id="e92e"></span>E92E</td>
+<td class="instruction">CALL <a href="E17E.html">Strike</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E17E.html">Strike</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e931"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="ED26.html">HoldShield</a>.
+</div>
+<div class="paragraph">
+Wait for the attack to end.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Finish_OpponentAttack_CountDown</td>
+<td class="address-2"><span id="e931"></span>E931</td>
+<td class="instruction">CALL <a href="E0FB.html">CountDownActionTimer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E0FB.html">CountDownActionTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e934"></span>E934</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if there is time left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e935"></span>E935</td>
+<td class="instruction">JP <a href="E309.html">FinishAction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E309.html">FinishAction</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/E4FA.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E879.html">E879</a>
+</td>
+<td class="up">Up: <a href="bank7.html#e91c">Map</a></td>
+<td class="next">
+Next: <a href="E938.html">E938</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank7/59676.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at ABAA</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at ABAA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at ABAA" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at ABAA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/ABAA.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/ABAA.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at ABAA",
+"name": "Yie Ar Kung-Fu 128K: Routine at ABAA",
+"description": "Yie Ar Kung-Fu 128K: Routine at ABAA. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/ABAA.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at ABAA"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/ABAA.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AB9B.html">AB9B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#abaa">Map</a></td>
+<td class="next">
+Next: <a href="AD26.html">AD26</a>
+</td>
+</tr>
+</table>
+<div class="description">ABAA: Play Stage</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="A991.html">TitleScreen</a> and <a href="AD95.html">WinStage</a>.
+</div>
+<div class="paragraph">
+Prepares a stage and runs the fight, then takes a life when the player has lost and moves on to the next turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="abaa"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="fight" src="../images/scr/fight.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="time-out" src="../images/scr/time-out.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayStage</td>
+<td class="address-2"><span id="abaa"></span>ABAA</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Page in bank 7 using <a href="AFF1.html">SelectBank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abac"></span>ABAC</td>
+<td class="instruction">CALL <a href="AFF1.html">SelectBank</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abaf"></span>ABAF</td>
+<td class="instruction">CALL <a href="B025.html">PrepareStage</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B025.html">PrepareStage</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="abb2"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="AD27.html">TestOpponentsHit</a>.
+</div>
+<div class="paragraph">
+This is the main loop of the fight.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayStage_Loop</td>
+<td class="address-2"><span id="abb2"></span>ABB2</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Page in bank 7 using <a href="AFF1.html">SelectBank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abb4"></span>ABB4</td>
+<td class="instruction">CALL <a href="AFF1.html">SelectBank</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abb7"></span>ABB7</td>
+<td class="instruction">LD A,($A98F)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="ABAA.html#acfc">PlayStage_TimeOut</a> if *<a href="A98D.html#a98f">Time_Up</a> shows that the time has run out.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abba"></span>ABBA</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abbb"></span>ABBB</td>
+<td class="instruction">JP NZ,<a href="ABAA.html#acfc">PlayStage_TimeOut</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abbe"></span>ABBE</td>
+<td class="instruction">CALL <a href="../bank7/F0E3.html">$F0E3</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../bank7/F0E3.html">FaceFighters</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abc1"></span>ABC1</td>
+<td class="instruction">CALL <a href="AF21.html">TestEnterKey</a></td>
+<td class="comment-1" rowspan="2">Jump to <a href="ABAA.html#abd7">PlayStage_ChooseAction</a> if <a href="AF21.html">TestEnterKey</a> finds that ENTER isn't being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abc4"></span>ABC4</td>
+<td class="instruction">JP C,<a href="ABAA.html#abd7">PlayStage_ChooseAction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="abc7"></span>
+<div class="comments">
+<div class="paragraph">
+ENTER stops the game and goes back to the title screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abc7"></span>ABC7</td>
+<td class="instruction">LD A,($BDCF)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="BD82.html#bdcf">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abca"></span>ABCA</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="1">Keep only bit 3, which is set if the second screen is showing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abcc"></span>ABCC</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash this on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abcd"></span>ABCD</td>
+<td class="instruction">CALL NZ,<a href="AAE9.html">WipeSecondScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AAE9.html">WipeSecondScreen</a> if the second screen is showing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abd0"></span>ABD0</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the flag from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abd1"></span>ABD1</td>
+<td class="instruction">CALL Z,<a href="AAAF.html">WipeScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AAAF.html">WipeScreen</a> if the first screen is showing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abd4"></span>ABD4</td>
+<td class="instruction">JP <a href="A991.html#a9b2">TitleScreen_Restart</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A991.html#a9b2">TitleScreen_Restart</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="abd7"></span>
+<div class="comments">
+<div class="paragraph">
+The game is still going, so choose an action for the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayStage_ChooseAction</td>
+<td class="address-2"><span id="abd7"></span>ABD7</td>
+<td class="instruction">CALL <a href="AF27.html">PauseGame</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AF27.html">PauseGame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abda"></span>ABDA</td>
+<td class="instruction">LD A,($BAB7)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="ABAA.html#ac44">PlayStage_OpponentTurn</a> if *<a href="BAB7.html">Fighters_ActionFlag</a> shows that the player is in the middle of an action.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abdd"></span>ABDD</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abde"></span>ABDE</td>
+<td class="instruction">JR NZ,<a href="ABAA.html#ac44">PlayStage_OpponentTurn</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abe0"></span>ABE0</td>
+<td class="instruction">LD A,($B9E5)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="ABAA.html#abec">PlayStage_ReadControls</a> if *<a href="B9D2.html#b9e5">Fighters_ActionDelay</a> is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abe3"></span>ABE3</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abe4"></span>ABE4</td>
+<td class="instruction">JR Z,<a href="ABAA.html#abec">PlayStage_ReadControls</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abe6"></span>ABE6</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Take one off *<a href="B9D2.html#b9e5">Fighters_ActionDelay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abe7"></span>ABE7</td>
+<td class="instruction">LD ($B9E5),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abea"></span>ABEA</td>
+<td class="instruction">JR <a href="ABAA.html#abf2">PlayStage_StandStill</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="ABAA.html#abf2">PlayStage_StandStill</a>, as it is too soon for another action.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="abec"></span>
+<div class="comments">
+<div class="paragraph">
+The player can start a new action.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayStage_ReadControls</td>
+<td class="address-2"><span id="abec"></span>ABEC</td>
+<td class="instruction">CALL <a href="../bank7/F195.html">$F195</a></td>
+<td class="comment-1" rowspan="3">Call <a href="../bank7/F195.html">ReadControls</a>, and jump to <a href="ABAA.html#ac1a">PlayStage_StartAction</a> if a direction is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abef"></span>ABEF</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abf0"></span>ABF0</td>
+<td class="instruction">JR NZ,<a href="ABAA.html#ac1a">PlayStage_StartAction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="abf2"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing is being pressed, so the player stands still.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayStage_StandStill</td>
+<td class="address-2"><span id="abf2"></span>ABF2</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="BD82.html#bdba">Current_Fighter</a>, which is the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abf5"></span>ABF5</td>
+<td class="instruction">LD ($BDBA),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abf8"></span>ABF8</td>
+<td class="instruction">LD ($B9D9),HL</td>
+<td class="comment-1" rowspan="1">Clear *<a href="B9D2.html#b9d9">Fighters_Action</a> for the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abfb"></span>ABFB</td>
+<td class="instruction">LD A,($B9E2)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="ABAA.html#ac09">PlayStage_StepOnTheSpot</a> if *<a href="B9D2.html#b9e2">Random_Number</a> is FF, which gives a small chance of stepping on the spot.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abfe"></span>ABFE</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abff"></span>ABFF</td>
+<td class="instruction">JR Z,<a href="ABAA.html#ac09">PlayStage_StepOnTheSpot</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac01"></span>AC01</td>
+<td class="instruction">CALL <a href="../bank7/F13A.html">$F13A</a></td>
+<td class="comment-1" rowspan="2">Stand the player up, using <a href="../bank7/F13A.html">GetFighterPosition</a> and <a href="../bank7/E342.html">StandFighter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac04"></span>AC04</td>
+<td class="instruction">CALL <a href="../bank7/E342.html">$E342</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac07"></span>AC07</td>
+<td class="instruction">JR <a href="ABAA.html#ac44">PlayStage_OpponentTurn</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="ABAA.html#ac44">PlayStage_OpponentTurn</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ac09"></span>
+<div class="comments">
+<div class="paragraph">
+Step on the spot.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayStage_StepOnTheSpot</td>
+<td class="address-2"><span id="ac09"></span>AC09</td>
+<td class="instruction">CALL <a href="../bank7/F13A.html">$F13A</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../bank7/F13A.html">GetFighterPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac0c"></span>AC0C</td>
+<td class="instruction">LD HL,$E2DE</td>
+<td class="comment-1" rowspan="2">Write <a href="../bank7/E2DE.html">StepOnTheSpot</a> to *<a href="B9D2.html#b9d9">Fighters_Action</a> for the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac0f"></span>AC0F</td>
+<td class="instruction">LD ($B9D9),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac12"></span>AC12</td>
+<td class="instruction">LD ($B9E2),A</td>
+<td class="comment-1" rowspan="1">Write 00 to *<a href="B9D2.html#b9e2">Random_Number</a>, so that there is only one step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac15"></span>AC15</td>
+<td class="instruction">CALL <a href="../bank7/E2DE.html">$E2DE</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../bank7/E2DE.html">StepOnTheSpot</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac18"></span>AC18</td>
+<td class="instruction">JR <a href="ABAA.html#ac44">PlayStage_OpponentTurn</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="ABAA.html#ac44">PlayStage_OpponentTurn</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ac1a"></span>
+<div class="comments">
+<div class="paragraph">
+A direction is being pressed. The actions are in groups of eight: moving, then punches, then kicks.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayStage_StartAction</td>
+<td class="address-2"><span id="ac1a"></span>AC1A</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Keep the direction in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac1b"></span>AC1B</td>
+<td class="instruction">LD A,($BD83)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="ABAA.html#ac34">PlayStage_SetAction</a> if *<a href="BD82.html#bd83">Controls_Fire</a> shows that fire isn't being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac1e"></span>AC1E</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac1f"></span>AC1F</td>
+<td class="instruction">JR Z,<a href="ABAA.html#ac34">PlayStage_SetAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac21"></span>AC21</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="2">Write 03 to *<a href="B9D2.html#b9e5">Fighters_ActionDelay</a> for the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac23"></span>AC23</td>
+<td class="instruction">LD ($B9E5),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac26"></span>AC26</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Move on to the punches.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac27"></span>AC27</td>
+<td class="instruction">ADD A,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac29"></span>AC29</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac2a"></span>AC2A</td>
+<td class="instruction">LD A,($BD85)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="ABAA.html#ac34">PlayStage_SetAction</a> if *<a href="BD82.html#bd85">Attack_Type</a> shows that the player is punching.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac2d"></span>AC2D</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac2e"></span>AC2E</td>
+<td class="instruction">JR Z,<a href="ABAA.html#ac34">PlayStage_SetAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac30"></span>AC30</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Move on to the kicks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac31"></span>AC31</td>
+<td class="instruction">ADD A,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac33"></span>AC33</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ac34"></span>
+<div class="comments">
+<div class="paragraph">
+Look up the action.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayStage_SetAction</td>
+<td class="address-2"><span id="ac34"></span>AC34</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="1">The directions start from 01, so take one off.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac35"></span>AC35</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="8">Fetch the address of the action from <a href="BA11.html">Table_FighterRoutines</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac36"></span>AC36</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac38"></span>AC38</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac39"></span>AC39</td>
+<td class="instruction">LD DE,$BA11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac3c"></span>AC3C</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac3d"></span>AC3D</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac3e"></span>AC3E</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac3f"></span>AC3F</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac40"></span>AC40</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Move this to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac41"></span>AC41</td>
+<td class="instruction">LD ($B9D9),HL</td>
+<td class="comment-1" rowspan="1">Write it to *<a href="B9D2.html#b9d9">Fighters_Action</a> for the player.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ac44"></span>
+<div class="comments">
+<div class="paragraph">
+Now the opponents have their turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayStage_OpponentTurn</td>
+<td class="address-2"><span id="ac44"></span>AC44</td>
+<td class="instruction">CALL <a href="B9AB.html">GetRandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B9AB.html">GetRandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac47"></span>AC47</td>
+<td class="instruction">CALL <a href="../bank7/F00B.html">$F00B</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../bank7/F00B.html">ChooseOpponentActions</a>, which runs the action for the player as well.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac4a"></span>AC4A</td>
+<td class="instruction">CALL <a href="B3CE.html">UpdateFightScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B3CE.html">UpdateFightScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac4d"></span>AC4D</td>
+<td class="instruction">LD A,($BD94)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="AD27.html">TestOpponentsHit</a> if *<a href="BD82.html#bd94">Fighters_Hit</a> shows that the player hasn't been hit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac50"></span>AC50</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac51"></span>AC51</td>
+<td class="instruction">JP Z,<a href="AD27.html">TestOpponentsHit</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ac54"></span>
+<div class="comments">
+<div class="paragraph">
+The player has been hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac54"></span>AC54</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Clear *<a href="BD82.html#bd94">Fighters_Hit</a> for the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac55"></span>AC55</td>
+<td class="instruction">LD ($BD94),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ac58"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="/yiearkungfu/reference/pokes.html#infinite_energy_128k">Infinite Energy (128K)</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac58"></span>AC58</td>
+<td class="instruction">LD HL,$BDCB</td>
+<td class="comment-1" rowspan="2">Take one off *<a href="BD82.html#bdcb">Player_Energy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac5b"></span>AC5B</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac5c"></span>AC5C</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="ABAA.html#ac75">PlayStage_TestEnergy</a> unless there are 03 units left, keeping the address of the energy on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac5d"></span>AC5D</td>
+<td class="instruction">CP $03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac5f"></span>AC5F</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac60"></span>AC60</td>
+<td class="instruction">JR NZ,<a href="ABAA.html#ac75">PlayStage_TestEnergy</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac62"></span>AC62</td>
+<td class="instruction">CALL <a href="A91C.html">StopInterrupts</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A91C.html">StopInterrupts</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac65"></span>AC65</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Page in bank 1 using <a href="AFF1.html">SelectBank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac67"></span>AC67</td>
+<td class="instruction">CALL <a href="AFF1.html">SelectBank</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ac6a"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/low-energy.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/low-energy.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac6a"></span>AC6A</td>
+<td class="instruction">CALL <a href="../bank1/C000.html#c027">$C027</a></td>
+<td class="comment-1" rowspan="1">Start the music for low energy by calling <a href="../bank1/C000.html#c027">JumpTable_Music</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac6d"></span>AC6D</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Page in bank 7 using <a href="AFF1.html">SelectBank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac6f"></span>AC6F</td>
+<td class="instruction">CALL <a href="AFF1.html">SelectBank</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac72"></span>AC72</td>
+<td class="instruction">CALL <a href="A913.html">StartInterrupts</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A913.html">StartInterrupts</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ac75"></span>
+<div class="comments">
+<div class="paragraph">
+Test if the player has lost.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayStage_TestEnergy</td>
+<td class="address-2"><span id="ac75"></span>AC75</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the address of the energy from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac76"></span>AC76</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="ABAA.html#abb2">PlayStage_Loop</a> if there is any energy left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac77"></span>AC77</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac78"></span>AC78</td>
+<td class="instruction">JP NZ,<a href="ABAA.html#abb2">PlayStage_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ac7b"></span>
+<div class="comments">
+<div class="paragraph">
+The player has lost the fight. This is also used when the time runs out.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayStage_LoseLife</td>
+<td class="address-2"><span id="ac7b"></span>AC7B</td>
+<td class="instruction">CALL <a href="AF7E.html">ShowPlayerDefeated</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AF7E.html">ShowPlayerDefeated</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac7e"></span>AC7E</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="2">Write 08 to *<a href="BD82.html#bdcb">Player_Energy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac80"></span>AC80</td>
+<td class="instruction">LD ($BDCB),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac83"></span>AC83</td>
+<td class="instruction">LD HL,($BDBC)</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the entry for the current player in *<a href="BD82.html#bdcd">Players_Lives</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac86"></span>AC86</td>
+<td class="instruction">LD DE,$BDCD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac89"></span>AC89</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ac8a"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="/yiearkungfu/reference/pokes.html#infinite_lives_128k">Infinite Lives (128K)</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac8a"></span>AC8A</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="2">Take away a life, and jump to <a href="ABAA.html#acbf">PlayStage_NextPlayer</a> if there are any left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac8b"></span>AC8B</td>
+<td class="instruction">JR NZ,<a href="ABAA.html#acbf">PlayStage_NextPlayer</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ac8d"></span>
+<div class="comments">
+<div class="paragraph">
+The current player has no more lives.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac8d"></span>AC8D</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Page in bank 1 using <a href="AFF1.html">SelectBank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac8f"></span>AC8F</td>
+<td class="instruction">CALL <a href="AFF1.html">SelectBank</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ac92"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/game-over.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/game-over.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac92"></span>AC92</td>
+<td class="instruction">CALL <a href="../bank1/C0A2.html#c0b1">$C0B1</a></td>
+<td class="comment-1" rowspan="1">Start the game over music by calling <a href="../bank1/C0A2.html#c0b1">StartTune_GameOver</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac95"></span>AC95</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Page in bank 7 using <a href="AFF1.html">SelectBank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac97"></span>AC97</td>
+<td class="instruction">CALL <a href="AFF1.html">SelectBank</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac9a"></span>AC9A</td>
+<td class="instruction">CALL <a href="../bank7/F3F0.html">$F3F0</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../bank7/F3F0.html">PrintGameOver</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac9d"></span>AC9D</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Page in bank 1 using <a href="AFF1.html">SelectBank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac9f"></span>AC9F</td>
+<td class="instruction">CALL <a href="AFF1.html">SelectBank</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="aca2"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the music to finish.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayStage_GameOverMusic</td>
+<td class="address-2"><span id="aca2"></span>ACA2</td>
+<td class="instruction">CALL <a href="../bank1/C000.html#c00c">$C00C</a></td>
+<td class="comment-1" rowspan="2">Loop back to <a href="ABAA.html#aca2">PlayStage_GameOverMusic</a> until <a href="../bank1/C000.html#c00c">JumpTable_Music</a> finds that it is over.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aca5"></span>ACA5</td>
+<td class="instruction">JR Z,<a href="ABAA.html#aca2">PlayStage_GameOverMusic</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aca7"></span>ACA7</td>
+<td class="instruction">LD B,$64</td>
+<td class="comment-1" rowspan="1">Set a counter for 64 frames.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="aca9"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the next frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayStage_GameOverWait</td>
+<td class="address-2"><span id="aca9"></span>ACA9</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="2">Decrease the counter and loop back to <a href="ABAA.html#aca9">PlayStage_GameOverWait</a> until the time is up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acaa"></span>ACAA</td>
+<td class="instruction">DJNZ <a href="ABAA.html#aca9">PlayStage_GameOverWait</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acac"></span>ACAC</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Page in bank 7 using <a href="AFF1.html">SelectBank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acae"></span>ACAE</td>
+<td class="instruction">CALL <a href="AFF1.html">SelectBank</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="acb1"></span>
+<div class="comments">
+<div class="paragraph">
+Leave the other player to carry on alone.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acb1"></span>ACB1</td>
+<td class="instruction">LD A,($BDBC)</td>
+<td class="comment-1" rowspan="4">Switch to the other player in *<a href="BD82.html#bdbc">Current_Player</a>, if *<a href="BD82.html#bdbe">TwoPlayer_Flag</a> shows that there are two.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acb4"></span>ACB4</td>
+<td class="instruction">LD HL,$BDBE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acb7"></span>ACB7</td>
+<td class="instruction">XOR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acb8"></span>ACB8</td>
+<td class="instruction">LD ($BDBC),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acbb"></span>ACBB</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1">Clear *<a href="BD82.html#bdbe">TwoPlayer_Flag</a>, as only one player is left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acbd"></span>ACBD</td>
+<td class="instruction">JR <a href="ABAA.html#acc9">PlayStage_TestLives</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="ABAA.html#acc9">PlayStage_TestLives</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="acbf"></span>
+<div class="comments">
+<div class="paragraph">
+The current player still has some lives. Give the other player a turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayStage_NextPlayer</td>
+<td class="address-2"><span id="acbf"></span>ACBF</td>
+<td class="instruction">LD HL,$BDBE</td>
+<td class="comment-1" rowspan="4">Switch to the other player in *<a href="BD82.html#bdbc">Current_Player</a>, if *<a href="BD82.html#bdbe">TwoPlayer_Flag</a> shows that there are two.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acc2"></span>ACC2</td>
+<td class="instruction">LD A,($BDBC)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acc5"></span>ACC5</td>
+<td class="instruction">XOR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acc6"></span>ACC6</td>
+<td class="instruction">LD ($BDBC),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="acc9"></span>
+<div class="comments">
+<div class="paragraph">
+Test if the game is over.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayStage_TestLives</td>
+<td class="address-2"><span id="acc9"></span>ACC9</td>
+<td class="instruction">LD A,($BDCD)</td>
+<td class="comment-1" rowspan="4">Jump back to <a href="ABAA.html">PlayStage</a> if *<a href="BD82.html#bdcd">Players_Lives</a> shows that either player has any lives left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="accc"></span>ACCC</td>
+<td class="instruction">LD HL,$BDCE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="accf"></span>ACCF</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acd0"></span>ACD0</td>
+<td class="instruction">JP NZ,<a href="ABAA.html#abaa">PlayStage</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acd3"></span>ACD3</td>
+<td class="instruction">CALL <a href="A91C.html">StopInterrupts</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A91C.html">StopInterrupts</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acd6"></span>ACD6</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Page in bank 1 using <a href="AFF1.html">SelectBank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acd8"></span>ACD8</td>
+<td class="instruction">CALL <a href="AFF1.html">SelectBank</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="acdb"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/high-scores.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/high-scores.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acdb"></span>ACDB</td>
+<td class="instruction">CALL <a href="../bank1/C0A2.html#c0a8">$C0A8</a></td>
+<td class="comment-1" rowspan="1">Start the high score music by calling <a href="../bank1/C0A2.html#c0a8">StartTune_HighScores</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acde"></span>ACDE</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Page in bank 7 using <a href="AFF1.html">SelectBank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ace0"></span>ACE0</td>
+<td class="instruction">CALL <a href="AFF1.html">SelectBank</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ace3"></span>ACE3</td>
+<td class="instruction">CALL <a href="A913.html">StartInterrupts</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A913.html">StartInterrupts</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ace6"></span>ACE6</td>
+<td class="instruction">CALL <a href="../bank7/F90D.html">$F90D</a></td>
+<td class="comment-1" rowspan="1">Call <a href="../bank7/F90D.html">EnterHighScores</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ace9"></span>
+<div class="comments">
+<div class="paragraph">
+Clear the screen which is showing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ace9"></span>ACE9</td>
+<td class="instruction">LD A,($BDCF)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="BD82.html#bdcf">Current_Bank</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acec"></span>ACEC</td>
+<td class="instruction">AND %00001000</td>
+<td class="comment-1" rowspan="1">Keep only bit 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acee"></span>ACEE</td>
+<td class="instruction">JR NZ,<a href="ABAA.html#acf6">PlayStage_WipeSecond</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="ABAA.html#acf6">PlayStage_WipeSecond</a> if the second screen is showing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acf0"></span>ACF0</td>
+<td class="instruction">CALL <a href="AAAF.html">WipeScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AAAF.html">WipeScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acf3"></span>ACF3</td>
+<td class="instruction">JP <a href="A991.html#a9b2">TitleScreen_Restart</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A991.html#a9b2">TitleScreen_Restart</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="acf6"></span>
+<div class="comments">
+<div class="paragraph">
+The second screen is showing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayStage_WipeSecond</td>
+<td class="address-2"><span id="acf6"></span>ACF6</td>
+<td class="instruction">CALL <a href="AAE9.html">WipeSecondScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AAE9.html">WipeSecondScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acf9"></span>ACF9</td>
+<td class="instruction">JP <a href="A991.html#a9b2">TitleScreen_Restart</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A991.html#a9b2">TitleScreen_Restart</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="acfc"></span>
+<div class="comments">
+<div class="paragraph">
+The time has run out, which loses a life.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayStage_TimeOut</td>
+<td class="address-2"><span id="acfc"></span>ACFC</td>
+<td class="instruction">LD HL,$8000</td>
+<td class="comment-1" rowspan="2">Alter <a href="AB40.html#ab53">PrintText_Screen</a> so that <a href="AB40.html">PrintText</a> prints on the first screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="acff"></span>ACFF</td>
+<td class="instruction">LD ($AB54),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad02"></span>AD02</td>
+<td class="instruction">LD HL,$DCB4</td>
+<td class="comment-1" rowspan="2">Print <a href="../bank7/DCB4.html">Message_TimeOut</a> using <a href="AB40.html">PrintText</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad05"></span>AD05</td>
+<td class="instruction">CALL <a href="AB40.html">PrintText</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad08"></span>AD08</td>
+<td class="instruction">LD HL,$DCCE</td>
+<td class="comment-1" rowspan="2">Print the number of the player, which is the second line of <a href="../bank7/DCC1.html">Messages_GameOver</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad0b"></span>AD0B</td>
+<td class="instruction">CALL <a href="AB40.html">PrintText</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad0e"></span>AD0E</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="6">Print both of these on the second screen as well.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad11"></span>AD11</td>
+<td class="instruction">LD ($AB54),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad14"></span>AD14</td>
+<td class="instruction">LD HL,$DCB4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad17"></span>AD17</td>
+<td class="instruction">CALL <a href="AB40.html">PrintText</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad1a"></span>AD1A</td>
+<td class="instruction">LD HL,$DCCE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad1d"></span>AD1D</td>
+<td class="instruction">CALL <a href="AB40.html">PrintText</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad20"></span>AD20</td>
+<td class="instruction">CALL <a href="../bank7/F3F0.html#f406">$F406</a></td>
+<td class="comment-1" rowspan="1">Make them flash, using <a href="../bank7/F3F0.html#f406">Flash_Message</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad23"></span>AD23</td>
+<td class="instruction">JP <a href="ABAA.html#ac7b">PlayStage_LoseLife</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="ABAA.html#ac7b">PlayStage_LoseLife</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/731C.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu/asm/E38C.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu/asm/E552.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu2/asm/B203.html">Yie Ar Kung Fu 2</a></li>
+<li><a href="/yiearkungfu2/asm/C47A.html">Yie Ar Kung Fu 2</a></li>
+<li><a href="/yiearkungfu2/asm/DB2B.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AB9B.html">AB9B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#abaa">Map</a></td>
+<td class="next">
+Next: <a href="AD26.html">AD26</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/asm/43946.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

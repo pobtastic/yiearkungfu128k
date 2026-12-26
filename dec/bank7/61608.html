@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 61608</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 61608. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 61608" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 61608. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/61608.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/61608.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 61608",
+"name": "Yie Ar Kung-Fu 128K: Routine at 61608",
+"description": "Yie Ar Kung-Fu 128K: Routine at 61608. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/61608.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 61608"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/61608.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61565.html">61565</a>
+</td>
+<td class="up">Up: <a href="bank7.html#61608">Map</a></td>
+<td class="next">
+Next: <a href="61662.html">61662</a>
+</td>
+</tr>
+</table>
+<div class="description">61608: Run Actions</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="61451.html">ChooseOpponentActions</a>.
+</div>
+<div class="paragraph">
+The end of the loop in <a href="61451.html">ChooseOpponentActions</a>. When every opponent has an action, this jumps to the action for each fighter in turn, or calls <a href="58330.html">ShakeFighter</a> for one who has been hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RunActions</td>
+<td class="address-2"><span id="61608"></span>61608</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61609"></span>61609</td>
+<td class="instruction">DEC L</td>
+<td class="comment-1" rowspan="4">Move on to the next fighter, and loop back to <a href="61451.html#61466">ChooseOpponentActions_Loop</a> until only the player is left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61610"></span>61610</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61611"></span>61611</td>
+<td class="instruction">CP 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61613"></span>61613</td>
+<td class="instruction">JP NZ,<a href="61451.html#61466">ChooseOpponentActions_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61616"></span>61616</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the number of fighters from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61617"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="61662.html">RunNextAction</a>.
+</div>
+<div class="paragraph">
+Run the action for the next fighter, finishing with the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RunActions_Loop</td>
+<td class="address-2"><span id="61617"></span>61617</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="3">Stash the counter on the stack, and write one less than it to *<a href="../asm/48514.html#48570">Current_Fighter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61618"></span>61618</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61619"></span>61619</td>
+<td class="instruction">LD (48570),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61622"></span>61622</td>
+<td class="instruction">LD DE,48536</td>
+<td class="comment-1" rowspan="5">Jump to <a href="61608.html#61635">RunActions_Action</a> if *<a href="../asm/48514.html#48536">Fighters_ShakeTimer</a> shows that this fighter isn't shaking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61625"></span>61625</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61626"></span>61626</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61627"></span>61627</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61628"></span>61628</td>
+<td class="instruction">JR Z,<a href="61608.html#61635">RunActions_Action</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61630"></span>
+<div class="comments">
+<div class="paragraph">
+This fighter has just been hit. Nobody after them does anything until they stop shaking.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61630"></span>61630</td>
+<td class="instruction">CALL <a href="58330.html">ShakeFighter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="58330.html">ShakeFighter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61633"></span>61633</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61634"></span>61634</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61635"></span>
+<div class="comments">
+<div class="paragraph">
+Jump to the action.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RunActions_Action</td>
+<td class="address-2"><span id="61635"></span>61635</td>
+<td class="instruction">CALL <a href="61754.html">GetFighterPosition</a></td>
+<td class="comment-1" rowspan="1">Call <a href="61754.html">GetFighterPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61638"></span>61638</td>
+<td class="instruction">LD HL,(48570)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="../asm/48514.html#48570">Current_Fighter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61641"></span>61641</td>
+<td class="instruction">LD DE,61662</td>
+<td class="comment-1" rowspan="2">Stash <a href="61662.html">RunNextAction</a> on the stack, so that the action returns there.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61644"></span>61644</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61645"></span>61645</td>
+<td class="instruction">LD DE,47577</td>
+<td class="comment-1" rowspan="7">Fetch the address of the action from *<a href="../asm/47570.html#47577">Fighters_Action</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61648"></span>61648</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61649"></span>61649</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61650"></span>61650</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61651"></span>61651</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61652"></span>61652</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61653"></span>61653</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61654"></span>61654</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="4">Use <a href="58178.html">StandFighter</a> instead if there is no action.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61655"></span>61655</td>
+<td class="instruction">OR H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61656"></span>61656</td>
+<td class="instruction">JR NZ,<a href="61608.html#61661">RunActions_Jump</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61658"></span>61658</td>
+<td class="instruction">LD HL,58178</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61661"></span>
+<div class="comments">
+<div class="paragraph">
+Every fighter has something to do by now.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RunActions_Jump</td>
+<td class="address-2"><span id="61661"></span>61661</td>
+<td class="instruction">JP (HL)</td>
+<td class="comment-1" rowspan="1">Jump to the action.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61565.html">61565</a>
+</td>
+<td class="up">Up: <a href="bank7.html#61608">Map</a></td>
+<td class="next">
+Next: <a href="61662.html">61662</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank7/F0A8.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 51368</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 51368. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 51368" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 51368. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/51368.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/51368.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 51368",
+"name": "Yie Ar Kung-Fu 128K: Routine at 51368",
+"description": "Yie Ar Kung-Fu 128K: Routine at 51368. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/51368.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 51368"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/51368.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank1-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51200.html">51200</a>
+</td>
+<td class="up">Up: <a href="bank1.html#51368">Map</a></td>
+<td class="next">
+Next: <a href="51583.html">51583</a>
+</td>
+</tr>
+</table>
+<div class="description">51368: Play Channel Three</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="50856.html">PlayChannelTwo</a>.
+</div>
+<div class="paragraph">
+Plays one step of the third channel. This is the same as <a href="50340.html">PlayChannelOne</a>, apart from the variables.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayChannelThree</td>
+<td class="address-2"><span id="51368"></span>51368</td>
+<td class="instruction">LD H,200</td>
+<td class="comment-1" rowspan="4">Take one off *<a href="51200.html#51226">ChannelThree_EnvelopeCounter</a>, and jump to <a href="51368.html#51448">PlayChannelThree_SetVolume</a> if it isn't zero yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51370"></span>51370</td>
+<td class="instruction">LD L,26</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51372"></span>51372</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51373"></span>51373</td>
+<td class="instruction">JR NZ,<a href="51368.html#51448">PlayChannelThree_SetVolume</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51375"></span>51375</td>
+<td class="instruction">LD A,(51225)</td>
+<td class="comment-1" rowspan="2">Reset the counter from *<a href="51200.html#51225">ChannelThree_EnvelopeSpeed</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51378"></span>51378</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51379"></span>51379</td>
+<td class="instruction">LD SP,51221</td>
+<td class="comment-1" rowspan="3">Fetch the level and the highest level from *<a href="51200.html#51221">ChannelThree_Level</a>, then the rate and the time left from *<a href="51200.html#51223">ChannelThree_Rate</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51382"></span>51382</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51383"></span>51383</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51384"></span>51384</td>
+<td class="instruction">LD L,27</td>
+<td class="comment-1" rowspan="3">Jump to the code for the stage in *<a href="51200.html#51227">ChannelThree_EnvelopeStage</a>, which is a low byte in this page.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51386"></span>51386</td>
+<td class="instruction">LD L,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51387"></span>51387</td>
+<td class="instruction">JP (HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51388"></span>
+<div class="comments">
+<div class="paragraph">
+Fade to the level for holding the note.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayChannelThree_Decay</td>
+<td class="address-1"><span id="51388"></span>51388</td>
+<td class="instruction">LD A,(51220)</td>
+<td class="comment-1" rowspan="2">Fetch the level for holding from *<a href="51200.html#51220">ChannelThree_HoldLevel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51391"></span>51391</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51392"></span>51392</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Take the rate away from the level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51393"></span>51393</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51394"></span>51394</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51395"></span>51395</td>
+<td class="instruction">CP D</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51368.html#51427">PlayChannelThree_Hold</a> unless it has gone past the level for holding.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51396"></span>51396</td>
+<td class="instruction">JR NC,<a href="51368.html#51427">PlayChannelThree_Hold</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51398"></span>51398</td>
+<td class="instruction">LD L,20</td>
+<td class="comment-1" rowspan="2">Use the level for holding.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51400"></span>51400</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51401"></span>51401</td>
+<td class="instruction">LD L,227</td>
+<td class="comment-1" rowspan="2">Move on to the next stage, which is at <a href="51368.html#51427">PlayChannelThree_Hold</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51403"></span>51403</td>
+<td class="instruction">JP (HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51404"></span>
+<div class="comments">
+<div class="paragraph">
+Fade out at the end of the note.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayChannelThree_Release</td>
+<td class="address-1"><span id="51404"></span>51404</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Take the rate away from the level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51405"></span>51405</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51406"></span>51406</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51407"></span>51407</td>
+<td class="instruction">JR NC,<a href="51368.html#51442">PlayChannelThree_StoreEnvelope</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51368.html#51442">PlayChannelThree_StoreEnvelope</a> unless it has gone past zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51409"></span>
+<div class="comments">
+<div class="paragraph">
+The note is over. <a href="49261.html">StopMusic</a> uses this stage to silence the channel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayChannelThree_Silent</td>
+<td class="address-1"><span id="51409"></span>51409</td>
+<td class="instruction">LD E,0</td>
+<td class="comment-1" rowspan="1">Set the level to 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51411"></span>51411</td>
+<td class="instruction">LD A,242</td>
+<td class="comment-1" rowspan="2">Use the stage at <a href="51368.html#51442">PlayChannelThree_StoreEnvelope</a> from now on, and jump to <a href="51368.html#51439">PlayChannelThree_StoreStage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51413"></span>51413</td>
+<td class="instruction">JR <a href="51368.html#51439">PlayChannelThree_StoreStage</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51415"></span>
+<div class="comments">
+<div class="paragraph">
+Get louder at the start of the note.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayChannelThree_Attack</td>
+<td class="address-1"><span id="51415"></span>51415</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Add the rate to the level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51416"></span>51416</td>
+<td class="instruction">ADD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51417"></span>51417</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51418"></span>51418</td>
+<td class="instruction">CP D</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51368.html#51427">PlayChannelThree_Hold</a> if it hasn't reached the highest level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51419"></span>51419</td>
+<td class="instruction">JR C,<a href="51368.html#51427">PlayChannelThree_Hold</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51421"></span>51421</td>
+<td class="instruction">LD L,17</td>
+<td class="comment-1" rowspan="2">Fetch the rate for the next stage from *<a href="51200.html#51217">ChannelThree_DecayRate</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51423"></span>51423</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51424"></span>51424</td>
+<td class="instruction">LD L,188</td>
+<td class="comment-1" rowspan="1">Move on to the next stage, which is at <a href="51368.html#51388">PlayChannelThree_Decay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51426"></span>51426</td>
+<td class="instruction">LD E,D</td>
+<td class="comment-1" rowspan="1">Use the highest level.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51427"></span>
+<div class="comments">
+<div class="paragraph">
+All of the stages meet here, and this is all that happens while the note is held.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayChannelThree_Hold</td>
+<td class="address-2"><span id="51427"></span>51427</td>
+<td class="instruction">DJNZ <a href="51368.html#51438">PlayChannelThree_SetStage</a></td>
+<td class="comment-1" rowspan="1">Take one off the time left, and jump to <a href="51368.html#51438">PlayChannelThree_SetStage</a> unless it is time to fade out.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51429"></span>51429</td>
+<td class="instruction">LD L,18</td>
+<td class="comment-1" rowspan="2">Fetch the rate for fading out from *<a href="51200.html#51218">ChannelThree_ReleaseRate</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51431"></span>51431</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51432"></span>51432</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="2">Fetch *<a href="51200.html#51219">ChannelThree_ReleaseTime</a>, although nothing uses this.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51433"></span>51433</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51434"></span>51434</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="2">Start from the level for holding.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51435"></span>51435</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51436"></span>51436</td>
+<td class="instruction">LD L,204</td>
+<td class="comment-1" rowspan="1">Move on to the last stage, which is at <a href="51368.html#51404">PlayChannelThree_Release</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51438"></span>
+<div class="comments">
+<div class="paragraph">
+Store the stage.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayChannelThree_SetStage</td>
+<td class="address-2"><span id="51438"></span>51438</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">Fetch the low byte of the stage.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51439"></span>
+<div class="comments">
+<div class="paragraph">
+The silent stage joins in here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayChannelThree_StoreStage</td>
+<td class="address-2"><span id="51439"></span>51439</td>
+<td class="instruction">LD (51227),A</td>
+<td class="comment-1" rowspan="1">Write this to *<a href="51200.html#51227">ChannelThree_EnvelopeStage</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51442"></span>
+<div class="comments">
+<div class="paragraph">
+Store the envelope. Once the note is over, this is the only thing which happens.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayChannelThree_StoreEnvelope</td>
+<td class="address-2"><span id="51442"></span>51442</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Write the rate, the time left and the level back, using the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51443"></span>51443</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51444"></span>51444</td>
+<td class="instruction">LD SP,(50567)</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer from *<a href="50567.html">Music_StackPointer</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51448"></span>
+<div class="comments">
+<div class="paragraph">
+Set the volume of the channel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayChannelThree_SetVolume</td>
+<td class="address-2"><span id="51448"></span>51448</td>
+<td class="instruction">LD C,10</td>
+<td class="comment-1" rowspan="1">Choose sound register 10, which is the volume of channel C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51450"></span>51450</td>
+<td class="instruction">LD L,21</td>
+<td class="comment-1" rowspan="2">Fetch the level from *<a href="51200.html#51221">ChannelThree_Level</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51452"></span>51452</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51453"></span>51453</td>
+<td class="instruction">SRL E</td>
+<td class="comment-1" rowspan="3">Divide this by 8, as the sound chip only has 16 levels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51455"></span>51455</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51457"></span>51457</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51459"></span>51459</td>
+<td class="instruction">CALL <a href="51163.html#51171">SetSoundRegister</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51163.html#51171">SetSoundRegister</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51462"></span>
+<div class="comments">
+<div class="paragraph">
+Change the pitch, for effects like vibrato.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51462"></span>51462</td>
+<td class="instruction">LD L,12</td>
+<td class="comment-1" rowspan="4">Jump to <a href="51368.html#51471">PlayChannelThree_ChangePitch</a> if *<a href="51200.html#51212">ChannelThree_PitchDelay</a> shows that the pitch can change already.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51464"></span>51464</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51465"></span>51465</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51466"></span>51466</td>
+<td class="instruction">JR Z,<a href="51368.html#51471">PlayChannelThree_ChangePitch</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51468"></span>51468</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="2">Take one off the delay, and jump to <a href="51368.html#51532">PlayChannelThree_SetPitch</a> if there is any left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51469"></span>51469</td>
+<td class="instruction">JR NZ,<a href="51368.html#51532">PlayChannelThree_SetPitch</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51471"></span>
+<div class="comments">
+<div class="paragraph">
+Test if it is time for the next step.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayChannelThree_ChangePitch</td>
+<td class="address-2"><span id="51471"></span>51471</td>
+<td class="instruction">LD L,34</td>
+<td class="comment-1" rowspan="3">Take one off *<a href="51200.html#51234">ChannelThree_PitchCounter</a>, and jump to <a href="51368.html#51532">PlayChannelThree_SetPitch</a> if it isn't zero yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51473"></span>51473</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51474"></span>51474</td>
+<td class="instruction">JR NZ,<a href="51368.html#51532">PlayChannelThree_SetPitch</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51476"></span>51476</td>
+<td class="instruction">LD A,(51213)</td>
+<td class="comment-1" rowspan="2">Reset the counter from *<a href="51200.html#51213">ChannelThree_PitchSpeed</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51479"></span>51479</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51480"></span>51480</td>
+<td class="instruction">LD SP,51228</td>
+<td class="comment-1" rowspan="4">Fetch the stage, the steps left, the change and the pitch from *<a href="51200.html#51228">ChannelThree_PitchStage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51483"></span>51483</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51484"></span>51484</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51485"></span>51485</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51486"></span>51486</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51368.html#51529">PlayChannelThree_StorePitch</a> if there are no steps left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51487"></span>51487</td>
+<td class="instruction">DEC B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51488"></span>51488</td>
+<td class="instruction">JR Z,<a href="51368.html#51529">PlayChannelThree_StorePitch</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51490"></span>51490</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add the change to the pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51491"></span>51491</td>
+<td class="instruction">DJNZ <a href="51368.html#51529">PlayChannelThree_StorePitch</a></td>
+<td class="comment-1" rowspan="1">Take one off the steps left, and jump to <a href="51368.html#51529">PlayChannelThree_StorePitch</a> if there are more.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51493"></span>51493</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Move on to the next stage, and jump to <a href="51368.html#51511">PlayChannelThree_NextPitchStage</a> if there is one. The stages count down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51494"></span>51494</td>
+<td class="instruction">JP P,<a href="51368.html#51511">PlayChannelThree_NextPitchStage</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51497"></span>
+<div class="comments">
+<div class="paragraph">
+That was the last stage.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51497"></span>51497</td>
+<td class="instruction">LD C,3</td>
+<td class="comment-1" rowspan="1">Go back to stage 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51499"></span>51499</td>
+<td class="instruction">LD A,(51214)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51368.html#51529">PlayChannelThree_StorePitch</a> if *<a href="51200.html#51214">ChannelThree_PitchRepeat</a> is zero, so the pitch stays the same from now on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51502"></span>51502</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51503"></span>51503</td>
+<td class="instruction">JR Z,<a href="51368.html#51529">PlayChannelThree_StorePitch</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51505"></span>51505</td>
+<td class="instruction">JP P,<a href="51368.html#51511">PlayChannelThree_NextPitchStage</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51368.html#51511">PlayChannelThree_NextPitchStage</a> if it is positive, so the changes repeat from this pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51508"></span>51508</td>
+<td class="instruction">LD HL,(51215)</td>
+<td class="comment-1" rowspan="1">Otherwise go back to the pitch of the note, from *<a href="51200.html#51215">ChannelThree_NotePitch</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51511"></span>
+<div class="comments">
+<div class="paragraph">
+Fetch the settings for this stage.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayChannelThree_NextPitchStage</td>
+<td class="address-2"><span id="51511"></span>51511</td>
+<td class="instruction">LD B,200</td>
+<td class="comment-1" rowspan="3">Fetch the number of steps from *<a href="51200.html">ChannelThreeData</a>, and stash it on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51513"></span>51513</td>
+<td class="instruction">LD A,(BC)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51514"></span>51514</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51515"></span>51515</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="5">Point <span class="register">BC</span> at the change for this stage in *<a href="51200.html#51204">51204</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51516"></span>51516</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51517"></span>51517</td>
+<td class="instruction">ADD A,4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51519"></span>51519</td>
+<td class="instruction">LD D,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51520"></span>51520</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51521"></span>51521</td>
+<td class="instruction">LD A,(BC)</td>
+<td class="comment-1" rowspan="4">Fetch the change.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51522"></span>51522</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51523"></span>51523</td>
+<td class="instruction">INC BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51524"></span>51524</td>
+<td class="instruction">LD A,(BC)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51525"></span>51525</td>
+<td class="instruction">LD C,D</td>
+<td class="comment-1" rowspan="2">Move this to <span class="register">DE</span>, and put the stage back in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51526"></span>51526</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51527"></span>51527</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="2">Restore the number of steps from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51528"></span>51528</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51529"></span>
+<div class="comments">
+<div class="paragraph">
+Store all of these.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayChannelThree_StorePitch</td>
+<td class="address-2"><span id="51529"></span>51529</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="3">Write them back to *<a href="51200.html#51228">ChannelThree_PitchStage</a>, using the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51530"></span>51530</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51531"></span>51531</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51532"></span>
+<div class="comments">
+<div class="paragraph">
+Set the pitch of the channel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayChannelThree_SetPitch</td>
+<td class="address-2"><span id="51532"></span>51532</td>
+<td class="instruction">LD C,4</td>
+<td class="comment-1" rowspan="1">Choose sound register 4, which is the pitch of channel C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51534"></span>51534</td>
+<td class="instruction">LD SP,(50567)</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer from *<a href="50567.html">Music_StackPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51538"></span>51538</td>
+<td class="instruction">LD HL,(51232)</td>
+<td class="comment-1" rowspan="2">Fetch the pitch from *<a href="51200.html#51232">ChannelThree_Pitch</a>, and call <a href="51163.html">SetPitch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51541"></span>51541</td>
+<td class="instruction">CALL <a href="51163.html">SetPitch</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51544"></span>
+<div class="comments">
+<div class="paragraph">
+Read some more of the music.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51544"></span>51544</td>
+<td class="instruction">LD DE,51363</td>
+<td class="comment-1" rowspan="4">Return if *<a href="51200.html#51363">ChannelThree_FinishedFlag</a> shows that this channel has finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51547"></span>51547</td>
+<td class="instruction">LD A,(DE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51548"></span>51548</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51549"></span>51549</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51550"></span>51550</td>
+<td class="instruction">LD SP,(51360)</td>
+<td class="comment-1" rowspan="1">Switch to the stack for this channel, from *<a href="51200.html#51360">ChannelThree_StackPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51554"></span>51554</td>
+<td class="instruction">CALL <a href="49440.html">ReadMusic</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49440.html">ReadMusic</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51557"></span>51557</td>
+<td class="instruction">LD (51360),SP</td>
+<td class="comment-1" rowspan="1">Write the stack pointer back to *<a href="51200.html#51360">ChannelThree_StackPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51561"></span>51561</td>
+<td class="instruction">LD SP,(50567)</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer from *<a href="50567.html">Music_StackPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51565"></span>51565</td>
+<td class="instruction">LD E,162</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at *<a href="51200.html#51362">ChannelThree_NoteDelay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51567"></span>51567</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51568"></span>51568</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="2">Take one off this, and return if new notes are being held back. Nothing ever does this.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51569"></span>51569</td>
+<td class="instruction">RET P</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51570"></span>51570</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="2">Put it back to 0. This always is, so the return never happens.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51571"></span>51571</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51572"></span>51572</td>
+<td class="instruction">RET NC</td>
+<td class="comment-1" rowspan="1">Return if there isn't a new note.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51573"></span>
+<div class="comments">
+<div class="paragraph">
+Start the new note.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51573"></span>51573</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="1">Set the channel to 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51575"></span>51575</td>
+<td class="instruction">LD E,56</td>
+<td class="comment-1" rowspan="1">Use a mask of 56, which turns the noise off.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51577"></span>51577</td>
+<td class="instruction">LD HL,51235</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the settings for the note, at *<a href="51200.html#51235">ChannelThree_NextNote</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51580"></span>51580</td>
+<td class="instruction">JP <a href="51079.html">StartNote</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51079.html">StartNote</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51200.html">51200</a>
+</td>
+<td class="up">Up: <a href="bank1.html#51368">Map</a></td>
+<td class="next">
+Next: <a href="51583.html">51583</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank1/C8A8.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

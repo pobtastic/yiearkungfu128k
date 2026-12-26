@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at F0E3</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at F0E3. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at F0E3" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at F0E3. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/F0E3.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/F0E3.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at F0E3",
+"name": "Yie Ar Kung-Fu 128K: Routine at F0E3",
+"description": "Yie Ar Kung-Fu 128K: Routine at F0E3. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/F0E3.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at F0E3"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/F0E3.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F0DE.html">F0DE</a>
+</td>
+<td class="up">Up: <a href="bank7.html#f0e3">Map</a></td>
+<td class="next">
+Next: <a href="F13A.html">F13A</a>
+</td>
+</tr>
+</table>
+<div class="description">F0E3: Face Fighters</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Turns the fighters to face each other, unless they are part of the way through an action. The player can turn freely when fighting Feedle, who comes from both sides.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FaceFighters</td>
+<td class="address-2"><span id="f0e3"></span>F0E3</td>
+<td class="instruction">CALL <a href="F148.html">GetOpponentNumber</a></td>
+<td class="comment-1" rowspan="3">Call <a href="F148.html">GetOpponentNumber</a>, and jump to <a href="F0E3.html#f133">FaceFighters_Feedle</a> if the opponent is Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0e6"></span>F0E6</td>
+<td class="instruction">CP $04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0e8"></span>F0E8</td>
+<td class="instruction">JR Z,<a href="F0E3.html#f133">FaceFighters_Feedle</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0ea"></span>F0EA</td>
+<td class="instruction">LD HL,$BDA9</td>
+<td class="comment-1" rowspan="4">Jump to <a href="F0E3.html#f111">FaceFighters_PlayerLeft</a> if the opponent is to the left of the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0ed"></span>F0ED</td>
+<td class="instruction">LD A,($BDAB)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0f0"></span>F0F0</td>
+<td class="instruction">CP (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0f1"></span>F0F1</td>
+<td class="instruction">JR C,<a href="F0E3.html#f111">FaceFighters_PlayerLeft</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f0f3"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent is on the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0f3"></span>F0F3</td>
+<td class="instruction">LD A,($BAB7)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F0E3.html#f0ff">FaceFighters_OpponentLeft</a> if the player is part of the way through an action.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0f6"></span>F0F6</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0f7"></span>F0F7</td>
+<td class="instruction">JR NZ,<a href="F0E3.html#f0ff">FaceFighters_OpponentLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0f9"></span>F0F9</td>
+<td class="instruction">LD ($BD8E),A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="../asm/BD82.html#bd8e">Fighters_FrameDirection</a> and *<a href="../asm/BD82.html#bd86">Fighters_Direction</a>, so that the player faces right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0fc"></span>F0FC</td>
+<td class="instruction">LD ($BD86),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f0ff"></span>
+<div class="comments">
+<div class="paragraph">
+Turn the opponent to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FaceFighters_OpponentLeft</td>
+<td class="address-2"><span id="f0ff"></span>F0FF</td>
+<td class="instruction">LD A,($BAB8)</td>
+<td class="comment-1" rowspan="3">Return if the opponent is part of the way through an action.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f102"></span>F102</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f103"></span>F103</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f104"></span>F104</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="3">Write 01 to *<a href="../asm/BD82.html#bd8f">BD8F</a> and *<a href="../asm/BD82.html#bd87">BD87</a>, so that the opponent faces left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f106"></span>F106</td>
+<td class="instruction">LD ($BD8F),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f109"></span>F109</td>
+<td class="instruction">LD ($BD87),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f10c"></span>F10C</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="../asm/B895.html#b89e">Chain_ColumnOffset</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f10d"></span>F10D</td>
+<td class="instruction">LD ($B89E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f110"></span>F110</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f111"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent is on the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FaceFighters_PlayerLeft</td>
+<td class="address-2"><span id="f111"></span>F111</td>
+<td class="instruction">LD A,($BAB7)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F0E3.html#f11f">FaceFighters_OpponentRight</a> if the player is part of the way through an action.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f114"></span>F114</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f115"></span>F115</td>
+<td class="instruction">JR NZ,<a href="F0E3.html#f11f">FaceFighters_OpponentRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f117"></span>F117</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="3">Write 01 to *<a href="../asm/BD82.html#bd8e">Fighters_FrameDirection</a> and *<a href="../asm/BD82.html#bd86">Fighters_Direction</a>, so that the player faces left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f119"></span>F119</td>
+<td class="instruction">LD ($BD8E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f11c"></span>F11C</td>
+<td class="instruction">LD ($BD86),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f11f"></span>
+<div class="comments">
+<div class="paragraph">
+Turn the opponent to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FaceFighters_OpponentRight</td>
+<td class="address-2"><span id="f11f"></span>F11F</td>
+<td class="instruction">LD A,($BAB8)</td>
+<td class="comment-1" rowspan="3">Return if the opponent is part of the way through an action.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f122"></span>F122</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f123"></span>F123</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f124"></span>F124</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="3">Write 00 to *<a href="../asm/BD82.html#bd8f">BD8F</a> and *<a href="../asm/BD82.html#bd87">BD87</a>, so that the opponent faces right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f125"></span>F125</td>
+<td class="instruction">LD ($BD8F),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f128"></span>F128</td>
+<td class="instruction">LD ($BD87),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f12b"></span>F12B</td>
+<td class="instruction">LD ($BD87),A</td>
+<td class="comment-1" rowspan="1">Write the same thing to *<a href="../asm/BD82.html#bd87">BD87</a> again, which does nothing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f12e"></span>F12E</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="../asm/B895.html#b89e">Chain_ColumnOffset</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f12f"></span>F12F</td>
+<td class="instruction">LD ($B89E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f132"></span>F132</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f133"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent is Feedle, so the player faces whichever way they last moved.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FaceFighters_Feedle</td>
+<td class="address-2"><span id="f133"></span>F133</td>
+<td class="instruction">LD A,($BD86)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="../asm/BD82.html#bd86">Fighters_Direction</a> to *<a href="../asm/BD82.html#bd8e">Fighters_FrameDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f136"></span>F136</td>
+<td class="instruction">LD ($BD8E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f139"></span>F139</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/E67C.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F0DE.html">F0DE</a>
+</td>
+<td class="up">Up: <a href="bank7.html#f0e3">Map</a></td>
+<td class="next">
+Next: <a href="F13A.html">F13A</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank7/61667.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

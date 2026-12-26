@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Game status buffer entry at 47799</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Game status buffer entry at 47799. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Game status buffer entry at 47799" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Game status buffer entry at 47799. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/47799.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/47799.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Game status buffer entry at 47799",
+"name": "Yie Ar Kung-Fu 128K: Game status buffer entry at 47799",
+"description": "Yie Ar Kung-Fu 128K: Game status buffer entry at 47799. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/47799.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at 47799"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/asm/47799.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47633.html">47633</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47799">Map</a></td>
+<td class="next">
+Next: <a href="47841.html">47841</a>
+</td>
+</tr>
+</table>
+<div class="description">47799: Action Variables</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+How far each fighter has got through the current action.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47799"></span>
+<div class="comments">
+<div class="paragraph">
+Set while each fighter is part of the way through an action.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighters_ActionFlag</td>
+<td class="address-1"><span id="47799"></span>47799</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47800"></span>47800</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47801"></span>47801</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Second attacker, for Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47802"></span>47802</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Third attacker, for Feedle.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47803"></span>
+<div class="comments">
+<div class="paragraph">
+How far each fighter has got through <a href="47841.html">Table_JumpHeights</a> or <a href="48226.html">Table_AttackHeights</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighters_JumpPosition</td>
+<td class="address-1"><span id="47803"></span>47803</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47805"></span>47805</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47807"></span>47807</td>
+<td class="instruction">DEFW 257</td>
+<td class="comment-1" rowspan="2">The other attackers, for Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47809"></span>47809</td>
+<td class="instruction">DEFW 257</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47811"></span>47811</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47812"></span>
+<div class="comments">
+<div class="paragraph">
+Which of the two walking frames each fighter uses next.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighters_WalkingFrame</td>
+<td class="address-1"><span id="47812"></span>47812</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47813"></span>47813</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47814"></span>47814</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="2">The other attackers, for Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47815"></span>47815</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47816"></span>47816</td>
+<td class="instruction">DEFB 0,0,0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47820"></span>
+<div class="comments">
+<div class="paragraph">
+Number of steps left in this part of the action.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighters_ActionTimer</td>
+<td class="address-1"><span id="47820"></span>47820</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47821"></span>47821</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47822"></span>47822</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="2">The other attackers, for Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47823"></span>47823</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47824"></span>
+<div class="comments">
+<div class="paragraph">
+Each fighter has four flags, and one is cleared at the end of each stage of an action.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighters_StageFlags</td>
+<td class="address-1"><span id="47824"></span>47824</td>
+<td class="instruction">DEFB 0,0,0,0</td>
+<td class="comment-1" rowspan="1">Player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47828"></span>47828</td>
+<td class="instruction">DEFB 0,0,0,0</td>
+<td class="comment-1" rowspan="1">Opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47832"></span>47832</td>
+<td class="instruction">DEFB 0,0,0,0</td>
+<td class="comment-1" rowspan="2">The other attackers, for Feedle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47836"></span>47836</td>
+<td class="instruction">DEFB 0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label">Throw_Flag</td>
+<td class="address-1"><span id="47839"></span>47839</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Set while Star or Fan is drawing back to throw. The last of the stage flags has the same address.</td>
+</tr>
+<tr>
+<td class="asm-label">Edge_Flag</td>
+<td class="address-1"><span id="47840"></span>47840</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Set when a fighter reaches the edge of the screen.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47633.html">47633</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47799">Map</a></td>
+<td class="next">
+Next: <a href="47841.html">47841</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../asm/BAB7.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

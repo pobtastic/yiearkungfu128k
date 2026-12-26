@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Data at D1D9</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Data at D1D9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Data at D1D9" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Data at D1D9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank3/D1D9.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank3/D1D9.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Data at D1D9",
+"name": "Yie Ar Kung-Fu 128K: Data at D1D9",
+"description": "Yie Ar Kung-Fu 128K: Data at D1D9. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank3/D1D9.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at D1D9"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank3/D1D9.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank3-Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D08C.html">D08C</a>
+</td>
+<td class="up">Up: <a href="bank3.html#d1d9">Map</a></td>
+<td class="next">
+Next: <a href="D2FE.html">D2FE</a>
+</td>
+</tr>
+</table>
+<div class="description">D1D9: Graphics: Star Low Throw</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The last frame for <a href="C8AA.html">Star</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d1d9"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 06.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_StarLowThrow</td>
+<td class="address-1"><span id="d1d9"></span>D1D9</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1da"></span>D1DA</td>
+<td class="instruction">DEFB $1D</td>
+<td class="comment-1" rowspan="1">Height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1db"></span>D1DB</td>
+<td class="instruction">DEFB $FF,$0F,$FF,$00,$FF,$00,$FF,$00,$FF,$00</td>
+<td class="comment-1" rowspan="29"><img alt="star-7" src="../images/udgs/star-7.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1e5"></span>D1E5</td>
+<td class="instruction">DEFB $F0,$10,$FF,$C0,$FF,$7C,$FF,$00,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1ef"></span>D1EF</td>
+<td class="instruction">DEFB $FE,$0E,$3F,$21,$FF,$FF,$FF,$00,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1f9"></span>D1F9</td>
+<td class="instruction">DEFB $FF,$01,$1F,$1B,$FF,$FF,$FF,$80,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d203"></span>D203</td>
+<td class="instruction">DEFB $FF,$00,$87,$87,$FF,$FF,$FF,$80,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d20d"></span>D20D</td>
+<td class="instruction">DEFB $FF,$00,$C3,$43,$C6,$C6,$FF,$80,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d217"></span>D217</td>
+<td class="instruction">DEFB $FF,$00,$E1,$21,$9B,$9B,$FF,$00,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d221"></span>D221</td>
+<td class="instruction">DEFB $FF,$00,$F0,$10,$80,$80,$FF,$C0,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d22b"></span>D22B</td>
+<td class="instruction">DEFB $FF,$00,$F8,$08,$E0,$E0,$FF,$E0,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d235"></span>D235</td>
+<td class="instruction">DEFB $FF,$00,$FD,$05,$59,$59,$5F,$50,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d23f"></span>D23F</td>
+<td class="instruction">DEFB $FF,$00,$FF,$03,$AE,$AE,$DF,$D0,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d249"></span>D249</td>
+<td class="instruction">DEFB $FF,$00,$FF,$03,$55,$55,$8F,$88,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d253"></span>D253</td>
+<td class="instruction">DEFB $FF,$00,$FE,$02,$AA,$AA,$8F,$88,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d25d"></span>D25D</td>
+<td class="instruction">DEFB $FF,$00,$FF,$03,$55,$55,$87,$84,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d267"></span>D267</td>
+<td class="instruction">DEFB $FF,$00,$FE,$02,$AA,$AA,$C7,$C4,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d271"></span>D271</td>
+<td class="instruction">DEFB $FF,$00,$FF,$3F,$D7,$D7,$E3,$A2,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d27b"></span>D27B</td>
+<td class="instruction">DEFB $FF,$00,$D5,$55,$7D,$7D,$E3,$A2,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d285"></span>D285</td>
+<td class="instruction">DEFB $FF,$00,$AA,$AA,$AA,$AA,$F1,$D1,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d28f"></span>D28F</td>
+<td class="instruction">DEFB $FF,$01,$55,$55,$55,$55,$79,$49,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d299"></span>D299</td>
+<td class="instruction">DEFB $FF,$01,$AB,$AB,$AA,$AA,$F8,$C8,$FF,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2a3"></span>D2A3</td>
+<td class="instruction">DEFB $FF,$01,$57,$57,$55,$55,$7C,$44,$FF,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2ad"></span>D2AD</td>
+<td class="instruction">DEFB $FF,$01,$AE,$AE,$AA,$AA,$FE,$82,$7F,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2b7"></span>D2B7</td>
+<td class="instruction">DEFB $FF,$01,$5D,$5D,$57,$57,$FE,$02,$3F,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2c1"></span>D2C1</td>
+<td class="instruction">DEFB $FF,$01,$BA,$BA,$AF,$AC,$FF,$01,$9F,$90</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2cb"></span>D2CB</td>
+<td class="instruction">DEFB $FF,$01,$5D,$5D,$7F,$7F,$FF,$00,$FF,$60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2d5"></span>D2D5</td>
+<td class="instruction">DEFB $FF,$01,$BA,$BA,$AB,$AB,$FF,$C0,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2df"></span>D2DF</td>
+<td class="instruction">DEFB $FE,$02,$7D,$7D,$55,$55,$3F,$30,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2e9"></span>D2E9</td>
+<td class="instruction">DEFB $FC,$04,$1E,$16,$AB,$AB,$0F,$08,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2f3"></span>D2F3</td>
+<td class="instruction">DEFB $FF,$07,$FF,$E1,$FF,$FF,$FF,$F8,$FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2fd"></span>D2FD</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu/asm/AE8F.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D08C.html">D08C</a>
+</td>
+<td class="up">Up: <a href="bank3.html#d1d9">Map</a></td>
+<td class="next">
+Next: <a href="D2FE.html">D2FE</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../dec/bank3/53721.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

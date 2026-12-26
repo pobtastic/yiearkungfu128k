@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 63137</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 63137. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 63137" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 63137. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/63137.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/63137.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 63137",
+"name": "Yie Ar Kung-Fu 128K: Routine at 63137",
+"description": "Yie Ar Kung-Fu 128K: Routine at 63137. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/63137.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 63137"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank7/63137.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank7-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63136.html">63136</a>
+</td>
+<td class="up">Up: <a href="bank7.html#63137">Map</a></td>
+<td class="next">
+Next: <a href="63180.html">63180</a>
+</td>
+</tr>
+</table>
+<div class="description">63137: Get Pressed Key</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="63480.html">RedefineKeys</a>.
+</div>
+<div class="paragraph">
+Finds the first key which is pressed, and looks it up in <a href="63180.html">Table_KeyNames</a>.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Character, or 0 if nothing is pressed</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GetPressedKey</td>
+<td class="address-2"><span id="63137"></span>63137</td>
+<td class="instruction">LD A,127</td>
+<td class="comment-1" rowspan="1">Start with the row for the keys from SPACE to B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63139"></span>63139</td>
+<td class="instruction">LD H,0</td>
+<td class="comment-1" rowspan="1">Start from the beginning of the table.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63141"></span>
+<div class="comments">
+<div class="paragraph">
+Test the next row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GetPressedKey_Row</td>
+<td class="address-2"><span id="63141"></span>63141</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the row on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63142"></span>63142</td>
+<td class="instruction">IN A,(254)</td>
+<td class="comment-1" rowspan="1">Read this row of the keyboard.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63144"></span>63144</td>
+<td class="instruction">AND %00011111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63146"></span>63146</td>
+<td class="instruction">CP 31</td>
+<td class="comment-1" rowspan="2">Jump to <a href="63137.html#63160">GetPressedKey_FindKey</a> if any of the keys are pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63148"></span>63148</td>
+<td class="instruction">JR NZ,<a href="63137.html#63160">GetPressedKey_FindKey</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63150"></span>63150</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Move on by 5 entries in the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63151"></span>63151</td>
+<td class="instruction">ADD A,5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63153"></span>63153</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63154"></span>63154</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="3">Restore the row from the stack, and loop back to <a href="63137.html#63141">GetPressedKey_Row</a> until every row is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63155"></span>63155</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63156"></span>63156</td>
+<td class="instruction">JR C,<a href="63137.html#63141">GetPressedKey_Row</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63158"></span>63158</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Return 0, as nothing is pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63159"></span>63159</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63160"></span>
+<div class="comments">
+<div class="paragraph">
+A key is pressed, so find out which one it is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GetPressedKey_FindKey</td>
+<td class="address-2"><span id="63160"></span>63160</td>
+<td class="instruction">LD L,255</td>
+<td class="comment-1" rowspan="1">Start one before the first key in the row.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63162"></span>
+<div class="comments">
+<div class="paragraph">
+Look for the first reset bit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GetPressedKey_FindKey_Loop</td>
+<td class="address-2"><span id="63162"></span>63162</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">Count this key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63163"></span>63163</td>
+<td class="instruction">RR A</td>
+<td class="comment-1" rowspan="2">Loop back to <a href="63137.html#63162">GetPressedKey_FindKey_Loop</a> if this isn't the key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63165"></span>63165</td>
+<td class="instruction">JR C,<a href="63137.html#63162">GetPressedKey_FindKey_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63167"></span>63167</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="2">Add the first entry for this row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63168"></span>63168</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63169"></span>63169</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Take the row off the stack, as it isn't needed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63170"></span>63170</td>
+<td class="instruction">ADD A,204</td>
+<td class="comment-1" rowspan="5">Point <span class="register">HL</span> at the entry in <a href="63180.html">Table_KeyNames</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63172"></span>63172</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63173"></span>63173</td>
+<td class="instruction">ADC A,246</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63175"></span>63175</td>
+<td class="instruction">SUB L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63176"></span>63176</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63177"></span>63177</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch the character, and reset the zero flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63178"></span>63178</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63179"></span>63179</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/47271.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63136.html">63136</a>
+</td>
+<td class="up">Up: <a href="bank7.html#63137">Map</a></td>
+<td class="next">
+Next: <a href="63180.html">63180</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank7/F6A1.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

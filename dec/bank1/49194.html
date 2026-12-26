@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu 128K: Routine at 49194</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu 128K: Routine at 49194. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu 128K: Routine at 49194" />
+<meta property="og:description" content="Yie Ar Kung-Fu 128K: Routine at 49194. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/49194.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/49194.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu 128K: Routine at 49194",
+"name": "Yie Ar Kung-Fu 128K: Routine at 49194",
+"description": "Yie Ar Kung-Fu 128K: Routine at 49194. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu 128K",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/49194.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu 128K"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 49194"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/bank1/49194.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="bank1-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49152.html">49152</a>
+</td>
+<td class="up">Up: <a href="bank1.html#49194">Map</a></td>
+<td class="next">
+Next: <a href="49230.html">49230</a>
+</td>
+</tr>
+</table>
+<div class="description">49194: Unused Interrupt Setup</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="49152.html">JumpTable_Music</a>.
+</div>
+<div class="paragraph">
+Plays the music on every interrupt, using <a href="49239.html">UnusedInterruptHandler</a>. The game has its own way to do this, so it never calls this.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UnusedInterruptSetup</td>
+<td class="address-2"><span id="49194"></span>49194</td>
+<td class="instruction">LD HL,64768</td>
+<td class="comment-1" rowspan="5">Write 254 to 258 bytes, starting from <a href="63912.html">64768</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49197"></span>49197</td>
+<td class="instruction">LD DE,64769</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49200"></span>49200</td>
+<td class="instruction">LD (HL),254</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49202"></span>49202</td>
+<td class="instruction">LD BC,257</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49205"></span>49205</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49207"></span>49207</td>
+<td class="instruction">LD A,195</td>
+<td class="comment-1" rowspan="2">Write a JP instruction to <a href="63912.html">65278</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49209"></span>49209</td>
+<td class="instruction">LD (65278),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49212"></span>49212</td>
+<td class="instruction">LD HL,49239</td>
+<td class="comment-1" rowspan="2">Make it jump to <a href="49239.html">UnusedInterruptHandler</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49215"></span>49215</td>
+<td class="instruction">LD (65279),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49218"></span>49218</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49219"></span>49219</td>
+<td class="instruction">CALL <a href="49261.html">StopMusic</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49261.html">StopMusic</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49222"></span>49222</td>
+<td class="instruction">LD A,254</td>
+<td class="comment-1" rowspan="2">Point the interrupt register at the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49224"></span>49224</td>
+<td class="instruction">LD I,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49226"></span>49226</td>
+<td class="instruction">IM 2</td>
+<td class="comment-1" rowspan="1">Set interrupt mode 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49228"></span>49228</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49229"></span>49229</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49152.html">49152</a>
+</td>
+<td class="up">Up: <a href="bank1.html#49194">Map</a></td>
+<td class="next">
+Next: <a href="49230.html">49230</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu 128K RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu128k/">Source code</a>.</div>
+<div><a href="../../bank1/C02A.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>
