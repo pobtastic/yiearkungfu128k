@@ -1,0 +1,30 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Location:waterfall:Waterfall]
+The backdrop for the first five opponents, which is stored at
+#R$C000@bank6(Graphics_WaterfallBackdrop).
+Opponents:
+#LIST
+{ #LINK(Graphics#buchu)(Buchu) }
+{ #LINK(Graphics#star)(Star) }
+{ #LINK(Graphics#nuncha)(Nuncha) }
+{ #LINK(Graphics#pole)(Pole) }
+{ #LINK(Graphics#feedle)(Feedle) }
+LIST#
+
+#PUSHS #SIM(start=$B0C6,stop=$B10C,hl=$00,sp=$BFF0)#BANK7#SCR$02,$00,$05,$20,$13,$C000,$D800(waterfall-backdrop)#POPS
+
+[Location:temple:Temple]
+The backdrop for the last six opponents, which is stored at
+#R$D300@bank6(Graphics_TempleBackdrop).
+Opponents:
+#LIST
+{ #LINK(Graphics#chain)(Chain) }
+{ #LINK(Graphics#club)(Club) }
+{ #LINK(Graphics#fan)(Fan) }
+{ #LINK(Graphics#sword)(Sword) }
+{ #LINK(Graphics#tonfun)(Tonfun) }
+{ #LINK(Graphics#oolong)(Blues) }
+LIST#
+
+#PUSHS #SIM(start=$B0C6,stop=$B10C,hl=$02,sp=$BFF0)#BANK7#SCR$02,$00,$05,$20,$13,$C000,$D800(temple-backdrop)#POPS

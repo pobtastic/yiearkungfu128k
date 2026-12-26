@@ -1,0 +1,12 @@
+# Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+GAME=y128
+SRCFILES=$(echo {y128,bank0,bank1,bank3,bank4,bank6,bank7}.skool {y128,analytics,bases,changelog,data,graphics,locations,pokes,sounds}.ref linking.py COPYING)
+DECCONFIG="-D -a --ini ListRefs=2 -T dark -T wide"
+HEXCONFIG="-H -a --ini ListRefs=2 -T dark -T wide"
+SKOOL2BINOPTS="-i -S 16384"
+WAVCONVERT="chain-swing.wav energy-bonus.wav first-fight.wav game-over.wav high-scores.wav jump.wav key-error.wav lose.wav low-energy.wav second-fight.wav start-stage.wav swap-attack.wav title-screen.wav win.wav"
+# The main skool file loads the other banks from sources/, but mkdtarball builds
+# from src/.
+if [[ $(basename "$0") == mkdtarball && ! -e sources ]]; then
+  ln -s src sources
+fi

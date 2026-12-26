@@ -1,0 +1,14 @@
+; tap2sna.py file for Yie Ar Kung-Fu 128K. Run
+;
+;   $ tap2sna.py @yiearkungfu128k.t2s
+;
+; to create a Z80 snapshot.
+
+https://worldofspectrum.net/pub/sinclair/compilations/s/StarsOnThe128K.tzx.zip
+YieArKung-Fu128K.z80
+
+--tape-name "Stars On The 128 Tape 2 - Side B.tzx"
+--tape-sum 2ae3d0b07173adb067c9c487daaab744
+--start 42726
+--sim-load-config machine=128
+--sim-load-config accelerator=speedlock

@@ -1,0 +1,107 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+;
+; SkoolKit ref file for Yie Ar Kung-Fu 128K
+;
+; To build the HTML disassembly, run these commands:
+;   tap2sna.py @yiearkungfu128k.t2s
+;   sna2skool.py -H --ini ListRefs=2 -c sources/y128.ctl YieArKung-Fu128K.z80 > sources/y128.skool
+;   sna2skool.py -H --ini ListRefs=2 -c sources/bank0.ctl -p 0 -s 49152 YieArKung-Fu128K.z80 > sources/bank0.skool
+;   sna2skool.py -H --ini ListRefs=2 -c sources/bank1.ctl -p 1 -s 49152 YieArKung-Fu128K.z80 > sources/bank1.skool
+;   sna2skool.py -H --ini ListRefs=2 -c sources/bank3.ctl -p 3 -s 49152 YieArKung-Fu128K.z80 > sources/bank3.skool
+;   sna2skool.py -H --ini ListRefs=2 -c sources/bank4.ctl -p 4 -s 49152 YieArKung-Fu128K.z80 > sources/bank4.skool
+;   sna2skool.py -H --ini ListRefs=2 -c sources/bank6.ctl -p 6 -s 49152 YieArKung-Fu128K.z80 > sources/bank6.skool
+;   sna2skool.py -H --ini ListRefs=2 -c sources/bank7.ctl -p 7 -s 49152 YieArKung-Fu128K.z80 > sources/bank7.skool
+;   skool2html.py -H sources/y128.skool -T dark -T wide -toOa
+
+[Config]
+Expand=#INCLUDE(Expand)
+HtmlWriterClass=:linking.YieArKungFuHtmlWriter
+RefFiles=bases.ref;analytics.ref;changelog.ref;data.ref;graphics.ref;locations.ref;pokes.ref;sounds.ref
+GameDir=yiearkungfu128k
+
+[Game]
+Game=Yie Ar Kung-Fu 128K
+Logo=#LOGO0,0(logo)
+Release=Yie Ar Kung-Fu 128K RAM disassembly 20261225
+Copyright=&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.
+Repository=https://github.com/pobtastic/yiearkungfu128k/
+Canonical=https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/
+GameIndexUrl=https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/
+OgImage=https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/images/logo.png
+LinkInternalOperands=1
+AddressAnchor={address#IF({base}==16)(:04x)}
+
+[OtherCode:bank0]
+[OtherCode:bank1]
+[OtherCode:bank3]
+[OtherCode:bank4]
+[OtherCode:bank6]
+[OtherCode:bank7]
+
+[Titles+]
+GameStatusBuffer=Game Status Buffer
+MemoryMap=Memory Map
+UnusedMap=Unused Addresses
+bank0-Index=Bank 0 (Collisions And Scoring)
+bank1-Index=Bank 1 (Music)
+bank3-Index=Bank 3 (Opponent Graphics)
+bank4-Index=Bank 4 (More Opponent Graphics)
+bank6-Index=Bank 6 (Backdrops)
+bank7-Index=Bank 7 (Fighters And Messages)
+
+[PageHeaders]
+GameIndex=The complete<>RAM disassembly
+
+[Paths+]
+Graphics=graphics/graphics.html
+Locations=graphics/locations.html
+Sounds=sound/sounds.html
+
+[Links+]
+Graphics=[Graphics]
+Locations=[Locations]
+Sounds=[Sounds]
+
+[Page:Graphics]
+SectionPrefix=Graphics
+
+[Page:Locations]
+SectionPrefix=Location
+
+[Page:Sounds]
+SectionPrefix=Audio
+
+[Index:DataTables:Data Tables And Buffers]
+GameStatusBuffer
+
+[Index:MemoryMaps:Memory Maps]
+MemoryMap
+RoutinesMap
+DataMap
+MessagesMap
+UnusedMap
+
+[Index:Graphics:Graphics And Sounds]
+Graphics
+Locations
+Sounds
+
+[Expand]
+; Header logo. publish.ref calls #LOGO1,1(logo-hex) and #LOGO0,1(logo-dec).
+; Wipes the lightning from around the letters, grabs the title and "Spectrum
+; 128", then puts them both onto an empty screen to make a single image.
+#DEF(#LOGO(dark,trans)(fname)
+  #PUSHS
+  #POKES$4086,$00,$08,$0100;$40C7,$00,$07,$0100;$40C8,$00,$07,$0100
+  #POKES$4808,$00,$08,$0100;$4809,$00,$08,$0100
+  #POKES$480A,$00,$08,$0100;$480E,$00,$08,$0100
+  #SCR$01,$00,$00,$20,$05,$4000,$5800(*logo-title)
+  #SCR$01,$02,$06,$0D,$03,$4000,$5800(*logo-spectrum)
+  #POKES$4000,$00,$1800;$5800,$42,$A0;$58A0,$07,$60
+  #SCR$01,$00,$00,$20,$08,$4000,$5800(*logo-canvas)
+  #OVER$00,$00(logo-canvas,logo-title)
+  #OVER$09,$05,$04(logo-canvas,logo-spectrum)
+  #POPS
+  #FRAMES(logo-canvas)({ImagePath}/$fname)
+)

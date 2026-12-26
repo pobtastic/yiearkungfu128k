@@ -1,0 +1,85 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Audio:first-fight:First Fight]
+The tune at #R$CA7B@bank1(Music_FirstFight), which is played during a fight
+against one of the first five opponents. It repeats, and this is once through.
+
+#AUDIO0(first-fight.wav)
+
+[Audio:second-fight:Second Fight]
+The tune at #R$CC39@bank1(Music_SecondFight), which is played during a fight
+against one of the other opponents. It repeats, and this is once through.
+
+#AUDIO0(second-fight.wav)
+
+[Audio:low-energy:Low Energy]
+The tune at #R$D270@bank1(Music_LowEnergy), which takes over when the player has
+#N$03 units of energy left. It repeats, and this is the start of it.
+
+#AUDIO0(low-energy.wav)
+
+[Audio:start-stage:Start Stage]
+The tune at #R$D003@bank1(Music_StartStage), which is played before a fight
+begins.
+
+#AUDIO0(start-stage.wav)
+
+[Audio:win:Win]
+The tune at #R$CE70@bank1(Music_Win), which is played when the player wins a
+fight.
+
+#AUDIO0(win.wav)
+
+[Audio:lose:Lose]
+The tune at #R$CEE6@bank1(Music_Lose), which is played when the player loses a
+fight.
+
+#AUDIO0(lose.wav)
+
+[Audio:game-over:Game Over]
+The tune at #R$CF6E@bank1(Music_GameOver), which is played when a player has no
+more lives.
+
+#AUDIO0(game-over.wav)
+
+[Audio:high-scores:High Scores]
+The tune at #R$CDAC@bank1(Music_HighScores), which is played with the high score
+table. It repeats, and this is once through.
+
+#AUDIO0(high-scores.wav)
+
+[Audio:title-screen:Title Screen]
+The tune at #R$D075@bank1(Music_TitleScreen), which is played on the title
+screen. It repeats, and this is once through.
+
+#AUDIO0(title-screen.wav)
+
+[Audio:jump:Jump]
+Played by #R$E2D1@bank7(MakeJumpSound), which makes one click for each step of a
+jump.
+
+#AUDIO0(jump.wav)(#INCLUDE(Jump))
+
+[Audio:swap-attack:Swap Attack]
+Played by #R$F195@bank7(ReadControls) when the player swaps between punching and
+kicking, and once before each fight.
+
+#AUDIO0(swap-attack.wav)(#INCLUDE(SwapAttack))
+
+[Audio:chain-swing:Chain Swing]
+Played by #R$EEA1@bank7(#N$EF1E) each time the chain is drawn. It gets longer
+and shorter with the chain, and this is one swing.
+
+#AUDIO0(chain-swing.wav)(#INCLUDE(ChainSwing))
+
+[Audio:energy-bonus:Energy Bonus]
+Played by #R$AF01 for each unit of energy, as it is turned into points. This is
+for all #N$08 units.
+
+#AUDIO0(energy-bonus.wav)(#INCLUDE(EnergyBonus))
+
+[Audio:key-error:Key Error]
+Played by #R$F8B1@bank7(PrintKeyError) when a key can't be used while the keys
+are being redefined.
+
+#AUDIO0(key-error.wav)(#INCLUDE(KeyError))

@@ -1,0 +1,1811 @@
+@org=$C000
+@writer=:linking.YieArKungFuAsmWriter
+@expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
+@expand=#DEF(#POKE()(anchor,text) #YAKFPOKE($anchor)($text))
+@remote=main:$AA99
+@remote=main:$B88C
+@remote=main:$B8C2
+@remote=main:$B94A
+@remote=main:$B958
+@remote=main:$B9AB
+@remote=main:$B9BB,$B9BC,$B9BD,$B9BE,$B9BF,$B9C0,$B9C1,$B9C2,$B9C3,$B9C7,$B9C8,$B9CB
+@remote=main:$B9D2,$B9E2,$B9E5,$BA0C
+@remote=main:$BAB7,$BACC
+@remote=main:$BD82,$BD8E,$BD92,$BD94,$BD98,$BDA1,$BDA9,$BDAA,$BDBA,$BDBC,$BDC6,$BDCB,$BDCC,$BDCD
+@remote=main:$BDD8,$BE35
+@remote=bank7:$E4C5
+@remote=bank7:$E4F1
+@remote=bank7:$E524
+@remote=bank7:$E540
+@remote=bank7:$E55C
+@remote=bank7:$E578
+@remote=bank7:$E5C2
+@remote=bank7:$E5FA
+@remote=bank7:$E64C
+@remote=bank7:$E677
+@remote=bank7:$E6A2
+@remote=bank7:$E747
+@remote=bank7:$E772
+@remote=bank7:$E7AA
+@remote=bank7:$E7D5
+@remote=bank7:$E879
+@remote=bank7:$E91C
+@remote=bank7:$E939
+@remote=bank7:$E94B
+@remote=bank7:$E9A7
+@remote=bank7:$EA03
+@remote=bank7:$EAD3
+@remote=bank7:$EAE9
+@remote=bank7:$EAFC
+@remote=bank7:$EB0F
+@remote=bank7:$EB22
+@remote=bank7:$EB38
+@remote=bank7:$EB4B
+@remote=bank7:$EB5E
+@remote=bank7:$EBE3
+@remote=bank7:$EC00
+@remote=bank7:$EC13
+@remote=bank7:$ED00
+@remote=bank7:$ED13
+@remote=bank7:$ED37
+@remote=bank7:$ED4D
+@remote=bank7:$EDB8
+@remote=bank7:$EDCB
+@remote=bank7:$EDDE
+@remote=bank7:$EDF1
+@remote=bank7:$EE04
+@remote=bank7:$EE17
+
+; Test Hits
+;
+; Tests if any of the attacks in this step have landed. An attack is a
+; single point, and it has to touch a solid part of the other fighter.
+@label=TestHits
+c$C000 LD A,($B9BF)  ; {Jump to #R$B8C2@main(ShowHitMark) if *#R$B9BF@main(Hit_Landed) shows
+ $C003 AND A         ; that a star, a fan or the chain has just hit the player.
+ $C004 JP NZ,$B8C2   ; }
+ $C007 LD HL,$BA0F   ; Point #REGhl at the flag for the last fighter in
+                     ; *#R$BA0C@main(Fighters_AttackFlag).
+ $C00A LD A,($AFC1)  ; {Return if *#R$AFC1@main(Fighter_Defeated) shows that the fight has
+ $C00D AND A         ; been won.
+ $C00E RET NZ        ; }
+ $C00F LD B,$04      ; Set a counter for #N$04 fighters, finishing with the
+                     ; player.
+; Test the next fighter.
+@label=TestHits_Loop
+*$C011 PUSH BC       ; {Stash the fighter counter and the address of the flag
+ $C012 PUSH HL       ; on the stack.}
+ $C013 LD A,(HL)     ; {Clear the flag, and call #R$C027 if it shows that this fighter is
+ $C014 AND A         ; attacking.
+ $C015 LD (HL),$00   ;
+ $C017 CALL NZ,$C027 ; }
+ $C01A POP HL        ; {Restore the address of the flag and the counter from the stack, and
+ $C01B DEC HL        ; move on to the flag before.
+ $C01C POP BC        ; }
+ $C01D DJNZ $C011    ; Decrease the counter and loop back to #R$C011 until all of the
+                     ; fighters have been tested.
+ $C01F LD A,($B9BF)  ; {Jump to #R$B8C2@main(ShowHitMark) if *#R$B9BF@main(Hit_Landed) shows
+ $C022 AND A         ; that a hit has landed.
+ $C023 JP NZ,$B8C2   ; }
+ $C026 RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #YAKF$EDD3 }
+; LIST#
+
+; Test Opponent Attack
+;
+; Used by the routine at #R$C000.
+; .
+; Tests if an attack by an opponent hits the player.
+;
+; B One more than the number of the fighter
+@label=TestOpponentAttack
+c$C027 LD A,B        ; {Jump to #R$C1D9 if this is the player.
+ $C028 DEC A         ;
+ $C029 JP Z,$C1D9    ; }
+ $C02C EX AF,AF'     ; Switch to the shadow #REGaf register, to keep the number of the
+                     ; fighter.
+ $C02D LD A,($BDCB)  ; {Return if *#R$BDCB@main(Player_Energy) shows that the player has no
+ $C030 AND A         ; energy left.
+ $C031 RET Z         ; }
+ $C032 EX AF,AF'     ; Switch back to the number of the fighter.
+ $C033 LD L,A        ; {Copy the number of the fighter to #REGhl.
+ $C034 LD H,$00      ; }
+ $C036 LD ($BDBA),A  ; Write it to *#R$BDBA@main(Current_Fighter).
+ $C039 LD DE,$B9C3   ; {Jump to #R$C043 if *#R$B9C3@main(Fighters_HitDelay) shows that this
+ $C03C ADD HL,DE     ; fighter doesn't have to wait.
+ $C03D LD A,(HL)     ;
+ $C03E AND A         ;
+ $C03F JR Z,$C043    ; }
+; The fighter has landed a hit recently, so they can't land another one
+; yet.
+ $C041 DEC (HL)      ; Take one off the delay.
+ $C042 RET           ; Return.
+; Work out where the attack lands.
+@label=TestOpponentAttack_FindAttack
+*$C043 LD A,($B9BF)  ; {Return if *#R$B9BF@main(Hit_Landed) shows that somebody else has
+ $C046 AND A         ; just hit the player.
+ $C047 RET NZ        ; }
+ $C048 CALL $C18B    ; Call #R$C18B.
+ $C04B LD HL,($BDBA) ; {Point #REGhl at the entry in #R$C3C6 for this attack, from
+ $C04E LD DE,$B895   ; *#R$B895@main(Fighters_AttackNumber).
+ $C051 ADD HL,DE     ;
+ $C052 LD L,(HL)     ;
+ $C053 LD H,$00      ;
+ $C055 ADD HL,HL     ;
+ $C056 ADD HL,HL     ;
+ $C057 LD DE,$C3C6   ;
+ $C05A ADD HL,DE     ; }
+ $C05B PUSH HL       ; Stash this address on the stack.
+ $C05C CALL $B958    ; Call #R$B958@main(GetFighterDirection).
+ $C05F POP HL        ; Restore the address from the stack.
+ $C060 JR Z,$C064    ; Jump to #R$C064 if the attacker is facing right.
+ $C062 INC HL        ; {Move on to the second half of the entry, for facing
+ $C063 INC HL        ; left.}
+; Test if the attack is level with the player from side to side.
+@label=TestOpponentAttack_TestAcross
+*$C064 LD ($BE35),HL ; Keep the address of the entry in
+                     ; *#R$BE35@main(Temporary_Value).
+ $C067 LD A,($B9BC)  ; {Add the distance from the entry to the position in
+ $C06A ADD A,(HL)    ; *#R$B9BC@main(Opponent_HitPosition), and write it to *#R$C3C4.
+ $C06B LD B,A        ;
+ $C06C LD ($C3C4),A  ; }
+ $C06F LD HL,($BDA1) ; Point #REGhl at the frame for the player, from
+                     ; *#R$BDA1@main(Fighters_Frame).
+ $C072 LD A,($B9BB)  ; Fetch the position of the player from
+                     ; *#R$B9BB@main(Player_HitPosition).
+ $C075 LD D,(HL)     ; {Fetch the width of the frame, and multiply it by #N$08 to turn it
+ $C076 SLA D         ; into pixels.
+ $C078 SLA D         ;
+ $C07A SLA D         ; }
+ $C07C LD E,A        ; Keep the position of the player in #REGe.
+ $C07D LD A,D        ; {Write the width to *#R$B9C0@main(Hit_FrameWidth).
+ $C07E LD ($B9C0),A  ; }
+ $C081 LD L,B        ; {Test a single pixel, at the position of the attack.
+ $C082 LD H,$01      ; }
+ $C084 CALL $B88C    ; {Call #R$B88C@main(TestOverlap), and return if the attack doesn't
+ $C087 RET C         ; reach the player.}
+ $C088 LD A,L        ; {Work out how far across the frame the attack is, and return if it is
+ $C089 SUB E         ; before the start.
+ $C08A LD B,A        ;
+ $C08B RET C         ; }
+; Find the column and the pixel in the frame.
+ $C08C AND %00000111 ; Keep only bits 0-2, for the pixel.
+ $C08E LD ($B9BD),A  ; Write this to *#R$B9BD@main(Hit_Pixel).
+ $C091 LD A,($BD8E)  ; {Jump to #R$C0A3 if *#R$BD8E@main(Fighters_FrameDirection) shows that
+ $C094 AND A         ; the player is facing right.
+ $C095 JR Z,$C0A3    ; }
+ $C097 LD A,($B9C0)  ; {Count from the other side of the frame, as it is
+ $C09A SUB B         ; flipped.
+ $C09B LD B,A        ; }
+ $C09C AND %00000111 ; Keep only bits 0-2, for the pixel.
+ $C09E XOR %00000111 ; Count this from the other side as well.
+ $C0A0 LD ($B9BD),A  ; Write this to *#R$B9BD@main(Hit_Pixel).
+; Each column has a mask byte and a graphic byte, so there are two bytes
+; for every #N$08 pixels.
+@label=TestOpponentAttack_FindColumn
+*$C0A3 LD A,B        ; Fetch the distance across the frame.
+ $C0A4 AND %11111000 ; Keep only bits 3-7, for the column.
+ $C0A6 SRL A         ; {Divide this by #N($04), to make an offset in the row.
+ $C0A8 SRL A         ; }
+ $C0AA LD ($B9BE),A  ; Write this to *#R$B9BE@main(Hit_Column).
+ $C0AD LD A,($B9BD)  ; Fetch *#R$B9BD@main(Hit_Pixel).
+ $C0B0 XOR %00000111 ; Flip the pixel number to make a bit number, as bit 7 is on the
+                     ; left.
+ $C0B2 LD ($B9BD),A  ; Write this back to *#R$B9BD@main(Hit_Pixel).
+; Test if the attack is level with the player from top to bottom.
+ $C0B5 LD HL,($BDA1) ; {Fetch the height of the frame for the player.
+ $C0B8 INC HL        ;
+ $C0B9 LD H,(HL)     ; }
+ $C0BA LD A,($BDAA)  ; {Fetch the height of the player from *#R$BDAA@main.
+ $C0BD LD L,A        ; }
+ $C0BE PUSH HL       ; Stash both on the stack.
+ $C0BF LD HL,($BE35) ; {Fetch the height of the attack from the entry, and write it to
+ $C0C2 INC HL        ; *#R$C3C5.
+ $C0C3 LD A,(HL)     ;
+ $C0C4 LD ($C3C5),A  ;
+ $C0C7 LD E,A        ; }
+ $C0C8 LD D,$01      ; Test a single row, at the height of the attack.
+ $C0CA POP HL        ; Restore both heights from the stack.
+ $C0CB CALL $B88C    ; {Call #R$B88C@main(TestOverlap), and return if the attack goes over
+ $C0CE RET C         ; or under the player.}
+ $C0CF LD A,E        ; {Work out how far up the frame the attack is, and return if it is at
+ $C0D0 SUB L         ; the bottom.
+ $C0D1 RET Z         ; }
+ $C0D2 CP $04        ; {Return if it is less than #N$04 rows up.
+ $C0D4 RET C         ; }
+; Find this place in the frame, and test if the player is really there.
+ $C0D5 LD C,A        ; Keep the number of rows in #REGc.
+ $C0D6 LD HL,($BDA1) ; {Take this away from the height of the frame, to count the rows down
+ $C0D9 INC HL        ; from the top.
+ $C0DA LD A,(HL)     ;
+ $C0DB SUB C         ;
+ $C0DC LD E,A        ;
+ $C0DD LD D,$00      ; }
+ $C0DF DEC HL        ; {Double the width of the frame to find the length of a row, and write
+ $C0E0 LD A,(HL)     ; it to *#R$BE35@main(Temporary_Value).
+ $C0E1 ADD A,A       ;
+ $C0E2 LD B,A        ;
+ $C0E3 LD ($BE35),A  ; }
+ $C0E6 XOR A         ; {Clear the high byte of this.
+ $C0E7 LD ($BE36),A  ; }
+ $C0EA INC HL        ; {Skip the width and the height.
+ $C0EB INC HL        ; }
+; Move down one row.
+@label=TestOpponentAttack_FindRow
+*$C0EC ADD HL,DE     ; {Add the length of a row, and loop back to #R$C0EC until this is the
+ $C0ED DJNZ $C0EC    ; right one.}
+ $C0EF LD DE,($B9BE) ; {Add the offset for the column, from
+ $C0F3 LD D,$00      ; *#R$B9BE@main(Hit_Column).
+ $C0F5 ADD HL,DE     ; }
+ $C0F6 LD A,($B9BD)  ; {Move the bit number at *#R$B9BD@main(Hit_Pixel) into bits 3-5, where
+ $C0F9 ADD A,A       ; it goes in the instruction.
+ $C0FA ADD A,A       ;
+ $C0FB ADD A,A       ;
+ $C0FC LD B,A        ; }
+ $C0FD LD A,($C10D)  ; Fetch the second byte of the instruction at #R$C10C.
+ $C100 AND %11000111 ; Clear the bit number.
+ $C102 OR B          ; Put in the new bit number.
+ $C103 LD ($C10D),A  ; Write this back to the instruction.
+ $C106 LD B,$03      ; Set a counter for #N$03 rows.
+ $C108 LD DE,($BE35) ; Fetch the length of a row from
+                     ; *#R$BE35@main(Temporary_Value).
+; The mask has a reset bit wherever the fighter is solid. The instruction
+; which tests it is altered above to test the right bit.
+@label=TestOpponentAttack_TestPixel
+*$C10C BIT 0,(HL)    ; {Jump to #R$C11A if the player is solid here.
+ $C10E JR Z,$C11A    ; }
+ $C110 ADD HL,DE     ; {Move down one row and loop back to #R$C10C until #N$03 rows have
+ $C111 DJNZ $C10C    ; been tested.}
+; The attack has missed.
+ $C113 LD HL,$F437   ; {Write #R$F437@bank7(ApproachPlayer) to
+ $C116 LD ($AD93),HL ; *#R$AD93@main(Opponent_NextAction), so that the opponent moves closer.
+                     ; }
+ $C119 RET           ; Return.
+; The attack has hit the player.
+@label=TestOpponentAttack_Hit
+*$C11A LD HL,$BDC6   ; {Clear all #N$04 flags at *#R$BDC6@main(Fighters_OnTop), keeping the
+ $C11D PUSH HL       ; address on the stack.
+ $C11E LD (HL),$00   ;
+ $C120 INC HL        ;
+ $C121 LD (HL),$00   ;
+ $C123 INC HL        ;
+ $C124 LD (HL),$00   ;
+ $C126 INC HL        ;
+ $C127 LD (HL),$00   ; }
+ $C129 POP HL        ; {Set the flag for this fighter, so that they are drawn
+ $C12A LD DE,($BDBA) ; in front.
+ $C12E ADD HL,DE     ;
+ $C12F LD (HL),$01   ; }
+ $C131 LD HL,$B9E5   ; {Write #N$02 to *#R$B9E5@main(Fighters_ActionDelay) for this fighter.
+ $C134 ADD HL,DE     ; This is replaced below.
+ $C135 LD (HL),$02   ; }
+ $C137 LD A,$FF      ; {Write #N$FF to *#R$BD94@main(Fighters_Hit) for the player, and
+ $C139 LD ($BD94),A  ; *#R$B9BF@main(Hit_Landed).
+ $C13C LD ($B9BF),A  ; }
+ $C13F XOR A         ; {Clear the same flag for each of the opponents.
+ $C140 LD ($BD95),A  ;
+ $C143 LD ($BD96),A  ;
+ $C146 LD ($BD97),A  ; }
+ $C149 LD ($B9C7),A  ; Clear *#R$B9C7@main(Buchu_Flying).
+ $C14C LD HL,$B9C3   ; {Write #N$0F to *#R$B9C3@main(Fighters_HitDelay) for this fighter, so
+ $C14F ADD HL,DE     ; that they can't hit again straight away.
+ $C150 LD (HL),$0F   ; }
+ $C152 LD A,$07      ; {Write #N$07 to *#R$BD98@main(Fighters_ShakeTimer), to make the
+ $C154 LD ($BD98),A  ; player shake.}
+; Choose how long this fighter waits before their next action.
+ $C157 CALL $B9AB    ; Call #R$B9AB@main(GetRandomNumber).
+ $C15A AND %00000011 ; Keep only bits 0-1.
+ $C15C OR %00000001  ; Set bit 0, which leaves either #N$01 or #N$03.
+ $C15E LD HL,$B9E5   ; {Write this to *#R$B9E5@main(Fighters_ActionDelay) for
+ $C161 ADD HL,DE     ; this fighter.
+ $C162 LD (HL),A     ; }
+ $C163 PUSH HL       ; {Jump to #R$C173 if *#R$BD92@main(Players_Opponent) shows that the
+ $C164 LD A,($BDBC)  ; opponent isn't Feedle.
+ $C167 LD DE,$BD92   ;
+ $C16A ADD HL,DE     ;
+ $C16B LD A,(HL)     ;
+ $C16C POP HL        ;
+ $C16D CP $04        ;
+ $C16F JR NZ,$C173   ; }
+ $C171 LD (HL),$01   ; Always use #N$01 for Feedle.
+; Get ready to mark the hit.
+@label=TestOpponentAttack_SetMark
+*$C173 LD A,($BACC)  ; {Copy *#R$BACC@main(Fighters_ActionTimer) to
+ $C176 LD ($B9C3),A  ; *#R$B9C3@main(Fighters_HitDelay) for the player, so that the attack which they
+                     ; were making can't land.}
+ $C179 LD A,$2F      ; {Write #COLOUR$2F to *#R$B9C8@main(HitMark_Colour).
+ $C17B LD ($B9C8),A  ; }
+ $C17E LD A,($C3C4)  ; {Copy *#R$C3C4 to *#R$B9C1@main(HitMark_Position).
+ $C181 LD ($B9C1),A  ; }
+ $C184 LD A,($C3C5)  ; {Copy *#R$C3C5 to *#R$B9C2@main(HitMark_Height).
+ $C187 LD ($B9C2),A  ; }
+ $C18A RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #YAKF$EDD3 }
+; { #YAKFTWO$C428 }
+; LIST#
+
+; Find Drawn Positions
+;
+; Used by the routines at #R$C027 and #R$C1D9.
+; .
+; Works out where the player and the current opponent are drawn, as a
+; fighter who is facing left isn't drawn exactly at their position. This goes
+; wrong for one who is facing left and part of the way across a column, as the
+; result is #N$08 pixels too far to the left. A fighter at #N$64 is drawn from
+; #N($68), but this gives #N$60.
+@label=FindDrawnPositions
+c$C18B CALL $B94A    ; {Call #R$B94A@main(GetHorizontalPosition), and keep the position in
+ $C18E LD B,A        ; #REGb.}
+ $C18F CALL $B958    ; {Call #R$B958@main(GetFighterDirection), and jump to #R$C1AB if the
+ $C192 JR Z,$C1AB    ; opponent is facing right.}
+; The opponent is facing left.
+ $C194 LD A,B        ; Fetch the position.
+ $C195 AND %00000111 ; Keep only bits 0-2.
+ $C197 JR NZ,$C1A1   ; Jump to #R$C1A1 if this is part of the way across a column. This is
+                     ; a mistake, as #R$B5D8@main(DrawFighter) draws the frame at the next column and
+                     ; not this one.
+; Move to the middle of the column.
+@label=FindDrawnPositions_OpponentMiddle
+*$C199 LD A,B        ; Fetch the position.
+ $C19A AND %11111000 ; Move to the start of the column.
+ $C19C ADD A,$04     ; Add #N$04 pixels.
+ $C19E LD B,A        ; Keep the new position in #REGb.
+ $C19F JR $C1A5      ; Jump to #R$C1A5.
+; Move to the start of the column.
+@label=FindDrawnPositions_OpponentStart
+*$C1A1 LD A,B        ; Fetch the position.
+ $C1A2 AND %11111000 ; Move to the start of the column.
+ $C1A4 LD B,A        ; Keep the new position in #REGb.
+; Store the position of the opponent.
+@label=FindDrawnPositions_SetOpponent
+*$C1A5 LD A,B        ; {Write the position to
+ $C1A6 LD ($B9BC),A  ; *#R$B9BC@main(Opponent_HitPosition).}
+ $C1A9 JR $C1B2      ; Jump to #R$C1B2.
+; The opponent is facing right.
+@label=FindDrawnPositions_OpponentRight
+*$C1AB LD A,B        ; Fetch the position.
+ $C1AC AND %00000111 ; Keep only bits 0-2.
+ $C1AE JR NZ,$C199   ; Jump to #R$C199 if this is part of the way across a
+                     ; column.
+ $C1B0 JR $C1A1      ; Jump to #R$C1A1.
+; Now do the same for the player.
+@label=FindDrawnPositions_Player
+*$C1B2 LD A,($BDA9)  ; {Fetch the position of the player from
+ $C1B5 LD B,A        ; *#R$BDA9@main(Fighters_Position), and keep it in #REGb.}
+ $C1B6 LD A,($BD8E)  ; {Jump to #R$C1D2 if *#R$BD8E@main(Fighters_FrameDirection) shows that
+ $C1B9 AND A         ; the player is facing right.
+ $C1BA JR Z,$C1D2    ; }
+; The player is facing left.
+ $C1BC LD A,B        ; Fetch the position.
+ $C1BD AND %00000111 ; Keep only bits 0-2.
+ $C1BF JR NZ,$C1C9   ; Jump to #R$C1C9 if this is part of the way across a column, which is
+                     ; the same mistake as above.
+; Move to the middle of the column.
+@label=FindDrawnPositions_PlayerMiddle
+*$C1C1 LD A,B        ; Fetch the position.
+ $C1C2 AND %11111000 ; Move to the start of the column.
+ $C1C4 ADD A,$04     ; Add #N$04 pixels.
+ $C1C6 LD B,A        ; Keep the new position in #REGb.
+ $C1C7 JR $C1CD      ; Jump to #R$C1CD.
+; Move to the start of the column.
+@label=FindDrawnPositions_PlayerStart
+*$C1C9 LD A,B        ; Fetch the position.
+ $C1CA AND %11111000 ; Move to the start of the column.
+ $C1CC LD B,A        ; Keep the new position in #REGb.
+; Store the position of the player.
+@label=FindDrawnPositions_SetPlayer
+*$C1CD LD A,B        ; {Write the position to
+ $C1CE LD ($B9BB),A  ; *#R$B9BB@main(Player_HitPosition).}
+ $C1D1 RET           ; Return.
+; The player is facing right.
+@label=FindDrawnPositions_PlayerRight
+*$C1D2 LD A,B        ; Fetch the position.
+ $C1D3 AND %00000111 ; Keep only bits 0-2.
+ $C1D5 JR NZ,$C1C1   ; Jump to #R$C1C1 if this is part of the way across a
+                     ; column.
+ $C1D7 JR $C1C9      ; Jump to #R$C1C9.
+
+; Test Player Attack
+;
+; Used by the routine at #R$C027.
+; .
+; Tests if an attack by the player hits any of the opponents, and adds the
+; points to their score.
+@label=TestPlayerAttack
+c$C1D9 LD A,($BDCC)  ; {Return if *#R$BDCC@main(Opponent_Energy) shows that the opponent has
+ $C1DC AND A         ; no energy left.
+ $C1DD RET Z         ; }
+ $C1DE LD HL,$B9C3   ; {Jump to #R$C1E7 if *#R$B9C3@main(Fighters_HitDelay) shows that the
+ $C1E1 LD A,(HL)     ; player doesn't have to wait.
+ $C1E2 AND A         ;
+ $C1E3 JR Z,$C1E7    ; }
+; The player has landed a hit recently, so they can't land another one
+; yet.
+ $C1E5 DEC (HL)      ; Take one off the delay.
+ $C1E6 RET           ; Return.
+; Find out how many opponents to test.
+@label=TestPlayerAttack_Start
+*$C1E7 LD HL,($BDBC) ; {Fetch the opponent for the current player, from
+ $C1EA LD DE,$BD92   ; *#R$BD92@main(Players_Opponent).
+ $C1ED ADD HL,DE     ;
+ $C1EE LD A,(HL)     ; }
+ $C1EF CP $04        ; {Start with #N$03 opponents for Feedle, or #N$01 for
+ $C1F1 LD A,$03      ; everybody else.
+ $C1F3 JR Z,$C1F7    ;
+ $C1F5 LD A,$01      ; }
+; Test the next opponent.
+@label=TestPlayerAttack_Loop
+*$C1F7 PUSH AF       ; Stash the opponent counter on the stack.
+ $C1F8 LD ($BDBA),A  ; Write the number of this opponent to
+                     ; *#R$BDBA@main(Current_Fighter).
+ $C1FB CALL $C18B    ; Call #R$C18B.
+ $C1FE LD A,($B895)  ; {Point #REGhl at the entry in #R$C3C6 for this attack, from
+ $C201 LD L,A        ; *#R$B895@main(Fighters_AttackNumber).
+ $C202 LD H,$00      ;
+ $C204 ADD HL,HL     ;
+ $C205 ADD HL,HL     ;
+ $C206 LD DE,$C3C6   ;
+ $C209 ADD HL,DE     ; }
+ $C20A LD A,($BD8E)  ; {Jump to #R$C212 if *#R$BD8E@main(Fighters_FrameDirection) shows that
+ $C20D AND A         ; the player is facing right.
+ $C20E JR Z,$C212    ; }
+ $C210 INC HL        ; {Move on to the second half of the entry, for facing
+ $C211 INC HL        ; left.}
+; Test if the attack is level with the opponent from side to side.
+@label=TestPlayerAttack_TestAcross
+*$C212 LD ($BE35),HL ; Keep the address of the entry in
+                     ; *#R$BE35@main(Temporary_Value).
+ $C215 LD A,($B9BB)  ; {Add the distance from the entry to the position in
+ $C218 ADD A,(HL)    ; *#R$B9BB@main(Player_HitPosition), and write it to *#R$C3C4.
+ $C219 LD B,A        ;
+ $C21A LD ($C3C4),A  ; }
+ $C21D LD HL,($BDBA) ; {Point #REGhl at the frame for this opponent, from
+ $C220 LD DE,$BDA1   ; *#R$BDA1@main(Fighters_Frame).
+ $C223 ADD HL,HL     ;
+ $C224 ADD HL,DE     ;
+ $C225 LD E,(HL)     ;
+ $C226 INC HL        ;
+ $C227 LD D,(HL)     ;
+ $C228 EX DE,HL      ; }
+ $C229 LD A,($B9BC)  ; Fetch the position of the opponent from
+                     ; *#R$B9BC@main(Opponent_HitPosition).
+ $C22C LD D,(HL)     ; {Fetch the width of the frame, and multiply it by #N$08 to turn it
+ $C22D SLA D         ; into pixels.
+ $C22F SLA D         ;
+ $C231 SLA D         ; }
+ $C233 LD E,A        ; Keep the position of the opponent in #REGe.
+ $C234 LD A,D        ; {Write the width to *#R$B9C0@main(Hit_FrameWidth).
+ $C235 LD ($B9C0),A  ; }
+ $C238 LD L,B        ; {Test a single pixel, at the position of the attack.
+ $C239 LD H,$01      ; }
+ $C23B CALL $B88C    ; {Call #R$B88C@main(TestOverlap), and jump to #R$C3BE if the attack
+ $C23E JP C,$C3BE    ; doesn't reach the opponent.}
+ $C241 LD A,L        ; {Work out how far across the frame the attack is, and jump to #R$C3BE
+ $C242 SUB E         ; if it is before the start.
+ $C243 LD B,A        ;
+ $C244 JP C,$C3BE    ; }
+; Find the column and the pixel in the frame.
+ $C247 AND %00000111 ; Keep only bits 0-2, for the pixel.
+ $C249 LD ($B9BD),A  ; Write this to *#R$B9BD@main(Hit_Pixel).
+ $C24C CALL $B958    ; {Call #R$B958@main(GetFighterDirection), and jump to #R$C25D if the
+ $C24F JR Z,$C25D    ; opponent is facing right.}
+ $C251 LD A,($B9C0)  ; {Count from the other side of the frame, as it is
+ $C254 SUB B         ; flipped.
+ $C255 LD B,A        ; }
+ $C256 AND %00000111 ; Keep only bits 0-2, for the pixel.
+ $C258 XOR %00000111 ; Count this from the other side as well.
+ $C25A LD ($B9BD),A  ; Write this to *#R$B9BD@main(Hit_Pixel).
+; Each column has a mask byte and a graphic byte, so there are two bytes
+; for every #N$08 pixels.
+@label=TestPlayerAttack_FindColumn
+*$C25D LD A,B        ; Fetch the distance across the frame.
+ $C25E AND %11111000 ; Keep only bits 3-7, for the column.
+ $C260 SRL A         ; {Divide this by #N($04), to make an offset in the row.
+ $C262 SRL A         ; }
+ $C264 LD ($B9BE),A  ; Write this to *#R$B9BE@main(Hit_Column).
+ $C267 LD A,($B9BD)  ; Fetch *#R$B9BD@main(Hit_Pixel).
+ $C26A XOR %00000111 ; Flip the pixel number to make a bit number, as bit 7 is on the
+                     ; left.
+ $C26C LD ($B9BD),A  ; Write this back to *#R$B9BD@main(Hit_Pixel).
+; Test if the attack is level with the opponent from top to bottom.
+ $C26F LD HL,($BDBA) ; {Point #REGhl at the frame for this opponent, from
+ $C272 LD DE,$BDA1   ; *#R$BDA1@main(Fighters_Frame).
+ $C275 ADD HL,HL     ;
+ $C276 ADD HL,DE     ;
+ $C277 LD E,(HL)     ;
+ $C278 INC HL        ;
+ $C279 LD D,(HL)     ;
+ $C27A EX DE,HL      ; }
+ $C27B INC HL        ; {Fetch the height of the frame.
+ $C27C LD H,(HL)     ; }
+ $C27D PUSH HL       ; Stash this on the stack.
+ $C27E LD HL,($BDBA) ; {Fetch the height of the opponent from *#R$BDAA@main.
+ $C281 ADD HL,HL     ;
+ $C282 LD DE,$BDAA   ;
+ $C285 ADD HL,DE     ;
+ $C286 LD A,(HL)     ; }
+ $C287 POP HL        ; {Put both heights together in #REGhl, and stash them on
+ $C288 LD L,A        ; the stack.
+ $C289 PUSH HL       ; }
+ $C28A LD HL,($BE35) ; {Fetch the height of the attack from the entry, and write it to
+ $C28D INC HL        ; *#R$C3C5.
+ $C28E LD A,(HL)     ;
+ $C28F LD ($C3C5),A  ;
+ $C292 LD E,A        ; }
+ $C293 LD D,$01      ; Test a single row, at the height of the attack.
+ $C295 POP HL        ; Restore both heights from the stack.
+ $C296 CALL $B88C    ; {Call #R$B88C@main(TestOverlap), and jump to #R$C3BE if the attack
+ $C299 JP C,$C3BE    ; goes over or under the opponent.}
+ $C29C LD A,E        ; {Work out how far up the frame the attack is, and jump to #R$C3BE if
+ $C29D SUB L         ; it is at the bottom.
+ $C29E JP Z,$C3BE    ; }
+ $C2A1 CP $04        ; {Jump to #R$C3BE if it is less than #N$04 rows up.
+ $C2A3 JP C,$C3BE    ; }
+; Find this place in the frame, and test if the opponent is really there.
+ $C2A6 LD C,A        ; Keep the number of rows in #REGc.
+ $C2A7 LD HL,($BDBA) ; {Point #REGhl at the frame for this opponent, from
+ $C2AA LD DE,$BDA1   ; *#R$BDA1@main(Fighters_Frame).
+ $C2AD ADD HL,HL     ;
+ $C2AE ADD HL,DE     ;
+ $C2AF LD E,(HL)     ;
+ $C2B0 INC HL        ;
+ $C2B1 LD D,(HL)     ;
+ $C2B2 EX DE,HL      ; }
+ $C2B3 INC HL        ; {Take the number of rows away from the height of the frame, to count
+ $C2B4 LD A,(HL)     ; them down from the top.
+ $C2B5 SUB C         ;
+ $C2B6 LD E,A        ;
+ $C2B7 LD D,$00      ; }
+ $C2B9 DEC HL        ; {Double the width of the frame to find the length of a row, and write
+ $C2BA LD A,(HL)     ; it to *#R$BE35@main(Temporary_Value).
+ $C2BB ADD A,A       ;
+ $C2BC LD B,A        ;
+ $C2BD LD ($BE35),A  ; }
+ $C2C0 XOR A         ; {Clear the high byte of this.
+ $C2C1 LD ($BE36),A  ; }
+ $C2C4 INC HL        ; {Skip the width and the height.
+ $C2C5 INC HL        ; }
+; Move down one row.
+@label=TestPlayerAttack_FindRow
+*$C2C6 ADD HL,DE     ; {Add the length of a row, and loop back to #R$C2C6 until this is the
+ $C2C7 DJNZ $C2C6    ; right one.}
+ $C2C9 LD DE,($B9BE) ; {Add the offset for the column, from *#R$B9BE@main(Hit_Column). This
+ $C2CD ADD HL,DE     ; also fetches *#R$B9BF@main(Hit_Landed), so if an opponent landed a hit in this
+                     ; step then the wrong part of memory is tested.}
+ $C2CE LD A,($B9BD)  ; {Move the bit number at *#R$B9BD@main(Hit_Pixel) into bits 3-5, where
+ $C2D1 ADD A,A       ; it goes in the instruction.
+ $C2D2 ADD A,A       ;
+ $C2D3 ADD A,A       ;
+ $C2D4 LD B,A        ; }
+ $C2D5 LD A,($C2E5)  ; Fetch the second byte of the instruction at #R$C2E4.
+ $C2D8 AND %11000111 ; Clear the bit number.
+ $C2DA OR B          ; Put in the new bit number.
+ $C2DB LD ($C2E5),A  ; Write this back to the instruction.
+ $C2DE LD B,$03      ; Set a counter for #N$03 rows.
+ $C2E0 LD DE,($BE35) ; Fetch the length of a row from
+                     ; *#R$BE35@main(Temporary_Value).
+; The mask has a reset bit wherever the fighter is solid. The instruction
+; which tests it is altered above to test the right bit.
+@label=TestPlayerAttack_TestPixel
+*$C2E4 BIT 0,(HL)    ; {Jump to #R$C2EE if the opponent is solid here.
+ $C2E6 JR Z,$C2EE    ; }
+ $C2E8 ADD HL,DE     ; {Move down one row and loop back to #R$C2E4 until #N$03 rows have
+ $C2E9 DJNZ $C2E4    ; been tested.}
+ $C2EB JP $C3BE      ; Jump to #R$C3BE, as the attack has missed.
+; The attack has hit something.
+@label=TestPlayerAttack_Hit
+*$C2EE LD HL,($BDBC) ; {Fetch the opponent for the current player, from
+ $C2F1 LD DE,$BD92   ; *#R$BD92@main(Players_Opponent).
+ $C2F4 ADD HL,DE     ;
+ $C2F5 LD A,(HL)     ; }
+ $C2F6 CP $04        ; {Jump to #R$C307 if the opponent isn't Feedle.
+ $C2F8 JR NZ,$C307   ; }
+ $C2FA LD DE,($BDBA) ; {Jump to #R$C3BE if *#R$B9D2@main(Fighters_OffScreen) shows that this
+ $C2FE LD HL,$B9D2   ; attacker is waiting to come back in, as they can't be hit.
+ $C301 ADD HL,DE     ;
+ $C302 LD A,(HL)     ;
+ $C303 AND A         ;
+ $C304 JP NZ,$C3BE   ; }
+; The opponent has been hit.
+@label=TestPlayerAttack_SetMark
+*$C307 LD DE,($BDBA) ; Fetch the number of this opponent.
+ $C30B LD A,($C3C4)  ; {Copy *#R$C3C4 to *#R$B9C1@main(HitMark_Position).
+ $C30E LD ($B9C1),A  ; }
+ $C311 LD A,($C3C5)  ; {Copy *#R$C3C5 to *#R$B9C2@main(HitMark_Height).
+ $C314 LD ($B9C2),A  ; }
+ $C317 LD A,($BACC)  ; Fetch *#R$BACC@main(Fighters_ActionTimer).
+ $C31A OR %00000001  ; Set bit 0, so that this is never zero.
+ $C31C LD ($B9C3),A  ; Write this to *#R$B9C3@main(Fighters_HitDelay) for the player, so
+                     ; that one attack can't hit twice.
+ $C31F LD HL,$BD94   ; {Point #REGhl at the entry for this opponent in
+ $C322 ADD HL,DE     ; *#R$BD94@main(Fighters_Hit).}
+ $C323 LD A,$FF      ; {Write #N$FF there, and to *#R$B9BF@main(Hit_Landed).
+ $C325 LD (HL),A     ;
+ $C326 LD ($B9BF),A  ; }
+ $C329 LD HL,$B9E5   ; {Write #N$01 to *#R$B9E5@main(Fighters_ActionDelay) for this
+ $C32C ADD HL,DE     ; opponent.
+ $C32D LD (HL),$01   ; }
+ $C32F XOR A         ; {Clear *#R$BD94@main(Fighters_Hit) for the player, so if both of them
+ $C330 LD ($BD94),A  ; land a hit in the same step then only the opponent loses any energy.
+                     ; }
+ $C333 LD ($B9C7),A  ; Clear *#R$B9C7@main(Buchu_Flying).
+ $C336 LD A,$2A      ; {Write #COLOUR$2A to *#R$B9C8@main(HitMark_Colour).
+ $C338 LD ($B9C8),A  ; }
+ $C33B LD HL,$BDC6   ; {Set *#R$BDC6@main(Fighters_OnTop) for the player, so that they are
+ $C33E LD (HL),$01   ; drawn in front, and clear it for all of the opponents.
+ $C340 INC HL        ;
+ $C341 LD (HL),$00   ;
+ $C343 INC HL        ;
+ $C344 LD (HL),$00   ;
+ $C346 INC HL        ;
+ $C347 LD (HL),$00   ; }
+; Add the points for this attack to the score.
+ $C349 LD A,($B895)  ; {Point #REGhl at the entry in #R$C482 for this attack, from
+ $C34C LD L,A        ; *#R$B895@main(Fighters_AttackNumber).
+ $C34D LD H,$00      ;
+ $C34F ADD HL,HL     ;
+ $C350 ADD HL,HL     ;
+ $C351 LD DE,$C482   ;
+ $C354 ADD HL,DE     ; }
+ $C355 LD D,(HL)     ; {Fetch the amount to add and the digit to add it to.
+ $C356 INC HL        ;
+ $C357 LD E,(HL)     ; }
+ $C358 INC HL        ; {Move on to the other half of the entry, and stash the address on the
+ $C359 PUSH HL       ; stack.}
+ $C35A LD A,($BDBC)  ; {Point #REGhl at the score for player one, in
+ $C35D AND A         ; #R$BE39@main(Messages_Scores), and jump to #R$C366 if
+ $C35E LD HL,$BE3E   ; *#R$BDBC@main(Current_Player) shows that they are playing.
+ $C361 JR Z,$C366    ; }
+ $C363 LD HL,$BE47   ; Point #REGhl at the score for player two.
+; There are two digits to add to for each attack.
+@label=TestPlayerAttack_AddPoints
+*$C366 PUSH HL       ; {Call #R$AA99@main(AddToScore), keeping the address of the score on
+ $C367 CALL $AA99    ; the stack.}
+ $C36A POP BC        ; Restore the address of the score from the stack.
+ $C36B POP HL        ; Restore the address of the entry from the stack.
+ $C36C LD D,(HL)     ; {Fetch the second amount and digit.
+ $C36D INC HL        ;
+ $C36E LD E,(HL)     ; }
+ $C36F LD H,B        ; {Call #R$AA99@main(AddToScore) again.
+ $C370 LD L,C        ;
+ $C371 CALL $AA99    ; }
+; Make the opponent shake.
+ $C374 LD DE,($BDBA) ; Fetch the number of this opponent.
+ $C378 LD A,($B9E2)  ; Fetch *#R$B9E2@main(Random_Number).
+ $C37B AND %00000111 ; Keep only bits 0-2.
+ $C37D OR %00000011  ; Set bits 0-1, which leaves either #N$03 or #N$07.
+ $C37F LD HL,$BD98   ; {Write this to *#R$BD98@main(Fighters_ShakeTimer) for
+ $C382 ADD HL,DE     ; this opponent.
+ $C383 LD (HL),A     ; }
+ $C384 LD HL,($BDBC) ; {Fetch the opponent for the current player, from
+ $C387 LD BC,$BD92   ; *#R$BD92@main(Players_Opponent).
+ $C38A ADD HL,BC     ;
+ $C38B LD A,(HL)     ; }
+ $C38C CP $04        ; {Jump to #R$C396 if it isn't Feedle.
+ $C38E JR NZ,$C396   ; }
+ $C390 LD HL,$BD98   ; {Clear *#R$BD98@main(Fighters_ShakeTimer) for this attacker, as
+ $C393 ADD HL,DE     ; Feedle slides away instead.
+ $C394 LD (HL),$00   ; }
+; Work towards an extra life.
+@label=TestPlayerAttack_ExtraLife
+*$C396 LD HL,$B9C3   ; {Write #N$1E to *#R$B9C3@main(Fighters_HitDelay) for this opponent,
+ $C399 ADD HL,DE     ; so that they can't hit back straight away.
+ $C39A LD (HL),$1E   ; }
+ $C39C LD HL,($B895) ; {Fetch the number of points for this attack from #R$C4C2, in
+ $C39F LD H,$00      ; hundreds.
+ $C3A1 LD DE,$C4C2   ;
+ $C3A4 ADD HL,DE     ;
+ $C3A5 LD B,(HL)     ; }
+ $C3A6 LD HL,($BDBC) ; {Point #REGhl at the entry for the current player in
+ $C3A9 LD DE,$B9CB   ; *#R$B9CB@main(Players_ExtraLifeCountdown).
+ $C3AC ADD HL,DE     ; }
+ $C3AD LD A,(HL)     ; {Take away the points.
+ $C3AE SUB B         ;
+ $C3AF LD (HL),A     ; }
+ $C3B0 JR Z,$C3B4    ; {Jump to #R$C3BE if there are still some points to go.
+ $C3B2 JR NC,$C3BE   ; }
+; The player has earned an extra life.
+@label=TestPlayerAttack_NewLife
+*$C3B4 LD (HL),$FA   ; Start again from #N($FA), which is an extra life every 25,000
+                     ; points.
+; See #POKE(don't_add_extra_lives_128k,Don't Add Extra Lives (128K)).
+ $C3B6 LD HL,($BDBC) ; {Add one to *#R$BDCD@main(Players_Lives) for the current
+ $C3B9 LD DE,$BDCD   ; player.
+ $C3BC ADD HL,DE     ;
+ $C3BD INC (HL)      ; }
+; Move on to the next opponent.
+@label=TestPlayerAttack_Next
+*$C3BE POP AF        ; {Restore the opponent counter from the stack, and loop back to
+ $C3BF DEC A         ; #R$C1F7 until all of the opponents have been tested.
+ $C3C0 JP NZ,$C1F7   ; }
+ $C3C3 RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #YAKF$EDD3 }
+; { #YAKF$F321 }
+; { #YAKFTWO$BF6F }
+; LIST#
+
+; Attack Variables
+;
+; The point which is being tested, and where the hit mark goes if the
+; attack lands.
+@label=Attack_Position
+g$C3C4 DEFB $00      ; Horizontal position.
+@label=Attack_Height
+ $C3C5 DEFB $00      ; Height.
+
+; Table: Hit Points
+;
+; Where each attack lands: the distance from the left of the fighter in
+; pixels, and the height above their feet. There are two of each, for facing
+; right and then facing left.
+;
+; .
+;
+; These are for the player.
+@label=Table_HitPoints
+b$C3C6 DEFB $26,$26,$02,$26 ; #N$00: #R$E5FA@bank7(Perform Up Left Punch).
+ $C3CA DEFB $27,$1F,$01,$1F ; #N$01: #R$E4F1@bank7(Perform Up Punch).
+ $C3CE DEFB $1D,$1F,$03,$1F ; #N$02: #R$E6A2@bank7(Perform Up Right Punch).
+ $C3D2 DEFB $1F,$25,$01,$25 ; #N$03: #R$E772@bank7(Perform Left Punch).
+ $C3D6 DEFB $27,$1B,$01,$1B ; #N$04: #R$E540@bank7(Perform Right Punch).
+ $C3DA DEFB $23,$1B,$05,$1B ; #N$05: #R$E747@bank7(Perform Down Right Punch).
+ $C3DE DEFB $24,$09,$01,$09 ; #N$06: #R$E64C@bank7(Perform Down Punch).
+ $C3E2 DEFB $11,$20,$13,$20 ; #N$07: #R$E677@bank7(Perform Down Left Punch).
+ $C3E6 DEFB $2C,$28,$09,$28 ; #N$08: #R$E7D5@bank7(Perform Up Left Kick).
+ $C3EA DEFB $27,$23,$01,$23 ; #N$09: #R$E4C5@bank7(Perform Up Kick).
+ $C3EE DEFB $27,$1B,$01,$1B ; #N$0A: #R$E524@bank7(Perform Right Kick).
+ $C3F2 DEFB $27,$06,$01,$06 ; #N$0B: #R$E7AA@bank7(Perform Down Right Kick).
+ $C3F6 DEFB $27,$06,$01,$06 ; #N$0C: #R$E55C@bank7(Perform Down Kick).
+ $C3FA DEFB $1D,$23,$0B,$23 ; #N$0D: #R$E578@bank7(Perform Down Left Kick).
+ $C3FE DEFB $27,$22,$01,$22 ; #N$0E: #R$E5C2@bank7(Perform Left Kick).
+ $C402 DEFB $1C,$20,$04,$20 ; #N$0F: #R$E879@bank7(Perform Up Right Kick).
+; The rest are for the opponents, starting with Buchu.
+ $C406 DEFB $24,$21,$09,$21 ; #N$10: #R$E91C@bank7(Kick With Buchu).
+ $C40A DEFB $23,$06,$0A,$06 ; #N$11: #R$E939@bank7(Punch Low With Buchu).
+ $C40E DEFB $24,$19,$09,$19 ; #N$12: Unused.
+ $C412 DEFB $30,$2F,$03,$2F ; #N$13: #R$E94B@bank7(Fly High With Buchu).
+ $C416 DEFB $30,$20,$03,$20 ; #N$14: #R$EA03@bank7(Fly Middle With Buchu).
+ $C41A DEFB $30,$14,$03,$14 ; #N$15: #R$E9A7@bank7(Fly Low With Buchu).
+; These are for Star.
+ $C41E DEFB $25,$21,$08,$21 ; #N$16: #R$EAD3@bank7(Kick High With Star).
+ $C422 DEFB $26,$06,$02,$06 ; #N$17: Unused.
+ $C426 DEFB $27,$19,$08,$19 ; #N$18: #R$EAE9@bank7(Kick With Star).
+; These are for Nuncha.
+ $C42A DEFB $28,$21,$02,$21 ; #N$19: #R$EAFC@bank7(Strike High With Nuncha).
+ $C42E DEFB $25,$19,$02,$19 ; #N$1A: #R$EB0F@bank7(Strike With Nuncha).
+ $C432 DEFB $25,$06,$02,$06 ; #N$1B: #R$EB22@bank7(Strike Low With Nuncha).
+; These are for Pole.
+ $C436 DEFB $2F,$21,$08,$21 ; #N$1C: #R$EB38@bank7(Strike High With Pole).
+ $C43A DEFB $2F,$19,$08,$19 ; #N$1D: #R$EB4B@bank7(Strike With Pole).
+ $C43E DEFB $2F,$06,$08,$06 ; #N$1E: #R$EB5E@bank7(Strike Low With Pole).
+; These are for Feedle.
+ $C442 DEFB $1F,$27,$00,$27 ; #N$1F: #R$EBE3@bank7(Punch High With Feedle).
+ $C446 DEFB $1F,$06,$01,$06 ; #N$20: #R$EC00@bank7(Punch Low With Feedle).
+ $C44A DEFB $1F,$1A,$00,$1A ; #N$21: #R$EC13@bank7(Punch With Feedle).
+; No attack uses these two entries.
+ $C44E DEFB $00,$19,$00,$19 ; #N$22: Unused.
+ $C452 DEFB $00,$21,$00,$21 ; #N$23: Unused.
+; These are for Club.
+ $C456 DEFB $26,$19,$02,$19 ; #N$24: #R$ED00@bank7(Strike With Club).
+ $C45A DEFB $26,$06,$02,$06 ; #N$25: #R$ED13@bank7(Strike Low With Club).
+; These are for Fan.
+ $C45E DEFB $25,$23,$02,$23 ; #N$26: #R$ED37@bank7(Kick High With Fan).
+ $C462 DEFB $25,$19,$02,$19 ; #N$27: #R$ED4D@bank7(Kick With Fan).
+ $C466 DEFB $00,$06,$00,$06 ; #N$28: Unused.
+; These are for Sword.
+ $C46A DEFB $2F,$21,$02,$21 ; #N$29: #R$EDB8@bank7(Swing High With Sword).
+ $C46E DEFB $2F,$18,$02,$18 ; #N$2A: #R$EDCB@bank7(Swing With Sword).
+ $C472 DEFB $2F,$06,$02,$06 ; #N$2B: #R$EDDE@bank7(Swing Low With Sword).
+; These are for Tonfun.
+ $C476 DEFB $27,$21,$02,$21 ; #N$2C: #R$EDF1@bank7(Kick High With Tonfun).
+ $C47A DEFB $27,$18,$02,$18 ; #N$2D: #R$EE04@bank7(Strike With Tonfun).
+ $C47E DEFB $27,$06,$02,$06 ; #N$2E: #R$EE17@bank7(Strike Low With Tonfun).
+; View the equivalent data in;
+; #LIST
+; { #YAKF$7940 }
+; { #YAKFTWO$BE51 }
+; { #YAKFTWO$C81C }
+; LIST#
+
+; Table: Points
+;
+; The points for each attack by the player. There are two amounts to add,
+; and each one is followed by the digit of the score to add it to.
+@label=Table_Points
+b$C482 DEFB $05,$05,$01,$04 ; Up left punch: 1,500 points.
+ $C486 DEFB $00,$05,$02,$04 ; Up punch: 2,000 points.
+ $C48A DEFB $05,$05,$01,$04 ; Up right punch: 1,500 points.
+ $C48E DEFB $05,$05,$00,$04 ; Left punch: 500 points.
+ $C492 DEFB $05,$05,$00,$04 ; Right punch: 500 points.
+ $C496 DEFB $00,$05,$01,$04 ; Down right punch: 1,000 points.
+ $C49A DEFB $00,$05,$01,$04 ; Down punch: 1,000 points.
+ $C49E DEFB $05,$05,$01,$04 ; Down left punch: 1,500 points.
+ $C4A2 DEFB $00,$05,$01,$04 ; Up left kick: 1,000 points.
+ $C4A6 DEFB $00,$05,$02,$04 ; Up kick: 2,000 points.
+ $C4AA DEFB $05,$05,$00,$04 ; Right kick: 500 points.
+ $C4AE DEFB $00,$05,$01,$04 ; Down right kick: 1,000 points.
+ $C4B2 DEFB $05,$05,$00,$04 ; Down kick: 500 points.
+ $C4B6 DEFB $00,$05,$01,$04 ; Down left kick: 1,000 points.
+ $C4BA DEFB $05,$05,$01,$04 ; Left kick: 1,500 points.
+ $C4BE DEFB $00,$05,$01,$04 ; Up right kick: 1,000 points.
+; View the equivalent data in;
+; #LIST
+; { #YAKF$AE6C }
+; LIST#
+
+; Table: Extra Life Points
+;
+; The same points as #R$C482, in hundreds. #R$C1D9 uses these to count
+; down to an extra life.
+@label=Table_ExtraLifePoints
+b$C4C2 DEFB $0F      ; Up left punch: 1,500 points.
+ $C4C3 DEFB $14      ; Up punch: 2,000 points.
+ $C4C4 DEFB $0F      ; Up right punch: 1,500 points.
+ $C4C5 DEFB $05      ; Left punch: 500 points.
+ $C4C6 DEFB $05      ; Right punch: 500 points.
+ $C4C7 DEFB $0A      ; Down right punch: 1,000 points.
+ $C4C8 DEFB $0A      ; Down punch: 1,000 points.
+ $C4C9 DEFB $0F      ; Down left punch: 1,500 points.
+ $C4CA DEFB $0A      ; Up left kick: 1,000 points.
+ $C4CB DEFB $14      ; Up kick: 2,000 points.
+ $C4CC DEFB $05      ; Right kick: 500 points.
+ $C4CD DEFB $0A      ; Down right kick: 1,000 points.
+ $C4CE DEFB $05      ; Down kick: 500 points.
+ $C4CF DEFB $0A      ; Down left kick: 1,000 points.
+ $C4D0 DEFB $0F      ; Left kick: 1,500 points.
+ $C4D1 DEFB $0A      ; Up right kick: 1,000 points.
+
+; Unused
+u$C4D2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C4E2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C4F2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C502 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C512 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C522 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C532 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C542 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C552 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C562 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C572 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C582 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C592 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C5A2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C5B2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C5C2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C5D2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C5E2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C5F2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C602 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C612 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C622 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C632 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C642 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C652 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C662 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C672 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C682 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C692 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C6A2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C6B2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C6C2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C6D2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C6E2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C6F2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C702 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C712 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C722 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C732 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C742 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C752 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C762 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C772 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C782 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C792 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C7A2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C7B2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C7C2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C7D2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C7E2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C7F2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C802 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C812 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C822 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C832 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C842 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C852 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C862 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C872 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C882 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C892 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C8A2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C8B2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C8C2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C8D2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C8E2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C8F2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C902 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C912 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C922 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C932 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C942 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C952 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C962 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C972 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C982 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C992 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C9A2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C9B2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C9C2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C9D2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C9E2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $C9F2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CA02 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CA12 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CA22 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CA32 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CA42 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CA52 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CA62 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CA72 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CA82 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CA92 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CAA2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CAB2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CAC2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CAD2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CAE2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CAF2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CB02 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CB12 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CB22 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CB32 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CB42 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CB52 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CB62 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CB72 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CB82 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CB92 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CBA2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CBB2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CBC2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CBD2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $CBE2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $CBF2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CC02 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $CC12 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $CC22 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $CC32 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $CC42 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CC52 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $CC62 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $CC72 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $CC82 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $CC92 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CCA2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $CCB2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $CCC2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $CCD2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $CCE2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CCF2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $CD02 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $CD12 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $CD22 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $CD32 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CD42 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $CD52 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $CD62 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $CD72 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $CD82 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CD92 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $CDA2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $CDB2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $CDC2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $CDD2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CDE2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $CDF2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $CE02 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $CE12 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $CE22 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CE32 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $CE42 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $CE52 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $CE62 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $CE72 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CE82 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $CE92 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $CEA2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $CEB2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $CEC2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CED2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $CEE2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $CEF2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $CF02 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $CF12 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CF22 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $CF32 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $CF42 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $CF52 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $CF62 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CF72 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $CF82 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $CF92 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $CFA2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $CFB2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $CFC2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $CFD2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $CFE2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $CFF2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D002 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D012 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D022 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D032 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D042 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D052 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D062 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D072 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D082 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D092 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D0A2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D0B2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D0C2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D0D2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D0E2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D0F2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D102 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D112 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D122 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D132 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D142 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D152 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D162 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D172 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D182 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D192 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D1A2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D1B2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D1C2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D1D2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D1E2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D1F2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D202 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D212 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D222 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D232 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D242 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D252 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D262 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D272 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D282 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D292 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D2A2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D2B2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D2C2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D2D2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D2E2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D2F2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D302 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D312 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D322 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D332 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D342 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D352 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D362 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D372 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D382 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D392 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D3A2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D3B2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D3C2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D3D2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D3E2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D3F2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D402 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D412 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D422 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D432 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D442 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D452 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D462 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D472 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D482 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D492 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D4A2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D4B2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D4C2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D4D2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D4E2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D4F2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D502 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D512 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D522 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D532 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D542 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D552 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D562 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D572 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D582 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D592 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D5A2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D5B2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D5C2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D5D2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D5E2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D5F2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D602 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D612 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D622 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D632 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D642 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D652 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D662 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D672 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D682 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D692 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D6A2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D6B2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D6C2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D6D2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D6E2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D6F2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D702 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D712 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D722 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D732 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D742 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D752 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D762 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D772 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D782 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D792 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D7A2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D7B2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D7C2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D7D2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D7E2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D7F2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D802 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D812 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D822 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D832 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D842 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D852 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D862 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D872 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D882 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D892 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D8A2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D8B2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D8C2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D8D2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D8E2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D8F2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D902 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D912 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D922 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D932 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D942 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D952 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D962 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D972 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D982 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D992 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D9A2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $D9B2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $D9C2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $D9D2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $D9E2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $D9F2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $DA02 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $DA12 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $DA22 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $DA32 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $DA42 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $DA52 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $DA62 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $DA72 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $DA82 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $DA92 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $DAA2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $DAB2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $DAC2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $DAD2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $DAE2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $DAF2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $DB02 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $DB12 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $DB22 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $DB32 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $DB42 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $DB52 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $DB62 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $DB72 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $DB82 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $DB92 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $DBA2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $DBB2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $DBC2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $DBD2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $DBE2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $DBF2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $DC02 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $DC12 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $DC22 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $DC32 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $DC42 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $DC52 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $DC62 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $DC72 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $DC82 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $DC92 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $DCA2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $DCB2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $DCC2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $DCD2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $DCE2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $DCF2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $DD02 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $DD12 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $DD22 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $DD32 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $DD42 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $DD52 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $DD62 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $DD72 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $DD82 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $DD92 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $DDA2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $DDB2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $DDC2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $DDD2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $DDE2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $DDF2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $DE02 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $DE12 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $DE22 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $DE32 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $DE42 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $DE52 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $DE62 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $DE72 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $DE82 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $DE92 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $DEA2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $DEB2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $DEC2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $DED2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $DEE2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $DEF2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $DF02 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $DF12 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $DF22 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $DF32 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $DF42 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $DF52 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $DF62 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $DF72 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $DF82 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $DF92 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $DFA2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $DFB2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $DFC2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $DFD2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $DFE2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $DFF2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E002 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E012 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E022 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E032 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E042 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E052 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E062 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E072 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E082 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E092 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E0A2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E0B2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E0C2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E0D2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E0E2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E0F2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E102 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E112 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E122 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E132 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E142 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E152 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E162 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E172 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E182 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E192 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E1A2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E1B2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E1C2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E1D2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E1E2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E1F2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E202 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E212 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E222 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E232 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E242 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E252 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E262 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E272 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E282 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E292 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E2A2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E2B2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E2C2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E2D2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E2E2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E2F2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E302 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E312 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E322 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E332 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E342 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E352 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E362 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E372 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E382 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E392 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E3A2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E3B2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E3C2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E3D2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E3E2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E3F2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E402 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E412 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E422 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E432 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E442 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E452 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E462 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E472 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E482 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E492 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E4A2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E4B2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E4C2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E4D2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E4E2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E4F2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E502 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E512 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E522 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E532 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E542 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E552 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E562 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E572 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E582 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E592 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E5A2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E5B2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E5C2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E5D2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E5E2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E5F2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E602 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E612 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E622 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E632 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E642 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E652 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E662 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E672 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E682 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E692 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E6A2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E6B2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E6C2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E6D2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E6E2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E6F2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E702 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E712 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E722 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E732 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E742 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E752 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E762 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E772 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E782 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E792 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E7A2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E7B2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E7C2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E7D2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E7E2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E7F2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E802 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E812 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E822 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E832 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E842 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E852 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E862 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E872 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E882 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E892 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E8A2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E8B2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E8C2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E8D2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E8E2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E8F2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E902 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E912 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E922 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E932 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E942 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E952 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E962 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E972 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E982 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E992 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E9A2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $E9B2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $E9C2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $E9D2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $E9E2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $E9F2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $EA02 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $EA12 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $EA22 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $EA32 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $EA42 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $EA52 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $EA62 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $EA72 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $EA82 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $EA92 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $EAA2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $EAB2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $EAC2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $EAD2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $EAE2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $EAF2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $EB02 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $EB12 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $EB22 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $EB32 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $EB42 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $EB52 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $EB62 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $EB72 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $EB82 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $EB92 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $EBA2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $EBB2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $EBC2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $EBD2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $EBE2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $EBF2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $EC02 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $EC12 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $EC22 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $EC32 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $EC42 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $EC52 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $EC62 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $EC72 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $EC82 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $EC92 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $ECA2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $ECB2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $ECC2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $ECD2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $ECE2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $ECF2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $ED02 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $ED12 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $ED22 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $ED32 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $ED42 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $ED52 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $ED62 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $ED72 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $ED82 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $ED92 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $EDA2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $EDB2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $EDC2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $EDD2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $EDE2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $EDF2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $EE02 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $EE12 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $EE22 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $EE32 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $EE42 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $EE52 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $EE62 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $EE72 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $EE82 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $EE92 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $EEA2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $EEB2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $EEC2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $EED2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $EEE2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $EEF2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $EF02 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $EF12 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $EF22 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $EF32 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $EF42 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $EF52 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $EF62 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $EF72 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $EF82 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $EF92 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $EFA2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $EFB2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $EFC2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $EFD2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $EFE2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $EFF2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F002 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F012 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F022 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F032 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F042 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F052 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F062 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F072 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F082 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F092 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F0A2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F0B2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F0C2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F0D2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F0E2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F0F2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F102 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F112 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F122 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F132 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F142 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F152 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F162 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F172 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F182 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F192 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F1A2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F1B2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F1C2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F1D2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F1E2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F1F2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F202 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F212 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F222 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F232 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F242 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F252 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F262 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F272 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F282 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F292 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F2A2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F2B2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F2C2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F2D2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F2E2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F2F2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F302 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F312 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F322 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F332 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F342 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F352 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F362 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F372 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F382 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F392 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F3A2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F3B2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F3C2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F3D2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F3E2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F3F2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F402 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F412 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F422 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F432 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F442 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F452 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F462 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F472 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F482 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F492 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F4A2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F4B2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F4C2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F4D2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F4E2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F4F2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F502 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F512 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F522 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F532 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F542 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F552 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F562 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F572 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F582 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F592 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F5A2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F5B2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F5C2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F5D2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F5E2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F5F2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F602 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F612 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F622 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F632 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F642 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F652 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F662 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F672 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F682 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F692 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F6A2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F6B2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F6C2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F6D2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F6E2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F6F2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F702 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F712 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F722 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F732 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F742 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F752 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F762 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F772 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F782 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F792 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F7A2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F7B2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F7C2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F7D2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F7E2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F7F2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F802 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F812 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F822 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F832 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F842 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F852 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F862 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F872 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F882 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F892 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F8A2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F8B2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F8C2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F8D2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F8E2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F8F2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F902 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F912 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F922 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F932 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F942 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F952 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F962 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F972 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F982 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F992 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F9A2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $F9B2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $F9C2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $F9D2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $F9E2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $F9F2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $FA02 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $FA12 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $FA22 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $FA32 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $FA42 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $FA52 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $FA62 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $FA72 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $FA82 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $FA92 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $FAA2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $FAB2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $FAC2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $FAD2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $FAE2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $FAF2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $FB02 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $FB12 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $FB22 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $FB32 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $FB42 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $FB52 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $FB62 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $FB72 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $FB82 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $FB92 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $FBA2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $FBB2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $FBC2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $FBD2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $FBE2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $FBF2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $FC02 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $FC12 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $FC22 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $FC32 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $FC42 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $FC52 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $FC62 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $FC72 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $FC82 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $FC92 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $FCA2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $FCB2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $FCC2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $FCD2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $FCE2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $FCF2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $FD02 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $FD12 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $FD22 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $FD32 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $FD42 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $FD52 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $FD62 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $FD72 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $FD82 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $FD92 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $FDA2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $FDB2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $FDC2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $FDD2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $FDE2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $FDF2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $FE02 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $FE12 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $FE22 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $FE32 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $FE42 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $FE52 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $FE62 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $FE72 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $FE82 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $FE92 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $FEA2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $FEB2 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $FEC2 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $FED2 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $FEE2 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $FEF2 DEFB $00,$00,$00,$00,$00,$20,$20,$20,$20,$20,$20,$20,$20,$EA,$06,$00
+ $FF02 DEFB $00,$67,$05,$0D,$00,$00,$22,$0D,$80,$00,$00,$70,$5C,$00,$00,$00
+ $FF12 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20
+ $FF22 DEFB $20,$20,$20,$20,$20,$EA,$06,$00,$00,$67,$05,$0D,$00,$00,$22,$0D
+ $FF32 DEFB $80,$00,$00,$70,$5C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+ $FF42 DEFB $00,$00,$ED,$10,$3A,$00,$53,$00,$2F,$20,$ED,$1F,$14,$5B,$21,$18
+ $FF52 DEFB $1D,$5B,$00,$3E,$14,$1B,$00,$3C,$42,$42,$7E,$42,$42,$00,$00,$7C
+ $FF62 DEFB $42,$7C,$42,$42,$7C,$00,$00,$3C,$42,$40,$40,$42,$3C,$00,$00,$78
+ $FF72 DEFB $44,$42,$42,$44,$78,$00,$00,$7E,$40,$7C,$40,$40,$7E,$00,$00,$7E
+ $FF82 DEFB $40,$7C,$40,$40,$40,$00,$00,$3C,$42,$40,$4E,$42,$3C,$00,$00,$42
+ $FF92 DEFB $42,$7E,$42,$42,$42,$00,$D9,$F5,$DD,$2E,$00,$0E,$FA,$DD,$7C,$F3
+ $FFA2 DEFB $06,$87,$D9,$DD,$2D,$E6,$34,$27,$DD,$5D,$C1,$3E,$F8,$DD,$65,$16
+ $FFB2 DEFB $5C,$D9,$51,$DD,$6F,$3E,$1E,$DD,$F9,$80,$FD,$CB,$01,$A6,$2E,$24
+ $FFC2 DEFB $D9,$DD,$00,$80,$00,$00,$7C,$B8,$0A,$0F,$B1,$33,$00,$80,$00,$00
+ $FFD2 DEFB $8A,$B8,$0A,$0F,$B1,$33,$00,$80,$00,$00,$E0,$B8,$0A,$0F,$B1,$33
+ $FFE2 DEFB $BB,$63,$6A,$32,$9B,$36,$65,$33,$B7,$2D,$BB,$63,$B6,$63,$9C,$1E
+ $FFF2 DEFB $92,$1E,$1F,$00,$64,$3B,$A7,$A4,$00,$01,$E2,$3E,$00,$00

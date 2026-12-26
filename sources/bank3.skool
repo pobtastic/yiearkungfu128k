@@ -1,0 +1,2175 @@
+@org=$C000
+@writer=:linking.YieArKungFuAsmWriter
+
+; Graphics: Buchu
+;
+; Each row of a frame has a mask byte and then a graphic byte for every
+; column.
+;
+; .
+;
+; Frame #N$00.
+@label=Graphics_Buchu
+b$C000 DEFB $05                                             ; Width in bytes.
+ $C001 DEFB $2F                                             ; Height.
+ $C002 DEFB $FF,$00,$FF,$03,$FF,$C0,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($C003-$C19B-$02-$50){,,$50,$5E}(buchu-1)
+ $C00C DEFB $FF,$00,$FC,$04,$3F,$20,$FF,$00,$FF,$00         ;
+ $C016 DEFB $FF,$00,$F8,$08,$1F,$10,$FF,$00,$FF,$00         ;
+ $C020 DEFB $FF,$00,$F0,$10,$0F,$08,$FF,$00,$FF,$00         ;
+ $C02A DEFB $FF,$00,$F0,$10,$0F,$08,$FF,$00,$FF,$3C         ;
+ $C034 DEFB $FF,$00,$F1,$11,$17,$14,$FF,$00,$C3,$42         ;
+ $C03E DEFB $FF,$01,$F0,$F0,$A7,$A7,$FF,$00,$81,$81         ;
+ $C048 DEFB $FE,$02,$10,$10,$04,$04,$FF,$E3,$0F,$0E         ;
+ $C052 DEFB $FC,$0C,$08,$08,$44,$44,$1C,$1C,$1F,$10         ;
+ $C05C DEFB $F0,$10,$08,$08,$04,$04,$00,$00,$1F,$10         ;
+ $C066 DEFB $F0,$10,$06,$06,$18,$18,$00,$00,$3F,$20         ;
+ $C070 DEFB $E0,$20,$01,$01,$E0,$E0,$00,$00,$7F,$40         ;
+ $C07A DEFB $E0,$20,$40,$40,$00,$00,$01,$01,$FF,$80         ;
+ $C084 DEFB $E0,$20,$40,$40,$1E,$1E,$03,$02,$FF,$00         ;
+ $C08E DEFB $E0,$20,$20,$20,$61,$61,$0F,$0C,$FF,$00         ;
+ $C098 DEFB $E0,$20,$1F,$1F,$80,$80,$9F,$90,$FF,$00         ;
+ $C0A2 DEFB $E0,$20,$00,$00,$07,$07,$1F,$10,$FF,$00         ;
+ $C0AC DEFB $F0,$30,$00,$00,$18,$18,$3F,$30,$FF,$00         ;
+ $C0B6 DEFB $F8,$18,$00,$00,$24,$24,$5F,$50,$FF,$00         ;
+ $C0C0 DEFB $F4,$14,$00,$00,$C3,$C3,$9F,$90,$FF,$00         ;
+ $C0CA DEFB $FB,$0B,$FF,$FF,$00,$00,$1F,$10,$FF,$00         ;
+ $C0D4 DEFB $F8,$08,$00,$00,$00,$00,$1F,$10,$FF,$00         ;
+ $C0DE DEFB $F8,$08,$00,$00,$00,$00,$3F,$20,$FF,$00         ;
+ $C0E8 DEFB $FC,$04,$00,$00,$00,$00,$3F,$20,$FF,$00         ;
+ $C0F2 DEFB $FC,$04,$00,$00,$10,$10,$3F,$20,$FF,$00         ;
+ $C0FC DEFB $FF,$03,$C0,$C0,$38,$38,$7F,$70,$FF,$00         ;
+ $C106 DEFB $FE,$02,$3C,$3C,$11,$11,$8F,$88,$FF,$00         ;
+ $C110 DEFB $FF,$03,$83,$83,$86,$86,$3F,$38,$FF,$00         ;
+ $C11A DEFB $FD,$05,$78,$78,$78,$78,$D7,$D4,$FF,$00         ;
+ $C124 DEFB $FE,$06,$AF,$AF,$03,$03,$AB,$AA,$FF,$00         ;
+ $C12E DEFB $FD,$0D,$55,$55,$FD,$FD,$57,$56,$FF,$00         ;
+ $C138 DEFB $FA,$0A,$AA,$AA,$AA,$AA,$AB,$AB,$FF,$00         ;
+ $C142 DEFB $F5,$15,$55,$55,$55,$55,$55,$55,$FF,$00         ;
+ $C14C DEFB $FA,$1A,$AA,$AA,$AA,$AA,$AA,$AA,$FF,$80         ;
+ $C156 DEFB $F5,$15,$55,$55,$75,$75,$55,$55,$FF,$80         ;
+ $C160 DEFB $FA,$1A,$AA,$AA,$FA,$DA,$AA,$AA,$FF,$80         ;
+ $C16A DEFB $F5,$15,$55,$55,$75,$55,$55,$55,$FF,$80         ;
+ $C174 DEFB $FA,$0A,$AA,$AA,$FA,$8A,$AA,$AA,$FF,$80         ;
+ $C17E DEFB $FD,$0D,$55,$55,$FD,$85,$55,$55,$FF,$80         ;
+ $C188 DEFB $FE,$06,$AB,$AB,$FE,$06,$AB,$AB,$FF,$00         ;
+ $C192 DEFB $FD,$05,$55,$55,$FD,$05,$55,$55,$FF,$00         ;
+ $C19C DEFB $FE,$02,$AB,$AB,$FA,$0A,$AB,$AA,$FF,$00         ;
+ $C1A6 DEFB $FF,$03,$57,$56,$FD,$0D,$5F,$5C,$FF,$00         ;
+ $C1B0 DEFB $FF,$01,$EB,$EA,$FA,$0A,$FF,$F0,$FF,$00         ;
+ $C1BA DEFB $FE,$02,$3F,$3C,$FF,$07,$8F,$88,$FF,$00         ;
+ $C1C4 DEFB $FC,$04,$0F,$08,$FE,$02,$07,$04,$FF,$00         ;
+ $C1CE DEFB $FF,$07,$FF,$F0,$FF,$01,$FF,$FC,$FF,$00         ; }
+ $C1D8 DEFB $00                                             ; Unused.
+; Frame #N$01.
+@label=Graphics_Buchu_FrameOne
+ $C1D9 DEFB $05                                             ; Width in bytes.
+ $C1DA DEFB $2F                                             ; Height.
+ $C1DB DEFB $FF,$00,$FF,$03,$FF,$C0,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($C1DC-$C374-$02-$50){,,$50,$5E}(buchu-2)
+ $C1E5 DEFB $FF,$00,$FC,$04,$3F,$20,$FF,$00,$FF,$00         ;
+ $C1EF DEFB $FF,$00,$F8,$08,$1F,$10,$FF,$00,$FF,$00         ;
+ $C1F9 DEFB $FF,$00,$F0,$10,$0F,$08,$FF,$00,$FF,$00         ;
+ $C203 DEFB $FF,$00,$F0,$10,$0F,$08,$FF,$00,$FF,$3C         ;
+ $C20D DEFB $FF,$00,$F1,$11,$17,$14,$FF,$00,$C3,$42         ;
+ $C217 DEFB $FF,$01,$F0,$F0,$A7,$A7,$FF,$00,$81,$81         ;
+ $C221 DEFB $FE,$02,$10,$10,$04,$04,$FF,$E3,$0F,$0E         ;
+ $C22B DEFB $FC,$0C,$08,$08,$44,$44,$1C,$1C,$1F,$10         ;
+ $C235 DEFB $F0,$10,$08,$08,$04,$04,$00,$00,$1F,$10         ;
+ $C23F DEFB $F0,$10,$06,$06,$18,$18,$00,$00,$3F,$20         ;
+ $C249 DEFB $E0,$20,$01,$01,$E0,$E0,$00,$00,$7F,$40         ;
+ $C253 DEFB $E0,$20,$40,$40,$00,$00,$01,$01,$FF,$80         ;
+ $C25D DEFB $E0,$20,$40,$40,$1E,$1E,$03,$02,$FF,$00         ;
+ $C267 DEFB $E0,$20,$20,$20,$61,$61,$0F,$0C,$FF,$00         ;
+ $C271 DEFB $E0,$20,$1F,$1F,$80,$80,$9F,$90,$FF,$00         ;
+ $C27B DEFB $E0,$20,$00,$00,$07,$07,$1F,$10,$FF,$00         ;
+ $C285 DEFB $F0,$30,$00,$00,$18,$18,$3F,$30,$FF,$00         ;
+ $C28F DEFB $F8,$18,$00,$00,$24,$24,$5F,$50,$FF,$00         ;
+ $C299 DEFB $F4,$14,$00,$00,$C3,$C3,$9F,$90,$FF,$00         ;
+ $C2A3 DEFB $FB,$0B,$FF,$FF,$00,$00,$1F,$10,$FF,$00         ;
+ $C2AD DEFB $F8,$08,$00,$00,$00,$00,$1F,$10,$FF,$00         ;
+ $C2B7 DEFB $F8,$08,$00,$00,$00,$00,$3F,$20,$FF,$00         ;
+ $C2C1 DEFB $FC,$04,$00,$00,$00,$00,$3F,$20,$FF,$00         ;
+ $C2CB DEFB $FC,$04,$00,$00,$10,$10,$3F,$20,$FF,$00         ;
+ $C2D5 DEFB $FF,$03,$C0,$C0,$38,$38,$7F,$70,$FF,$00         ;
+ $C2DF DEFB $FE,$02,$3C,$3C,$11,$11,$8F,$88,$FF,$00         ;
+ $C2E9 DEFB $FF,$03,$83,$83,$86,$86,$3F,$38,$FF,$00         ;
+ $C2F3 DEFB $FD,$05,$78,$78,$78,$78,$D7,$D4,$FF,$00         ;
+ $C2FD DEFB $FE,$06,$AF,$AF,$03,$03,$AB,$AA,$FF,$00         ;
+ $C307 DEFB $FD,$0D,$55,$55,$FD,$FD,$57,$56,$FF,$00         ;
+ $C311 DEFB $FA,$0A,$AA,$AA,$AA,$AA,$AB,$AB,$FF,$00         ;
+ $C31B DEFB $F5,$15,$55,$55,$55,$55,$55,$55,$FF,$80         ;
+ $C325 DEFB $FA,$1A,$AA,$AA,$AA,$AA,$AA,$AA,$FF,$80         ;
+ $C32F DEFB $F5,$15,$55,$55,$55,$55,$55,$55,$7F,$40         ;
+ $C339 DEFB $FA,$1A,$AA,$AA,$AA,$AA,$AA,$AA,$FF,$C0         ;
+ $C343 DEFB $F5,$35,$55,$55,$75,$55,$55,$55,$7F,$40         ;
+ $C34D DEFB $EA,$2A,$AA,$AA,$FA,$8A,$AA,$AA,$FF,$C0         ;
+ $C357 DEFB $F5,$35,$55,$55,$FD,$05,$55,$55,$7F,$40         ;
+ $C361 DEFB $EA,$6A,$AB,$AA,$FE,$02,$AA,$AA,$FF,$C0         ;
+ $C36B DEFB $D5,$55,$57,$54,$FF,$03,$55,$55,$7F,$40         ;
+ $C375 DEFB $EA,$6A,$AF,$A8,$FF,$01,$AA,$AA,$FF,$80         ;
+ $C37F DEFB $D5,$55,$5F,$50,$FF,$01,$55,$55,$FF,$80         ;
+ $C389 DEFB $FA,$3A,$FF,$E0,$FF,$00,$AF,$AF,$FF,$00         ;
+ $C393 DEFB $C7,$47,$FF,$80,$FF,$00,$F8,$78,$FF,$80         ;
+ $C39D DEFB $81,$81,$FF,$00,$FF,$00,$E0,$20,$7F,$40         ;
+ $C3A7 DEFB $FF,$FE,$FF,$00,$FF,$00,$FF,$1F,$FF,$C0         ; }
+ $C3B1 DEFB $C0                                             ; Unused.
+; Frame #N$02.
+@label=Graphics_Buchu_FrameTwo
+ $C3B2 DEFB $05                                             ; Width in bytes.
+ $C3B3 DEFB $17                                             ; Height.
+ $C3B4 DEFB $FF,$00,$FF,$3C,$FF,$00,$FF,$3C,$FF,$00         ; {#UDGARRAY5,$47,,$0A($C3B5-$C45D-$02-$50){,,$50,$2E}(buchu-3)
+ $C3BE DEFB $FF,$00,$C3,$42,$FF,$00,$C3,$42,$FF,$00         ;
+ $C3C8 DEFB $FF,$00,$C1,$41,$FF,$00,$83,$82,$FF,$00         ;
+ $C3D2 DEFB $FF,$00,$E1,$21,$FF,$00,$87,$84,$FF,$00         ;
+ $C3DC DEFB $FF,$00,$FF,$7F,$FF,$00,$FF,$FE,$FF,$00         ;
+ $C3E6 DEFB $FF,$00,$AA,$AA,$FF,$81,$AB,$AB,$FF,$00         ;
+ $C3F0 DEFB $FF,$01,$55,$55,$7F,$43,$55,$55,$FF,$80         ;
+ $C3FA DEFB $FE,$02,$AA,$AA,$FE,$C2,$AA,$AA,$FF,$C0         ;
+ $C404 DEFB $FF,$03,$55,$55,$7F,$43,$55,$55,$7F,$40         ;
+ $C40E DEFB $FE,$02,$AA,$AA,$BE,$A6,$AA,$AA,$FF,$C0         ;
+ $C418 DEFB $FF,$03,$55,$55,$7D,$65,$55,$55,$7F,$40         ;
+ $C422 DEFB $FE,$02,$AA,$AA,$BA,$BA,$AA,$AA,$FF,$C0         ;
+ $C42C DEFB $FF,$03,$55,$55,$55,$55,$55,$55,$7F,$40         ;
+ $C436 DEFB $FE,$02,$AA,$AA,$AA,$AA,$AA,$AA,$FF,$C0         ;
+ $C440 DEFB $FF,$03,$55,$55,$55,$55,$55,$55,$7F,$40         ;
+ $C44A DEFB $FF,$01,$AA,$AA,$AA,$AA,$AA,$AA,$FF,$80         ;
+ $C454 DEFB $FF,$01,$55,$55,$55,$55,$55,$55,$FF,$80         ;
+ $C45E DEFB $FF,$00,$AA,$AA,$AA,$AA,$AB,$AB,$FF,$00         ;
+ $C468 DEFB $FF,$00,$D5,$D5,$55,$55,$55,$55,$FF,$00         ;
+ $C472 DEFB $FF,$03,$EA,$EA,$AA,$AA,$AB,$AB,$FF,$C0         ;
+ $C47C DEFB $FC,$04,$55,$55,$55,$55,$56,$56,$3F,$20         ;
+ $C486 DEFB $F8,$08,$2A,$2A,$BA,$BA,$AC,$AC,$1F,$10         ;
+ $C490 DEFB $FF,$07,$FF,$DF,$FF,$E7,$FF,$FB,$FF,$E0         ; }
+ $C49A DEFB $E0                                             ; Unused.
+; Frame #N$03.
+@label=Graphics_Buchu_FrameThree
+ $C49B DEFB $05                                             ; Width in bytes.
+ $C49C DEFB $2F                                             ; Height.
+ $C49D DEFB $FF,$00,$FF,$1E,$FF,$00,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($C49E-$C636-$02-$50){,,$50,$5E}(buchu-4)
+ $C4A7 DEFB $FF,$00,$E1,$21,$FF,$00,$FF,$00,$FF,$00         ;
+ $C4B1 DEFB $FF,$00,$C0,$40,$FF,$80,$FF,$00,$FF,$00         ;
+ $C4BB DEFB $FF,$00,$80,$80,$7F,$40,$FF,$00,$FF,$00         ;
+ $C4C5 DEFB $FF,$00,$80,$80,$7F,$40,$FF,$00,$FF,$00         ;
+ $C4CF DEFB $FF,$00,$88,$88,$BF,$A0,$FF,$00,$FF,$00         ;
+ $C4D9 DEFB $FF,$01,$85,$85,$3F,$20,$FF,$00,$FF,$00         ;
+ $C4E3 DEFB $FE,$02,$80,$80,$3F,$20,$FF,$00,$FF,$00         ;
+ $C4ED DEFB $FE,$02,$42,$42,$3F,$30,$FF,$00,$FF,$00         ;
+ $C4F7 DEFB $FC,$04,$40,$40,$2F,$28,$FF,$00,$FF,$00         ;
+ $C501 DEFB $F8,$08,$30,$30,$7F,$78,$FF,$00,$FF,$00         ;
+ $C50B DEFB $F8,$08,$0F,$0F,$87,$84,$FF,$00,$FF,$00         ;
+ $C515 DEFB $F8,$08,$01,$01,$03,$02,$FF,$00,$FF,$00         ;
+ $C51F DEFB $F0,$10,$21,$21,$1F,$1C,$FF,$3F,$FF,$18         ;
+ $C529 DEFB $F0,$10,$22,$22,$23,$23,$EA,$EA,$E7,$E6         ;
+ $C533 DEFB $F0,$10,$24,$24,$23,$23,$55,$55,$81,$81         ;
+ $C53D DEFB $F8,$18,$18,$18,$41,$41,$AA,$AA,$81,$81         ;
+ $C547 DEFB $F8,$18,$00,$00,$41,$41,$55,$55,$87,$86         ;
+ $C551 DEFB $F4,$14,$00,$00,$41,$41,$AA,$AA,$BF,$B8         ;
+ $C55B DEFB $F2,$12,$00,$00,$83,$83,$55,$55,$FF,$C0         ;
+ $C565 DEFB $F1,$11,$01,$01,$06,$06,$AA,$AA,$FF,$80         ;
+ $C56F DEFB $F0,$10,$C2,$C2,$07,$07,$55,$55,$FF,$00         ;
+ $C579 DEFB $F0,$10,$3C,$3C,$0E,$0E,$AB,$AA,$FF,$00         ;
+ $C583 DEFB $F8,$08,$00,$00,$15,$15,$57,$54,$FF,$00         ;
+ $C58D DEFB $F4,$14,$00,$00,$6A,$6A,$AF,$A8,$FF,$00         ;
+ $C597 DEFB $F3,$33,$81,$81,$8D,$8D,$5F,$50,$FF,$00         ;
+ $C5A1 DEFB $E8,$28,$7E,$7E,$3A,$3A,$BF,$A0,$FF,$00         ;
+ $C5AB DEFB $F7,$37,$00,$00,$D5,$D5,$7F,$40,$FF,$00         ;
+ $C5B5 DEFB $EA,$2A,$FF,$FF,$AA,$AA,$FF,$80,$FF,$00         ;
+ $C5BF DEFB $F5,$35,$55,$55,$57,$57,$FF,$00,$FF,$00         ;
+ $C5C9 DEFB $EA,$2A,$AA,$AA,$AF,$AC,$FF,$00,$FF,$00         ;
+ $C5D3 DEFB $F5,$35,$55,$55,$5F,$50,$FF,$00,$FF,$00         ;
+ $C5DD DEFB $FA,$1A,$AA,$AA,$BF,$A0,$FF,$00,$FF,$00         ;
+ $C5E7 DEFB $F5,$15,$55,$55,$7F,$60,$FF,$00,$FF,$00         ;
+ $C5F1 DEFB $FA,$0A,$AA,$AA,$FF,$C0,$FF,$00,$FF,$00         ;
+ $C5FB DEFB $FD,$0D,$55,$55,$7F,$40,$FF,$00,$FF,$00         ;
+ $C605 DEFB $FA,$0A,$AA,$AA,$FF,$C0,$FF,$00,$FF,$00         ;
+ $C60F DEFB $FD,$05,$55,$55,$FF,$80,$FF,$00,$FF,$00         ;
+ $C619 DEFB $FE,$06,$AA,$AA,$FF,$80,$FF,$00,$FF,$00         ;
+ $C623 DEFB $FD,$05,$55,$55,$FF,$80,$FF,$00,$FF,$00         ;
+ $C62D DEFB $FE,$06,$AB,$AB,$FF,$00,$FF,$00,$FF,$00         ;
+ $C637 DEFB $FF,$03,$57,$56,$FF,$00,$FF,$00,$FF,$00         ;
+ $C641 DEFB $FE,$02,$AF,$AC,$FF,$00,$FF,$00,$FF,$00         ;
+ $C64B DEFB $FF,$03,$7F,$78,$FF,$00,$FF,$00,$FF,$00         ;
+ $C655 DEFB $FF,$03,$C7,$C4,$FF,$00,$FF,$00,$FF,$00         ;
+ $C65F DEFB $FF,$01,$03,$02,$FF,$00,$FF,$00,$FF,$00         ;
+ $C669 DEFB $FF,$00,$FF,$FE,$FF,$00,$FF,$00,$FF,$00         ; }
+ $C673 DEFB $00                                             ; Unused.
+; Frame #N$04.
+@label=Graphics_Buchu_FrameFour
+ $C674 DEFB $05                                             ; Width in bytes.
+ $C675 DEFB $20                                             ; Height.
+ $C676 DEFB $FF,$00,$FF,$00,$FF,$3C,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($C677-$C76F-$02-$50){,,$50,$40}(buchu-5)
+ $C680 DEFB $FF,$00,$FF,$00,$C3,$42,$FF,$00,$FF,$00         ;
+ $C68A DEFB $FF,$00,$FF,$00,$81,$81,$FF,$00,$FF,$00         ;
+ $C694 DEFB $FF,$00,$FF,$01,$00,$00,$FF,$80,$FF,$00         ;
+ $C69E DEFB $FF,$00,$FF,$7F,$00,$00,$FF,$80,$FF,$00         ;
+ $C6A8 DEFB $FF,$07,$81,$81,$00,$00,$7F,$40,$FF,$00         ;
+ $C6B2 DEFB $F8,$18,$01,$01,$11,$11,$7F,$40,$FF,$00         ;
+ $C6BC DEFB $E0,$20,$01,$01,$0A,$0A,$7F,$60,$FF,$00         ;
+ $C6C6 DEFB $C0,$40,$00,$00,$80,$80,$5F,$50,$FF,$00         ;
+ $C6D0 DEFB $C0,$40,$00,$00,$84,$84,$4F,$48,$FF,$00         ;
+ $C6DA DEFB $C4,$44,$00,$00,$61,$61,$87,$84,$FF,$00         ;
+ $C6E4 DEFB $C2,$42,$00,$00,$1E,$1E,$03,$02,$FF,$00         ;
+ $C6EE DEFB $C1,$41,$E0,$E0,$00,$00,$01,$01,$FF,$00         ;
+ $C6F8 DEFB $E0,$20,$10,$10,$00,$00,$01,$01,$FF,$00         ;
+ $C702 DEFB $F0,$10,$10,$10,$00,$00,$00,$00,$FF,$80         ;
+ $C70C DEFB $FE,$0E,$10,$10,$00,$00,$00,$00,$FF,$80         ;
+ $C716 DEFB $FF,$01,$18,$18,$00,$00,$00,$00,$7F,$40         ;
+ $C720 DEFB $FF,$00,$F4,$F4,$00,$00,$00,$00,$3F,$20         ;
+ $C72A DEFB $FF,$01,$AB,$AB,$20,$20,$50,$50,$3F,$20         ;
+ $C734 DEFB $FF,$03,$55,$55,$DF,$DF,$B8,$B8,$1F,$10         ;
+ $C73E DEFB $FE,$02,$AA,$AA,$C0,$C0,$E8,$E8,$1F,$10         ;
+ $C748 DEFB $FF,$03,$55,$55,$41,$41,$54,$54,$0F,$08         ;
+ $C752 DEFB $FE,$02,$AA,$AA,$C2,$C2,$AE,$AE,$0F,$08         ;
+ $C75C DEFB $FF,$03,$55,$55,$75,$75,$57,$57,$07,$04         ;
+ $C766 DEFB $FE,$02,$AA,$AA,$EA,$EA,$AB,$AB,$87,$84         ;
+ $C770 DEFB $FF,$03,$55,$55,$75,$75,$55,$55,$83,$82         ;
+ $C77A DEFB $FF,$01,$AA,$AA,$CA,$CA,$AA,$AA,$C3,$C2         ;
+ $C784 DEFB $FF,$01,$55,$55,$FD,$FD,$55,$55,$E3,$E2         ;
+ $C78E DEFB $FF,$00,$EB,$EB,$1A,$1A,$AB,$AB,$E1,$21         ;
+ $C798 DEFB $FF,$01,$1E,$1E,$15,$15,$57,$56,$E1,$21         ;
+ $C7A2 DEFB $FE,$02,$07,$05,$3A,$3A,$BF,$BC,$E1,$21         ;
+ $C7AC DEFB $FF,$03,$FF,$F8,$FF,$CF,$FF,$C0,$FF,$1F         ; }
+ $C7B6 DEFB $1F                                             ; Unused.
+; Frame #N$05.
+@label=Graphics_Buchu_FrameFive
+ $C7B7 DEFB $06                                             ; Width in bytes.
+ $C7B8 DEFB $14                                             ; Height.
+ $C7B9 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$07,$FF,$80 ; {#UDGARRAY6,$47,,$0C($C7BA-$C884-$02-$60){,,$60,$28}(buchu-6)
+ $C7C5 DEFB $FF,$00,$FF,$03,$FF,$C0,$FF,$00,$F8,$08,$7F,$40 ;
+ $C7D1 DEFB $FF,$00,$FE,$1E,$BF,$BF,$FF,$01,$F0,$F0,$3F,$38 ;
+ $C7DD DEFB $FF,$36,$F5,$35,$54,$54,$FE,$FE,$08,$08,$17,$14 ;
+ $C7E9 DEFB $EF,$2F,$EA,$EA,$A4,$A4,$81,$81,$10,$10,$93,$92 ;
+ $C7F5 DEFB $C5,$45,$55,$55,$68,$68,$82,$82,$00,$00,$5D,$5C ;
+ $C801 DEFB $8A,$8A,$AA,$AA,$A9,$A9,$00,$00,$00,$00,$11,$10 ;
+ $C80D DEFB $8D,$8D,$55,$55,$68,$68,$03,$03,$F0,$F0,$31,$30 ;
+ $C819 DEFB $9A,$9A,$AA,$AA,$A8,$A8,$04,$04,$0C,$0C,$FD,$FC ;
+ $C825 DEFB $F5,$75,$55,$55,$68,$68,$00,$00,$03,$03,$03,$02 ;
+ $C831 DEFB $FA,$0A,$AA,$AA,$A8,$A8,$00,$00,$00,$00,$01,$01 ;
+ $C83D DEFB $FD,$05,$55,$55,$48,$48,$00,$00,$00,$00,$0F,$0E ;
+ $C849 DEFB $FE,$02,$AA,$AA,$D0,$D0,$00,$00,$00,$00,$1F,$10 ;
+ $C855 DEFB $FF,$01,$55,$55,$50,$50,$00,$00,$30,$30,$3F,$20 ;
+ $C861 DEFB $FF,$00,$EA,$EA,$D0,$D0,$00,$00,$4F,$4F,$FF,$C0 ;
+ $C86D DEFB $FF,$00,$F5,$35,$51,$51,$10,$10,$1F,$10,$FF,$00 ;
+ $C879 DEFB $FF,$00,$FF,$0F,$D1,$D1,$10,$10,$1F,$10,$FF,$00 ;
+ $C885 DEFB $FF,$00,$FF,$00,$F8,$38,$88,$88,$3F,$20,$FF,$00 ;
+ $C891 DEFB $FF,$00,$FF,$00,$FF,$07,$87,$87,$FF,$C0,$FF,$00 ;
+ $C89D DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$F8,$FF,$00,$FF,$00 ; }
+ $C8A9 DEFB $00                                             ; Unused.
+; View the equivalent data in;
+; #LIST
+; { #YAKF$9CB6 }
+; LIST#
+
+; Graphics: Star
+;
+; Each row of a frame has a mask byte and then a graphic byte for every
+; column.
+;
+; .
+;
+; Frame #N$00.
+@label=Graphics_Star
+b$C8AA DEFB $05                                     ; Width in bytes.
+ $C8AB DEFB $25                                     ; Height.
+ $C8AC DEFB $FF,$00,$FF,$00,$FF,$7C,$FF,$00,$FF,$00 ; {#UDGARRAY5,$47,,$0A($C8AD-$C9F5-$02-$50){,,$50,$4A}(star-1)
+ $C8B6 DEFB $FF,$00,$FF,$01,$FF,$FF,$FF,$00,$FF,$00 ;
+ $C8C0 DEFB $FF,$00,$FF,$03,$FF,$FF,$FF,$8E,$FF,$00 ;
+ $C8CA DEFB $FF,$00,$FF,$03,$FF,$FF,$F9,$89,$FF,$00 ;
+ $C8D4 DEFB $FF,$00,$FF,$01,$C6,$C6,$FC,$84,$FF,$80 ;
+ $C8DE DEFB $FF,$00,$FF,$01,$9B,$9B,$FC,$04,$FF,$80 ;
+ $C8E8 DEFB $FF,$00,$FF,$7F,$F8,$F8,$FC,$84,$FF,$80 ;
+ $C8F2 DEFB $FF,$00,$80,$80,$04,$04,$FC,$FC,$FF,$80 ;
+ $C8FC DEFB $FF,$00,$80,$80,$03,$03,$84,$84,$FF,$80 ;
+ $C906 DEFB $FF,$00,$C3,$43,$E2,$E2,$80,$80,$FF,$80 ;
+ $C910 DEFB $FF,$00,$FD,$3D,$5D,$5D,$81,$81,$FF,$00 ;
+ $C91A DEFB $FF,$00,$FE,$02,$AA,$AA,$FF,$FE,$FF,$00 ;
+ $C924 DEFB $FF,$00,$FF,$03,$55,$55,$FF,$80,$FF,$00 ;
+ $C92E DEFB $FF,$00,$FE,$02,$AA,$AA,$FF,$80,$FF,$00 ;
+ $C938 DEFB $FF,$00,$FF,$01,$55,$55,$FF,$80,$FF,$00 ;
+ $C942 DEFB $FF,$00,$FF,$01,$AA,$AA,$FF,$80,$FF,$00 ;
+ $C94C DEFB $FF,$00,$FF,$01,$55,$55,$FF,$00,$FF,$00 ;
+ $C956 DEFB $FF,$00,$FF,$01,$EB,$EB,$FF,$80,$FF,$00 ;
+ $C960 DEFB $FF,$00,$FE,$02,$BE,$BE,$FF,$80,$FF,$00 ;
+ $C96A DEFB $FF,$00,$FD,$05,$55,$55,$7F,$40,$FF,$00 ;
+ $C974 DEFB $FF,$00,$FE,$06,$AA,$AA,$FF,$C0,$FF,$00 ;
+ $C97E DEFB $FF,$00,$FD,$05,$55,$55,$7F,$40,$FF,$00 ;
+ $C988 DEFB $FF,$00,$FE,$06,$AE,$AE,$BF,$A0,$FF,$00 ;
+ $C992 DEFB $FF,$00,$FD,$05,$55,$55,$7F,$60,$FF,$00 ;
+ $C99C DEFB $FF,$00,$FE,$06,$AE,$AE,$BF,$A0,$FF,$00 ;
+ $C9A6 DEFB $FF,$00,$FF,$03,$55,$55,$7F,$60,$FF,$00 ;
+ $C9B0 DEFB $FF,$00,$FF,$01,$AE,$AE,$BF,$A0,$FF,$00 ;
+ $C9BA DEFB $FF,$00,$FF,$01,$55,$55,$7F,$40,$FF,$00 ;
+ $C9C4 DEFB $FF,$00,$FF,$01,$AA,$AA,$FF,$C0,$FF,$00 ;
+ $C9CE DEFB $FF,$00,$FF,$03,$5D,$5D,$7F,$40,$FF,$00 ;
+ $C9D8 DEFB $FF,$00,$FE,$06,$AA,$AA,$FF,$C0,$FF,$00 ;
+ $C9E2 DEFB $FF,$00,$FD,$05,$5D,$5D,$FF,$80,$FF,$00 ;
+ $C9EC DEFB $FF,$00,$FE,$06,$BA,$BA,$FF,$80,$FF,$00 ;
+ $C9F6 DEFB $FF,$00,$FB,$0B,$7F,$6F,$FF,$80,$FF,$00 ;
+ $CA00 DEFB $FF,$00,$F8,$08,$FC,$CC,$7F,$40,$FF,$00 ;
+ $CA0A DEFB $FF,$00,$F8,$08,$38,$28,$3F,$20,$FF,$00 ;
+ $CA14 DEFB $FF,$00,$FF,$07,$FF,$CF,$FF,$E0,$FF,$00 ; }
+ $CA1E DEFB $00                                     ; Unused.
+; Frame #N$01.
+@label=Graphics_Star_FrameOne
+ $CA1F DEFB $05                                     ; Width in bytes.
+ $CA20 DEFB $25                                     ; Height.
+ $CA21 DEFB $FF,$00,$FF,$00,$FF,$7C,$FF,$00,$FF,$00 ; {#UDGARRAY5,$47,,$0A($CA22-$CB6A-$02-$50){,,$50,$4A}(star-2)
+ $CA2B DEFB $FF,$00,$FF,$01,$FF,$FF,$FF,$00,$FF,$00 ;
+ $CA35 DEFB $FF,$00,$FF,$03,$FF,$FF,$FF,$8E,$FF,$00 ;
+ $CA3F DEFB $FF,$00,$FF,$03,$FF,$FF,$F9,$89,$FF,$00 ;
+ $CA49 DEFB $FF,$00,$FF,$01,$C6,$C6,$FC,$84,$FF,$80 ;
+ $CA53 DEFB $FF,$00,$FF,$01,$9B,$9B,$FC,$04,$FF,$80 ;
+ $CA5D DEFB $FF,$00,$FF,$7F,$F8,$F8,$FC,$84,$FF,$80 ;
+ $CA67 DEFB $FF,$00,$80,$80,$04,$04,$FC,$FC,$FF,$80 ;
+ $CA71 DEFB $FF,$00,$80,$80,$03,$03,$84,$84,$FF,$80 ;
+ $CA7B DEFB $FF,$00,$C3,$43,$E2,$E2,$80,$80,$FF,$80 ;
+ $CA85 DEFB $FF,$00,$FD,$3D,$5D,$5D,$81,$81,$FF,$00 ;
+ $CA8F DEFB $FF,$00,$FE,$02,$AA,$AA,$FF,$FE,$FF,$00 ;
+ $CA99 DEFB $FF,$00,$FF,$03,$55,$55,$FF,$80,$FF,$00 ;
+ $CAA3 DEFB $FF,$00,$FE,$02,$AA,$AA,$FF,$80,$FF,$00 ;
+ $CAAD DEFB $FF,$00,$FF,$01,$55,$55,$FF,$80,$FF,$00 ;
+ $CAB7 DEFB $FF,$00,$FF,$01,$AA,$AA,$FF,$80,$FF,$00 ;
+ $CAC1 DEFB $FF,$00,$FF,$01,$55,$55,$FF,$80,$FF,$00 ;
+ $CACB DEFB $FF,$00,$FF,$01,$EB,$EB,$FF,$80,$FF,$00 ;
+ $CAD5 DEFB $FF,$00,$FE,$02,$BE,$BE,$FF,$C0,$FF,$00 ;
+ $CADF DEFB $FF,$00,$FD,$05,$55,$55,$7F,$60,$FF,$00 ;
+ $CAE9 DEFB $FF,$00,$FE,$06,$AA,$AA,$BF,$A0,$FF,$00 ;
+ $CAF3 DEFB $FF,$00,$FD,$05,$55,$55,$5F,$50,$FF,$00 ;
+ $CAFD DEFB $FF,$00,$FE,$06,$AA,$AA,$AF,$A8,$FF,$00 ;
+ $CB07 DEFB $FF,$00,$FD,$05,$55,$55,$5F,$58,$FF,$00 ;
+ $CB11 DEFB $FF,$00,$FE,$06,$AE,$AE,$AF,$AC,$FF,$00 ;
+ $CB1B DEFB $FF,$00,$FF,$03,$57,$57,$57,$56,$FF,$00 ;
+ $CB25 DEFB $FF,$00,$FF,$01,$AF,$AD,$AB,$AA,$FF,$00 ;
+ $CB2F DEFB $FF,$00,$FF,$01,$57,$54,$D5,$D5,$FF,$00 ;
+ $CB39 DEFB $FF,$00,$FF,$01,$AF,$A8,$EA,$6A,$FF,$80 ;
+ $CB43 DEFB $FF,$00,$FF,$03,$5F,$58,$F5,$35,$FF,$80 ;
+ $CB4D DEFB $FF,$00,$FE,$06,$AF,$A8,$EA,$2A,$FF,$C0 ;
+ $CB57 DEFB $FF,$00,$FD,$05,$5F,$58,$F5,$15,$7F,$60 ;
+ $CB61 DEFB $FF,$00,$FE,$06,$BF,$B0,$FA,$0A,$BF,$A0 ;
+ $CB6B DEFB $FF,$00,$FB,$0B,$7F,$60,$FD,$0D,$FF,$E0 ;
+ $CB75 DEFB $FF,$00,$F8,$08,$FF,$C0,$FF,$07,$1F,$10 ;
+ $CB7F DEFB $FF,$00,$F8,$08,$3F,$20,$FE,$02,$0F,$08 ;
+ $CB89 DEFB $FF,$00,$FF,$07,$FF,$C0,$FF,$03,$FF,$F8 ; }
+ $CB93 DEFB $F8                                     ; Unused.
+; Frame #N$02.
+@label=Graphics_Star_FrameTwo
+ $CB94 DEFB $05                                     ; Width in bytes.
+ $CB95 DEFB $11                                     ; Height.
+ $CB96 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$01,$FF,$F0 ; {#UDGARRAY5,$47,,$0A($CB97-$CC3F-$02-$50){,,$50,$22}(star-3)
+ $CBA0 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$03,$FF,$FC ;
+ $CBAA DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$0F,$FF,$FE ;
+ $CBB4 DEFB $FF,$00,$FF,$00,$FF,$78,$F3,$13,$FF,$FE ;
+ $CBBE DEFB $FF,$00,$FF,$01,$AF,$AC,$E3,$23,$1B,$1A ;
+ $CBC8 DEFB $FF,$00,$FF,$03,$57,$56,$E2,$E2,$6F,$6C ;
+ $CBD2 DEFB $FF,$00,$FE,$02,$AB,$AB,$62,$62,$03,$02 ;
+ $CBDC DEFB $FF,$00,$FF,$03,$56,$56,$A2,$A2,$03,$02 ;
+ $CBE6 DEFB $FF,$00,$FE,$02,$AB,$AB,$61,$61,$C7,$C4 ;
+ $CBF0 DEFB $FF,$00,$FD,$1D,$55,$55,$B0,$B0,$3F,$3C ;
+ $CBFA DEFB $FF,$03,$EB,$EB,$EB,$EB,$50,$50,$03,$02 ;
+ $CC04 DEFB $FD,$7D,$57,$57,$55,$55,$A8,$A8,$01,$01 ;
+ $CC0E DEFB $8A,$8A,$AE,$AE,$AB,$AB,$5F,$5F,$F1,$F1 ;
+ $CC18 DEFB $8D,$8D,$53,$53,$55,$55,$A0,$A0,$09,$09 ;
+ $CC22 DEFB $8A,$8A,$A2,$A2,$AB,$AB,$60,$60,$07,$06 ;
+ $CC2C DEFB $FD,$7D,$61,$61,$56,$56,$A3,$A3,$83,$82 ;
+ $CC36 DEFB $FF,$07,$FF,$FF,$FF,$FD,$FF,$DC,$FF,$7C ; }
+ $CC40 DEFB $7C                                     ; Unused.
+; Frame #N$03.
+@label=Graphics_Star_FrameThree
+ $CC41 DEFB $05                                     ; Width in bytes.
+ $CC42 DEFB $25                                     ; Height.
+ $CC43 DEFB $FF,$00,$FF,$00,$FF,$06,$FF,$00,$FF,$00 ; {#UDGARRAY5,$47,,$0A($CC44-$CD8C-$02-$50){,,$50,$4A}(star-4)
+ $CC4D DEFB $FF,$00,$FF,$00,$F9,$09,$FF,$00,$FF,$00 ;
+ $CC57 DEFB $FF,$00,$FF,$00,$F0,$70,$FF,$80,$FF,$00 ;
+ $CC61 DEFB $FF,$00,$FF,$00,$F0,$F0,$7F,$40,$FF,$06 ;
+ $CC6B DEFB $FF,$03,$FF,$83,$FC,$FC,$3F,$20,$F9,$09 ;
+ $CC75 DEFB $FC,$04,$7F,$47,$FE,$FE,$1F,$10,$F1,$11 ;
+ $CC7F DEFB $FC,$04,$3F,$27,$8D,$8D,$0F,$08,$E1,$61 ;
+ $CC89 DEFB $FF,$03,$1B,$1B,$36,$36,$8F,$88,$B3,$B2 ;
+ $CC93 DEFB $FF,$00,$85,$85,$00,$00,$8F,$89,$5F,$5C ;
+ $CC9D DEFB $FF,$00,$C3,$43,$C1,$C1,$0E,$0A,$AF,$A8 ;
+ $CCA7 DEFB $FF,$00,$E0,$20,$B2,$B2,$8D,$8D,$5F,$58 ;
+ $CCB1 DEFB $FF,$00,$F8,$18,$5D,$5D,$5A,$5A,$AF,$A8 ;
+ $CCBB DEFB $FF,$00,$FC,$04,$2A,$2A,$B5,$B5,$5F,$50 ;
+ $CCC5 DEFB $FF,$00,$FF,$03,$35,$35,$5A,$5A,$BF,$A0 ;
+ $CCCF DEFB $FF,$00,$FF,$00,$9A,$9A,$B5,$B5,$7F,$60 ;
+ $CCD9 DEFB $FF,$00,$FF,$00,$F5,$75,$6A,$6A,$FF,$C0 ;
+ $CCE3 DEFB $FF,$00,$FF,$00,$FA,$1A,$D5,$D5,$FF,$80 ;
+ $CCED DEFB $FF,$00,$FF,$00,$FD,$0D,$AA,$AA,$FF,$80 ;
+ $CCF7 DEFB $FF,$00,$FF,$00,$FF,$0F,$55,$55,$FF,$00 ;
+ $CD01 DEFB $FF,$00,$FF,$00,$FA,$0A,$AB,$AA,$FF,$00 ;
+ $CD0B DEFB $FF,$00,$FF,$00,$F5,$15,$57,$54,$FF,$00 ;
+ $CD15 DEFB $FF,$00,$FF,$00,$FA,$1A,$AF,$A8,$FF,$00 ;
+ $CD1F DEFB $FF,$00,$FF,$00,$F5,$15,$5F,$50,$FF,$00 ;
+ $CD29 DEFB $FF,$00,$FF,$00,$FA,$1A,$BF,$A0,$FF,$00 ;
+ $CD33 DEFB $FF,$00,$FF,$00,$F5,$15,$7F,$60,$FF,$00 ;
+ $CD3D DEFB $FF,$00,$FF,$00,$EA,$2A,$FF,$C0,$FF,$00 ;
+ $CD47 DEFB $FF,$00,$FF,$00,$F5,$35,$7F,$40,$FF,$00 ;
+ $CD51 DEFB $FF,$00,$FF,$00,$EA,$6A,$FF,$80,$FF,$00 ;
+ $CD5B DEFB $FF,$00,$FF,$00,$D5,$55,$FF,$00,$FF,$00 ;
+ $CD65 DEFB $FF,$00,$FF,$00,$AB,$AB,$FF,$00,$FF,$00 ;
+ $CD6F DEFB $FF,$00,$FF,$00,$D7,$D6,$FF,$00,$FF,$00 ;
+ $CD79 DEFB $FF,$00,$FF,$01,$AF,$AC,$FF,$00,$FF,$00 ;
+ $CD83 DEFB $FF,$00,$FF,$01,$57,$54,$FF,$00,$FF,$00 ;
+ $CD8D DEFB $FF,$00,$FE,$02,$EF,$E8,$FF,$00,$FF,$00 ;
+ $CD97 DEFB $FF,$00,$FF,$03,$1F,$10,$FF,$00,$FF,$00 ;
+ $CDA1 DEFB $FF,$00,$FE,$02,$0F,$08,$FF,$00,$FF,$00 ;
+ $CDAB DEFB $FF,$00,$FF,$03,$FF,$F8,$FF,$00,$FF,$00 ; }
+ $CDB5 DEFB $00                                     ; Unused.
+; Frame #N$04.
+@label=Graphics_Star_FrameFour
+ $CDB6 DEFB $05                                     ; Width in bytes.
+ $CDB7 DEFB $23                                     ; Height.
+ $CDB8 DEFB $FF,$00,$FF,$1F,$FF,$00,$FF,$00,$FF,$00 ; {#UDGARRAY5,$47,,$0A($CDB9-$CF01-$02-$50){,,$50,$46}(star-5)
+ $CDC2 DEFB $FF,$00,$FF,$7F,$FF,$C0,$FF,$00,$FF,$00 ;
+ $CDCC DEFB $FF,$00,$FF,$FF,$FF,$E0,$FF,$00,$FF,$00 ;
+ $CDD6 DEFB $FF,$0E,$FF,$FF,$FF,$E0,$FF,$00,$FF,$00 ;
+ $CDE0 DEFB $F1,$11,$F1,$F1,$BF,$A0,$FF,$00,$FF,$00 ;
+ $CDEA DEFB $F0,$10,$66,$66,$DF,$D8,$FF,$00,$FF,$00 ;
+ $CDF4 DEFB $F0,$10,$20,$20,$27,$24,$FF,$00,$FF,$00 ;
+ $CDFE DEFB $F8,$08,$18,$18,$23,$22,$FF,$00,$FF,$00 ;
+ $CE08 DEFB $FE,$06,$06,$06,$41,$41,$FF,$00,$FF,$00 ;
+ $CE12 DEFB $FF,$01,$E1,$E1,$B1,$B1,$FF,$00,$FF,$00 ;
+ $CE1C DEFB $FF,$00,$B1,$B1,$51,$51,$FF,$F0,$FF,$00 ;
+ $CE26 DEFB $FF,$00,$DF,$DF,$F1,$F1,$AF,$AF,$FF,$FC ;
+ $CE30 DEFB $FF,$00,$A8,$A8,$01,$01,$55,$55,$63,$62 ;
+ $CE3A DEFB $FF,$00,$D0,$D0,$02,$02,$AA,$AA,$A1,$A1 ;
+ $CE44 DEFB $FF,$00,$F3,$F3,$85,$85,$55,$55,$61,$61 ;
+ $CE4E DEFB $FF,$00,$AE,$AE,$FA,$FA,$AA,$AA,$BF,$BE ;
+ $CE58 DEFB $FF,$00,$D5,$D5,$FF,$FF,$FF,$FF,$FF,$E0 ;
+ $CE62 DEFB $FF,$01,$AB,$AB,$FF,$00,$FF,$00,$FF,$00 ;
+ $CE6C DEFB $FF,$01,$57,$56,$FF,$00,$FF,$00,$FF,$00 ;
+ $CE76 DEFB $FF,$01,$AB,$AA,$FF,$00,$FF,$00,$FF,$00 ;
+ $CE80 DEFB $FF,$03,$57,$54,$FF,$00,$FF,$00,$FF,$00 ;
+ $CE8A DEFB $FE,$02,$AF,$AC,$FF,$00,$FF,$00,$FF,$00 ;
+ $CE94 DEFB $FF,$03,$5F,$58,$FF,$00,$FF,$00,$FF,$00 ;
+ $CE9E DEFB $FE,$06,$AF,$A8,$FF,$00,$FF,$00,$FF,$00 ;
+ $CEA8 DEFB $FD,$05,$5F,$50,$FF,$00,$FF,$00,$FF,$00 ;
+ $CEB2 DEFB $FE,$06,$BF,$B0,$FF,$00,$FF,$00,$FF,$00 ;
+ $CEBC DEFB $FD,$0D,$7F,$60,$FF,$00,$FF,$00,$FF,$00 ;
+ $CEC6 DEFB $FA,$0A,$BF,$A0,$FF,$00,$FF,$00,$FF,$00 ;
+ $CED0 DEFB $FD,$0D,$7F,$40,$FF,$00,$FF,$00,$FF,$00 ;
+ $CEDA DEFB $FA,$1A,$FF,$C0,$FF,$00,$FF,$00,$FF,$00 ;
+ $CEE4 DEFB $F5,$15,$7F,$40,$FF,$00,$FF,$00,$FF,$00 ;
+ $CEEE DEFB $FF,$1F,$FF,$80,$FF,$00,$FF,$00,$FF,$00 ;
+ $CEF8 DEFB $E3,$22,$FF,$00,$FF,$00,$FF,$00,$FF,$00 ;
+ $CF02 DEFB $C1,$41,$FF,$00,$FF,$00,$FF,$00,$FF,$00 ;
+ $CF0C DEFB $FF,$7F,$FF,$00,$FF,$00,$FF,$00,$FF,$00 ; }
+ $CF16 DEFB $00                                     ; Unused.
+; Frame #N$05.
+@label=Graphics_Star_FrameFive
+ $CF17 DEFB $05                                     ; Width in bytes.
+ $CF18 DEFB $25                                     ; Height.
+ $CF19 DEFB $FF,$00,$FF,$00,$FF,$7C,$FF,$00,$FF,$00 ; {#UDGARRAY5,$47,,$0A($CF1A-$D062-$02-$50){,,$50,$4A}(star-6)
+ $CF23 DEFB $FF,$00,$FF,$01,$FF,$FF,$FF,$00,$FF,$78 ;
+ $CF2D DEFB $FF,$00,$FF,$03,$FF,$FF,$FF,$81,$87,$84 ;
+ $CF37 DEFB $FF,$00,$FF,$03,$FF,$FF,$FE,$86,$3F,$38 ;
+ $CF41 DEFB $FF,$00,$FF,$01,$C6,$C6,$F8,$98,$7F,$40 ;
+ $CF4B DEFB $FF,$00,$FF,$01,$9B,$9B,$60,$60,$FF,$80 ;
+ $CF55 DEFB $FF,$00,$FF,$7F,$F8,$F8,$81,$81,$FF,$00 ;
+ $CF5F DEFB $FF,$00,$80,$80,$04,$04,$83,$82,$FF,$00 ;
+ $CF69 DEFB $FF,$00,$80,$80,$03,$03,$47,$44,$FF,$00 ;
+ $CF73 DEFB $FF,$00,$C3,$43,$E2,$E2,$CF,$C8,$FF,$00 ;
+ $CF7D DEFB $FF,$00,$FD,$3D,$5D,$5D,$5F,$50,$FF,$00 ;
+ $CF87 DEFB $FF,$00,$FE,$02,$AA,$AA,$FF,$E0,$FF,$00 ;
+ $CF91 DEFB $FF,$00,$FF,$03,$55,$55,$7F,$40,$FF,$00 ;
+ $CF9B DEFB $FF,$00,$FE,$02,$AA,$AA,$FF,$C0,$FF,$00 ;
+ $CFA5 DEFB $FF,$00,$FF,$01,$55,$55,$7F,$40,$FF,$00 ;
+ $CFAF DEFB $FF,$00,$FF,$01,$AA,$AA,$FF,$C0,$FF,$00 ;
+ $CFB9 DEFB $FF,$00,$FF,$01,$55,$55,$FF,$80,$FF,$00 ;
+ $CFC3 DEFB $FF,$00,$FF,$01,$EB,$EB,$FF,$80,$FF,$00 ;
+ $CFCD DEFB $FF,$00,$FE,$02,$BE,$BE,$FF,$C0,$FF,$00 ;
+ $CFD7 DEFB $FF,$00,$FD,$05,$55,$55,$7F,$60,$FF,$00 ;
+ $CFE1 DEFB $FF,$00,$FE,$06,$AA,$AA,$BF,$A0,$FF,$00 ;
+ $CFEB DEFB $FF,$00,$FD,$05,$55,$55,$5F,$50,$FF,$00 ;
+ $CFF5 DEFB $FF,$00,$FE,$06,$AA,$AA,$AF,$A8,$FF,$00 ;
+ $CFFF DEFB $FF,$00,$FD,$05,$55,$55,$5F,$58,$FF,$00 ;
+ $D009 DEFB $FF,$00,$FE,$06,$AE,$AE,$AF,$AC,$FF,$00 ;
+ $D013 DEFB $FF,$00,$FF,$03,$57,$57,$57,$56,$FF,$00 ;
+ $D01D DEFB $FF,$00,$FF,$01,$AF,$AD,$AB,$AA,$FF,$00 ;
+ $D027 DEFB $FF,$00,$FF,$01,$57,$54,$D5,$D5,$FF,$00 ;
+ $D031 DEFB $FF,$00,$FF,$01,$AF,$A8,$EA,$6A,$FF,$80 ;
+ $D03B DEFB $FF,$00,$FF,$03,$5F,$58,$F5,$35,$FF,$80 ;
+ $D045 DEFB $FF,$00,$FE,$06,$AF,$A8,$EA,$2A,$FF,$C0 ;
+ $D04F DEFB $FF,$00,$FD,$05,$5F,$58,$F5,$15,$7F,$60 ;
+ $D059 DEFB $FF,$00,$FE,$06,$BF,$B0,$FA,$0A,$BF,$A0 ;
+ $D063 DEFB $FF,$00,$FB,$0B,$7F,$60,$FD,$0D,$FF,$E0 ;
+ $D06D DEFB $FF,$00,$F8,$08,$FF,$C0,$FF,$07,$1F,$10 ;
+ $D077 DEFB $FF,$00,$F8,$08,$3F,$20,$FE,$02,$0F,$08 ;
+ $D081 DEFB $FF,$00,$FF,$07,$FF,$C0,$FF,$03,$FF,$F8 ; }
+ $D08B DEFB $F8                                     ; Unused.
+; View the equivalent data in;
+; #LIST
+; { #YAKF$A560 }
+; LIST#
+
+; Leftover 48K Code
+;
+; These are the tables of messages and points from the 48K version. They
+; were copied along with the graphics on either side, and are never used here.
+u$D08C DEFB $80,$16,$06,$04
+ $D090 DEFM "1  ONE PLAYER STAR",$D4
+ $D0A3 DEFB $16,$08,$04
+ $D0A6 DEFM "2  TWO PLAYER STAR",$D4
+ $D0B9 DEFB $16,$0A,$04
+ $D0BC DEFM "3  KEYBOAR",$C4
+ $D0C7 DEFB $16,$0C,$04
+ $D0CA DEFM "4  KEMPSTON JOYSTIC",$CB
+ $D0DE DEFB $16,$0E,$04
+ $D0E1 DEFM "5  SINCLAIR JOYSTIC",$CB
+ $D0F5 DEFB $16,$10,$04
+ $D0F8 DEFM "6  REDEFINE KEY",$D3
+ $D108 DEFB $16,$15,$01
+ $D10B DEFM $7F," KONAMI R LICENSED BY IMAGIN",$C5
+ $D129 DEFM "UP LEF",$D4
+ $D130 DEFM "UP RIGH",$D4
+ $D138 DEFM "DOWN LEF",$D4
+ $D141 DEFM "DOWN RIGH",$D4
+ $D14B DEFM "U",$D0
+ $D14D DEFM "LEF",$D4
+ $D151 DEFM "RIGH",$D4
+ $D156 DEFM "DOW",$CE
+ $D15A DEFM "HI",$D4
+ $D15D DEFB $16,$0A,$0C
+ $D160 DEFM "PLAYER",$A0
+ $D167 DEFB $16,$0C,$0C
+ $D16A DEFM "STAGE",$A0
+ $D170 DEFB $16,$00,$01
+ $D173 DEFM "1U",$D0
+ $D176 DEFB $16,$00,$0C
+ $D179 DEFM "HI SCOR",$C5
+ $D181 DEFB $16,$00,$1C
+ $D184 DEFM "2U",$D0
+ $D187 DEFB $16,$08,$0B
+ $D18A DEFM "GAME OVE",$D2
+ $D193 DEFB $16,$00,$09
+ $D196 DEFM "YIE AR KUNG F",$D5
+ $D1A4 DEFB $16,$09,$01
+ $D1A7 DEFM "PRESS KEY FO",$D2
+ $D1B4 DEFB $7F,$FF,$00,$05,$02,$00,$02,$00,$01,$05,$01,$00,$00,$05,$00,$05
+ $D1C4 DEFB $00,$05,$01,$05,$01,$00,$00,$05,$01,$05,$01,$00,$00,$05,$01,$05
+ $D1D4 DEFB $01,$05,$01,$00,$00
+; View the equivalent data in;
+; #LIST
+; { #YAKF$AD42 }
+; { #YAKF$AE6C }
+; LIST#
+
+; Graphics: Star Low Throw
+;
+; The last frame for #R$C8AA(Star).
+;
+; .
+;
+; Frame #N$06.
+@label=Graphics_StarLowThrow
+b$D1D9 DEFB $05                                     ; Width in bytes.
+ $D1DA DEFB $1D                                     ; Height.
+ $D1DB DEFB $FF,$0F,$FF,$00,$FF,$00,$FF,$00,$FF,$00 ; {#UDGARRAY5,$47,,$0A($D1DC-$D2D4-$02-$50){,,$50,$3A}(star-7)
+ $D1E5 DEFB $F0,$10,$FF,$C0,$FF,$7C,$FF,$00,$FF,$00 ;
+ $D1EF DEFB $FE,$0E,$3F,$21,$FF,$FF,$FF,$00,$FF,$00 ;
+ $D1F9 DEFB $FF,$01,$1F,$1B,$FF,$FF,$FF,$80,$FF,$00 ;
+ $D203 DEFB $FF,$00,$87,$87,$FF,$FF,$FF,$80,$FF,$00 ;
+ $D20D DEFB $FF,$00,$C3,$43,$C6,$C6,$FF,$80,$FF,$00 ;
+ $D217 DEFB $FF,$00,$E1,$21,$9B,$9B,$FF,$00,$FF,$00 ;
+ $D221 DEFB $FF,$00,$F0,$10,$80,$80,$FF,$C0,$FF,$00 ;
+ $D22B DEFB $FF,$00,$F8,$08,$E0,$E0,$FF,$E0,$FF,$00 ;
+ $D235 DEFB $FF,$00,$FD,$05,$59,$59,$5F,$50,$FF,$00 ;
+ $D23F DEFB $FF,$00,$FF,$03,$AE,$AE,$DF,$D0,$FF,$00 ;
+ $D249 DEFB $FF,$00,$FF,$03,$55,$55,$8F,$88,$FF,$00 ;
+ $D253 DEFB $FF,$00,$FE,$02,$AA,$AA,$8F,$88,$FF,$00 ;
+ $D25D DEFB $FF,$00,$FF,$03,$55,$55,$87,$84,$FF,$00 ;
+ $D267 DEFB $FF,$00,$FE,$02,$AA,$AA,$C7,$C4,$FF,$00 ;
+ $D271 DEFB $FF,$00,$FF,$3F,$D7,$D7,$E3,$A2,$FF,$00 ;
+ $D27B DEFB $FF,$00,$D5,$55,$7D,$7D,$E3,$A2,$FF,$00 ;
+ $D285 DEFB $FF,$00,$AA,$AA,$AA,$AA,$F1,$D1,$FF,$00 ;
+ $D28F DEFB $FF,$01,$55,$55,$55,$55,$79,$49,$FF,$00 ;
+ $D299 DEFB $FF,$01,$AB,$AB,$AA,$AA,$F8,$C8,$FF,$80 ;
+ $D2A3 DEFB $FF,$01,$57,$57,$55,$55,$7C,$44,$FF,$80 ;
+ $D2AD DEFB $FF,$01,$AE,$AE,$AA,$AA,$FE,$82,$7F,$40 ;
+ $D2B7 DEFB $FF,$01,$5D,$5D,$57,$57,$FE,$02,$3F,$20 ;
+ $D2C1 DEFB $FF,$01,$BA,$BA,$AF,$AC,$FF,$01,$9F,$90 ;
+ $D2CB DEFB $FF,$01,$5D,$5D,$7F,$7F,$FF,$00,$FF,$60 ;
+ $D2D5 DEFB $FF,$01,$BA,$BA,$AB,$AB,$FF,$C0,$FF,$00 ;
+ $D2DF DEFB $FE,$02,$7D,$7D,$55,$55,$3F,$30,$FF,$00 ;
+ $D2E9 DEFB $FC,$04,$1E,$16,$AB,$AB,$0F,$08,$FF,$00 ;
+ $D2F3 DEFB $FF,$07,$FF,$E1,$FF,$FF,$FF,$F8,$FF,$00 ; }
+ $D2FD DEFB $00                                     ; Unused.
+; View the equivalent data in;
+; #LIST
+; { #YAKF$AE8F }
+; LIST#
+
+; Graphics: Nuncha
+;
+; Each row of a frame has a mask byte and then a graphic byte for every
+; column.
+;
+; .
+;
+; Frame #N$00.
+@label=Graphics_Nuncha
+b$D2FE DEFB $05                                             ; Width in bytes.
+ $D2FF DEFB $26                                             ; Height.
+ $D300 DEFB $FF,$00,$FF,$00,$FF,$7E,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($D301-$D449-$02-$50){,,$50,$4C}(nuncha-1)
+ $D30A DEFB $FF,$00,$FF,$00,$FF,$FF,$FF,$00,$FF,$00         ;
+ $D314 DEFB $FF,$00,$FF,$01,$F1,$F1,$FF,$00,$FF,$00         ;
+ $D31E DEFB $FF,$00,$FF,$01,$E1,$E1,$FF,$00,$FF,$00         ;
+ $D328 DEFB $FF,$00,$FF,$01,$85,$85,$FF,$00,$FF,$00         ;
+ $D332 DEFB $FF,$00,$FF,$01,$81,$81,$FF,$00,$FF,$00         ;
+ $D33C DEFB $FF,$00,$FF,$01,$E1,$E1,$FF,$01,$FF,$40         ;
+ $D346 DEFB $FF,$00,$FF,$03,$C3,$C3,$FE,$82,$BF,$B0         ;
+ $D350 DEFB $FF,$00,$FE,$06,$C6,$C6,$FE,$CE,$3F,$30         ;
+ $D35A DEFB $FF,$00,$FD,$0D,$7D,$7D,$7F,$7F,$3F,$38         ;
+ $D364 DEFB $FF,$00,$FB,$1B,$BA,$BA,$BD,$BD,$C7,$C4         ;
+ $D36E DEFB $FF,$00,$F5,$15,$D5,$D5,$7B,$7B,$07,$04         ;
+ $D378 DEFB $FF,$00,$FA,$1A,$FE,$FE,$F5,$F5,$07,$04         ;
+ $D382 DEFB $FF,$00,$F5,$15,$57,$57,$1B,$1B,$FF,$F8         ;
+ $D38C DEFB $FF,$00,$FA,$1A,$AC,$AC,$1F,$1F,$FF,$60         ;
+ $D396 DEFB $FF,$00,$F7,$17,$54,$54,$1F,$10,$FF,$60         ;
+ $D3A0 DEFB $FF,$00,$FB,$0B,$AF,$AF,$FF,$E0,$FF,$00         ;
+ $D3AA DEFB $FF,$00,$FD,$0D,$FD,$FD,$7F,$40,$FF,$00         ;
+ $D3B4 DEFB $FF,$00,$FE,$06,$AA,$AA,$FF,$C0,$FF,$00         ;
+ $D3BE DEFB $FF,$00,$FB,$0B,$D7,$D7,$BF,$A0,$FF,$00         ;
+ $D3C8 DEFB $FF,$00,$F5,$15,$7D,$7D,$5F,$50,$FF,$00         ;
+ $D3D2 DEFB $FF,$00,$FA,$1A,$AA,$AA,$AF,$A8,$FF,$00         ;
+ $D3DC DEFB $FF,$00,$FF,$0F,$55,$55,$FF,$F0,$FF,$00         ;
+ $D3E6 DEFB $FF,$00,$F5,$15,$FF,$FF,$5F,$58,$FF,$00         ;
+ $D3F0 DEFB $FF,$00,$FA,$1A,$AA,$AA,$AF,$AC,$FF,$00         ;
+ $D3FA DEFB $FF,$00,$F5,$15,$55,$55,$57,$56,$FF,$00         ;
+ $D404 DEFB $FF,$00,$EA,$2A,$BE,$BE,$AB,$AA,$FF,$00         ;
+ $D40E DEFB $FF,$00,$F5,$35,$7F,$61,$55,$55,$FF,$00         ;
+ $D418 DEFB $FF,$00,$EA,$6A,$FF,$C0,$AB,$AB,$FF,$00         ;
+ $D422 DEFB $FF,$01,$D5,$D5,$FF,$80,$D5,$55,$FF,$00         ;
+ $D42C DEFB $FF,$01,$AB,$AB,$FF,$00,$EB,$6B,$FF,$00         ;
+ $D436 DEFB $FF,$03,$57,$56,$FF,$00,$D5,$55,$FF,$00         ;
+ $D440 DEFB $FE,$06,$AF,$AC,$FF,$00,$EB,$6B,$FF,$00         ;
+ $D44A DEFB $FD,$05,$5F,$58,$FF,$00,$D5,$55,$FF,$00         ;
+ $D454 DEFB $FF,$07,$BF,$B0,$FF,$00,$EF,$6E,$FF,$00         ;
+ $D45E DEFB $FC,$04,$FF,$E0,$FF,$00,$F1,$71,$FF,$00         ;
+ $D468 DEFB $F8,$08,$3F,$20,$FF,$00,$C0,$40,$FF,$80         ;
+ $D472 DEFB $FF,$0F,$FF,$E0,$FF,$00,$FF,$3F,$FF,$80         ; }
+ $D47C DEFB $80                                             ; Unused.
+; Frame #N$01.
+@label=Graphics_Nuncha_FrameOne
+ $D47D DEFB $05                                             ; Width in bytes.
+ $D47E DEFB $26                                             ; Height.
+ $D47F DEFB $FF,$00,$FF,$00,$FF,$7E,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($D480-$D5C8-$02-$50){,,$50,$4C}(nuncha-2)
+ $D489 DEFB $FF,$00,$FF,$00,$FF,$FF,$FF,$00,$FF,$00         ;
+ $D493 DEFB $FF,$00,$FF,$01,$F1,$F1,$FF,$00,$FF,$00         ;
+ $D49D DEFB $FF,$00,$FF,$01,$E1,$E1,$FF,$00,$FF,$00         ;
+ $D4A7 DEFB $FF,$00,$FF,$01,$85,$85,$FF,$00,$FF,$00         ;
+ $D4B1 DEFB $FF,$00,$FF,$01,$81,$81,$FF,$00,$FF,$00         ;
+ $D4BB DEFB $FF,$00,$FF,$01,$E1,$E1,$FF,$01,$FF,$40         ;
+ $D4C5 DEFB $FF,$00,$FF,$03,$C3,$C3,$FE,$82,$BF,$B0         ;
+ $D4CF DEFB $FF,$00,$FE,$06,$C6,$C6,$FE,$CE,$3F,$30         ;
+ $D4D9 DEFB $FF,$00,$FD,$0D,$7D,$7D,$7F,$7F,$3F,$38         ;
+ $D4E3 DEFB $FF,$00,$FB,$1B,$BA,$BA,$BD,$BD,$C7,$C4         ;
+ $D4ED DEFB $FF,$00,$F5,$15,$D5,$D5,$7B,$7B,$07,$04         ;
+ $D4F7 DEFB $FF,$00,$FA,$1A,$FE,$FE,$F5,$F5,$07,$04         ;
+ $D501 DEFB $FF,$00,$F5,$15,$57,$57,$1B,$1B,$FF,$F8         ;
+ $D50B DEFB $FF,$00,$FA,$1A,$AC,$AC,$1F,$1F,$FF,$00         ;
+ $D515 DEFB $FF,$00,$F7,$17,$54,$54,$1F,$10,$FF,$00         ;
+ $D51F DEFB $FF,$00,$FB,$0B,$AF,$AF,$FF,$E0,$FF,$00         ;
+ $D529 DEFB $FF,$00,$FD,$0D,$FD,$FD,$7F,$40,$FF,$00         ;
+ $D533 DEFB $FF,$00,$FE,$06,$AA,$AA,$FF,$C0,$FF,$00         ;
+ $D53D DEFB $FF,$00,$FB,$0B,$D7,$D7,$BF,$A0,$FF,$00         ;
+ $D547 DEFB $FF,$00,$FD,$0D,$7D,$7D,$7F,$60,$FF,$00         ;
+ $D551 DEFB $FF,$00,$FE,$0E,$AA,$AA,$FF,$E0,$FF,$00         ;
+ $D55B DEFB $FF,$00,$FF,$07,$FF,$FF,$BF,$A0,$FF,$00         ;
+ $D565 DEFB $FF,$00,$FD,$05,$55,$55,$FF,$E0,$FF,$00         ;
+ $D56F DEFB $FF,$00,$FE,$06,$AA,$AA,$BF,$B0,$FF,$00         ;
+ $D579 DEFB $FF,$00,$FF,$03,$55,$55,$5F,$58,$FF,$00         ;
+ $D583 DEFB $FF,$00,$FE,$02,$AA,$AA,$AF,$AC,$FF,$00         ;
+ $D58D DEFB $FF,$00,$FF,$01,$55,$55,$57,$54,$FF,$00         ;
+ $D597 DEFB $FF,$00,$FF,$00,$FE,$FE,$AF,$AC,$FF,$00         ;
+ $D5A1 DEFB $FF,$00,$FF,$01,$AB,$AB,$57,$54,$FF,$00         ;
+ $D5AB DEFB $FF,$00,$FF,$01,$57,$55,$AF,$AC,$FF,$00         ;
+ $D5B5 DEFB $FF,$00,$FE,$02,$AF,$AD,$57,$54,$FF,$00         ;
+ $D5BF DEFB $FF,$00,$FF,$03,$5F,$59,$AF,$AC,$FF,$00         ;
+ $D5C9 DEFB $FF,$00,$FE,$06,$AF,$A9,$57,$54,$FF,$00         ;
+ $D5D3 DEFB $FF,$00,$FF,$07,$5F,$51,$BF,$B8,$FF,$00         ;
+ $D5DD DEFB $FF,$00,$FC,$04,$FF,$E1,$C7,$C4,$FF,$00         ;
+ $D5E7 DEFB $FF,$00,$FC,$04,$1F,$11,$03,$02,$FF,$00         ;
+ $D5F1 DEFB $FF,$00,$FF,$03,$FF,$F0,$FF,$FE,$FF,$00         ; }
+ $D5FB DEFB $00                                             ; Unused.
+; Frame #N$02.
+@label=Graphics_Nuncha_FrameTwo
+ $D5FC DEFB $05                                             ; Width in bytes.
+ $D5FD DEFB $16                                             ; Height.
+ $D5FE DEFB $FF,$00,$FF,$1F,$FF,$00,$FF,$F8,$FF,$00         ; {#UDGARRAY5,$47,,$0A($D5FF-$D6A7-$02-$50){,,$50,$2C}(nuncha-3)
+ $D608 DEFB $FF,$00,$E0,$20,$FF,$81,$07,$04,$FF,$00         ;
+ $D612 DEFB $FF,$00,$F0,$10,$FF,$81,$0F,$08,$FF,$00         ;
+ $D61C DEFB $FF,$00,$FF,$3F,$FF,$C3,$FF,$FC,$FF,$00         ;
+ $D626 DEFB $FF,$00,$F5,$35,$7F,$43,$57,$54,$FF,$00         ;
+ $D630 DEFB $FF,$00,$EA,$2A,$FE,$C2,$AF,$AC,$FF,$00         ;
+ $D63A DEFB $FF,$00,$F5,$35,$7F,$43,$57,$54,$FF,$00         ;
+ $D644 DEFB $FF,$00,$EA,$2A,$FE,$C2,$AF,$AC,$FF,$00         ;
+ $D64E DEFB $FF,$00,$F5,$35,$7F,$43,$57,$54,$FF,$00         ;
+ $D658 DEFB $FF,$00,$EA,$2A,$FE,$C2,$AF,$AC,$FF,$00         ;
+ $D662 DEFB $FF,$00,$F5,$35,$7F,$43,$57,$54,$FF,$00         ;
+ $D66C DEFB $FF,$00,$EA,$2A,$FE,$C2,$AF,$AC,$FF,$00         ;
+ $D676 DEFB $FF,$00,$F5,$35,$FF,$FF,$D7,$D4,$FF,$00         ;
+ $D680 DEFB $FF,$00,$EB,$2B,$AA,$AA,$EF,$EC,$FF,$00         ;
+ $D68A DEFB $FF,$00,$F7,$37,$55,$55,$77,$74,$FF,$00         ;
+ $D694 DEFB $FF,$00,$EA,$2A,$AA,$AA,$AF,$AC,$FF,$00         ;
+ $D69E DEFB $FF,$00,$F5,$35,$55,$55,$57,$54,$FF,$00         ;
+ $D6A8 DEFB $FF,$07,$FA,$7A,$AA,$AA,$AF,$AE,$FF,$E0         ;
+ $D6B2 DEFB $F8,$08,$AD,$AD,$55,$55,$5B,$5B,$1F,$10         ;
+ $D6BC DEFB $F8,$08,$D6,$D6,$AA,$AA,$B5,$B5,$1F,$10         ;
+ $D6C6 DEFB $F8,$08,$6B,$6B,$55,$55,$6A,$6A,$1F,$10         ;
+ $D6D0 DEFB $FF,$07,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$E0         ; }
+ $D6DA DEFB $E0                                             ; Unused.
+; Frame #N$03.
+@label=Graphics_Nuncha_FrameThree
+ $D6DB DEFB $06                                             ; Width in bytes.
+ $D6DC DEFB $23                                             ; Height.
+ $D6DD DEFB $FF,$00,$FF,$00,$FF,$3F,$FF,$00,$FF,$00,$FF,$00 ; {#UDGARRAY6,$47,,$0C($D6DE-$D868-$02-$60){,,$60,$46}(nuncha-4)
+ $D6E9 DEFB $FF,$00,$FF,$00,$FF,$7F,$FF,$80,$FF,$00,$FF,$07 ;
+ $D6F5 DEFB $FF,$00,$FF,$00,$F8,$F8,$FF,$80,$FF,$00,$FF,$1F ;
+ $D701 DEFB $FF,$00,$FF,$00,$F0,$F0,$FF,$80,$FF,$02,$FF,$AC ;
+ $D70D DEFB $FF,$00,$FF,$00,$C2,$C2,$FF,$9E,$FD,$FD,$FF,$40 ;
+ $D719 DEFB $FF,$00,$FF,$00,$C0,$C0,$EB,$EB,$0F,$0E,$FF,$00 ;
+ $D725 DEFB $FF,$00,$FF,$03,$F0,$F0,$D5,$D5,$0F,$08,$FF,$00 ;
+ $D731 DEFB $FF,$00,$FD,$1D,$E0,$E0,$AB,$AB,$3F,$30,$FF,$00 ;
+ $D73D DEFB $FF,$00,$F6,$36,$D9,$D9,$55,$55,$FF,$C0,$FF,$00 ;
+ $D749 DEFB $FF,$00,$EB,$6B,$66,$66,$AF,$AE,$FF,$00,$FF,$00 ;
+ $D755 DEFB $FF,$00,$D5,$D5,$B1,$B1,$7F,$78,$FF,$00,$FF,$00 ;
+ $D761 DEFB $FF,$01,$AA,$AA,$DA,$DA,$FF,$C0,$FF,$00,$FF,$00 ;
+ $D76D DEFB $FF,$03,$57,$57,$6D,$6D,$7F,$40,$FF,$00,$FF,$00 ;
+ $D779 DEFB $FE,$02,$AE,$AE,$B6,$B6,$FF,$C0,$FF,$00,$FF,$00 ;
+ $D785 DEFB $FF,$03,$5D,$5D,$5B,$5B,$FF,$80,$FF,$00,$FF,$00 ;
+ $D791 DEFB $FF,$01,$AE,$AE,$AD,$AD,$FF,$80,$FF,$00,$FF,$00 ;
+ $D79D DEFB $FF,$00,$DF,$DF,$56,$56,$FF,$80,$FF,$00,$FF,$00 ;
+ $D7A9 DEFB $FF,$00,$F1,$71,$AB,$AB,$FF,$80,$FF,$00,$FF,$00 ;
+ $D7B5 DEFB $FF,$00,$E1,$21,$57,$57,$FF,$80,$FF,$00,$FF,$00 ;
+ $D7C1 DEFB $FF,$00,$F3,$13,$AE,$AE,$FF,$E0,$FF,$00,$FF,$00 ;
+ $D7CD DEFB $FF,$00,$FD,$1D,$7D,$7D,$BF,$B8,$FF,$00,$FF,$00 ;
+ $D7D9 DEFB $FF,$00,$F7,$37,$AB,$AB,$57,$54,$FF,$00,$FF,$00 ;
+ $D7E5 DEFB $FF,$00,$EA,$6A,$FE,$FE,$AB,$AA,$FF,$00,$FF,$00 ;
+ $D7F1 DEFB $FF,$00,$D5,$D5,$55,$55,$55,$55,$FF,$00,$FF,$00 ;
+ $D7FD DEFB $FF,$01,$AA,$AA,$AA,$AA,$AB,$AB,$FF,$00,$FF,$00 ;
+ $D809 DEFB $FF,$03,$55,$55,$7F,$7F,$55,$55,$FF,$00,$FF,$00 ;
+ $D815 DEFB $FE,$06,$AB,$AB,$FF,$80,$AB,$AB,$FF,$00,$FF,$00 ;
+ $D821 DEFB $FD,$0D,$57,$56,$FF,$00,$D5,$55,$FF,$00,$FF,$00 ;
+ $D82D DEFB $FA,$1A,$AF,$AC,$FF,$00,$EB,$6B,$FF,$00,$FF,$00 ;
+ $D839 DEFB $F5,$15,$5F,$50,$FF,$00,$D5,$55,$FF,$00,$FF,$00 ;
+ $D845 DEFB $EA,$2A,$FF,$E0,$FF,$00,$EB,$6B,$FF,$00,$FF,$00 ;
+ $D851 DEFB $C7,$47,$FF,$00,$FF,$00,$DF,$5E,$FF,$00,$FF,$00 ;
+ $D85D DEFB $87,$84,$FF,$00,$FF,$00,$F3,$32,$FF,$00,$FF,$00 ;
+ $D869 DEFB $8F,$88,$FF,$00,$FF,$00,$C1,$41,$FF,$00,$FF,$00 ;
+ $D875 DEFB $FF,$70,$FF,$00,$FF,$00,$FF,$7F,$FF,$00,$FF,$00 ; }
+ $D881 DEFB $00                                             ; Unused.
+; Frame #N$04.
+@label=Graphics_Nuncha_FrameFour
+ $D882 DEFB $05                                             ; Width in bytes.
+ $D883 DEFB $1C                                             ; Height.
+ $D884 DEFB $FF,$00,$FF,$0F,$FF,$C0,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($D885-$D97D-$02-$50){,,$50,$38}(nuncha-5)
+ $D88E DEFB $FF,$00,$FF,$1F,$FF,$E0,$FF,$00,$FF,$00         ;
+ $D898 DEFB $FF,$00,$FE,$3E,$3F,$20,$FF,$00,$FF,$00         ;
+ $D8A2 DEFB $FF,$00,$FC,$3C,$BF,$A0,$FF,$00,$FF,$00         ;
+ $D8AC DEFB $FF,$00,$F8,$38,$3F,$20,$FF,$00,$FF,$07         ;
+ $D8B6 DEFB $FF,$07,$F8,$B8,$3F,$20,$FF,$00,$FF,$5F         ;
+ $D8C0 DEFB $FD,$0D,$6F,$6F,$7F,$4E,$FF,$6A,$FF,$BC         ;
+ $D8CA DEFB $FA,$1A,$D5,$D5,$F7,$F7,$9F,$9D,$FF,$00         ;
+ $D8D4 DEFB $F5,$15,$AA,$AA,$AA,$AA,$1F,$10,$FF,$00         ;
+ $D8DE DEFB $FA,$1A,$D5,$D5,$56,$56,$7F,$60,$FF,$00         ;
+ $D8E8 DEFB $FF,$0F,$AA,$AA,$AB,$AB,$FF,$80,$FF,$00         ;
+ $D8F2 DEFB $FC,$04,$D5,$D5,$5F,$5C,$FF,$00,$FF,$00         ;
+ $D8FC DEFB $FE,$02,$AA,$AA,$FF,$F0,$FF,$00,$FF,$00         ;
+ $D906 DEFB $FF,$01,$55,$55,$7F,$40,$FF,$00,$FF,$00         ;
+ $D910 DEFB $FF,$00,$EA,$EA,$BF,$BC,$FF,$00,$FF,$00         ;
+ $D91A DEFB $FF,$00,$D5,$55,$6B,$6A,$FF,$00,$FF,$00         ;
+ $D924 DEFB $FF,$00,$FA,$7A,$D5,$D5,$FF,$00,$FF,$00         ;
+ $D92E DEFB $FF,$00,$FF,$FF,$AA,$AA,$FF,$80,$FF,$00         ;
+ $D938 DEFB $FF,$00,$DD,$DD,$55,$55,$7F,$40,$FF,$00         ;
+ $D942 DEFB $FF,$01,$AF,$AF,$AA,$AA,$BF,$A0,$FF,$00         ;
+ $D94C DEFB $FF,$01,$7D,$7D,$75,$75,$5F,$50,$FF,$00         ;
+ $D956 DEFB $FF,$0D,$EA,$EA,$BA,$BA,$AF,$A8,$FF,$00         ;
+ $D960 DEFB $F3,$13,$55,$55,$5D,$5D,$57,$54,$FF,$00         ;
+ $D96A DEFB $F2,$12,$AA,$AA,$AE,$AE,$AF,$AC,$FF,$00         ;
+ $D974 DEFB $F3,$13,$55,$55,$5F,$53,$7F,$7C,$FF,$00         ;
+ $D97E DEFB $F2,$12,$AA,$AA,$BF,$B1,$C7,$C4,$FF,$00         ;
+ $D988 DEFB $E3,$23,$55,$55,$7F,$61,$03,$02,$FF,$00         ;
+ $D992 DEFB $FF,$1F,$FF,$FF,$FF,$80,$FF,$FE,$FF,$00         ; }
+ $D99C DEFB $00                                             ; Unused.
+; Frame #N$05.
+@label=Graphics_Nuncha_FrameFive
+ $D99D DEFB $05                                             ; Width in bytes.
+ $D99E DEFB $22                                             ; Height.
+ $D99F DEFB $FF,$00,$FF,$0C,$FF,$FC,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($D9A0-$DAE8-$02-$50){,,$50,$44}(nuncha-6)
+ $D9A9 DEFB $FF,$00,$FF,$0D,$FF,$FE,$FF,$00,$FF,$00         ;
+ $D9B3 DEFB $FF,$00,$FF,$19,$87,$86,$FF,$00,$FF,$00         ;
+ $D9BD DEFB $FF,$00,$FF,$19,$87,$86,$FF,$00,$FF,$00         ;
+ $D9C7 DEFB $FF,$00,$FF,$19,$4B,$4A,$FF,$00,$FF,$00         ;
+ $D9D1 DEFB $FF,$00,$E7,$27,$03,$02,$FF,$00,$FF,$00         ;
+ $D9DB DEFB $FF,$00,$F8,$18,$83,$82,$FF,$00,$FF,$00         ;
+ $D9E5 DEFB $FF,$00,$E4,$24,$5F,$5F,$FF,$C0,$FF,$00         ;
+ $D9EF DEFB $FF,$00,$E3,$23,$F5,$F5,$7F,$60,$FF,$00         ;
+ $D9F9 DEFB $FF,$00,$E0,$20,$2A,$2A,$BF,$A0,$FF,$00         ;
+ $DA03 DEFB $FF,$00,$F8,$18,$35,$35,$7F,$60,$FF,$00         ;
+ $DA0D DEFB $FF,$00,$FE,$1E,$2A,$2A,$BF,$A0,$FF,$00         ;
+ $DA17 DEFB $FF,$00,$FF,$1B,$F5,$F5,$FF,$C0,$FF,$00         ;
+ $DA21 DEFB $FF,$00,$FF,$1B,$5F,$5F,$7F,$40,$FF,$00         ;
+ $DA2B DEFB $FF,$00,$FE,$02,$AA,$AA,$FF,$C0,$FF,$00         ;
+ $DA35 DEFB $FF,$00,$FF,$03,$55,$55,$7F,$40,$FF,$00         ;
+ $DA3F DEFB $FF,$00,$FF,$07,$EB,$EB,$FF,$C0,$FF,$00         ;
+ $DA49 DEFB $FF,$00,$FA,$0A,$BE,$BE,$BF,$A0,$FF,$00         ;
+ $DA53 DEFB $FF,$00,$FF,$1F,$D5,$D5,$FF,$F0,$FF,$00         ;
+ $DA5D DEFB $FF,$00,$EA,$2A,$FF,$FF,$BF,$A0,$FF,$00         ;
+ $DA67 DEFB $FF,$00,$D5,$55,$55,$55,$5F,$50,$FF,$00         ;
+ $DA71 DEFB $FF,$00,$EA,$6A,$AA,$AA,$AF,$A8,$FF,$00         ;
+ $DA7B DEFB $FF,$00,$D5,$55,$55,$55,$57,$54,$FF,$00         ;
+ $DA85 DEFB $FF,$00,$EA,$6A,$FA,$FA,$AB,$AA,$FF,$00         ;
+ $DA8F DEFB $FF,$00,$D5,$55,$FF,$07,$55,$55,$FF,$00         ;
+ $DA99 DEFB $FF,$00,$EB,$6B,$FF,$01,$AA,$AA,$FF,$80         ;
+ $DAA3 DEFB $FF,$00,$D5,$55,$FF,$00,$D5,$D5,$7F,$40         ;
+ $DAAD DEFB $FF,$00,$EB,$6B,$FF,$00,$EA,$2A,$BF,$A0         ;
+ $DAB7 DEFB $FF,$00,$D5,$55,$FF,$00,$FD,$1D,$5F,$50         ;
+ $DAC1 DEFB $FF,$00,$EB,$6B,$FF,$00,$FE,$06,$AF,$A8         ;
+ $DACB DEFB $FF,$00,$FF,$3F,$FF,$00,$FF,$03,$5F,$5C         ;
+ $DAD5 DEFB $FF,$00,$E1,$21,$FF,$00,$FF,$01,$F3,$F2         ;
+ $DADF DEFB $FF,$00,$C3,$42,$FF,$00,$FF,$00,$C1,$41         ;
+ $DAE9 DEFB $FF,$00,$FF,$7C,$FF,$00,$FF,$00,$FF,$3E         ; }
+ $DAF3 DEFB $3E                                             ; Unused.
+; View the equivalent data in;
+; #LIST
+; { #YAKF$AFB4 }
+; LIST#
+
+; Leftover 48K Code
+;
+; This is code from the 48K version, starting with its title screen.
+; Only the two bytes at #R$DAF4(#N$DB67) are different. It was copied along with
+; the graphics on either side, and is never used here.
+u$DAF4 LD HL,$6AA0
+ $DAF7 LD ($5C63),HL
+ $DAFA LD SP,$6B00
+ $DAFD LD HL,$7B90
+ $DB00 LD ($5C7B),HL
+ $DB03 LD A,$07
+ $DB05 LD ($5C8D),A
+ $DB08 LD ($5C8F),A
+ $DB0B CALL $B9E1
+ $DB0E CALL $B860
+ $DB11 LD B,$06
+ $DB13 XOR A
+*$DB14 PUSH AF
+ $DB15 PUSH BC
+ $DB16 CALL $B8F0
+ $DB19 POP BC
+ $DB1A POP AF
+ $DB1B INC A
+ $DB1C DJNZ $DB14
+*$DB1E CALL $B86F
+ $DB21 CALL $B882
+ $DB24 CP $31
+ $DB26 JR Z,$DB60
+ $DB28 CP $32
+ $DB2A JR Z,$DB64
+ $DB2C CP $36
+ $DB2E JR Z,$DB6C
+ $DB30 CP $33
+ $DB32 JR NZ,$DB3E
+ $DB34 LD HL,$5944
+ $DB37 LD DE,$786C
+ $DB3A LD A,$FE
+ $DB3C JR $DB54
+*$DB3E CP $34
+ $DB40 JR NZ,$DB4C
+ $DB42 LD HL,$5984
+ $DB45 LD DE,$7840
+ $DB48 LD A,$1F
+ $DB4A JR $DB54
+*$DB4C LD HL,$59C4
+ $DB4F LD DE,$7814
+ $DB52 LD A,$FE
+*$DB54 LD ($B8F6),HL
+ $DB57 LD ($ED73),DE
+ $DB5B LD ($ED72),A
+ $DB5E JR $DB1E
+*$DB60 LD A,$01
+ $DB62 JR $DB66
+*$DB64 LD A,$02
+*$DB66 LD ($F301),A
+ $DB69 JP $731C
+*$DB6C CALL $B9E1
+ $DB6F CALL $B860
+ $DB72 LD A,$17
+ $DB74 CALL $B8F0
+ $DB77 LD HL,$7870
+ $DB7A LD C,$08
+*$DB7C PUSH BC
+ $DB7D PUSH HL
+ $DB7E CALL $B893
+ $DB81 LD A,$0F
+ $DB83 SUB C
+ $DB84 CALL $B8F0
+ $DB87 CALL $B8A7
+ $DB8A POP HL
+ $DB8B LD (HL),B
+ $DB8C INC HL
+ $DB8D LD (HL),C
+ $DB8E POP BC
+ $DB8F INC HL
+ $DB90 INC HL
+ $DB91 INC HL
+ $DB92 INC HL
+ $DB93 DEC C
+ $DB94 JR NZ,$DB7C
+ $DB96 CALL $B893
+ $DB99 LD A,$0F
+ $DB9B CALL $B8F0
+ $DB9E CALL $B8A7
+ $DBA1 LD HL,$786E
+ $DBA4 LD (HL),B
+ $DBA5 INC HL
+ $DBA6 LD (HL),C
+ $DBA7 JP $B7AA
+ $DBAA LD A,$02
+ $DBAC CALL $1601
+ $DBAF LD A,$16
+ $DBB1 CALL $B8F0
+ $DBB4 LD A,$06
+ $DBB6 JP $B8F0
+ $DBB9 LD HL,$5944
+ $DBBC LD DE,$0040
+ $DBBF LD B,$03
+*$DBC1 LD (HL),$07
+ $DBC3 ADD HL,DE
+ $DBC4 DJNZ $DBC1
+ $DBC6 LD HL,($B8F6)
+ $DBC9 LD (HL),$87
+ $DBCB RET
+ $DBCC XOR A
+ $DBCD LD ($5C08),A
+*$DBD0 HALT
+ $DBD1 LD A,($5C08)
+ $DBD4 CP $31
+ $DBD6 JR C,$DBD0
+ $DBD8 CP $37
+ $DBDA JR NC,$DBD0
+ $DBDC RET
+ $DBDD CALL $B89D
+ $DBE0 LD B,$0F
+*$DBE2 LD A,$20
+ $DBE4 RST $10
+ $DBE5 DJNZ $DBE2
+ $DBE7 LD A,$16
+ $DBE9 RST $10
+ $DBEA LD A,$0B
+ $DBEC RST $10
+ $DBED LD A,$0C
+ $DBEF RST $10
+ $DBF0 RET
+*$DBF1 CALL $028E
+ $DBF4 LD A,$2F
+ $DBF6 SUB E
+ $DBF7 LD C,A
+ $DBF8 AND $07
+ $DBFA INC A
+ $DBFB LD B,A
+ $DBFC LD A,$7F
+*$DBFE RLCA
+ $DBFF DJNZ $DBFE
+ $DC01 LD B,A
+ $DC02 SRL C
+ $DC04 SRL C
+ $DC06 SRL C
+ $DC08 LD A,$80
+*$DC0A RLCA
+ $DC0B DEC C
+ $DC0C JR NZ,$DC0A
+ $DC0E LD C,A
+ $DC0F LD D,$27
+ $DC11 LD A,$28
+ $DC13 PUSH BC
+ $DC14 CALL $02C3
+ $DC17 POP BC
+ $DC18 CP $FF
+ $DC1A JR Z,$DBF1
+ $DC1C CP $0D
+ $DC1E JR Z,$DBF1
+ $DC20 CP $0E
+ $DC22 JR Z,$DBF1
+ $DC24 CP $20
+ $DC26 JR Z,$DBF1
+ $DC28 CP $27
+ $DC2A JR Z,$DBF1
+ $DC2C PUSH AF
+ $DC2D LD A,$20
+ $DC2F RST $10
+ $DC30 POP AF
+ $DC31 RST $10
+ $DC32 PUSH BC
+ $DC33 LD B,$32
+*$DC35 HALT
+ $DC36 DJNZ $DC35
+ $DC38 POP BC
+ $DC39 RET
+ $DC3A LD DE,$AD42
+ $DC3D JP $0C0A
+ $DC40 DEFW $5944
+ $DC42 DEFW $776A
+ $DC44 DEFB $04,$04
+ $DC46 DEFW $777E
+ $DC48 DEFB $04,$03
+ $DC4A DEFW $779C
+ $DC4C DEFB $04,$03
+ $DC4E DEFW $77B0
+ $DC50 DEFB $04,$03
+ $DC52 DEFW $77C4
+ $DC54 DEFB $03,$02
+ $DC56 DEFW $77D8
+ $DC58 DEFB $03,$02
+ $DC5A DEFW $77EC
+ $DC5C DEFB $03,$02
+ $DC5E DEFW $7800
+ $DC60 DEFB $03,$01
+ $DC62 DEFW $772E
+ $DC64 DEFB $02,$01,$FF,$00,$00,$7E,$00,$00,$FF,$FF,$FF,$FF,$FF,$00,$00,$FF
+ $DC74 DEFB $00,$00,$FF,$FF,$C3,$FF,$FF,$00,$00,$C3,$00,$00,$FF,$FF,$C3,$FF
+ $DC84 DEFB $FF,$00,$00,$C3,$00,$00,$FF,$FF,$A5,$FF,$FF,$00
+*$DC90 LD A,(HL)
+ $DC91 BIT 7,A
+ $DC93 JR Z,$DCA9
+ $DC95 AND $7F
+ $DC97 LD B,A
+ $DC98 INC B
+ $DC99 INC HL
+ $DC9A LD A,(HL)
+*$DC9B LD (DE),A
+ $DC9C INC DE
+ $DC9D PUSH AF
+ $DC9E LD A,D
+ $DC9F CP $58
+ $DCA1 JR Z,$DCBD
+ $DCA3 POP AF
+ $DCA4 DJNZ $DC9B
+ $DCA6 INC HL
+ $DCA7 JR $DC90
+*$DCA9 AND $7F
+ $DCAB LD B,A
+ $DCAC INC B
+ $DCAD INC HL
+*$DCAE LD A,(HL)
+ $DCAF INC HL
+ $DCB0 LD (DE),A
+ $DCB1 INC DE
+ $DCB2 PUSH AF
+ $DCB3 LD A,D
+ $DCB4 CP $58
+ $DCB6 JR Z,$DCBD
+ $DCB8 POP AF
+ $DCB9 DJNZ $DCAE
+ $DCBB JR $DC90
+*$DCBD POP AF
+ $DCBE RET
+ $DCBF LD DE,$6B00
+ $DCC2 LD C,$13
+*$DCC4 LD B,$20
+*$DCC6 PUSH BC
+ $DCC7 LD A,$20
+ $DCC9 SUB B
+ $DCCA LD B,A
+ $DCCB LD A,$18
+ $DCCD SUB C
+ $DCCE LD H,A
+ $DCCF RRCA
+ $DCD0 RRCA
+ $DCD1 RRCA
+ $DCD2 AND $E0
+ $DCD4 OR B
+ $DCD5 LD L,A
+ $DCD6 LD A,$18
+ $DCD8 AND H
+ $DCD9 OR $40
+ $DCDB LD H,A
+ $DCDC PUSH DE
+ $DCDD PUSH HL
+ $DCDE LD A,(DE)
+ $DCDF BIT 7,A
+ $DCE1 RES 7,A
+ $DCE3 PUSH AF
+ $DCE4 JR Z,$DCED
+ $DCE6 LD A,$FF
+ $DCE8 LD ($B9E0),A
+ $DCEB JR $DCF1
+*$DCED XOR A
+ $DCEE LD ($B9E0),A
+*$DCF1 POP AF
+ $DCF2 LD L,A
+ $DCF3 LD H,$00
+ $DCF5 LD B,$03
+*$DCF7 SLA L
+ $DCF9 RL H
+ $DCFB DJNZ $DCF7
+ $DCFD LD DE,$6D60
+ $DD00 ADD HL,DE
+ $DD01 EX DE,HL
+ $DD02 POP HL
+ $DD03 LD A,($B9E0)
+ $DD06 AND A
+ $DD07 JR NZ,$DD13
+ $DD09 LD B,$08
+*$DD0B LD A,(DE)
+ $DD0C LD (HL),A
+ $DD0D INC DE
+ $DD0E INC H
+ $DD0F DJNZ $DD0B
+ $DD11 JR $DD21
+*$DD13 LD B,$08
+*$DD15 PUSH BC
+ $DD16 LD A,(DE)
+ $DD17 LD C,A
+ $DD18 LD B,$5B
+ $DD1A LD A,(BC)
+ $DD1B LD (HL),A
+ $DD1C INC DE
+ $DD1D INC H
+ $DD1E POP BC
+ $DD1F DJNZ $DD15
+*$DD21 POP DE
+ $DD22 INC DE
+ $DD23 POP BC
+ $DD24 DJNZ $DCC6
+ $DD26 DEC C
+ $DD27 JR NZ,$DCC4
+ $DD29 RET
+ $DD2A DEFB $00
+ $DD2B LD HL,$5AFF
+ $DD2E LD C,$20
+*$DD30 LD DE,$FFE0
+ $DD33 HALT
+ $DD34 LD B,$18
+*$DD36 LD (HL),$00
+ $DD38 ADD HL,DE
+ $DD39 DJNZ $DD36
+ $DD3B LD DE,$0800
+*$DD3E DEC DE
+ $DD3F LD A,D
+ $DD40 OR E
+ $DD41 JR NZ,$DD3E
+ $DD43 LD DE,$02FF
+ $DD46 ADD HL,DE
+ $DD47 DEC C
+ $DD48 JR NZ,$DD30
+ $DD4A LD HL,$4000
+ $DD4D LD DE,$4001
+ $DD50 LD BC,$17FF
+ $DD53 LD (HL),$00
+ $DD55 LDIR
+ $DD57 LD HL,$5800
+ $DD5A LD DE,$5801
+ $DD5D LD BC,$02FF
+ $DD60 LD (HL),$07
+ $DD62 LDIR
+ $DD64 RET
+ $DD65 LD HL,$5800
+ $DD68 LD DE,$5801
+ $DD6B LD BC,$02FF
+ $DD6E LD (HL),$00
+ $DD70 LDIR
+ $DD72 RET
+ $DD73 DEFB $AB,$FF,$00
+ $DD76 LD IX,$7274
+ $DD7A JR $DD86
+ $DD7C LD IX,$72AD
+ $DD80 JR $DD86
+ $DD82 LD IX,$72E6
+*$DD86 LD C,(IX+$00)
+ $DD89 INC IX
+*$DD8B PUSH IX
+ $DD8D LD L,(IX+$00)
+ $DD90 LD H,(IX+$01)
+ $DD93 LD E,(IX+$02)
+ $DD96 LD D,$00
+ $DD98 LD B,(IX+$03)
+*$DD9B PUSH BC
+ $DD9C PUSH DE
+ $DD9D PUSH HL
+ $DD9E CALL $03B5
+ $DDA1 DI
+ $DDA2 POP HL
+ $DDA3 SLA L
+ $DDA5 RL H
+ $DDA7 LD DE,$000F
+ $DDAA ADD HL,DE
+ $DDAB POP DE
+ $DDAC PUSH DE
+ $DDAD DEC SP
+ $DDAE DEC SP
+ $DDAF CALL $03B5
+ $DDB2 POP HL
+ $DDB3 POP DE
+ $DDB4 POP BC
+ $DDB5 DEC B
+ $DDB6 JR NZ,$DD9B
+ $DDB8 POP IX
+ $DDBA INC IX
+ $DDBC INC IX
+ $DDBE INC IX
+ $DDC0 INC IX
+ $DDC2 HALT
+ $DDC3 DEC C
+ $DDC4 JR NZ,$DD8B
+ $DDC6 RET
+ $DDC7 DEFB $00,$7F,$00
+; View the equivalent code in;
+; #LIST
+; { #YAKF$B7AA }
+; LIST#
+
+; Graphics: Pole
+;
+; Each row of a frame has a mask byte and then a graphic byte for every
+; column.
+;
+; .
+;
+; Frame #N$00.
+@label=Graphics_Pole
+b$DDCA DEFB $05                                             ; Width in bytes.
+ $DDCB DEFB $25                                             ; Height.
+ $DDCC DEFB $FF,$00,$FF,$01,$FF,$F0,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($DDCD-$DF15-$02-$50){,,$50,$4A}(pole-1)
+ $DDD6 DEFB $FF,$00,$FF,$03,$FF,$F8,$FF,$00,$FF,$00         ;
+ $DDE0 DEFB $FF,$00,$FF,$07,$FF,$FC,$FF,$00,$FF,$00         ;
+ $DDEA DEFB $FF,$00,$FF,$0F,$FF,$FC,$FF,$00,$FF,$00         ;
+ $DDF4 DEFB $FF,$00,$FF,$0F,$C7,$C4,$FF,$00,$FF,$00         ;
+ $DDFE DEFB $FF,$00,$FF,$0F,$8F,$8C,$FF,$00,$FF,$00         ;
+ $DE08 DEFB $FF,$00,$FF,$0F,$87,$86,$FF,$00,$FF,$00         ;
+ $DE12 DEFB $FF,$00,$F3,$33,$E9,$E9,$FF,$80,$FF,$C0         ;
+ $DE1C DEFB $FF,$7F,$C0,$C0,$00,$00,$7F,$7F,$3F,$3E         ;
+ $DE26 DEFB $FF,$FF,$80,$80,$00,$00,$3E,$3E,$3F,$3F         ;
+ $DE30 DEFB $FF,$7F,$80,$80,$00,$00,$00,$00,$3F,$3E         ;
+ $DE3A DEFB $FF,$01,$00,$00,$00,$00,$00,$00,$7F,$40         ;
+ $DE44 DEFB $FF,$01,$00,$00,$04,$04,$03,$03,$FF,$80         ;
+ $DE4E DEFB $FF,$01,$21,$21,$03,$03,$FF,$FC,$FF,$00         ;
+ $DE58 DEFB $FF,$00,$91,$91,$01,$01,$FF,$00,$FF,$00         ;
+ $DE62 DEFB $FF,$00,$F1,$71,$01,$01,$FF,$00,$FF,$00         ;
+ $DE6C DEFB $FF,$00,$F0,$10,$81,$81,$FF,$00,$FF,$00         ;
+ $DE76 DEFB $FF,$00,$F0,$10,$81,$81,$FF,$00,$FF,$00         ;
+ $DE80 DEFB $FF,$00,$F0,$30,$81,$81,$FF,$00,$FF,$00         ;
+ $DE8A DEFB $FF,$00,$EC,$2C,$0E,$0E,$FF,$80,$FF,$00         ;
+ $DE94 DEFB $FF,$00,$D7,$57,$F5,$F5,$7F,$40,$FF,$00         ;
+ $DE9E DEFB $FF,$00,$EA,$6A,$AA,$AA,$FF,$C0,$FF,$00         ;
+ $DEA8 DEFB $FF,$00,$D5,$55,$55,$55,$7F,$60,$FF,$00         ;
+ $DEB2 DEFB $FF,$00,$AA,$AA,$AA,$AA,$BF,$A0,$FF,$00         ;
+ $DEBC DEFB $FF,$00,$D7,$D7,$55,$55,$5F,$50,$FF,$00         ;
+ $DEC6 DEFB $FF,$00,$AA,$AA,$AA,$AA,$BF,$B0,$FF,$00         ;
+ $DED0 DEFB $FF,$00,$D7,$D7,$55,$55,$5F,$58,$FF,$00         ;
+ $DEDA DEFB $FF,$00,$AB,$AB,$AA,$AA,$AF,$A8,$FF,$00         ;
+ $DEE4 DEFB $FF,$01,$55,$55,$D5,$D5,$5F,$58,$FF,$00         ;
+ $DEEE DEFB $FF,$01,$AA,$AA,$FA,$BA,$AF,$A8,$FF,$00         ;
+ $DEF8 DEFB $FF,$01,$55,$55,$FD,$05,$5F,$58,$FF,$00         ;
+ $DF02 DEFB $FF,$01,$AB,$AB,$FE,$06,$AF,$A8,$FF,$00         ;
+ $DF0C DEFB $FF,$01,$57,$56,$FF,$03,$5F,$58,$FF,$00         ;
+ $DF16 DEFB $FF,$01,$FF,$FC,$FF,$01,$BF,$B8,$FF,$00         ;
+ $DF20 DEFB $FF,$01,$8F,$88,$FF,$01,$C7,$C4,$FF,$00         ;
+ $DF2A DEFB $FF,$01,$07,$04,$FF,$00,$83,$82,$FF,$00         ;
+ $DF34 DEFB $FF,$01,$FF,$FC,$FF,$00,$FF,$FE,$FF,$00         ; }
+ $DF3E DEFB $00                                             ; Unused.
+; Frame #N$01.
+@label=Graphics_Pole_FrameOne
+ $DF3F DEFB $05                                             ; Width in bytes.
+ $DF40 DEFB $25                                             ; Height.
+ $DF41 DEFB $FF,$00,$FF,$01,$FF,$F0,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($DF42-$E08A-$02-$50){,,$50,$4A}(pole-2)
+ $DF4B DEFB $FF,$00,$FF,$03,$FF,$F8,$FF,$00,$FF,$00         ;
+ $DF55 DEFB $FF,$00,$FF,$07,$FF,$FC,$FF,$00,$FF,$00         ;
+ $DF5F DEFB $FF,$00,$FF,$0F,$FF,$FC,$FF,$00,$FF,$00         ;
+ $DF69 DEFB $FF,$00,$FF,$0F,$C7,$C4,$FF,$00,$FF,$00         ;
+ $DF73 DEFB $FF,$00,$FF,$0F,$8F,$8C,$FF,$00,$FF,$00         ;
+ $DF7D DEFB $FF,$00,$FF,$0F,$87,$86,$FF,$00,$FF,$00         ;
+ $DF87 DEFB $FF,$00,$F3,$33,$E9,$E9,$FF,$80,$FF,$C0         ;
+ $DF91 DEFB $FF,$7F,$C0,$C0,$00,$00,$7F,$7F,$3F,$3E         ;
+ $DF9B DEFB $FF,$FF,$80,$80,$00,$00,$3E,$3E,$3F,$3F         ;
+ $DFA5 DEFB $FF,$7F,$80,$80,$00,$00,$00,$00,$3F,$3E         ;
+ $DFAF DEFB $FF,$01,$00,$00,$00,$00,$00,$00,$7F,$40         ;
+ $DFB9 DEFB $FF,$01,$00,$00,$04,$04,$03,$03,$FF,$80         ;
+ $DFC3 DEFB $FF,$01,$21,$21,$03,$03,$FF,$FC,$FF,$00         ;
+ $DFCD DEFB $FF,$00,$91,$91,$01,$01,$FF,$00,$FF,$00         ;
+ $DFD7 DEFB $FF,$00,$F1,$71,$01,$01,$FF,$00,$FF,$00         ;
+ $DFE1 DEFB $FF,$00,$F0,$10,$81,$81,$FF,$00,$FF,$00         ;
+ $DFEB DEFB $FF,$00,$F0,$10,$81,$81,$FF,$00,$FF,$00         ;
+ $DFF5 DEFB $FF,$00,$F0,$10,$81,$81,$FF,$00,$FF,$00         ;
+ $DFFF DEFB $FF,$00,$EE,$2E,$0E,$0E,$FF,$80,$FF,$00         ;
+ $E009 DEFB $FF,$00,$F5,$35,$F5,$F5,$FF,$80,$FF,$00         ;
+ $E013 DEFB $FF,$00,$EA,$6A,$AA,$AA,$FF,$C0,$FF,$00         ;
+ $E01D DEFB $FF,$00,$D5,$55,$55,$55,$7F,$40,$FF,$00         ;
+ $E027 DEFB $FF,$00,$AB,$AB,$AA,$AA,$BF,$A0,$FF,$00         ;
+ $E031 DEFB $FF,$00,$D5,$D5,$D5,$D5,$7F,$60,$FF,$00         ;
+ $E03B DEFB $FF,$00,$AB,$AB,$AA,$AA,$BF,$A0,$FF,$00         ;
+ $E045 DEFB $FF,$00,$D5,$D5,$D5,$D5,$7F,$60,$FF,$00         ;
+ $E04F DEFB $FF,$00,$EA,$6A,$EA,$EA,$FF,$C0,$FF,$00         ;
+ $E059 DEFB $FF,$00,$D5,$55,$55,$55,$7F,$40,$FF,$00         ;
+ $E063 DEFB $FF,$00,$EA,$6A,$EA,$EA,$FF,$C0,$FF,$00         ;
+ $E06D DEFB $FF,$00,$F5,$35,$55,$55,$FF,$80,$FF,$00         ;
+ $E077 DEFB $FF,$00,$EA,$2A,$EA,$EA,$FF,$80,$FF,$00         ;
+ $E081 DEFB $FF,$00,$F5,$35,$55,$55,$FF,$80,$FF,$00         ;
+ $E08B DEFB $FF,$00,$EA,$2A,$EA,$EA,$FF,$80,$FF,$00         ;
+ $E095 DEFB $FF,$00,$FF,$1F,$FF,$BF,$FF,$00,$FF,$00         ;
+ $E09F DEFB $FF,$00,$E0,$20,$E0,$A0,$FF,$80,$FF,$00         ;
+ $E0A9 DEFB $FF,$00,$FF,$3F,$FF,$1F,$FF,$80,$FF,$00         ; }
+ $E0B3 DEFB $00                                             ; Unused.
+; Frame #N$02.
+@label=Graphics_Pole_FrameTwo
+ $E0B4 DEFB $05                                             ; Width in bytes.
+ $E0B5 DEFB $15                                             ; Height.
+ $E0B6 DEFB $FF,$00,$FF,$7C,$FF,$00,$FF,$3E,$FF,$00         ; {#UDGARRAY5,$47,,$0A($E0B7-$E15F-$02-$50){,,$50,$2A}(pole-3)
+ $E0C0 DEFB $FF,$00,$83,$82,$FF,$00,$C1,$41,$FF,$00         ;
+ $E0CA DEFB $FF,$00,$C3,$42,$FF,$00,$C3,$42,$FF,$00         ;
+ $E0D4 DEFB $FF,$00,$FF,$3E,$FF,$00,$FF,$7C,$FF,$00         ;
+ $E0DE DEFB $FF,$00,$EB,$6B,$FF,$00,$AB,$AA,$FF,$00         ;
+ $E0E8 DEFB $FF,$00,$D5,$55,$FF,$00,$D7,$D6,$FF,$00         ;
+ $E0F2 DEFB $FF,$00,$EA,$6A,$FF,$81,$AB,$AA,$FF,$00         ;
+ $E0FC DEFB $FF,$00,$D5,$55,$7F,$43,$57,$56,$FF,$00         ;
+ $E106 DEFB $FF,$00,$AA,$AA,$FE,$C2,$AB,$AB,$FF,$00         ;
+ $E110 DEFB $FF,$00,$D5,$D5,$7D,$65,$55,$55,$FF,$00         ;
+ $E11A DEFB $FF,$00,$AA,$AA,$BE,$A6,$AB,$AB,$FF,$00         ;
+ $E124 DEFB $FF,$00,$D7,$D7,$FF,$FF,$D5,$D5,$FF,$00         ;
+ $E12E DEFB $FF,$00,$AE,$AE,$AA,$AA,$EB,$EB,$FF,$00         ;
+ $E138 DEFB $FF,$00,$D5,$D5,$55,$55,$55,$55,$FF,$00         ;
+ $E142 DEFB $FF,$00,$AA,$AA,$AA,$AA,$AB,$AB,$FF,$00         ;
+ $E14C DEFB $FF,$00,$D5,$55,$55,$55,$57,$56,$FF,$00         ;
+ $E156 DEFB $FF,$1C,$EA,$6A,$AA,$AA,$AB,$AA,$FF,$38         ;
+ $E160 DEFB $E3,$23,$F5,$F5,$55,$55,$57,$57,$C7,$C4         ;
+ $E16A DEFB $E0,$20,$1A,$1A,$AA,$AA,$A8,$A8,$07,$04         ;
+ $E174 DEFB $E0,$20,$0D,$0D,$55,$55,$70,$70,$07,$04         ;
+ $E17E DEFB $FF,$1F,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$F8         ; }
+ $E188 DEFB $F8                                             ; Unused.
+; Frame #N$03.
+@label=Graphics_Pole_FrameThree
+ $E189 DEFB $05                                             ; Width in bytes.
+ $E18A DEFB $25                                             ; Height.
+ $E18B DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$07         ; {#UDGARRAY5,$47,,$0A($E18C-$E2D4-$02-$50){,,$50,$4A}(pole-4)
+ $E195 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$0F         ;
+ $E19F DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$1E         ;
+ $E1A9 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$3C         ;
+ $E1B3 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$78         ;
+ $E1BD DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$F0         ;
+ $E1C7 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$01,$FF,$E0         ;
+ $E1D1 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$03,$FF,$C0         ;
+ $E1DB DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$1F,$FF,$80         ;
+ $E1E5 DEFB $FF,$00,$FF,$00,$FF,$00,$E3,$23,$FF,$00         ;
+ $E1EF DEFB $FF,$00,$FF,$00,$FF,$F8,$C1,$41,$FF,$00         ;
+ $E1F9 DEFB $FF,$00,$FF,$01,$FF,$FC,$A3,$A2,$FF,$00         ;
+ $E203 DEFB $FF,$00,$FF,$03,$FF,$FF,$7F,$7C,$FF,$00         ;
+ $E20D DEFB $FF,$00,$FF,$07,$F2,$F2,$FF,$F0,$FF,$00         ;
+ $E217 DEFB $FF,$00,$FF,$07,$CB,$CB,$FF,$E0,$FF,$00         ;
+ $E221 DEFB $FF,$00,$FF,$07,$23,$23,$FF,$C0,$FF,$00         ;
+ $E22B DEFB $FF,$00,$FB,$0B,$07,$07,$FF,$C0,$FF,$00         ;
+ $E235 DEFB $FF,$00,$F1,$11,$0F,$0F,$7F,$40,$FF,$00         ;
+ $E23F DEFB $FF,$00,$E0,$20,$FE,$FE,$FF,$9C,$FF,$00         ;
+ $E249 DEFB $FF,$00,$E0,$20,$3C,$3C,$F7,$B6,$FF,$00         ;
+ $E253 DEFB $FF,$00,$C0,$40,$78,$78,$EB,$EB,$FF,$00         ;
+ $E25D DEFB $FF,$00,$C1,$41,$F0,$F0,$D5,$D5,$FF,$00         ;
+ $E267 DEFB $FF,$00,$85,$85,$E1,$E1,$AA,$AA,$FF,$80         ;
+ $E271 DEFB $FF,$00,$8B,$8B,$C3,$C3,$55,$55,$FF,$80         ;
+ $E27B DEFB $FF,$00,$87,$87,$86,$86,$AA,$AA,$FF,$80         ;
+ $E285 DEFB $FF,$00,$87,$87,$C5,$C5,$55,$55,$7F,$40         ;
+ $E28F DEFB $FF,$00,$C2,$42,$BA,$BA,$AA,$AA,$FF,$C0         ;
+ $E299 DEFB $FF,$00,$C3,$43,$55,$55,$75,$75,$7F,$40         ;
+ $E2A3 DEFB $FF,$00,$E6,$66,$AA,$AA,$AA,$AA,$FF,$C0         ;
+ $E2AD DEFB $FF,$00,$FD,$FD,$55,$55,$75,$75,$7F,$40         ;
+ $E2B7 DEFB $FF,$0B,$EA,$EA,$AA,$AA,$BA,$BA,$FF,$C0         ;
+ $E2C1 DEFB $F5,$15,$D5,$D5,$55,$55,$F5,$D5,$7F,$40         ;
+ $E2CB DEFB $F7,$17,$AA,$AA,$AB,$AB,$FA,$1A,$FF,$C0         ;
+ $E2D5 DEFB $E5,$25,$55,$55,$5F,$5C,$FF,$0F,$FF,$80         ;
+ $E2DF DEFB $E6,$26,$AA,$AA,$BF,$B0,$F8,$08,$7F,$60         ;
+ $E2E9 DEFB $ED,$2D,$55,$55,$FF,$C0,$F8,$08,$1F,$10         ;
+ $E2F3 DEFB $FF,$13,$FF,$FF,$FF,$00,$FF,$07,$FF,$F0         ; }
+ $E2FD DEFB $F0                                             ; Unused.
+; Frame #N$04.
+@label=Graphics_Pole_FrameFour
+ $E2FE DEFB $06                                             ; Width in bytes.
+ $E2FF DEFB $1F                                             ; Height.
+ $E300 DEFB $FF,$00,$FF,$00,$FF,$7C,$FF,$00,$FF,$00,$FF,$00 ; {#UDGARRAY6,$47,,$0C($E301-$E42B-$02-$60){,,$60,$3E}(pole-5)
+ $E30C DEFB $FF,$00,$FF,$00,$FF,$FE,$FF,$00,$FF,$00,$FF,$00 ;
+ $E318 DEFB $FF,$00,$FF,$01,$FF,$FF,$FF,$00,$FF,$00,$FF,$00 ;
+ $E324 DEFB $FF,$00,$FF,$03,$FF,$FF,$FF,$00,$FF,$00,$FF,$00 ;
+ $E330 DEFB $FF,$00,$FF,$03,$F1,$F1,$FF,$00,$FF,$00,$FF,$00 ;
+ $E33C DEFB $FF,$00,$FF,$FF,$E3,$E3,$FF,$00,$FF,$00,$FF,$00 ;
+ $E348 DEFB $FF,$01,$01,$01,$F1,$F1,$FF,$00,$FF,$00,$FF,$00 ;
+ $E354 DEFB $FE,$02,$00,$00,$0F,$0F,$FF,$FF,$FF,$00,$FF,$00 ;
+ $E360 DEFB $FE,$02,$00,$00,$00,$00,$00,$00,$FF,$FF,$FF,$FE ;
+ $E36C DEFB $FF,$01,$00,$00,$00,$00,$01,$01,$FF,$FF,$FF,$FF ;
+ $E378 DEFB $FF,$00,$C0,$C0,$00,$00,$1C,$1C,$FF,$FF,$FF,$FE ;
+ $E384 DEFB $FF,$00,$F0,$30,$00,$00,$FF,$E3,$FF,$00,$FF,$00 ;
+ $E390 DEFB $FF,$00,$F1,$11,$03,$03,$FF,$00,$FF,$00,$FF,$00 ;
+ $E39C DEFB $FF,$00,$E1,$21,$07,$04,$FF,$00,$FF,$00,$FF,$00 ;
+ $E3A8 DEFB $FF,$00,$E2,$22,$07,$07,$FF,$C0,$FF,$00,$FF,$00 ;
+ $E3B4 DEFB $FF,$00,$E2,$22,$0E,$0E,$BF,$A0,$FF,$00,$FF,$00 ;
+ $E3C0 DEFB $FF,$00,$D0,$50,$35,$35,$5F,$50,$FF,$00,$FF,$00 ;
+ $E3CC DEFB $FF,$00,$AF,$AF,$EA,$EA,$BF,$B0,$FF,$00,$FF,$00 ;
+ $E3D8 DEFB $FF,$00,$D5,$D5,$55,$55,$5F,$50,$FF,$00,$FF,$00 ;
+ $E3E4 DEFB $FF,$00,$AA,$AA,$AA,$AA,$AF,$A8,$FF,$00,$FF,$00 ;
+ $E3F0 DEFB $FF,$00,$D5,$D5,$55,$55,$5F,$58,$FF,$00,$FF,$00 ;
+ $E3FC DEFB $FF,$01,$AA,$AA,$AA,$AA,$AF,$A8,$FF,$00,$FF,$00 ;
+ $E408 DEFB $FE,$02,$D5,$D5,$55,$55,$57,$54,$FF,$00,$FF,$00 ;
+ $E414 DEFB $FD,$05,$6A,$6A,$AE,$AE,$AF,$AC,$FF,$00,$FF,$00 ;
+ $E420 DEFB $FA,$3A,$B5,$B5,$5D,$5D,$57,$54,$FF,$00,$FF,$00 ;
+ $E42C DEFB $CD,$4D,$5A,$5A,$FE,$E2,$AF,$AC,$FF,$00,$FF,$00 ;
+ $E438 DEFB $CA,$4A,$AF,$AF,$FF,$81,$57,$54,$FF,$00,$FF,$00 ;
+ $E444 DEFB $D5,$55,$57,$56,$FF,$01,$BF,$B8,$FF,$00,$FF,$00 ;
+ $E450 DEFB $9A,$9A,$AF,$AC,$FF,$00,$E7,$E4,$FF,$00,$FF,$00 ;
+ $E45C DEFB $AD,$AD,$5F,$58,$FF,$00,$C3,$42,$FF,$00,$FF,$00 ;
+ $E468 DEFB $FF,$C3,$FF,$F0,$FF,$00,$FF,$3E,$FF,$00,$FF,$00 ; }
+ $E474 DEFB $00                                             ; Unused.
+; Frame #N$05.
+@label=Graphics_Pole_FrameFive
+ $E475 DEFB $06                                             ; Width in bytes.
+ $E476 DEFB $25                                             ; Height.
+ $E477 DEFB $FF,$00,$FF,$07,$FF,$00,$FF,$00,$FF,$00,$FF,$00 ; {#UDGARRAY6,$47,,$0C($E478-$E602-$02-$60){,,$60,$4A}(pole-6)
+ $E483 DEFB $FF,$00,$FF,$07,$FF,$C0,$FF,$00,$FF,$00,$FF,$00 ;
+ $E48F DEFB $FF,$00,$FF,$03,$3F,$20,$FF,$00,$FF,$00,$FF,$00 ;
+ $E49B DEFB $FF,$00,$FE,$02,$1F,$10,$FF,$00,$FF,$00,$FF,$00 ;
+ $E4A7 DEFB $FF,$00,$FE,$02,$3F,$30,$FF,$00,$FF,$00,$FF,$00 ;
+ $E4B3 DEFB $FF,$00,$FE,$02,$7F,$78,$FF,$00,$FF,$00,$FF,$00 ;
+ $E4BF DEFB $FF,$00,$FC,$04,$7F,$7C,$FF,$00,$FF,$00,$FF,$00 ;
+ $E4CB DEFB $FF,$00,$FC,$04,$7F,$5E,$FF,$00,$FF,$00,$FF,$00 ;
+ $E4D7 DEFB $FF,$00,$FC,$04,$7F,$4F,$FF,$00,$FF,$00,$FF,$00 ;
+ $E4E3 DEFB $FF,$00,$F8,$08,$FF,$9F,$FF,$80,$FF,$00,$FF,$00 ;
+ $E4EF DEFB $FF,$00,$F8,$08,$FF,$BF,$FF,$C0,$FF,$00,$FF,$00 ;
+ $E4FB DEFB $FF,$00,$F8,$08,$FF,$FF,$FF,$E0,$FF,$00,$FF,$00 ;
+ $E507 DEFB $FF,$00,$F8,$08,$F9,$F9,$FF,$F0,$FF,$00,$FF,$00 ;
+ $E513 DEFB $FF,$00,$F8,$08,$70,$70,$7F,$78,$FF,$00,$FF,$00 ;
+ $E51F DEFB $FF,$00,$F8,$08,$72,$72,$BF,$BC,$FF,$00,$FF,$00 ;
+ $E52B DEFB $FF,$00,$FC,$04,$30,$30,$3F,$3E,$FF,$00,$FF,$00 ;
+ $E537 DEFB $FF,$00,$FC,$04,$10,$10,$2F,$2F,$FF,$00,$FF,$00 ;
+ $E543 DEFB $FF,$00,$FC,$04,$0C,$0C,$DF,$DF,$FF,$C0,$FF,$00 ;
+ $E54F DEFB $FF,$00,$FC,$04,$03,$03,$03,$03,$3F,$20,$FF,$00 ;
+ $E55B DEFB $FF,$00,$FC,$04,$00,$00,$02,$02,$1F,$10,$FF,$00 ;
+ $E567 DEFB $FF,$00,$FE,$02,$02,$02,$03,$03,$3F,$30,$FF,$00 ;
+ $E573 DEFB $FF,$00,$FE,$02,$02,$02,$01,$01,$FF,$F8,$FF,$00 ;
+ $E57F DEFB $FF,$00,$FE,$02,$02,$02,$07,$07,$BF,$BC,$FF,$00 ;
+ $E58B DEFB $FF,$00,$FD,$0D,$00,$00,$0D,$0D,$5F,$5E,$FF,$00 ;
+ $E597 DEFB $FF,$00,$FA,$1A,$C7,$C7,$1A,$1A,$BF,$AF,$FF,$00 ;
+ $E5A3 DEFB $FF,$00,$F5,$75,$70,$70,$75,$75,$7F,$67,$FF,$80 ;
+ $E5AF DEFB $FF,$00,$AA,$AA,$AF,$AF,$AA,$AA,$BF,$B3,$FF,$C0 ;
+ $E5BB DEFB $FF,$03,$55,$55,$55,$55,$55,$55,$5F,$51,$FF,$E0 ;
+ $E5C7 DEFB $FE,$06,$AA,$AA,$AA,$AA,$AA,$AA,$BF,$B0,$FF,$F0 ;
+ $E5D3 DEFB $FD,$0D,$55,$55,$55,$55,$55,$55,$5F,$50,$FF,$78 ;
+ $E5DF DEFB $FA,$3A,$AA,$AA,$AA,$AA,$BA,$BA,$BF,$B0,$FF,$3C ;
+ $E5EB DEFB $D5,$55,$55,$55,$FF,$FF,$F5,$F5,$5F,$50,$FF,$1E ;
+ $E5F7 DEFB $DA,$5A,$AB,$AB,$FF,$00,$FA,$1A,$BF,$B0,$FF,$0F ;
+ $E603 DEFB $95,$95,$5F,$5C,$FF,$00,$FD,$0D,$5F,$50,$FF,$07 ;
+ $E60F DEFB $9A,$9A,$FF,$F0,$FF,$00,$FF,$07,$FF,$E0,$FF,$03 ;
+ $E61B DEFB $BF,$AF,$FF,$80,$FF,$00,$FC,$04,$1F,$10,$FF,$00 ;
+ $E627 DEFB $FF,$40,$FF,$00,$FF,$00,$FF,$03,$FF,$F0,$FF,$00 ; }
+ $E633 DEFB $00                                             ; Unused.
+; View the equivalent data in;
+; #LIST
+; { #YAKF$BA80 }
+; LIST#
+
+; Graphics: Club
+;
+; Each row of a frame has a mask byte and then a graphic byte for every
+; column.
+;
+; .
+;
+; Frame #N$00.
+@label=Graphics_Club
+b$E634 DEFB $05                                             ; Width in bytes.
+ $E635 DEFB $25                                             ; Height.
+ $E636 DEFB $FF,$00,$FF,$E0,$FF,$3C,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($E637-$E77F-$02-$50){,,$50,$4A}(club-1)
+ $E640 DEFB $FF,$01,$FF,$F0,$C3,$42,$FF,$00,$FF,$00         ;
+ $E64A DEFB $FF,$03,$FF,$F0,$81,$81,$FF,$00,$FF,$00         ;
+ $E654 DEFB $FF,$03,$FF,$F8,$81,$81,$FF,$07,$FF,$00         ;
+ $E65E DEFB $FF,$03,$FF,$F9,$12,$12,$F8,$88,$FF,$80         ;
+ $E668 DEFB $FF,$01,$FF,$F9,$00,$00,$F0,$90,$7F,$40         ;
+ $E672 DEFB $FF,$00,$FF,$FF,$00,$00,$E0,$E0,$3F,$20         ;
+ $E67C DEFB $FF,$00,$FE,$7E,$81,$81,$A0,$A0,$3F,$20         ;
+ $E686 DEFB $FF,$00,$FF,$3F,$43,$43,$40,$40,$1F,$10         ;
+ $E690 DEFB $FF,$00,$DE,$5E,$BE,$BE,$C0,$C0,$1F,$10         ;
+ $E69A DEFB $FF,$00,$CF,$4F,$55,$55,$40,$40,$1F,$10         ;
+ $E6A4 DEFB $FF,$00,$87,$87,$AA,$AA,$A0,$A0,$3F,$20         ;
+ $E6AE DEFB $FF,$00,$98,$98,$D5,$D5,$60,$60,$3F,$20         ;
+ $E6B8 DEFB $FF,$01,$00,$00,$AA,$AA,$B0,$B0,$7F,$40         ;
+ $E6C2 DEFB $FF,$01,$00,$00,$D5,$D5,$58,$58,$FF,$80         ;
+ $E6CC DEFB $FF,$00,$83,$83,$AA,$AA,$BF,$B7,$FF,$00         ;
+ $E6D6 DEFB $FF,$00,$FD,$7D,$55,$55,$5F,$50,$FF,$00         ;
+ $E6E0 DEFB $FF,$00,$FA,$0A,$AA,$AA,$BF,$B0,$FF,$00         ;
+ $E6EA DEFB $FF,$00,$FF,$0F,$D7,$D7,$FF,$F0,$FF,$00         ;
+ $E6F4 DEFB $FF,$00,$F8,$08,$3C,$3C,$1F,$10,$FF,$00         ;
+ $E6FE DEFB $FF,$00,$FF,$0F,$81,$81,$FF,$F0,$FF,$00         ;
+ $E708 DEFB $FF,$00,$FA,$1A,$FE,$FE,$AF,$A8,$FF,$00         ;
+ $E712 DEFB $FF,$00,$F5,$35,$55,$55,$57,$54,$FF,$00         ;
+ $E71C DEFB $FF,$00,$EA,$6A,$AA,$AA,$AB,$AA,$FF,$00         ;
+ $E726 DEFB $FF,$00,$D5,$55,$55,$55,$57,$56,$FF,$00         ;
+ $E730 DEFB $FF,$00,$AA,$AA,$AA,$AA,$AB,$AB,$FF,$00         ;
+ $E73A DEFB $FF,$00,$D5,$D5,$55,$55,$55,$55,$FF,$00         ;
+ $E744 DEFB $FF,$00,$AA,$AA,$AA,$AA,$AB,$AB,$FF,$00         ;
+ $E74E DEFB $FF,$00,$D5,$D5,$7D,$7D,$55,$55,$FF,$00         ;
+ $E758 DEFB $FF,$00,$AA,$AA,$FE,$C2,$AB,$AB,$FF,$00         ;
+ $E762 DEFB $FF,$00,$D5,$D5,$FF,$81,$55,$55,$FF,$00         ;
+ $E76C DEFB $FF,$00,$AA,$AA,$FF,$81,$AB,$AB,$FF,$00         ;
+ $E776 DEFB $FF,$00,$D5,$55,$FF,$00,$D7,$D6,$FF,$00         ;
+ $E780 DEFB $FF,$00,$EB,$6B,$FF,$00,$AB,$AA,$FF,$00         ;
+ $E78A DEFB $FF,$00,$FF,$7E,$FF,$00,$FF,$7E,$FF,$00         ;
+ $E794 DEFB $FF,$00,$83,$82,$FF,$00,$C1,$41,$FF,$00         ;
+ $E79E DEFB $FF,$00,$FF,$FE,$FF,$00,$FF,$7F,$FF,$00         ; }
+ $E7A8 DEFB $00                                             ; Unused.
+; Frame #N$01.
+@label=Graphics_Club_FrameOne
+ $E7A9 DEFB $05                                             ; Width in bytes.
+ $E7AA DEFB $25                                             ; Height.
+ $E7AB DEFB $FF,$00,$FF,$E0,$FF,$3C,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($E7AC-$E8F4-$02-$50){,,$50,$4A}(club-2)
+ $E7B5 DEFB $FF,$01,$FF,$F0,$C3,$42,$FF,$00,$FF,$00         ;
+ $E7BF DEFB $FF,$03,$FF,$F0,$81,$81,$FF,$00,$FF,$00         ;
+ $E7C9 DEFB $FF,$03,$FF,$F8,$81,$81,$FF,$07,$FF,$00         ;
+ $E7D3 DEFB $FF,$03,$FF,$F9,$12,$12,$F8,$88,$FF,$80         ;
+ $E7DD DEFB $FF,$01,$FF,$F9,$00,$00,$F0,$90,$7F,$40         ;
+ $E7E7 DEFB $FF,$00,$FF,$FF,$00,$00,$E0,$E0,$3F,$20         ;
+ $E7F1 DEFB $FF,$00,$FE,$7E,$81,$81,$A0,$A0,$3F,$20         ;
+ $E7FB DEFB $FF,$00,$FF,$3F,$43,$43,$40,$40,$1F,$10         ;
+ $E805 DEFB $FF,$00,$DE,$5E,$BE,$BE,$C0,$C0,$1F,$10         ;
+ $E80F DEFB $FF,$00,$CF,$4F,$55,$55,$40,$40,$1F,$10         ;
+ $E819 DEFB $FF,$00,$87,$87,$AA,$AA,$A0,$A0,$3F,$20         ;
+ $E823 DEFB $FF,$00,$98,$98,$D5,$D5,$60,$60,$3F,$20         ;
+ $E82D DEFB $FF,$01,$00,$00,$AA,$AA,$B0,$B0,$7F,$40         ;
+ $E837 DEFB $FF,$01,$00,$00,$D5,$D5,$58,$58,$FF,$80         ;
+ $E841 DEFB $FF,$00,$83,$83,$AA,$AA,$BF,$B7,$FF,$00         ;
+ $E84B DEFB $FF,$00,$FD,$7D,$55,$55,$5F,$50,$FF,$00         ;
+ $E855 DEFB $FF,$00,$FA,$0A,$AA,$AA,$BF,$B0,$FF,$00         ;
+ $E85F DEFB $FF,$00,$FF,$0F,$D7,$D7,$FF,$F0,$FF,$00         ;
+ $E869 DEFB $FF,$00,$F8,$08,$3C,$3C,$1F,$10,$FF,$00         ;
+ $E873 DEFB $FF,$00,$FF,$0F,$81,$81,$FF,$F0,$FF,$00         ;
+ $E87D DEFB $FF,$00,$FD,$0D,$7F,$7F,$5F,$58,$FF,$00         ;
+ $E887 DEFB $FF,$00,$FA,$0A,$AA,$AA,$AF,$A8,$FF,$00         ;
+ $E891 DEFB $FF,$00,$F5,$15,$55,$55,$57,$54,$FF,$00         ;
+ $E89B DEFB $FF,$00,$FA,$1A,$AA,$AA,$AF,$AC,$FF,$00         ;
+ $E8A5 DEFB $FF,$00,$F5,$15,$5D,$5D,$57,$54,$FF,$00         ;
+ $E8AF DEFB $FF,$00,$FA,$1A,$AE,$AE,$AF,$AC,$FF,$00         ;
+ $E8B9 DEFB $FF,$00,$F5,$15,$55,$55,$57,$54,$FF,$00         ;
+ $E8C3 DEFB $FF,$00,$FA,$1A,$AA,$AA,$AF,$AC,$FF,$00         ;
+ $E8CD DEFB $FF,$00,$F5,$15,$5D,$5D,$57,$54,$FF,$00         ;
+ $E8D7 DEFB $FF,$00,$FA,$0A,$AA,$AA,$AF,$A8,$FF,$00         ;
+ $E8E1 DEFB $FF,$00,$FD,$0D,$5D,$5D,$5F,$58,$FF,$00         ;
+ $E8EB DEFB $FF,$00,$FA,$0A,$AA,$AA,$AF,$A8,$FF,$00         ;
+ $E8F5 DEFB $FF,$00,$FD,$0D,$5D,$5D,$5F,$50,$FF,$00         ;
+ $E8FF DEFB $FF,$00,$FF,$07,$E7,$E7,$FF,$E0,$FF,$00         ;
+ $E909 DEFB $FF,$00,$FC,$04,$14,$14,$1F,$10,$FF,$00         ;
+ $E913 DEFB $FF,$00,$FF,$07,$FF,$F7,$FF,$F0,$FF,$00         ; }
+ $E91D DEFB $00                                             ; Unused.
+; Frame #N$02.
+@label=Graphics_Club_FrameTwo
+ $E91E DEFB $05                                             ; Width in bytes.
+ $E91F DEFB $16                                             ; Height.
+ $E920 DEFB $FF,$01,$FF,$F8,$FF,$00,$FF,$1F,$FF,$80         ; {#UDGARRAY5,$47,,$0A($E921-$E9C9-$02-$50){,,$50,$2C}(club-3)
+ $E92A DEFB $FF,$01,$07,$04,$FF,$00,$E0,$20,$FF,$80         ;
+ $E934 DEFB $FF,$00,$87,$84,$FF,$00,$E1,$21,$FF,$00         ;
+ $E93E DEFB $FF,$00,$FF,$7C,$FF,$00,$FF,$3E,$FF,$00         ;
+ $E948 DEFB $FF,$00,$AB,$AA,$FF,$00,$EB,$6B,$FF,$00         ;
+ $E952 DEFB $FF,$00,$D7,$D6,$FF,$00,$D5,$55,$FF,$00         ;
+ $E95C DEFB $FF,$00,$AB,$AA,$FF,$00,$EB,$6B,$FF,$00         ;
+ $E966 DEFB $FF,$00,$D5,$D5,$FF,$00,$D5,$D5,$FF,$00         ;
+ $E970 DEFB $FF,$00,$AB,$AB,$FF,$00,$AB,$AB,$FF,$00         ;
+ $E97A DEFB $FF,$00,$D5,$D5,$FF,$81,$55,$55,$FF,$00         ;
+ $E984 DEFB $FF,$00,$AA,$AA,$FF,$81,$AB,$AB,$FF,$00         ;
+ $E98E DEFB $FF,$00,$D5,$D5,$7F,$67,$55,$55,$FF,$00         ;
+ $E998 DEFB $FF,$00,$BF,$BF,$BB,$BB,$FF,$FF,$FF,$00         ;
+ $E9A2 DEFB $FF,$00,$F5,$F5,$D7,$D7,$57,$57,$FF,$00         ;
+ $E9AC DEFB $FF,$00,$EA,$EA,$AA,$AA,$AB,$AB,$FF,$00         ;
+ $E9B6 DEFB $FF,$00,$D5,$D5,$55,$55,$55,$55,$FF,$00         ;
+ $E9C0 DEFB $FF,$00,$EA,$6A,$AA,$AA,$AB,$AA,$FF,$00         ;
+ $E9CA DEFB $FF,$1C,$D5,$55,$55,$55,$57,$56,$FF,$38         ;
+ $E9D4 DEFB $F3,$33,$AA,$AA,$AA,$AA,$AD,$AD,$C7,$C4         ;
+ $E9DE DEFB $E0,$20,$15,$15,$55,$55,$58,$58,$07,$04         ;
+ $E9E8 DEFB $E0,$20,$0E,$0E,$AA,$AA,$B0,$B0,$07,$04         ;
+ $E9F2 DEFB $FF,$1F,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$F8         ; }
+ $E9FC DEFB $F8                                             ; Unused.
+; Frame #N$03.
+@label=Graphics_Club_FrameThree
+ $E9FD DEFB $06                                             ; Width in bytes.
+ $E9FE DEFB $20                                             ; Height.
+ $E9FF DEFB $FF,$07,$FF,$00,$FF,$1C,$FF,$00,$FF,$00,$FF,$00 ; {#UDGARRAY6,$47,,$0C($EA00-$EB2A-$02-$60){,,$60,$40}(club-4)
+ $EA0B DEFB $F8,$08,$FF,$80,$E3,$22,$FF,$00,$FF,$00,$FF,$00 ;
+ $EA17 DEFB $F0,$10,$7F,$40,$C1,$41,$FF,$00,$FF,$00,$FF,$00 ;
+ $EA23 DEFB $E0,$20,$3F,$20,$C1,$41,$FF,$00,$FF,$00,$FF,$00 ;
+ $EA2F DEFB $E0,$20,$3F,$20,$82,$82,$FF,$80,$FF,$00,$FF,$00 ;
+ $EA3B DEFB $C7,$47,$1F,$10,$80,$80,$FF,$80,$FF,$00,$FF,$00 ;
+ $EA47 DEFB $C8,$48,$9F,$97,$80,$80,$FF,$80,$FF,$00,$FF,$00 ;
+ $EA53 DEFB $C8,$48,$BD,$AD,$41,$41,$FF,$FF,$FF,$00,$FF,$0C ;
+ $EA5F DEFB $E9,$29,$36,$36,$BE,$BE,$B0,$B0,$FF,$FE,$FF,$7E ;
+ $EA6B DEFB $E9,$29,$65,$65,$55,$55,$50,$50,$01,$01,$FF,$FF ;
+ $EA77 DEFB $F8,$18,$CA,$CA,$AA,$AA,$B0,$B0,$01,$01,$FF,$FF ;
+ $EA83 DEFB $F8,$08,$0D,$0D,$55,$55,$50,$50,$19,$19,$FF,$FF ;
+ $EA8F DEFB $FC,$04,$0A,$0A,$AA,$AA,$BF,$BF,$FF,$E6,$FF,$7E ;
+ $EA9B DEFB $FE,$02,$15,$15,$55,$55,$7F,$60,$FF,$00,$FF,$0C ;
+ $EAA7 DEFB $FF,$01,$FA,$FA,$AA,$AA,$BF,$A0,$FF,$00,$FF,$00 ;
+ $EAB3 DEFB $FF,$00,$F5,$15,$55,$55,$7F,$60,$FF,$00,$FF,$00 ;
+ $EABF DEFB $FF,$00,$FE,$1E,$AA,$AA,$FF,$E0,$FF,$00,$FF,$00 ;
+ $EACB DEFB $FF,$00,$F3,$13,$5F,$5F,$3F,$38,$FF,$00,$FF,$00 ;
+ $EAD7 DEFB $FF,$00,$F8,$38,$F0,$F0,$77,$76,$FF,$00,$FF,$00 ;
+ $EAE3 DEFB $FF,$00,$EE,$EE,$07,$07,$AB,$AB,$FF,$00,$FF,$00 ;
+ $EAEF DEFB $FF,$01,$55,$55,$FD,$FD,$55,$55,$FF,$80,$FF,$00 ;
+ $EAFB DEFB $FE,$02,$AA,$AA,$AA,$AA,$AA,$AA,$FF,$80,$FF,$00 ;
+ $EB07 DEFB $FD,$05,$55,$55,$55,$55,$55,$55,$7F,$40,$FF,$00 ;
+ $EB13 DEFB $FA,$0A,$AA,$AA,$AA,$AA,$AA,$AA,$FF,$C0,$FF,$00 ;
+ $EB1F DEFB $F5,$35,$57,$57,$55,$55,$D5,$D5,$7F,$40,$FF,$00 ;
+ $EB2B DEFB $EA,$6A,$AF,$AD,$FF,$FE,$AA,$AA,$FF,$80,$FF,$00 ;
+ $EB37 DEFB $D5,$55,$7F,$70,$FF,$00,$D5,$D5,$FF,$80,$FF,$00 ;
+ $EB43 DEFB $AA,$AA,$FF,$C0,$FF,$00,$EA,$6A,$FF,$80,$FF,$00 ;
+ $EB4F DEFB $D7,$D7,$FF,$00,$FF,$00,$D7,$57,$FF,$00,$FF,$00 ;
+ $EB5B DEFB $BF,$BC,$FF,$00,$FF,$00,$F8,$38,$FF,$80,$FF,$00 ;
+ $EB67 DEFB $83,$82,$FF,$00,$FF,$00,$F0,$10,$7F,$40,$FF,$00 ;
+ $EB73 DEFB $FF,$7C,$FF,$00,$FF,$00,$FF,$1F,$FF,$C0,$FF,$00 ; }
+ $EB7F DEFB $00                                             ; Unused.
+; Frame #N$04.
+@label=Graphics_Club_FrameFour
+ $EB80 DEFB $05                                             ; Width in bytes.
+ $EB81 DEFB $20                                             ; Height.
+ $EB82 DEFB $FF,$06,$FF,$00,$FF,$00,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($EB83-$EC7B-$02-$50){,,$50,$40}(club-5)
+ $EB8C DEFB $FF,$0F,$FF,$00,$FF,$00,$FF,$00,$FF,$00         ;
+ $EB96 DEFB $FF,$1F,$FF,$8F,$FF,$00,$FF,$01,$FF,$C0         ;
+ $EBA0 DEFB $FF,$1F,$F0,$90,$FF,$80,$FE,$02,$3F,$20         ;
+ $EBAA DEFB $FF,$1F,$E0,$A0,$7F,$40,$FC,$04,$1F,$10         ;
+ $EBB4 DEFB $FF,$1F,$E0,$A0,$7F,$40,$F8,$08,$0F,$08         ;
+ $EBBE DEFB $FF,$1F,$C4,$C4,$BF,$A0,$F9,$09,$CF,$C8         ;
+ $EBC8 DEFB $FF,$1F,$C0,$C0,$3F,$3F,$FE,$FE,$27,$24         ;
+ $EBD2 DEFB $FF,$0F,$40,$40,$28,$28,$00,$00,$27,$24         ;
+ $EBDC DEFB $FF,$0F,$E0,$E0,$58,$58,$00,$00,$27,$24         ;
+ $EBE6 DEFB $FF,$0F,$B0,$B0,$A8,$A8,$0F,$0F,$CF,$C8         ;
+ $EBF0 DEFB $FF,$1F,$DF,$DF,$54,$54,$78,$78,$0F,$08         ;
+ $EBFA DEFB $F6,$16,$AA,$AA,$AF,$AF,$FC,$84,$1F,$10         ;
+ $EC04 DEFB $F7,$17,$55,$55,$57,$54,$FE,$02,$3F,$20         ;
+ $EC0E DEFB $F9,$19,$AA,$AA,$AF,$AC,$FF,$01,$FF,$C0         ;
+ $EC18 DEFB $F9,$09,$55,$55,$57,$56,$FF,$00,$FF,$00         ;
+ $EC22 DEFB $F9,$09,$AA,$AA,$AB,$AA,$FF,$00,$FF,$00         ;
+ $EC2C DEFB $FF,$07,$55,$55,$57,$56,$FF,$00,$FF,$00         ;
+ $EC36 DEFB $FF,$01,$AF,$AF,$FF,$FE,$FF,$00,$FF,$00         ;
+ $EC40 DEFB $FF,$01,$F8,$F8,$03,$02,$FF,$00,$FF,$00         ;
+ $EC4A DEFB $FF,$01,$03,$03,$FF,$FE,$FF,$00,$FF,$00         ;
+ $EC54 DEFB $FF,$03,$FD,$FD,$55,$55,$FF,$E0,$FF,$00         ;
+ $EC5E DEFB $FE,$06,$AA,$AA,$AA,$AA,$BF,$BC,$FF,$00         ;
+ $EC68 DEFB $FD,$05,$55,$55,$55,$55,$57,$56,$FF,$00         ;
+ $EC72 DEFB $FA,$0A,$AA,$AA,$AA,$AA,$AB,$AB,$FF,$80         ;
+ $EC7C DEFB $FD,$0D,$55,$55,$55,$55,$55,$55,$7F,$40         ;
+ $EC86 DEFB $FA,$1A,$AA,$AA,$AA,$AA,$AA,$AA,$BF,$A0         ;
+ $EC90 DEFB $F5,$15,$57,$57,$D5,$D5,$55,$55,$7F,$7C         ;
+ $EC9A DEFB $FA,$1A,$AF,$A8,$FE,$3E,$AA,$AA,$A3,$A2         ;
+ $ECA4 DEFB $F5,$15,$5F,$50,$FF,$03,$D5,$D5,$41,$41         ;
+ $ECAE DEFB $FA,$0A,$BF,$A0,$FF,$00,$FE,$3E,$C1,$C1         ;
+ $ECB8 DEFB $FF,$07,$FF,$C0,$FF,$00,$FF,$03,$FF,$FE         ; }
+ $ECC2 DEFB $FE                                             ; Unused.
+; Frame #N$05.
+@label=Graphics_Club_FrameFive
+ $ECC3 DEFB $05                                             ; Width in bytes.
+ $ECC4 DEFB $1D                                             ; Height.
+ $ECC5 DEFB $FF,$00,$FF,$1C,$FF,$07,$FF,$80,$FF,$70         ; {#UDGARRAY5,$47,,$0A($ECC6-$EDBE-$02-$50){,,$50,$3A}(club-6)
+ $ECCF DEFB $FF,$00,$FF,$3E,$F8,$08,$7F,$40,$8F,$88         ;
+ $ECD9 DEFB $FF,$00,$FF,$7E,$F0,$10,$3F,$21,$07,$04         ;
+ $ECE3 DEFB $FF,$00,$FF,$7F,$F0,$10,$3E,$22,$03,$02         ;
+ $ECED DEFB $FF,$00,$FF,$7F,$E2,$22,$5E,$52,$03,$02         ;
+ $ECF7 DEFB $FF,$00,$FF,$3F,$E0,$20,$1C,$14,$01,$01         ;
+ $ED01 DEFB $FF,$00,$FF,$1F,$E0,$A0,$1C,$1C,$01,$01         ;
+ $ED0B DEFB $FF,$00,$FF,$0F,$D0,$D0,$34,$34,$01,$01         ;
+ $ED15 DEFB $FF,$00,$FF,$07,$E8,$E8,$6A,$6A,$03,$02         ;
+ $ED1F DEFB $FF,$00,$FB,$0B,$D7,$D7,$DA,$DA,$03,$02         ;
+ $ED29 DEFB $FF,$00,$F9,$09,$EA,$EA,$A9,$A9,$07,$04         ;
+ $ED33 DEFB $FF,$00,$F0,$10,$F5,$F5,$54,$54,$8F,$88         ;
+ $ED3D DEFB $FF,$00,$F3,$13,$1A,$1A,$AB,$AB,$FF,$70         ;
+ $ED47 DEFB $FF,$00,$E0,$20,$15,$15,$5F,$5E,$FF,$00         ;
+ $ED51 DEFB $FF,$00,$E0,$20,$1A,$1A,$BB,$BB,$FF,$00         ;
+ $ED5B DEFB $FF,$00,$F0,$10,$75,$75,$75,$75,$FF,$80         ;
+ $ED65 DEFB $FF,$00,$FF,$0F,$8F,$8F,$EA,$EA,$FF,$80         ;
+ $ED6F DEFB $FF,$00,$FF,$00,$E0,$E0,$D5,$D5,$FF,$80         ;
+ $ED79 DEFB $FF,$00,$FF,$00,$BF,$BF,$AA,$AA,$FF,$C0         ;
+ $ED83 DEFB $FF,$00,$FF,$01,$55,$55,$D5,$D5,$7F,$40         ;
+ $ED8D DEFB $FF,$00,$FE,$02,$AA,$AA,$AA,$AA,$FF,$C0         ;
+ $ED97 DEFB $FF,$00,$FF,$03,$55,$55,$D5,$D5,$7F,$40         ;
+ $EDA1 DEFB $FF,$00,$FE,$06,$AA,$AA,$AA,$AA,$FF,$C0         ;
+ $EDAB DEFB $FF,$00,$FD,$05,$55,$55,$D5,$D5,$7F,$40         ;
+ $EDB5 DEFB $FF,$00,$FE,$06,$AB,$AA,$EA,$6A,$FF,$C0         ;
+ $EDBF DEFB $FF,$00,$FD,$05,$57,$54,$D5,$55,$FF,$80         ;
+ $EDC9 DEFB $FF,$00,$FE,$06,$AF,$AC,$FF,$3F,$FF,$00         ;
+ $EDD3 DEFB $FF,$00,$FF,$03,$5F,$58,$E0,$20,$FF,$80         ;
+ $EDDD DEFB $FF,$00,$FF,$01,$FF,$F0,$FF,$3F,$FF,$80         ; }
+ $EDE7 DEFB $80                                             ; Unused.
+; View the equivalent data in;
+; #LIST
+; { #YAKF$C2EA }
+; LIST#
+
+; Graphics: Fan
+;
+; Each row of a frame has a mask byte and then a graphic byte for every
+; column.
+;
+; .
+;
+; Frame #N$00.
+@label=Graphics_Fan
+b$EDE8 DEFB $05                                     ; Width in bytes.
+ $EDE9 DEFB $25                                     ; Height.
+ $EDEA DEFB $FF,$00,$FF,$00,$FF,$3C,$FF,$00,$FF,$00 ; {#UDGARRAY5,$47,,$0A($EDEB-$EF33-$02-$50){,,$50,$4A}(fan-1)
+ $EDF4 DEFB $FF,$00,$FF,$00,$FF,$7E,$FF,$00,$FF,$00 ;
+ $EDFE DEFB $FF,$00,$FF,$00,$FF,$FF,$FF,$00,$FF,$00 ;
+ $EE08 DEFB $FF,$00,$FF,$00,$E1,$E1,$FF,$00,$FF,$00 ;
+ $EE12 DEFB $FF,$00,$FF,$01,$E1,$E1,$FF,$F0,$FF,$00 ;
+ $EE1C DEFB $FF,$00,$FF,$01,$DB,$DB,$0F,$0C,$FF,$00 ;
+ $EE26 DEFB $FF,$01,$FF,$81,$C4,$C4,$03,$02,$FF,$00 ;
+ $EE30 DEFB $FE,$02,$7F,$41,$E4,$E4,$03,$02,$FF,$00 ;
+ $EE3A DEFB $FE,$02,$3F,$23,$D2,$D2,$07,$04,$FF,$00 ;
+ $EE44 DEFB $FF,$01,$9D,$95,$AF,$AF,$0F,$08,$FF,$00 ;
+ $EE4E DEFB $FF,$00,$89,$89,$55,$55,$9F,$90,$FF,$00 ;
+ $EE58 DEFB $FF,$00,$C1,$41,$AA,$AA,$FF,$E0,$FF,$00 ;
+ $EE62 DEFB $FF,$00,$E3,$23,$55,$55,$9F,$90,$FF,$00 ;
+ $EE6C DEFB $FF,$00,$FF,$1D,$AA,$AA,$9F,$90,$FF,$00 ;
+ $EE76 DEFB $FF,$00,$FF,$01,$55,$55,$7F,$60,$FF,$00 ;
+ $EE80 DEFB $FF,$00,$FF,$00,$FA,$FA,$FF,$80,$FF,$00 ;
+ $EE8A DEFB $FF,$00,$FF,$00,$FF,$FF,$FF,$80,$FF,$00 ;
+ $EE94 DEFB $FF,$00,$FF,$00,$AF,$AF,$FF,$00,$FF,$00 ;
+ $EE9E DEFB $FF,$00,$FF,$01,$55,$55,$FF,$80,$FF,$00 ;
+ $EEA8 DEFB $FF,$00,$FE,$02,$AA,$AA,$FF,$80,$FF,$00 ;
+ $EEB2 DEFB $FF,$00,$FF,$03,$55,$55,$7F,$40,$FF,$00 ;
+ $EEBC DEFB $FF,$00,$FE,$02,$AA,$AA,$FF,$C0,$FF,$00 ;
+ $EEC6 DEFB $FF,$00,$FF,$03,$55,$55,$7F,$40,$FF,$00 ;
+ $EED0 DEFB $FF,$00,$FE,$02,$AA,$AA,$FF,$C0,$FF,$00 ;
+ $EEDA DEFB $FF,$00,$FF,$01,$55,$55,$FF,$80,$FF,$00 ;
+ $EEE4 DEFB $FF,$00,$FF,$01,$AA,$AA,$FF,$80,$FF,$00 ;
+ $EEEE DEFB $FF,$00,$FF,$01,$55,$55,$FF,$80,$FF,$00 ;
+ $EEF8 DEFB $FF,$00,$FF,$00,$AB,$AB,$FF,$00,$FF,$00 ;
+ $EF02 DEFB $FF,$00,$FF,$00,$D5,$D5,$FF,$00,$FF,$00 ;
+ $EF0C DEFB $FF,$00,$FF,$00,$AB,$AB,$FF,$00,$FF,$00 ;
+ $EF16 DEFB $FF,$00,$FF,$01,$55,$55,$FF,$00,$FF,$00 ;
+ $EF20 DEFB $FF,$00,$FF,$01,$6A,$6A,$FF,$80,$FF,$00 ;
+ $EF2A DEFB $FF,$00,$FF,$01,$56,$56,$FF,$80,$FF,$00 ;
+ $EF34 DEFB $FF,$00,$FF,$01,$2A,$2A,$FF,$80,$FF,$00 ;
+ $EF3E DEFB $FF,$00,$FF,$01,$F6,$F6,$FF,$C0,$FF,$00 ;
+ $EF48 DEFB $FF,$00,$FE,$02,$1A,$1A,$3F,$20,$FF,$00 ;
+ $EF52 DEFB $FF,$00,$FF,$01,$FF,$E7,$FF,$C0,$FF,$00 ; }
+ $EF5C DEFB $00                                     ; Unused.
+; Frame #N$01.
+@label=Graphics_Fan_FrameOne
+ $EF5D DEFB $05                                     ; Width in bytes.
+ $EF5E DEFB $25                                     ; Height.
+ $EF5F DEFB $FF,$00,$FF,$00,$FF,$3C,$FF,$00,$FF,$00 ; {#UDGARRAY5,$47,,$0A($EF60-$F0A8-$02-$50){,,$50,$4A}(fan-2)
+ $EF69 DEFB $FF,$00,$FF,$00,$FF,$7E,$FF,$00,$FF,$00 ;
+ $EF73 DEFB $FF,$00,$FF,$00,$FF,$FF,$FF,$00,$FF,$00 ;
+ $EF7D DEFB $FF,$00,$FF,$00,$E1,$E1,$FF,$00,$FF,$00 ;
+ $EF87 DEFB $FF,$00,$FF,$01,$E1,$E1,$FF,$00,$FF,$00 ;
+ $EF91 DEFB $FF,$00,$FF,$01,$DB,$DB,$FF,$00,$FF,$00 ;
+ $EF9B DEFB $FF,$01,$FF,$81,$C1,$C1,$FF,$00,$FF,$00 ;
+ $EFA5 DEFB $FE,$02,$7F,$41,$E1,$E1,$FF,$00,$FF,$00 ;
+ $EFAF DEFB $FE,$02,$3F,$23,$D3,$D3,$FF,$00,$FF,$00 ;
+ $EFB9 DEFB $FF,$01,$9D,$95,$AE,$AE,$FF,$C0,$FF,$00 ;
+ $EFC3 DEFB $FF,$00,$89,$89,$55,$55,$BF,$A0,$FF,$00 ;
+ $EFCD DEFB $FF,$00,$C1,$41,$AA,$AA,$BF,$A0,$FF,$00 ;
+ $EFD7 DEFB $FF,$00,$E3,$23,$55,$55,$9F,$90,$FF,$00 ;
+ $EFE1 DEFB $FF,$00,$FF,$1D,$AA,$AA,$9F,$90,$FF,$00 ;
+ $EFEB DEFB $FF,$00,$FF,$01,$55,$55,$9F,$90,$FF,$00 ;
+ $EFF5 DEFB $FF,$00,$FF,$00,$FA,$FA,$BF,$BC,$FF,$00 ;
+ $EFFF DEFB $FF,$00,$FF,$00,$FF,$FF,$C3,$C3,$FF,$00 ;
+ $F009 DEFB $FF,$00,$FF,$00,$AF,$AF,$00,$00,$FF,$80 ;
+ $F013 DEFB $FF,$00,$FF,$01,$55,$55,$00,$00,$FF,$80 ;
+ $F01D DEFB $FF,$00,$FE,$02,$AA,$AA,$E7,$E7,$FF,$00 ;
+ $F027 DEFB $FF,$00,$FF,$03,$55,$55,$7F,$78,$FF,$00 ;
+ $F031 DEFB $FF,$00,$FE,$02,$AA,$AA,$FF,$C0,$FF,$00 ;
+ $F03B DEFB $FF,$00,$FF,$03,$55,$55,$7F,$40,$FF,$00 ;
+ $F045 DEFB $FF,$00,$FE,$02,$AA,$AA,$FF,$C0,$FF,$00 ;
+ $F04F DEFB $FF,$00,$FF,$01,$55,$55,$FF,$80,$FF,$00 ;
+ $F059 DEFB $FF,$00,$FF,$01,$AA,$AA,$FF,$80,$FF,$00 ;
+ $F063 DEFB $FF,$00,$FF,$01,$55,$55,$FF,$80,$FF,$00 ;
+ $F06D DEFB $FF,$00,$FF,$00,$AB,$AB,$7F,$40,$FF,$00 ;
+ $F077 DEFB $FF,$00,$FF,$00,$D5,$D5,$7F,$40,$FF,$00 ;
+ $F081 DEFB $FF,$00,$FF,$00,$AB,$AB,$3F,$20,$FF,$00 ;
+ $F08B DEFB $FF,$00,$FF,$01,$55,$55,$3F,$20,$FF,$00 ;
+ $F095 DEFB $FF,$00,$FF,$01,$6B,$6B,$1F,$10,$FF,$00 ;
+ $F09F DEFB $FF,$00,$FF,$01,$57,$56,$9F,$90,$FF,$00 ;
+ $F0A9 DEFB $FF,$00,$FF,$01,$2B,$2A,$CF,$48,$FF,$00 ;
+ $F0B3 DEFB $FF,$00,$FF,$01,$F7,$F6,$FF,$3C,$FF,$00 ;
+ $F0BD DEFB $FF,$00,$FE,$02,$1B,$1A,$E3,$22,$FF,$00 ;
+ $F0C7 DEFB $FF,$00,$FF,$01,$FF,$E4,$FF,$1C,$FF,$00 ; }
+ $F0D1 DEFB $00                                     ; Unused.
+; Frame #N$02.
+@label=Graphics_Fan_FrameTwo
+ $F0D2 DEFB $05                                     ; Width in bytes.
+ $F0D3 DEFB $10                                     ; Height.
+ $F0D4 DEFB $FF,$00,$FF,$00,$FF,$C0,$FF,$00,$FF,$00 ; {#UDGARRAY5,$47,,$0A($F0D5-$F12D-$02-$50){,,$50,$20}(fan-3)
+ $F0DE DEFB $FF,$00,$FF,$19,$3F,$2E,$FF,$00,$FF,$00 ;
+ $F0E8 DEFB $FF,$00,$FF,$3F,$15,$15,$FF,$00,$FF,$00 ;
+ $F0F2 DEFB $FF,$00,$FE,$7E,$1A,$1A,$FF,$C0,$FF,$00 ;
+ $F0FC DEFB $FF,$00,$FE,$FE,$15,$15,$7F,$60,$FF,$00 ;
+ $F106 DEFB $FF,$00,$FF,$FF,$0A,$0A,$BF,$B0,$FF,$00 ;
+ $F110 DEFB $FF,$01,$FF,$FF,$8D,$8D,$5F,$50,$FF,$00 ;
+ $F11A DEFB $FF,$01,$FF,$FF,$8A,$8A,$AF,$AC,$FF,$00 ;
+ $F124 DEFB $FF,$01,$FF,$FF,$8D,$8D,$57,$56,$FF,$00 ;
+ $F12E DEFB $FF,$03,$FF,$FF,$1A,$1A,$AF,$AF,$FF,$00 ;
+ $F138 DEFB $FF,$03,$FF,$FF,$15,$15,$58,$58,$FF,$E0 ;
+ $F142 DEFB $FF,$07,$FD,$FD,$1A,$1A,$B0,$B0,$9F,$90 ;
+ $F14C DEFB $FF,$0F,$F8,$F8,$F5,$F5,$78,$78,$9F,$90 ;
+ $F156 DEFB $FF,$1F,$E0,$E0,$1A,$1A,$C7,$C7,$FF,$E0 ;
+ $F160 DEFB $FF,$1F,$FC,$1C,$0D,$0D,$82,$82,$7F,$40 ;
+ $F16A DEFB $FF,$0C,$FF,$03,$FF,$F7,$FF,$FF,$FF,$80 ; }
+ $F174 DEFB $80                                     ; Unused.
+; Frame #N$03.
+@label=Graphics_Fan_FrameThree
+ $F175 DEFB $05                                     ; Width in bytes.
+ $F176 DEFB $25                                     ; Height.
+ $F177 DEFB $FF,$00,$FF,$00,$FF,$F0,$FF,$00,$FF,$00 ; {#UDGARRAY5,$47,,$0A($F178-$F2C0-$02-$50){,,$50,$4A}(fan-4)
+ $F181 DEFB $FF,$0E,$FF,$01,$FF,$F8,$FF,$00,$FF,$00 ;
+ $F18B DEFB $F9,$09,$FF,$03,$FF,$FC,$FF,$00,$FF,$00 ;
+ $F195 DEFB $F9,$09,$FF,$03,$87,$84,$FF,$00,$FF,$00 ;
+ $F19F DEFB $FC,$04,$FF,$87,$87,$84,$FF,$00,$FF,$02 ;
+ $F1A9 DEFB $FE,$02,$7F,$67,$6F,$6C,$FF,$00,$FD,$05 ;
+ $F1B3 DEFB $FE,$02,$1F,$1F,$07,$07,$FF,$00,$F9,$09 ;
+ $F1BD DEFB $FF,$01,$07,$07,$86,$86,$FF,$80,$F3,$12 ;
+ $F1C7 DEFB $FF,$00,$C7,$C7,$4E,$4E,$7F,$40,$E3,$62 ;
+ $F1D1 DEFB $FF,$00,$F6,$36,$BA,$BA,$7F,$41,$8F,$8C ;
+ $F1DB DEFB $FF,$00,$FD,$0D,$56,$56,$3E,$26,$1F,$10 ;
+ $F1E5 DEFB $FF,$00,$FA,$0A,$AB,$AB,$38,$38,$3F,$20 ;
+ $F1EF DEFB $FF,$00,$FD,$05,$55,$55,$18,$18,$7F,$40 ;
+ $F1F9 DEFB $FF,$00,$FE,$02,$AB,$AB,$10,$10,$FF,$80 ;
+ $F203 DEFB $FF,$00,$FF,$01,$56,$56,$11,$11,$FF,$00 ;
+ $F20D DEFB $FF,$00,$FF,$01,$F8,$F8,$63,$62,$FF,$00 ;
+ $F217 DEFB $FF,$00,$FF,$01,$F1,$F1,$87,$84,$FF,$00 ;
+ $F221 DEFB $FF,$00,$FE,$02,$B2,$B2,$9F,$98,$FF,$00 ;
+ $F22B DEFB $FF,$00,$FF,$03,$53,$53,$3F,$20,$FF,$00 ;
+ $F235 DEFB $FF,$00,$FE,$02,$AE,$AE,$FF,$C0,$FF,$00 ;
+ $F23F DEFB $FF,$00,$FF,$03,$53,$53,$FF,$00,$FF,$00 ;
+ $F249 DEFB $FF,$00,$FE,$02,$A1,$A1,$FF,$80,$FF,$00 ;
+ $F253 DEFB $FF,$00,$FF,$03,$40,$40,$FF,$80,$FF,$00 ;
+ $F25D DEFB $FF,$00,$FE,$02,$80,$80,$7F,$40,$FF,$00 ;
+ $F267 DEFB $FF,$00,$FF,$03,$80,$80,$7F,$40,$FF,$00 ;
+ $F271 DEFB $FF,$00,$FE,$02,$E1,$E1,$FF,$80,$FF,$00 ;
+ $F27B DEFB $FF,$00,$FF,$03,$5F,$5E,$FF,$00,$FF,$00 ;
+ $F285 DEFB $FF,$00,$FE,$06,$AB,$AA,$FF,$00,$FF,$00 ;
+ $F28F DEFB $FF,$00,$FD,$05,$57,$54,$FF,$00,$FF,$00 ;
+ $F299 DEFB $FF,$00,$FE,$06,$AF,$AC,$FF,$00,$FF,$00 ;
+ $F2A3 DEFB $FF,$00,$FD,$0D,$57,$54,$FF,$00,$FF,$00 ;
+ $F2AD DEFB $FF,$00,$FA,$0A,$AF,$AC,$FF,$00,$FF,$00 ;
+ $F2B7 DEFB $FF,$00,$FD,$0D,$5F,$58,$FF,$00,$FF,$00 ;
+ $F2C1 DEFB $FF,$00,$FA,$1A,$AF,$A8,$FF,$00,$FF,$00 ;
+ $F2CB DEFB $FF,$00,$FF,$0F,$DF,$D8,$FF,$00,$FF,$00 ;
+ $F2D5 DEFB $FF,$00,$F1,$11,$EF,$68,$FF,$00,$FF,$00 ;
+ $F2DF DEFB $FF,$00,$FF,$0E,$FF,$30,$FF,$00,$FF,$00 ; }
+ $F2E9 DEFB $00                                     ; Unused.
+; Frame #N$04.
+@label=Graphics_Fan_FrameFour
+ $F2EA DEFB $05                                     ; Width in bytes.
+ $F2EB DEFB $25                                     ; Height.
+ $F2EC DEFB $FF,$00,$FF,$03,$FF,$C0,$FF,$00,$FF,$00 ; {#UDGARRAY5,$47,,$0A($F2ED-$F435-$02-$50){,,$50,$4A}(fan-5)
+ $F2F6 DEFB $FF,$00,$FF,$07,$FF,$E0,$FF,$00,$FF,$00 ;
+ $F300 DEFB $FF,$00,$FF,$0F,$FF,$F0,$FF,$00,$FF,$00 ;
+ $F30A DEFB $FF,$00,$FF,$0F,$FF,$F0,$FF,$00,$FF,$00 ;
+ $F314 DEFB $FF,$00,$FF,$0F,$FF,$F0,$FF,$00,$FF,$00 ;
+ $F31E DEFB $FF,$00,$FF,$1F,$FF,$E0,$FF,$00,$FF,$00 ;
+ $F328 DEFB $FF,$00,$FF,$1F,$FF,$F0,$FF,$00,$FF,$00 ;
+ $F332 DEFB $FF,$00,$FF,$3F,$AF,$AC,$FF,$00,$FF,$00 ;
+ $F33C DEFB $FF,$00,$FF,$7F,$3B,$3A,$FF,$00,$FF,$00 ;
+ $F346 DEFB $FF,$00,$FE,$FE,$29,$29,$FF,$00,$FF,$00 ;
+ $F350 DEFB $FF,$00,$F5,$F5,$D9,$D9,$FF,$00,$FF,$00 ;
+ $F35A DEFB $FF,$00,$F6,$16,$AC,$AC,$FF,$80,$FF,$00 ;
+ $F364 DEFB $FF,$00,$F3,$13,$54,$54,$FF,$80,$FF,$00 ;
+ $F36E DEFB $FF,$00,$F2,$12,$AA,$AA,$FF,$80,$FF,$00 ;
+ $F378 DEFB $FF,$00,$FF,$0D,$5F,$5F,$FF,$00,$FF,$00 ;
+ $F382 DEFB $FF,$00,$FF,$01,$FF,$FF,$FF,$FF,$FF,$FF ;
+ $F38C DEFB $FF,$00,$FF,$01,$F5,$F5,$58,$58,$03,$02 ;
+ $F396 DEFB $FF,$00,$FE,$02,$AA,$AA,$A8,$A8,$1F,$1C ;
+ $F3A0 DEFB $FF,$00,$FF,$03,$55,$55,$59,$59,$FF,$E0 ;
+ $F3AA DEFB $FF,$00,$FE,$02,$AA,$AA,$AF,$AE,$FF,$00 ;
+ $F3B4 DEFB $FF,$00,$FF,$03,$57,$57,$5F,$58,$FF,$00 ;
+ $F3BE DEFB $FF,$00,$FF,$01,$BE,$BE,$BF,$B0,$FF,$00 ;
+ $F3C8 DEFB $FF,$00,$FF,$00,$D5,$D5,$7F,$60,$FF,$00 ;
+ $F3D2 DEFB $FF,$00,$FF,$00,$AA,$AA,$FF,$C0,$FF,$00 ;
+ $F3DC DEFB $FF,$00,$FF,$00,$D5,$D5,$FF,$80,$FF,$00 ;
+ $F3E6 DEFB $FF,$00,$FF,$00,$AA,$AA,$FF,$80,$FF,$00 ;
+ $F3F0 DEFB $FF,$00,$FF,$00,$D5,$D5,$FF,$00,$FF,$00 ;
+ $F3FA DEFB $FF,$00,$FF,$00,$AB,$AB,$FF,$00,$FF,$00 ;
+ $F404 DEFB $FF,$00,$FF,$01,$55,$55,$FF,$00,$FF,$00 ;
+ $F40E DEFB $FF,$00,$FF,$01,$AB,$AB,$FF,$00,$FF,$00 ;
+ $F418 DEFB $FF,$00,$FF,$01,$55,$55,$FF,$00,$FF,$00 ;
+ $F422 DEFB $FF,$00,$FF,$01,$AB,$AB,$FF,$00,$FF,$00 ;
+ $F42C DEFB $FF,$00,$FF,$00,$D5,$D5,$FF,$00,$FF,$00 ;
+ $F436 DEFB $FF,$00,$FF,$00,$AB,$AB,$FF,$00,$FF,$00 ;
+ $F440 DEFB $FF,$00,$FF,$00,$FF,$7E,$FF,$00,$FF,$00 ;
+ $F44A DEFB $FF,$00,$FF,$00,$87,$84,$FF,$00,$FF,$00 ;
+ $F454 DEFB $FF,$00,$FF,$00,$FF,$78,$FF,$00,$FF,$00 ; }
+ $F45E DEFB $00                                     ; Unused.
+; Frame #N$05.
+@label=Graphics_Fan_FrameFive
+ $F45F DEFB $05                                     ; Width in bytes.
+ $F460 DEFB $25                                     ; Height.
+ $F461 DEFB $FF,$00,$FF,$00,$FF,$3C,$FF,$00,$FF,$00 ; {#UDGARRAY5,$47,,$0A($F462-$F5AA-$02-$50){,,$50,$4A}(fan-6)
+ $F46B DEFB $FF,$00,$FF,$00,$FF,$7E,$FF,$00,$FF,$00 ;
+ $F475 DEFB $FF,$00,$FF,$00,$FF,$FF,$FF,$00,$FF,$00 ;
+ $F47F DEFB $FF,$00,$FF,$00,$E1,$E1,$FF,$00,$FF,$00 ;
+ $F489 DEFB $FF,$00,$FF,$01,$E1,$E1,$FF,$00,$FF,$00 ;
+ $F493 DEFB $FF,$00,$FF,$01,$DB,$DB,$FF,$00,$FF,$00 ;
+ $F49D DEFB $FF,$01,$FF,$81,$C1,$C1,$FF,$00,$FF,$00 ;
+ $F4A7 DEFB $FE,$02,$7F,$41,$E1,$E1,$FF,$00,$FF,$00 ;
+ $F4B1 DEFB $FE,$02,$3F,$23,$D3,$D3,$FF,$00,$FF,$00 ;
+ $F4BB DEFB $FF,$01,$9D,$95,$AE,$AE,$FF,$C0,$FF,$00 ;
+ $F4C5 DEFB $FF,$00,$89,$89,$55,$55,$BF,$A0,$FF,$00 ;
+ $F4CF DEFB $FF,$00,$C1,$41,$AA,$AA,$9F,$90,$FF,$00 ;
+ $F4D9 DEFB $FF,$00,$E3,$23,$55,$55,$8F,$88,$FF,$00 ;
+ $F4E3 DEFB $FF,$00,$FF,$1D,$AA,$AA,$C7,$C7,$FF,$C0 ;
+ $F4ED DEFB $FF,$00,$FF,$01,$55,$55,$E0,$A0,$3F,$20 ;
+ $F4F7 DEFB $FF,$00,$FF,$00,$FA,$FA,$FF,$9F,$FF,$C0 ;
+ $F501 DEFB $FF,$00,$FF,$00,$FF,$FF,$FF,$80,$FF,$00 ;
+ $F50B DEFB $FF,$00,$FF,$01,$AF,$AF,$FF,$80,$FF,$00 ;
+ $F515 DEFB $FF,$00,$FF,$03,$55,$55,$7F,$40,$FF,$00 ;
+ $F51F DEFB $FF,$00,$FE,$02,$AA,$AA,$BF,$A0,$FF,$00 ;
+ $F529 DEFB $FF,$00,$FD,$05,$55,$55,$7F,$60,$FF,$00 ;
+ $F533 DEFB $FF,$00,$FE,$06,$AA,$AA,$BF,$B0,$FF,$00 ;
+ $F53D DEFB $FF,$00,$FD,$05,$55,$55,$5F,$50,$FF,$00 ;
+ $F547 DEFB $FF,$00,$FE,$06,$AA,$AA,$AF,$A8,$FF,$00 ;
+ $F551 DEFB $FF,$00,$FD,$0D,$55,$55,$5F,$58,$FF,$00 ;
+ $F55B DEFB $FF,$00,$FA,$0A,$AA,$AA,$AF,$A8,$FF,$00 ;
+ $F565 DEFB $FF,$00,$FD,$0D,$55,$55,$5F,$58,$FF,$00 ;
+ $F56F DEFB $FF,$00,$FE,$0E,$AA,$AA,$BF,$B0,$FF,$00 ;
+ $F579 DEFB $FF,$00,$F5,$15,$55,$55,$5F,$50,$FF,$00 ;
+ $F583 DEFB $FF,$00,$F2,$12,$AA,$AA,$BF,$A0,$FF,$00 ;
+ $F58D DEFB $FF,$00,$E3,$23,$55,$55,$7F,$60,$FF,$00 ;
+ $F597 DEFB $FF,$00,$E3,$23,$AA,$AA,$FF,$C0,$FF,$00 ;
+ $F5A1 DEFB $FF,$00,$E7,$24,$D5,$D5,$7F,$40,$FF,$00 ;
+ $F5AB DEFB $FF,$00,$CF,$48,$EA,$6A,$FF,$C0,$FF,$00 ;
+ $F5B5 DEFB $FF,$00,$FF,$F0,$D5,$55,$FF,$E0,$FF,$00 ;
+ $F5BF DEFB $FF,$01,$1F,$10,$EB,$2B,$1F,$10,$FF,$00 ;
+ $F5C9 DEFB $FF,$00,$FF,$E0,$FF,$1F,$FF,$E0,$FF,$00 ; }
+ $F5D3 DEFB $00                                     ; Unused.
+; View the equivalent data in;
+; #LIST
+; { #YAKF$CA9E }
+; LIST#
+
+; Graphics: Sword
+;
+; Each row of a frame has a mask byte and then a graphic byte for every
+; column.
+;
+; .
+;
+; Frame #N$00.
+@label=Graphics_Sword
+b$F5D4 DEFB $05                                             ; Width in bytes.
+ $F5D5 DEFB $26                                             ; Height.
+ $F5D6 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$03,$FF,$F0         ; {#UDGARRAY5,$47,,$0A($F5D7-$F71F-$02-$50){,,$50,$4C}(sword-1)
+ $F5E0 DEFB $FF,$00,$FF,$00,$FF,$7C,$FC,$04,$1F,$10         ;
+ $F5EA DEFB $FF,$00,$FF,$00,$FF,$FE,$F8,$08,$3F,$20         ;
+ $F5F4 DEFB $FF,$00,$FF,$01,$E3,$E3,$F0,$10,$7F,$40         ;
+ $F5FE DEFB $FF,$00,$FF,$03,$81,$81,$E0,$20,$FF,$80         ;
+ $F608 DEFB $FF,$00,$FF,$1F,$81,$81,$C3,$43,$FF,$00         ;
+ $F612 DEFB $FF,$00,$EB,$EB,$95,$95,$87,$84,$FF,$00         ;
+ $F61C DEFB $FF,$01,$57,$57,$81,$81,$0F,$08,$FF,$00         ;
+ $F626 DEFB $FE,$02,$AB,$AB,$E2,$E2,$1F,$10,$FF,$00         ;
+ $F630 DEFB $FF,$03,$7D,$7D,$FC,$FC,$7F,$78,$FF,$00         ;
+ $F63A DEFB $FE,$02,$AF,$AF,$F8,$F8,$AF,$AC,$FF,$00         ;
+ $F644 DEFB $FF,$01,$55,$55,$8B,$8B,$57,$56,$FF,$00         ;
+ $F64E DEFB $FF,$00,$EB,$EB,$05,$05,$AB,$AA,$FF,$00         ;
+ $F658 DEFB $FF,$00,$F5,$35,$86,$86,$D7,$D6,$FF,$00         ;
+ $F662 DEFB $FF,$00,$FE,$0E,$7F,$7F,$EB,$EA,$FF,$00         ;
+ $F66C DEFB $FF,$00,$FA,$0A,$15,$15,$57,$56,$FF,$00         ;
+ $F676 DEFB $FF,$00,$FE,$0E,$1A,$1A,$AB,$AA,$FF,$00         ;
+ $F680 DEFB $FF,$00,$FF,$07,$F5,$F5,$5F,$5C,$FF,$00         ;
+ $F68A DEFB $FF,$00,$FE,$06,$BF,$BF,$FF,$E0,$FF,$00         ;
+ $F694 DEFB $FF,$00,$FF,$07,$D5,$D5,$FF,$E0,$FF,$00         ;
+ $F69E DEFB $FF,$00,$FD,$0D,$7F,$7F,$5F,$50,$FF,$00         ;
+ $F6A8 DEFB $FF,$00,$FA,$1A,$AA,$AA,$AF,$A8,$FF,$00         ;
+ $F6B2 DEFB $FF,$00,$F5,$35,$55,$55,$57,$54,$FF,$00         ;
+ $F6BC DEFB $FF,$00,$EA,$6A,$AA,$AA,$AB,$AA,$FF,$00         ;
+ $F6C6 DEFB $FF,$00,$D5,$55,$55,$55,$57,$56,$FF,$00         ;
+ $F6D0 DEFB $FF,$00,$AA,$AA,$BA,$BA,$AB,$AB,$FF,$00         ;
+ $F6DA DEFB $FF,$00,$D5,$D5,$7D,$65,$55,$55,$FF,$00         ;
+ $F6E4 DEFB $FF,$00,$AA,$AA,$FE,$C2,$AB,$AB,$FF,$00         ;
+ $F6EE DEFB $FF,$00,$D5,$D5,$FF,$81,$55,$55,$FF,$00         ;
+ $F6F8 DEFB $FF,$00,$AA,$AA,$FF,$81,$AB,$AB,$FF,$00         ;
+ $F702 DEFB $FF,$00,$D5,$55,$FF,$81,$57,$56,$FF,$00         ;
+ $F70C DEFB $FF,$00,$EA,$6A,$FE,$C2,$AB,$AA,$FF,$00         ;
+ $F716 DEFB $FF,$00,$F5,$35,$7F,$43,$57,$54,$FF,$00         ;
+ $F720 DEFB $FF,$00,$EA,$2A,$FE,$C2,$AF,$AC,$FF,$00         ;
+ $F72A DEFB $FF,$00,$FD,$1D,$FF,$81,$7F,$78,$FF,$00         ;
+ $F734 DEFB $FF,$00,$E3,$23,$FF,$00,$C7,$C4,$FF,$00         ;
+ $F73E DEFB $FF,$00,$C1,$41,$FF,$00,$83,$82,$FF,$00         ;
+ $F748 DEFB $FF,$00,$FF,$7F,$FF,$00,$FF,$FE,$FF,$00         ; }
+ $F752 DEFB $00                                             ; Unused.
+; Frame #N$01.
+@label=Graphics_Sword_FrameOne
+ $F753 DEFB $05                                             ; Width in bytes.
+ $F754 DEFB $26                                             ; Height.
+ $F755 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$03,$FF,$F0         ; {#UDGARRAY5,$47,,$0A($F756-$F89E-$02-$50){,,$50,$4C}(sword-2)
+ $F75F DEFB $FF,$00,$FF,$00,$FF,$7C,$FC,$04,$1F,$10         ;
+ $F769 DEFB $FF,$00,$FF,$00,$FF,$FE,$F8,$08,$3F,$20         ;
+ $F773 DEFB $FF,$00,$FF,$01,$E3,$E3,$F0,$10,$7F,$40         ;
+ $F77D DEFB $FF,$00,$FF,$03,$81,$81,$E0,$20,$FF,$80         ;
+ $F787 DEFB $FF,$00,$FF,$1F,$81,$81,$C3,$43,$FF,$00         ;
+ $F791 DEFB $FF,$00,$EB,$EB,$95,$95,$87,$84,$FF,$00         ;
+ $F79B DEFB $FF,$01,$57,$57,$81,$81,$0F,$08,$FF,$00         ;
+ $F7A5 DEFB $FE,$02,$AB,$AB,$E2,$E2,$1F,$10,$FF,$00         ;
+ $F7AF DEFB $FF,$03,$7D,$7D,$FC,$FC,$7F,$78,$FF,$00         ;
+ $F7B9 DEFB $FE,$02,$AF,$AF,$F8,$F8,$AF,$AC,$FF,$00         ;
+ $F7C3 DEFB $FF,$01,$55,$55,$8B,$8B,$57,$56,$FF,$00         ;
+ $F7CD DEFB $FF,$00,$EB,$EB,$05,$05,$AB,$AA,$FF,$00         ;
+ $F7D7 DEFB $FF,$00,$F5,$35,$86,$86,$D7,$D6,$FF,$00         ;
+ $F7E1 DEFB $FF,$00,$FE,$0E,$7F,$7F,$EB,$EA,$FF,$00         ;
+ $F7EB DEFB $FF,$00,$FA,$0A,$15,$15,$57,$56,$FF,$00         ;
+ $F7F5 DEFB $FF,$00,$FE,$0E,$1A,$1A,$AB,$AA,$FF,$00         ;
+ $F7FF DEFB $FF,$00,$FF,$07,$F5,$F5,$5F,$5C,$FF,$00         ;
+ $F809 DEFB $FF,$00,$FE,$06,$BF,$BF,$FF,$E0,$FF,$00         ;
+ $F813 DEFB $FF,$00,$FF,$0F,$D5,$D5,$FF,$E0,$FF,$00         ;
+ $F81D DEFB $FF,$00,$F5,$15,$7F,$7F,$5F,$50,$FF,$00         ;
+ $F827 DEFB $FF,$00,$EA,$6A,$AA,$AA,$AF,$A8,$FF,$00         ;
+ $F831 DEFB $FF,$00,$D5,$D5,$55,$55,$57,$54,$FF,$00         ;
+ $F83B DEFB $FF,$01,$AA,$AA,$AA,$AA,$AB,$AA,$FF,$00         ;
+ $F845 DEFB $FF,$01,$55,$55,$55,$55,$55,$55,$FF,$00         ;
+ $F84F DEFB $FE,$02,$AA,$AA,$AA,$AA,$AA,$AA,$FF,$80         ;
+ $F859 DEFB $FF,$03,$55,$55,$7D,$7D,$55,$55,$7F,$40         ;
+ $F863 DEFB $FE,$02,$AB,$AB,$FE,$86,$AA,$AA,$BF,$A0         ;
+ $F86D DEFB $FF,$01,$57,$56,$FF,$01,$D5,$D5,$5F,$50         ;
+ $F877 DEFB $FF,$01,$AB,$AB,$FF,$00,$EA,$6A,$AF,$A8         ;
+ $F881 DEFB $FF,$01,$55,$55,$FF,$00,$F5,$35,$5F,$58         ;
+ $F88B DEFB $FF,$00,$AB,$AB,$FF,$00,$FA,$0A,$AF,$AC         ;
+ $F895 DEFB $FF,$00,$D5,$55,$FF,$80,$FD,$05,$57,$54         ;
+ $F89F DEFB $FF,$00,$EA,$6A,$FF,$80,$FE,$02,$AF,$AC         ;
+ $F8A9 DEFB $FF,$00,$FD,$3D,$FF,$00,$FF,$01,$7F,$7C         ;
+ $F8B3 DEFB $FF,$00,$C7,$46,$FF,$00,$FF,$00,$E3,$E2         ;
+ $F8BD DEFB $FF,$00,$83,$82,$FF,$00,$FF,$00,$C1,$41         ;
+ $F8C7 DEFB $FF,$00,$FF,$FE,$FF,$00,$FF,$00,$FF,$7F         ; }
+ $F8D1 DEFB $7F                                             ; Unused.
+; Frame #N$02.
+@label=Graphics_Sword_FrameTwo
+ $F8D2 DEFB $05                                             ; Width in bytes.
+ $F8D3 DEFB $15                                             ; Height.
+ $F8D4 DEFB $FF,$00,$FF,$7F,$FF,$00,$FF,$FE,$FF,$00         ; {#UDGARRAY5,$47,,$0A($F8D5-$F97D-$02-$50){,,$50,$2A}(sword-3)
+ $F8DE DEFB $FF,$00,$C1,$41,$FF,$00,$83,$82,$FF,$00         ;
+ $F8E8 DEFB $FF,$00,$E3,$23,$FF,$00,$C7,$C4,$FF,$00         ;
+ $F8F2 DEFB $FF,$00,$FE,$7E,$FF,$81,$BB,$BA,$FF,$00         ;
+ $F8FC DEFB $FF,$00,$D5,$55,$FF,$81,$57,$56,$FF,$00         ;
+ $F906 DEFB $FF,$00,$EA,$6A,$FF,$81,$AB,$AA,$FF,$00         ;
+ $F910 DEFB $FF,$00,$D5,$55,$7F,$43,$57,$56,$FF,$00         ;
+ $F91A DEFB $FF,$00,$EA,$6A,$FE,$C2,$AB,$AA,$FF,$00         ;
+ $F924 DEFB $FF,$00,$D5,$55,$7F,$43,$57,$56,$FF,$00         ;
+ $F92E DEFB $FF,$00,$EF,$6F,$BE,$BE,$FB,$FA,$FF,$00         ;
+ $F938 DEFB $FF,$00,$F5,$75,$D7,$D7,$5F,$5E,$FF,$00         ;
+ $F942 DEFB $FF,$00,$EA,$6A,$AA,$AA,$AB,$AA,$FF,$00         ;
+ $F94C DEFB $FF,$00,$F5,$35,$55,$55,$57,$54,$FF,$00         ;
+ $F956 DEFB $FF,$00,$EA,$2A,$AA,$AA,$AF,$AC,$FF,$00         ;
+ $F960 DEFB $FF,$00,$F5,$35,$55,$55,$57,$54,$FF,$00         ;
+ $F96A DEFB $FF,$00,$FA,$1A,$AA,$AA,$AF,$A8,$FF,$00         ;
+ $F974 DEFB $FF,$0E,$FD,$7D,$55,$55,$5F,$5E,$FF,$70         ;
+ $F97E DEFB $F1,$11,$AE,$AE,$AA,$AA,$B5,$B5,$8F,$88         ;
+ $F988 DEFB $F0,$10,$D7,$D7,$55,$55,$6B,$6B,$0F,$08         ;
+ $F992 DEFB $F0,$10,$AB,$AB,$AA,$AA,$D5,$D5,$0F,$08         ;
+ $F99C DEFB $FF,$0F,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$F0         ; }
+ $F9A6 DEFB $F0                                             ; Unused.
+; Frame #N$03.
+@label=Graphics_Sword_FrameThree
+ $F9A7 DEFB $06                                             ; Width in bytes.
+ $F9A8 DEFB $23                                             ; Height.
+ $F9A9 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$07 ; {#UDGARRAY6,$47,,$0C($F9AA-$FB34-$02-$60){,,$60,$46}(sword-4)
+ $F9B5 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$F9,$09 ;
+ $F9C1 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$F1,$11 ;
+ $F9CD DEFB $FF,$0F,$FF,$81,$FF,$F0,$FF,$00,$FF,$00,$E1,$21 ;
+ $F9D9 DEFB $F0,$10,$7F,$43,$FF,$F8,$FF,$00,$FF,$00,$E1,$21 ;
+ $F9E5 DEFB $E1,$21,$FF,$87,$8F,$8C,$FF,$00,$FF,$00,$C3,$42 ;
+ $F9F1 DEFB $FF,$3E,$FE,$0E,$07,$04,$FF,$00,$FF,$00,$87,$84 ;
+ $F9FD DEFB $F7,$36,$FE,$0E,$07,$04,$FF,$00,$FF,$01,$0F,$08 ;
+ $FA09 DEFB $EB,$2A,$FE,$0E,$57,$54,$FF,$00,$FE,$02,$1F,$10 ;
+ $FA15 DEFB $F7,$36,$FE,$7E,$07,$07,$FF,$00,$FC,$04,$3F,$20 ;
+ $FA21 DEFB $EB,$2B,$AF,$AF,$8D,$8D,$FF,$C0,$FC,$04,$7F,$40 ;
+ $FA2D DEFB $F5,$35,$5F,$5F,$FA,$FA,$BF,$B0,$F8,$08,$FF,$80 ;
+ $FA39 DEFB $EA,$2A,$AF,$AF,$F5,$F5,$5F,$5C,$F1,$11,$FF,$00 ;
+ $FA45 DEFB $F5,$35,$55,$55,$EA,$EA,$AB,$AB,$E3,$22,$FF,$00 ;
+ $FA51 DEFB $FA,$1A,$AA,$AA,$D5,$D5,$55,$55,$E7,$E4,$FF,$00 ;
+ $FA5D DEFB $FF,$0F,$55,$55,$6A,$6A,$AA,$AA,$9F,$98,$FF,$00 ;
+ $FA69 DEFB $FF,$01,$EA,$EA,$D7,$D7,$F5,$F5,$0F,$08,$FF,$00 ;
+ $FA75 DEFB $FF,$00,$D5,$55,$6B,$6A,$FF,$0F,$8F,$88,$FF,$00 ;
+ $FA81 DEFB $FF,$00,$EA,$6A,$D7,$D4,$FF,$00,$FF,$70,$FF,$00 ;
+ $FA8D DEFB $FF,$00,$F5,$F5,$BF,$BC,$FF,$00,$FF,$00,$FF,$00 ;
+ $FA99 DEFB $FF,$07,$5E,$5E,$F7,$F6,$FF,$00,$FF,$00,$FF,$00 ;
+ $FAA5 DEFB $FA,$1A,$AB,$AB,$EB,$EB,$FF,$80,$FF,$00,$FF,$00 ;
+ $FAB1 DEFB $F5,$35,$55,$55,$55,$55,$7F,$40,$FF,$00,$FF,$00 ;
+ $FABD DEFB $EA,$6A,$AA,$AA,$AA,$AA,$BF,$A0,$FF,$00,$FF,$00 ;
+ $FAC9 DEFB $D5,$55,$55,$55,$55,$55,$5F,$50,$FF,$00,$FF,$00 ;
+ $FAD5 DEFB $EA,$6A,$AA,$AA,$AA,$AA,$AF,$A8,$FF,$00,$FF,$00 ;
+ $FAE1 DEFB $D5,$55,$55,$55,$55,$55,$57,$56,$FF,$00,$FF,$00 ;
+ $FAED DEFB $EA,$6A,$EA,$EA,$AA,$AA,$AB,$AB,$FF,$80,$FF,$00 ;
+ $FAF9 DEFB $F5,$35,$FF,$9F,$F5,$75,$55,$55,$7F,$40,$FF,$00 ;
+ $FB05 DEFB $EA,$2A,$FF,$80,$FE,$1E,$AA,$AA,$BF,$A0,$FF,$00 ;
+ $FB11 DEFB $F5,$35,$FF,$80,$FF,$03,$D5,$D5,$5F,$50,$FF,$00 ;
+ $FB1D DEFB $FE,$1E,$FF,$80,$FF,$00,$FB,$7B,$EF,$E8,$FF,$00 ;
+ $FB29 DEFB $E3,$23,$FF,$00,$FF,$00,$FF,$0F,$3F,$3C,$FF,$00 ;
+ $FB35 DEFB $C1,$41,$FF,$00,$FF,$00,$FF,$01,$83,$82,$FF,$00 ;
+ $FB41 DEFB $FF,$7F,$FF,$00,$FF,$00,$FF,$00,$FF,$7F,$FF,$00 ; }
+ $FB4D DEFB $00                                             ; Unused.
+; Frame #N$04.
+@label=Graphics_Sword_FrameFour
+ $FB4E DEFB $06                                             ; Width in bytes.
+ $FB4F DEFB $20                                             ; Height.
+ $FB50 DEFB $FF,$1F,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00 ; {#UDGARRAY6,$47,,$0C($FB51-$FC7B-$02-$60){,,$60,$40}(sword-5)
+ $FB5C DEFB $E0,$20,$FF,$87,$FF,$C0,$FF,$00,$FF,$00,$FF,$00 ;
+ $FB68 DEFB $C3,$43,$FF,$0F,$FF,$E0,$FF,$00,$FF,$00,$FF,$00 ;
+ $FB74 DEFB $FF,$7C,$FE,$1E,$3F,$30,$FF,$00,$FF,$00,$FF,$00 ;
+ $FB80 DEFB $D7,$54,$F8,$38,$1F,$10,$FF,$00,$FF,$00,$FF,$00 ;
+ $FB8C DEFB $EF,$6C,$F8,$38,$1F,$10,$FF,$00,$FF,$00,$FF,$00 ;
+ $FB98 DEFB $D7,$54,$F9,$F9,$5F,$50,$FF,$00,$FF,$00,$FF,$00 ;
+ $FBA4 DEFB $EB,$6B,$B8,$B8,$1F,$1C,$FF,$00,$FF,$00,$FF,$00 ;
+ $FBB0 DEFB $D5,$55,$7E,$7E,$37,$37,$FF,$80,$FF,$00,$FF,$00 ;
+ $FBBC DEFB $EA,$6A,$BF,$BF,$EA,$EA,$FF,$F9,$FF,$BF,$FF,$FF ;
+ $FBC8 DEFB $D5,$55,$5F,$5F,$D5,$D5,$56,$56,$40,$40,$01,$01 ;
+ $FBD4 DEFB $EA,$2A,$AB,$AB,$AA,$AA,$AC,$AC,$40,$40,$03,$02 ;
+ $FBE0 DEFB $FD,$1D,$55,$55,$55,$55,$54,$54,$7F,$7F,$07,$04 ;
+ $FBEC DEFB $FF,$03,$AB,$AB,$AB,$AB,$FF,$FF,$FF,$80,$FF,$F8 ;
+ $FBF8 DEFB $FF,$00,$D7,$D7,$57,$56,$FF,$00,$FF,$00,$FF,$00 ;
+ $FC04 DEFB $FF,$1E,$AA,$AA,$AF,$AC,$FF,$00,$FF,$00,$FF,$00 ;
+ $FC10 DEFB $EB,$2B,$D7,$D7,$5F,$5C,$FF,$00,$FF,$00,$FF,$00 ;
+ $FC1C DEFB $D5,$55,$EA,$EA,$F7,$F6,$FF,$00,$FF,$00,$FF,$00 ;
+ $FC28 DEFB $EA,$6A,$FF,$FF,$AB,$AB,$FF,$00,$FF,$00,$FF,$00 ;
+ $FC34 DEFB $D5,$55,$75,$75,$55,$55,$FF,$C0,$FF,$00,$FF,$00 ;
+ $FC40 DEFB $EA,$6A,$BA,$BA,$AA,$AA,$BF,$A0,$FF,$00,$FF,$00 ;
+ $FC4C DEFB $D5,$55,$55,$55,$55,$55,$5F,$50,$FF,$00,$FF,$00 ;
+ $FC58 DEFB $EA,$6A,$AA,$AA,$AA,$AA,$AF,$AC,$FF,$00,$FF,$00 ;
+ $FC64 DEFB $D5,$55,$D5,$D5,$55,$55,$57,$56,$FF,$00,$FF,$00 ;
+ $FC70 DEFB $EA,$6A,$FA,$FA,$EA,$EA,$AB,$AB,$FF,$80,$FF,$00 ;
+ $FC7C DEFB $D5,$55,$FF,$8F,$FD,$9D,$55,$55,$7F,$40,$FF,$00 ;
+ $FC88 DEFB $EA,$6A,$FF,$80,$FE,$06,$AA,$AA,$BF,$A0,$FF,$00 ;
+ $FC94 DEFB $D5,$55,$FF,$80,$FF,$01,$D5,$D5,$5F,$50,$FF,$00 ;
+ $FCA0 DEFB $FB,$3B,$FF,$00,$FF,$00,$EA,$6A,$FF,$F0,$FF,$00 ;
+ $FCAC DEFB $C7,$46,$FF,$00,$FF,$00,$FD,$1D,$8F,$88,$FF,$00 ;
+ $FCB8 DEFB $83,$82,$FF,$00,$FF,$00,$FF,$07,$07,$04,$FF,$00 ;
+ $FCC4 DEFB $FF,$FE,$FF,$00,$FF,$00,$FF,$03,$FF,$FE,$FF,$00 ; }
+ $FCD0 DEFB $00                                             ; Unused.
+; Frame #N$05.
+@label=Graphics_Sword_FrameFive
+ $FCD1 DEFB $06                                             ; Width in bytes.
+ $FCD2 DEFB $1F                                             ; Height.
+ $FCD3 DEFB $FF,$00,$FF,$00,$FF,$0F,$FF,$00,$FF,$00,$FF,$00 ; {#UDGARRAY6,$47,,$0C($FCD4-$FDFE-$02-$60){,,$60,$3E}(sword-6)
+ $FCDF DEFB $FF,$00,$FF,$00,$FF,$3F,$FF,$80,$FF,$00,$FF,$00 ;
+ $FCEB DEFB $FF,$73,$FF,$00,$FF,$7F,$FF,$C0,$FF,$00,$FF,$00 ;
+ $FCF7 DEFB $8F,$8F,$FF,$E0,$FF,$FF,$FF,$C0,$FF,$00,$FF,$00 ;
+ $FD03 DEFB $86,$86,$BF,$BF,$FF,$FF,$FF,$C0,$FF,$00,$FF,$00 ;
+ $FD0F DEFB $C5,$45,$55,$55,$FF,$FF,$FF,$C0,$FF,$00,$FF,$00 ;
+ $FD1B DEFB $FE,$3E,$AA,$AA,$FF,$FF,$BF,$B0,$FF,$00,$FF,$00 ;
+ $FD27 DEFB $FF,$03,$D5,$D5,$7F,$7F,$5F,$58,$FF,$00,$FF,$00 ;
+ $FD33 DEFB $FF,$00,$FA,$FA,$AA,$AA,$AF,$AC,$FF,$00,$FF,$00 ;
+ $FD3F DEFB $FF,$00,$FF,$1F,$55,$55,$57,$56,$FF,$00,$FF,$00 ;
+ $FD4B DEFB $FF,$00,$FE,$02,$AA,$AA,$AB,$AB,$FF,$00,$FF,$00 ;
+ $FD57 DEFB $FF,$00,$FF,$03,$55,$55,$55,$55,$FF,$80,$FF,$00 ;
+ $FD63 DEFB $FF,$00,$FF,$01,$AA,$AA,$BA,$BA,$FF,$C0,$FF,$00 ;
+ $FD6F DEFB $FF,$00,$FF,$01,$55,$55,$7D,$6D,$7F,$60,$FF,$00 ;
+ $FD7B DEFB $FF,$00,$FF,$01,$AA,$AA,$FE,$C6,$BF,$B0,$FF,$00 ;
+ $FD87 DEFB $FF,$00,$FF,$07,$F5,$F5,$7F,$43,$5F,$50,$FF,$00 ;
+ $FD93 DEFB $FF,$00,$FD,$1D,$5F,$5F,$FF,$E1,$BF,$B8,$FF,$00 ;
+ $FD9F DEFB $FF,$00,$EA,$2A,$AA,$AA,$BF,$B0,$E7,$E4,$FF,$00 ;
+ $FDAB DEFB $FF,$00,$D5,$55,$55,$55,$5F,$58,$C7,$44,$FF,$00 ;
+ $FDB7 DEFB $FF,$00,$EA,$6A,$AA,$AA,$AF,$AC,$E7,$24,$FF,$00 ;
+ $FDC3 DEFB $FF,$00,$D5,$55,$55,$55,$57,$56,$FB,$1A,$FF,$00 ;
+ $FDCF DEFB $FF,$00,$EA,$6A,$AA,$AA,$AB,$AB,$F9,$09,$FF,$00 ;
+ $FDDB DEFB $FF,$00,$D5,$55,$FF,$FF,$55,$55,$FC,$84,$FF,$80 ;
+ $FDE7 DEFB $FF,$00,$EA,$6A,$FF,$81,$AA,$AA,$FC,$C4,$7F,$40 ;
+ $FDF3 DEFB $FF,$00,$F5,$35,$FF,$00,$D5,$55,$7E,$62,$3F,$20 ;
+ $FDFF DEFB $FF,$00,$EB,$2B,$FF,$00,$FA,$3A,$BF,$B1,$1F,$10 ;
+ $FE0B DEFB $FF,$00,$F5,$35,$FF,$00,$FD,$0D,$5F,$58,$8F,$88 ;
+ $FE17 DEFB $FF,$00,$FB,$3B,$FF,$00,$FF,$03,$AF,$AC,$87,$84 ;
+ $FE23 DEFB $FF,$00,$CF,$4E,$FF,$00,$FF,$00,$F3,$F2,$C3,$42 ;
+ $FE2F DEFB $FF,$00,$83,$82,$FF,$00,$FF,$00,$C1,$41,$E1,$21 ;
+ $FE3B DEFB $FF,$00,$FF,$FE,$FF,$00,$FF,$00,$FF,$3F,$FF,$1F ; }
+ $FE47 DEFB $1F                                             ; Unused.
+; View the equivalent data in;
+; #LIST
+; { #YAKF$D28A }
+; LIST#
+
+; Unused
+s$FE48 DEFS $01B8

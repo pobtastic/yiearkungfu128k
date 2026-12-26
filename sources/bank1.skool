@@ -1,0 +1,2599 @@
+@org=$C000
+@bank=1
+@expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
+@expand=#DEF(#TUNE(start,frames)(name) #PUSHS #SIM(start=$C02A,stop=$C04D,sp=$8100)#SIM(start=$start,stop=$C11F)#POKES$FEFF,$58;$8000,$FB;$8001,$76;$8002,$0B;$8003,$78;$8004,$B1;$8005,$20;$8006,$F9#SIM(bc=$frames)#HTML(#AUDIO(sim=1,start=$8000,stop=$8007,execint=1,ay=1)($name.wav))#POPS)
+
+; Jump Table: Music
+;
+; The rest of the game calls the music player through these.
+@label=JumpTable_Music
+c$C000 JP $C02A      ; Jump to #R$C02A, which the game never uses.
+ $C003 JP $C04E      ; Jump to #R$C04E, which the game never uses.
+ $C006 JP $C084      ; Jump to #R$C084.
+ $C009 JP $C06D      ; Jump to #R$C06D.
+ $C00C JP $C092      ; Jump to #R$C092.
+ $C00F JP $C0A2      ; Jump to #R$C0A2 to start tune #N($00), for a fight against one of
+                     ; the first five opponents.
+ $C012 JP $C0A5      ; Jump to #R$C0A5 to start tune #N($01), for a fight against one of
+                     ; the others.
+ $C015 JP $C0A8      ; Jump to #R$C0A8 to start tune #N($02), for the high score table. The
+                     ; game calls #R$C0A8 directly instead.
+ $C018 JP $C0AB      ; Jump to #R$C0AB to start tune #N($03), for winning a
+                     ; fight.
+ $C01B JP $C0AE      ; Jump to #R$C0AE to start tune #N($04), for losing a
+                     ; fight.
+ $C01E JP $C0B1      ; Jump to #R$C0B1 to start tune #N($05), for the end of the game. The
+                     ; game calls #R$C0B1 directly instead.
+ $C021 JP $C0B4      ; Jump to #R$C0B4 to start tune #N($06), for the start of
+                     ; a stage.
+ $C024 JP $C0B7      ; Jump to #R$C0B7 to start tune #N($07), for the title
+                     ; screen.
+ $C027 JP $C0BA      ; Jump to #R$C0BA to start tune #N($08), for low energy.
+
+; Unused Interrupt Setup
+;
+; Used by the routine at #R$C000.
+; .
+; Plays the music on every interrupt, using #R$C057. The game has its own
+; way to do this, so it never calls this.
+@label=UnusedInterruptSetup
+c$C02A LD HL,$FD00   ; {Write #N($FE) to #N$0102 bytes, starting from
+ $C02D LD DE,$FD01   ; #R$F9A8(#N$FD00).
+ $C030 LD (HL),$FE   ;
+ $C032 LD BC,$0101   ;
+ $C035 LDIR          ; }
+ $C037 LD A,$C3      ; {Write a JP instruction to #R$F9A8(#N$FEFE).
+ $C039 LD ($FEFE),A  ; }
+ $C03C LD HL,$C057   ; {Make it jump to #R$C057.
+ $C03F LD ($FEFF),HL ; }
+ $C042 DI            ; Disable interrupts.
+ $C043 CALL $C06D    ; Call #R$C06D.
+ $C046 LD A,$FE      ; {Point the interrupt register at the table.
+ $C048 LD I,A        ; }
+ $C04A IM 2          ; Set interrupt mode 2.
+ $C04C EI            ; Enable interrupts.
+ $C04D RET           ; Return.
+
+; Unused Interrupt Restore
+;
+; Used by the routine at #R$C000.
+; .
+; The opposite of #R$C02A, which the game never calls either.
+@label=UnusedInterruptRestore
+c$C04E DI            ; Disable interrupts.
+ $C04F LD A,$3F      ; {Point the interrupt register back at the ROM.
+ $C051 LD I,A        ; }
+ $C053 IM 1          ; Set interrupt mode 1.
+ $C055 EI            ; Enable interrupts.
+ $C056 RET           ; Return.
+
+; Unused Interrupt Handler
+;
+; Set up by #R$C02A, which the game never calls. It has its own handler at
+; #R$A93F@main(InterruptHandler).
+@label=UnusedInterruptHandler
+c$C057 RST $38       ; Call #SKOOLKID$0038(MASK_INT), which reads the keyboard.
+ $C058 PUSH IY       ; {Stash all of the registers on the stack, apart from the
+ $C05A PUSH IX       ; shadow ones.
+ $C05C PUSH HL       ;
+ $C05D PUSH DE       ;
+ $C05E PUSH BC       ;
+ $C05F PUSH AF       ; }
+ $C060 CALL $C084    ; Call #R$C084.
+ $C063 POP AF        ; {Restore the registers from the stack.
+ $C064 POP BC        ;
+ $C065 POP DE        ;
+ $C066 POP HL        ;
+ $C067 POP IX        ;
+ $C069 POP IY        ; }
+ $C06B RETI          ; Return.
+
+; Stop Music
+;
+; Used by the routines at #R$C000 and #R$C02A.
+; .
+; Silences all three channels and stops them from reading any more
+; music.
+@label=StopMusic
+c$C06D LD A,$01      ; {Write #N$01 to *#R$C4A3, *#R$C6A3 and *#R$C8A3, so that no more
+ $C06F LD ($C4A3),A  ; notes are read.
+ $C072 LD ($C6A3),A  ;
+ $C075 LD ($C8A3),A  ; }
+ $C078 LD A,$D1      ; {Write #N$D1 to *#R$C41B, *#R$C61B and *#R$C81B, to move all of the
+ $C07A LD ($C41B),A  ; channels to the silent stage of the envelope. #R$C084 has to be called once
+ $C07D LD ($C61B),A  ; more to act on this.
+ $C080 LD ($C81B),A  ; }
+ $C083 RET           ; Return.
+
+; Play Music
+;
+; Used by the routines at #R$C000 and #R$C057.
+; .
+; Called on every interrupt to update all three channels.
+@label=PlayMusic
+c$C084 EXX           ; {Stash #REGiy and #REGhl' on the stack.
+ $C085 PUSH IY       ;
+ $C087 PUSH HL       ;
+ $C088 EXX           ; }
+ $C089 CALL $C4A4    ; Call #R$C4A4, which carries on to the other two
+                     ; channels.
+ $C08C EXX           ; {Restore #REGhl' and #REGiy from the stack.
+ $C08D POP HL        ;
+ $C08E POP IY        ;
+ $C090 EXX           ; }
+ $C091 RET           ; Return.
+
+; Test Music
+;
+; Used by the routine at #R$C000.
+; .
+; Tests if a tune has finished, which is when all three channels have.
+;
+; O:F Zero flag set if the tune is still playing
+@label=TestMusic
+c$C092 LD HL,$C4A3   ; {Return if *#R$C4A3 shows that the first channel is
+ $C095 LD A,(HL)     ; still playing.
+ $C096 OR A          ;
+ $C097 RET Z         ; }
+ $C098 INC H         ; {Move on to *#R$C6A3.
+ $C099 INC H         ; }
+ $C09A LD A,(HL)     ; {Return if this shows that the second channel is still
+ $C09B OR A          ; playing.
+ $C09C RET Z         ; }
+ $C09D INC H         ; {Move on to *#R$C8A3.
+ $C09E INC H         ; }
+ $C09F LD A,(HL)     ; {Set the zero flag if this shows that the third channel is still
+ $C0A0 OR A          ; playing.}
+ $C0A1 RET           ; Return.
+
+; Start Tune
+;
+; Used by the routine at #R$C000.
+; .
+; Each entry point loads a different tune number into #REGe. The tunes are
+; listed at #R$CA35.
+@label=StartTune
+c$C0A2 LD E,$00      ; Set tune #N($00).
+; There is a #N($01) byte before each of the other entry points. When the
+; code runs on from the one above, this turns the next two bytes into a harmless
+; "LD BC" instruction, so the tune number isn't changed again.
+ $C0A4 DEFB $01      ; Skip over the next instruction.
+; This entry point is used by the routine at #R$C000.
+@label=StartTune_SecondFight
+*$C0A5 LD E,$01      ; Set tune #N($01).
+ $C0A7 DEFB $01      ; Skip over the next instruction.
+; This entry point is used by the routine at #R$C000.
+@label=StartTune_HighScores
+*$C0A8 LD E,$02      ; Set tune #N($02).
+ $C0AA DEFB $01      ; Skip over the next instruction.
+; This entry point is used by the routine at #R$C000.
+@label=StartTune_Win
+*$C0AB LD E,$03      ; Set tune #N($03).
+ $C0AD DEFB $01      ; Skip over the next instruction.
+; This entry point is used by the routine at #R$C000.
+@label=StartTune_Lose
+*$C0AE LD E,$04      ; Set tune #N($04).
+ $C0B0 DEFB $01      ; Skip over the next instruction.
+; This entry point is used by the routine at #R$C000.
+@label=StartTune_GameOver
+*$C0B1 LD E,$05      ; Set tune #N($05).
+ $C0B3 DEFB $01      ; Skip over the next instruction.
+; This entry point is used by the routine at #R$C000.
+@label=StartTune_StartStage
+*$C0B4 LD E,$06      ; Set tune #N($06).
+ $C0B6 DEFB $01      ; Skip over the next instruction.
+; This entry point is used by the routine at #R$C000.
+@label=StartTune_TitleScreen
+*$C0B7 LD E,$07      ; Set tune #N($07).
+ $C0B9 DEFB $01      ; Skip over the next instruction.
+; This entry point is used by the routine at #R$C000.
+@label=StartTune_LowEnergy
+*$C0BA LD E,$08      ; Set tune #N($08).
+; The tune number is in #REGe now.
+@label=StartTune_Start
+ $C0BC DI            ; Disable interrupts.
+ $C0BD LD IX,$CA35   ; {Point #REGix at the entry for this tune in #R$CA35.
+ $C0C1 LD D,$00      ;
+ $C0C3 SLA E         ;
+ $C0C5 SLA E         ;
+ $C0C7 SLA E         ;
+ $C0C9 ADD IX,DE     ; }
+ $C0CB LD L,(IX+$00) ; {Copy the address of the music for the first channel to
+ $C0CE LD H,(IX+$01) ; *#R$C49E.
+ $C0D1 LD ($C49E),HL ; }
+ $C0D4 LD L,(IX+$02) ; {Copy the address of the music for the second channel to
+ $C0D7 LD H,(IX+$03) ; *#R$C69E.
+ $C0DA LD ($C69E),HL ; }
+ $C0DD LD L,(IX+$04) ; {Copy the address of the music for the third channel to
+ $C0E0 LD H,(IX+$05) ; *#R$C89E.
+ $C0E3 LD ($C89E),HL ; }
+; Reset all three channels.
+ $C0E6 LD HL,$C49C   ; {Empty the stack for the first channel, by pointing *#R$C4A0 at
+ $C0E9 LD ($C4A0),HL ; #R$C49C.}
+ $C0EC LD HL,$C69C   ; {Empty the stack for the second channel, by pointing *#R$C6A0 at
+ $C0EF LD ($C6A0),HL ; #R$C69C.}
+ $C0F2 LD HL,$C89C   ; {Empty the stack for the third channel, by pointing *#R$C8A0 at
+ $C0F5 LD ($C8A0),HL ; #R$C89C.}
+ $C0F8 XOR A         ; {Write #N$00 to *#R$C4A3, *#R$C6A3 and *#R$C8A3, as none of the
+ $C0F9 LD ($C4A3),A  ; channels have finished.
+ $C0FC LD ($C6A3),A  ;
+ $C0FF LD ($C8A3),A  ; }
+ $C102 LD ($C49C),A  ; {Write #N$00 to *#R$C49C, *#R$C69C and *#R$C89C, as no calls or loops
+ $C105 LD ($C69C),A  ; are being used yet.
+ $C108 LD ($C89C),A  ; }
+ $C10B LD ($C4A2),A  ; {Write #N$00 to *#R$C4A2, *#R$C6A2 and *#R$C8A2, so that no new notes
+ $C10E LD ($C6A2),A  ; are held back.
+ $C111 LD ($C8A2),A  ; }
+ $C114 INC A         ; {Write #N$01 to *#R$C49D, *#R$C69D and *#R$C89D, so that every
+ $C115 LD ($C49D),A  ; channel reads some music straight away.
+ $C118 LD ($C69D),A  ;
+ $C11B LD ($C89D),A  ; }
+ $C11E EI            ; Enable interrupts.
+ $C11F RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #YAKF$BA2C }
+; LIST#
+
+; Read Music
+;
+; Used by the routines at #R$C4A4, #R$C6A8 and #R$C8A8.
+; .
+; Reads the music for one channel until there is something to play. Each
+; channel has its own stack for this, which holds the address of the music along
+; with any calls and loops.
+;
+;   D Page which holds the variables for this channel
+; O:F Carry flag set if there is a new note
+;
+; The music is made of these.
+; #TABLE(default,centre,left)
+; { =h Value | =h Meaning }
+; { #N($00)-#N($67) | A note, from #R$C97F, and its length }
+; { #N($68) | Let the last note carry on, and its length }
+; { #N($69)-#N($7F) | Silence, and its length }
+; { #N($80) | End of the music }
+; { #N($82) | Return }
+; { #N($84) | Call an address }
+; { #N($86) | Jump to an address }
+; { #N($88) | Address of the pitch changes }
+; { #N($8A) | Address of the envelope }
+; { #N($8C) | Address of both of these }
+; { #N($8E) | Address of the note lengths }
+; { #N($90) | Write a byte to the variables }
+; { #N($92) | Start a loop, and how many times to play it }
+; { #N($94) | End of a loop }
+; TABLE#
+@label=ReadMusic
+c$C120 POP IX        ; Fetch the return address into #REGix, as the stack is used for other
+                     ; things here.
+ $C122 POP BC        ; Fetch the number of steps left into #REGb, and how deep the calls
+                     ; and loops are into #REGc.
+ $C123 DJNZ $C134    ; Jump to #R$C134 if there are any steps left.
+ $C125 POP HL        ; Fetch the address of the music.
+; Read the next byte.
+@label=ReadMusic_Next
+*$C126 LD A,(HL)     ; {Fetch the byte, and move on.
+ $C127 INC HL        ; }
+ $C128 ADD A,A       ; {Jump to #R$C1F8 if this is a note.
+ $C129 JP NC,$C1F8   ; }
+ $C12C JR NZ,$C138   ; Jump to #R$C138 unless this is command #N($80).
+; Command #N($80): the end of the music for this channel.
+ $C12E LD E,$A3      ; {Set the flag which shows that the channel has finished.
+ $C130 LD A,$FF      ;
+ $C132 LD (DE),A     ; }
+ $C133 PUSH HL       ; Stash the address of the music on the stack.
+; There is nothing new to play in this step.
+@label=ReadMusic_Finish
+*$C134 OR A          ; Clear the carry flag, to show this.
+ $C135 PUSH BC       ; Stash the number of steps and the depth on the stack.
+ $C136 JP (IX)       ; Return, by jumping to the address in #REGix.
+; Find out which command this is.
+@label=ReadMusic_Command
+*$C138 SRL A         ; {Count the commands from #N$00.
+ $C13A SRL A         ; }
+ $C13C DEC A         ; {Jump to #R$C146 unless this is command #N($82).
+ $C13D JR NZ,$C146   ; }
+; Command #N($82): return from a call.
+ $C13F POP HL        ; Restore the address of the music from the stack.
+ $C140 DEC C         ; {Take away one level, and jump back to #R$C126.
+ $C141 JP P,$C126    ; }
+*$C144 JR $C144      ; This stops the game if there was nothing to return from.
+; Try the next command.
+@label=ReadMusic_Command_Call
+*$C146 DEC A         ; {Jump to #R$C159 unless this is command #N($84).
+ $C147 JR NZ,$C159   ; }
+; Command #N($84): call another piece of music.
+ $C149 INC C         ; Add one level.
+ $C14A LD A,C        ; {Stop the game here if there are too many levels.
+ $C14B CP $10        ;
+*$C14D JR NC,$C14D   ; }
+ $C14F LD E,(HL)     ; {Fetch the address of the piece, keeping the page for this channel in
+ $C150 INC HL        ; #REGa.
+ $C151 LD A,D        ;
+ $C152 LD D,(HL)     ;
+ $C153 INC HL        ; }
+ $C154 PUSH HL       ; Stash the current address on the stack.
+ $C155 EX DE,HL      ; {Switch to the new address.
+ $C156 LD D,A        ; }
+ $C157 JR $C126      ; Jump back to #R$C126.
+; Try the next command.
+@label=ReadMusic_Command_Jump
+*$C159 DEC A         ; {Jump to #R$C164 unless this is command #N($86).
+ $C15A JR NZ,$C164   ; }
+; Command #N($86): jump to another address.
+ $C15C LD E,(HL)     ; {Fetch the address, keeping the page for this channel in
+ $C15D INC HL        ; #REGa.
+ $C15E LD A,D        ;
+ $C15F LD D,(HL)     ; }
+ $C160 EX DE,HL      ; {Switch to the new address.
+ $C161 LD D,A        ; }
+ $C162 JR $C126      ; Jump back to #R$C126.
+; Try the next command.
+@label=ReadMusic_Command_PitchChanges
+*$C164 DEC A         ; {Jump to #R$C17C unless this is command #N($88).
+ $C165 JR NZ,$C17C   ; }
+; Command #N($88): set how the pitch changes during each note.
+ $C167 LD E,(HL)     ; {Fetch the address, keeping the page for this channel in
+ $C168 INC HL        ; #REGa.
+ $C169 LD A,D        ;
+ $C16A LD D,(HL)     ;
+ $C16B INC HL        ; }
+ $C16C PUSH HL       ; Stash the address of the music on the stack.
+ $C16D LD H,A        ; {Point #REGde at the variables for this channel.
+ $C16E LD L,$23      ;
+ $C170 EX DE,HL      ; }
+ $C171 LD B,$0F      ; Set a counter for #N$0F bytes.
+; Copy the next byte.
+@label=ReadMusic_Command_PitchChanges_Loop
+*$C173 LD A,(HL)     ; {Copy one byte, and loop back to #R$C173 until all of them have been
+ $C174 LD (DE),A     ; copied.
+ $C175 INC HL        ;
+ $C176 INC DE        ;
+ $C177 DJNZ $C173    ; }
+ $C179 POP HL        ; Restore the address of the music from the stack.
+ $C17A JR $C126      ; Jump back to #R$C126.
+; Try the next command.
+@label=ReadMusic_Command_Envelope
+*$C17C DEC A         ; {Jump to #R$C194 unless this is command #N($8A).
+ $C17D JR NZ,$C194   ; }
+; Command #N($8A): set the envelope, which is how the volume changes
+; during each note.
+ $C17F LD E,(HL)     ; {Fetch the address, keeping the page for this channel in
+ $C180 INC HL        ; #REGa.
+ $C181 LD A,D        ;
+ $C182 LD D,(HL)     ;
+ $C183 INC HL        ; }
+ $C184 PUSH HL       ; Stash the address of the music on the stack.
+ $C185 LD L,$34      ; {Point #REGde at the variables for this channel.
+ $C187 LD H,A        ;
+ $C188 EX DE,HL      ; }
+ $C189 LD B,$09      ; Set a counter for #N$09 bytes.
+; Copy the next byte.
+@label=ReadMusic_Command_Envelope_Loop
+*$C18B LD A,(HL)     ; {Copy one byte, and loop back to #R$C18B until all of them have been
+ $C18C LD (DE),A     ; copied.
+ $C18D INC HL        ;
+ $C18E INC DE        ;
+ $C18F DJNZ $C18B    ; }
+ $C191 POP HL        ; Restore the address of the music from the stack.
+ $C192 JR $C126      ; Jump back to #R$C126.
+; Try the next command.
+@label=ReadMusic_Command_AllSettings
+*$C194 DEC A         ; {Jump to #R$C1AD unless this is command #N($8C).
+ $C195 JR NZ,$C1AD   ; }
+; Command #N($8C): set both of these at once. None of the tunes use this.
+ $C197 LD E,(HL)     ; {Fetch the address, keeping the page for this channel in
+ $C198 INC HL        ; #REGa.
+ $C199 LD A,D        ;
+ $C19A LD D,(HL)     ;
+ $C19B INC HL        ; }
+ $C19C PUSH HL       ; Stash the address of the music on the stack.
+ $C19D LD L,$23      ; {Point #REGde at the variables for this channel.
+ $C19F LD H,A        ;
+ $C1A0 EX DE,HL      ; }
+ $C1A1 LD B,$1C      ; Set a counter for #N$1C bytes.
+; Copy the next byte.
+@label=ReadMusic_Command_AllSettings_Loop
+*$C1A3 LD A,(HL)     ; {Copy one byte, and loop back to #R$C1A3 until all of them have been
+ $C1A4 LD (DE),A     ; copied.
+ $C1A5 INC HL        ;
+ $C1A6 INC DE        ;
+ $C1A7 DJNZ $C1A3    ; }
+ $C1A9 POP HL        ; Restore the address of the music from the stack.
+ $C1AA JP $C126      ; Jump back to #R$C126.
+; Try the next command.
+@label=ReadMusic_Command_NoteLengths
+*$C1AD DEC A         ; {Jump to #R$C1C6 unless this is command #N($8E).
+ $C1AE JR NZ,$C1C6   ; }
+; Command #N($8E): set the lengths of the notes.
+ $C1B0 LD E,(HL)     ; {Fetch the address, keeping the page for this channel in
+ $C1B1 INC HL        ; #REGa.
+ $C1B2 LD A,D        ;
+ $C1B3 LD D,(HL)     ;
+ $C1B4 INC HL        ; }
+ $C1B5 PUSH HL       ; Stash the address of the music on the stack.
+ $C1B6 LD L,$5C      ; {Point #REGde at the variables for this channel.
+ $C1B8 LD H,A        ;
+ $C1B9 EX DE,HL      ; }
+ $C1BA LD B,$20      ; Set a counter for #N$20 bytes.
+; Copy the next byte.
+@label=ReadMusic_Command_NoteLengths_Loop
+*$C1BC LD A,(HL)     ; {Copy one byte, and loop back to #R$C1BC until all of them have been
+ $C1BD LD (DE),A     ; copied.
+ $C1BE INC HL        ;
+ $C1BF INC DE        ;
+ $C1C0 DJNZ $C1BC    ; }
+ $C1C2 POP HL        ; Restore the address of the music from the stack.
+ $C1C3 JP $C126      ; Jump back to #R$C126.
+; Try the next command.
+@label=ReadMusic_Command_Write
+*$C1C6 DEC A         ; {Jump to #R$C1CF unless this is command #N($90).
+ $C1C7 JR NZ,$C1CF   ; }
+; Command #N($90): write a byte to the variables for this channel. None of
+; the tunes use this, and nothing sets #REGe to say where the byte should go.
+ $C1C9 LD A,(HL)     ; {Copy the byte, and move on.
+ $C1CA LD (DE),A     ;
+ $C1CB INC HL        ; }
+ $C1CC JP $C126      ; Jump back to #R$C126.
+; Try the next command.
+@label=ReadMusic_Command_Loop
+*$C1CF DEC A         ; {Jump to #R$C1E1 unless this is command #N($92).
+ $C1D0 JR NZ,$C1E1   ; }
+; Command #N($92): start a loop.
+ $C1D2 LD A,(HL)     ; {Fetch the number of times to play it.
+ $C1D3 INC HL        ; }
+ $C1D4 PUSH HL       ; {Stash the address where the loop starts and the counter on the
+ $C1D5 PUSH AF       ; stack.}
+ $C1D6 LD A,C        ; {Add #N$04 levels.
+ $C1D7 ADD A,$04     ;
+ $C1D9 LD C,A        ; }
+ $C1DA CP $10        ; {Jump back to #R$C126 unless there are too many levels.
+ $C1DC JP C,$C126    ; }
+*$C1DF JR $C1DF      ; Stop the game here.
+; Only one command is left. Any others stop the game here.
+@label=ReadMusic_Command_LoopEnd
+*$C1E1 DEC A         ; {Stop the game unless this is command #N($94).
+*$C1E2 JR NZ,$C1E2   ; }
+; Command #N($94): the end of a loop.
+ $C1E4 POP AF        ; {Take one off the counter, and jump to #R$C1EE if the
+ $C1E5 DEC A         ; loop is over.
+ $C1E6 JR Z,$C1EE    ; }
+ $C1E8 POP HL        ; {Go back to the address where the loop starts, and stash it and the
+ $C1E9 PUSH HL       ; counter on the stack again.
+ $C1EA PUSH AF       ; }
+ $C1EB JP $C126      ; Jump back to #R$C126.
+; The loop is over.
+@label=ReadMusic_Command_LoopOver
+*$C1EE POP AF        ; Drop the address where the loop starts from the stack.
+ $C1EF LD A,C        ; {Take away #N$04 levels.
+ $C1F0 SUB $04       ;
+ $C1F2 LD C,A        ; }
+ $C1F3 JP P,$C126    ; Jump back to #R$C126.
+*$C1F6 JR $C1F6      ; This stops the game if there was no loop to finish.
+; This isn't a command. #REGa is double the value from the music.
+@label=ReadMusic_Note
+*$C1F8 CP $D0        ; {Jump to #R$C212 if this is a note, which is anything
+ $C1FA JR C,$C212    ; below #N($68).}
+ $C1FC JR NZ,$C20A   ; Jump to #R$C20A if this is #N$69 or more.
+; The value #N$68 lets the last note carry on.
+@label=ReadMusic_Hold
+*$C1FE LD A,(HL)     ; {Look up the length in the list for this channel.
+ $C1FF INC HL        ;
+ $C200 ADD A,$5B     ;
+ $C202 LD E,A        ;
+ $C203 LD A,(DE)     ;
+ $C204 LD B,A        ; }
+ $C205 PUSH HL       ; {Stash the address of the music, the number of steps and the depth on
+ $C206 PUSH BC       ; the stack.}
+ $C207 OR A          ; Clear the carry flag, to show that there isn't a new
+                     ; note.
+ $C208 JP (IX)       ; Return, by jumping to the address in #REGix.
+; Anything from #N$69 to #N$7F is meant to silence the channel. This is a
+; mistake, as it fetches a byte from the ROM instead of using the number
+; #N($D1), which is the low byte of the silent stage. None of the tunes use
+; this.
+@label=ReadMusic_Silence
+*$C20A LD A,($00D1)  ; {Write the byte to the envelope stage for this channel.
+ $C20D LD E,$1B      ;
+ $C20F LD (DE),A     ; }
+ $C210 JR $C1FE      ; Jump to #R$C1FE.
+; Play a note.
+@label=ReadMusic_PlayNote
+*$C212 PUSH AF       ; Stash the note on the stack.
+ $C213 LD A,(HL)     ; {Look up the length in the list for this channel, and
+ $C214 ADD A,$5B     ; move on.
+ $C216 LD E,A        ;
+ $C217 LD A,(DE)     ;
+ $C218 LD B,A        ;
+ $C219 INC HL        ; }
+ $C21A POP AF        ; Restore the note from the stack.
+ $C21B PUSH HL       ; {Stash the address of the music, the number of steps and the depth on
+ $C21C PUSH BC       ; the stack.}
+ $C21D LD HL,$C97F   ; {Point #REGhl at the entry for this note in #R$C97F.
+ $C220 CALL $C231    ; }
+ $C223 LD A,(HL)     ; {Fetch the pitch.
+ $C224 INC HL        ;
+ $C225 LD H,(HL)     ;
+ $C226 LD L,A        ; }
+ $C227 LD E,$32      ; {Write this to the settings for the next note.
+ $C229 EX DE,HL      ;
+ $C22A LD (HL),E     ;
+ $C22B INC HL        ;
+ $C22C LD (HL),D     ; }
+ $C22D SCF           ; Set the carry flag, to show that there is a new note.
+ $C22E EX DE,HL      ; Point #REGde back at the variables for this channel.
+ $C22F JP (IX)       ; Return, by jumping to the address in #REGix.
+
+; Add To Address
+;
+; Used by the routine at #R$C120.
+; .
+; Adds a single byte to an address.
+;
+;   A Offset to add
+;   HL Address
+; O:HL Address with the offset added
+@label=AddToAddress
+c$C231 ADD A,L       ; {Add the offset to the low byte.
+ $C232 LD L,A        ; }
+ $C233 RET NC        ; Return if the high byte stays the same.
+ $C234 INC H         ; Add one to the high byte.
+ $C235 RET           ; Return.
+
+; Unused
+s$C236 DEFS $01CA
+
+; Channel One Data
+;
+; Used while playing the first channel of the music.
+;
+; .
+;
+; The settings for the note which is playing. The pitch can change in four
+; stages, which count down from the last one.
+@label=ChannelOneData
+b$C400 DEFB $02,$04,$01,$01                 ; Number of steps in each stage.
+ $C404 DEFW $0001                           ; {Change in pitch for each step of
+ $C406 DEFW $FFFF                           ; each stage.
+ $C408 DEFW $0001                           ;
+ $C40A DEFW $0001                           ; }
+@label=ChannelOne_PitchDelay
+ $C40C DEFB $01                             ; Delay before the pitch starts to
+                                            ; change.
+@label=ChannelOne_PitchSpeed
+ $C40D DEFB $01                             ; Speed of the changes.
+@label=ChannelOne_PitchRepeat
+ $C40E DEFB $01                             ; What to do after the last stage: stop at #N($00), repeat if
+                                            ; positive, or repeat from the first pitch if negative.
+@label=ChannelOne_NotePitch
+ $C40F DEFW $00BD                           ; Pitch of the note.
+@label=ChannelOne_DecayRate
+ $C411 DEFB $10                             ; Rate for fading to the level
+                                            ; below.
+@label=ChannelOne_ReleaseRate
+ $C412 DEFB $02                             ; Rate for fading out.
+@label=ChannelOne_ReleaseTime
+ $C413 DEFB $14                             ; Fetched for fading out, but not
+                                            ; used.
+@label=ChannelOne_HoldLevel
+ $C414 DEFB $78                             ; Level for holding the note.
+@label=ChannelOne_Level
+ $C415 DEFB $00                             ; Level now, which is #N$08 times
+                                            ; the volume.
+ $C416 DEFB $78                             ; Highest level.
+@label=ChannelOne_Rate
+ $C417 DEFB $10                             ; Rate of change, which starts with
+                                            ; the attack.
+ $C418 DEFB $2F                             ; Steps left before fading out.
+@label=ChannelOne_EnvelopeSpeed
+ $C419 DEFB $01                             ; Speed of the envelope.
+; How far the note has got.
+@label=ChannelOne_EnvelopeCounter
+ $C41A DEFB $01                             ; Frames until the next step of the
+                                            ; envelope.
+@label=ChannelOne_EnvelopeStage
+ $C41B DEFB $F2                             ; Low byte of the code for this
+                                            ; stage of the envelope.
+@label=ChannelOne_PitchStage
+ $C41C DEFB $04                             ; Stage of the pitch changes.
+ $C41D DEFB $01                             ; Steps left in this stage.
+ $C41E DEFW $0001                           ; Change in pitch for each step.
+@label=ChannelOne_Pitch
+ $C420 DEFW $00BD                           ; Pitch now.
+@label=ChannelOne_PitchCounter
+ $C422 DEFB $01                             ; Frames until the next change in
+                                            ; pitch.
+; The settings for the next note, which are copied to the start of this
+; data.
+@label=ChannelOne_NextNote
+ $C423 DEFB $02,$04,$01,$01,$01,$00,$FF,$FF ; {Pitch changes.
+ $C42B DEFB $01,$00,$01,$00,$05,$01,$01     ; }
+ $C432 DEFW $00BD                           ; Pitch.
+ $C434 DEFB $10,$02,$14,$78,$3C,$7F,$48,$32 ; {Envelope.
+ $C43C DEFB $01                             ; }
+ $C43D DEFB $00,$00,$00,$00,$00,$00,$00,$00 ; {Unused.
+ $C445 DEFB $00,$00,$00,$00,$00,$00,$00,$00 ;
+ $C44D DEFB $00,$00,$00,$00,$00,$00,$00,$00 ;
+ $C455 DEFB $00,$00,$00,$00,$00,$00,$00     ; }
+@label=ChannelOne_NoteLengths
+ $C45C DEFB $05,$0A,$0F,$14,$19,$1E,$23,$28 ; {Lengths of the notes, in frames.
+ $C464 DEFB $2D,$32,$37,$3C,$41,$46,$4B,$50 ;
+ $C46C DEFB $55,$5A,$5F,$64,$69,$6E,$73,$78 ;
+ $C474 DEFB $7D,$82,$87,$8C,$09,$03,$04,$A0 ; }
+ $C47C DEFB $00,$00,$00,$00,$00,$00,$00,$00 ; {Stack for calls and loops.
+ $C484 DEFB $00,$00,$00,$00,$00,$00,$00,$00 ;
+ $C48C DEFB $00,$00,$00,$00,$00,$00,$00,$00 ;
+ $C494 DEFB $00,$00,$68,$C5,$04,$01,$68,$C5 ; }
+; These are at the top of the stack.
+@label=ChannelOne_Depth
+ $C49C DEFB $00                             ; How deep the calls and loops are.
+@label=ChannelOne_FramesLeft
+ $C49D DEFB $48                             ; Frames left before reading more
+                                            ; music.
+@label=ChannelOne_MusicAddress
+ $C49E DEFW $D0BC                           ; Address of the music.
+@label=ChannelOne_StackPointer
+ $C4A0 DEFW $C49C                           ; Stack pointer.
+@label=ChannelOne_NoteDelay
+ $C4A2 DEFB $00                             ; Holds back new notes, but it is
+                                            ; always #N$00.
+@label=ChannelOne_FinishedFlag
+ $C4A3 DEFB $01                             ; Set when the music for this
+                                            ; channel has finished.
+
+; Play Channel One
+;
+; Used by the routine at #R$C084.
+; .
+; Plays one step of the first channel. All three channels have the same
+; code. Each one is in the same page of memory as its variables, and the stages
+; of the envelope have the same low bytes.
+@label=PlayChannelOne
+c$C4A4 LD ($C587),SP ; Keep the stack pointer in *#R$C587, as the stack is used to fetch
+                     ; and store the variables.
+; Test if it is time for the next step of the envelope.
+ $C4A8 LD H,$C4      ; {Take one off *#R$C41A, and jump to #R$C4F8 if it isn't
+ $C4AA LD L,$1A      ; zero yet.
+ $C4AC DEC (HL)      ;
+ $C4AD JR NZ,$C4F8   ; }
+ $C4AF LD A,($C419)  ; {Reset the counter from *#R$C419.
+ $C4B2 LD (HL),A     ; }
+ $C4B3 LD SP,$C415   ; {Fetch the level and the highest level from *#R$C415, then the rate
+ $C4B6 POP DE        ; and the time left from *#R$C417.
+ $C4B7 POP BC        ; }
+ $C4B8 LD L,$1B      ; {Jump to the code for the stage in *#R$C41B, which is a low byte in
+ $C4BA LD L,(HL)     ; this page.
+ $C4BB JP (HL)       ; }
+; Fade to the level for holding the note.
+@label=PlayChannelOne_Decay
+ $C4BC LD A,($C414)  ; {Fetch the level for holding from *#R$C414.
+ $C4BF LD D,A        ; }
+ $C4C0 LD A,E        ; {Take the rate away from the level.
+ $C4C1 SUB C         ;
+ $C4C2 LD E,A        ; }
+ $C4C3 CP D          ; {Jump to #R$C4E3 unless it has gone past the level for
+ $C4C4 JR NC,$C4E3   ; holding.}
+ $C4C6 LD L,$14      ; {Use the level for holding.
+ $C4C8 LD E,(HL)     ; }
+ $C4C9 LD L,$E3      ; {Move on to the next stage, which is at #R$C4E3.
+ $C4CB JP (HL)       ; }
+; Fade out at the end of the note.
+@label=PlayChannelOne_Release
+ $C4CC LD A,E        ; {Take the rate away from the level.
+ $C4CD SUB C         ;
+ $C4CE LD E,A        ; }
+ $C4CF JR NC,$C4F2   ; Jump to #R$C4F2 unless it has gone past zero.
+; The note is over. #R$C06D uses this stage to silence the channel.
+@label=PlayChannelOne_Silent
+ $C4D1 LD E,$00      ; Set the level to #N$00.
+ $C4D3 LD A,$F2      ; {Use the stage at #R$C4F2 from now on, and jump to
+ $C4D5 JR $C4EF      ; #R$C4EF.}
+; Get louder at the start of the note.
+@label=PlayChannelOne_Attack
+ $C4D7 LD A,E        ; {Add the rate to the level.
+ $C4D8 ADD A,C       ;
+ $C4D9 LD E,A        ; }
+ $C4DA CP D          ; {Jump to #R$C4E3 if it hasn't reached the highest level.
+ $C4DB JR C,$C4E3    ; }
+ $C4DD LD L,$11      ; {Fetch the rate for the next stage from *#R$C411.
+ $C4DF LD C,(HL)     ; }
+ $C4E0 LD L,$BC      ; Move on to the next stage, which is at #R$C4BC.
+ $C4E2 LD E,D        ; Use the highest level.
+; All of the stages meet here, and this is all that happens while the note
+; is held.
+@label=PlayChannelOne_Hold
+*$C4E3 DJNZ $C4EE    ; Take one off the time left, and jump to #R$C4EE unless it is time to
+                     ; fade out.
+ $C4E5 LD L,$12      ; {Fetch the rate for fading out from *#R$C412.
+ $C4E7 LD C,(HL)     ; }
+ $C4E8 INC L         ; {Fetch *#R$C413, although nothing uses this.
+ $C4E9 LD B,(HL)     ; }
+ $C4EA INC L         ; {Start from the level for holding.
+ $C4EB LD E,(HL)     ; }
+ $C4EC LD L,$CC      ; Move on to the last stage, which is at #R$C4CC.
+; Store the stage.
+@label=PlayChannelOne_SetStage
+*$C4EE LD A,L        ; Fetch the low byte of the stage.
+; The silent stage joins in here.
+@label=PlayChannelOne_StoreStage
+*$C4EF LD ($C41B),A  ; Write this to *#R$C41B.
+; Store the envelope. Once the note is over, this is the only thing which
+; happens.
+@label=PlayChannelOne_StoreEnvelope
+*$C4F2 PUSH BC       ; {Write the rate, the time left and the level back, using
+ $C4F3 PUSH DE       ; the stack.}
+ $C4F4 LD SP,($C587) ; Restore the stack pointer from *#R$C587.
+; Set the volume of the channel.
+@label=PlayChannelOne_SetVolume
+*$C4F8 LD C,$08      ; Choose sound register #N($08), which is the volume of
+                     ; channel A.
+ $C4FA LD L,$15      ; {Fetch the level from *#R$C415.
+ $C4FC LD E,(HL)     ; }
+ $C4FD SRL E         ; {Divide this by #N($08), as the sound chip only has
+ $C4FF SRL E         ; #N$10 levels.
+ $C501 SRL E         ; }
+ $C503 CALL $C7E3    ; Call #R$C7E3.
+; Change the pitch, for effects like vibrato.
+ $C506 LD L,$0C      ; {Jump to #R$C50F if *#R$C40C shows that the pitch can
+ $C508 LD A,(HL)     ; change already.
+ $C509 OR A          ;
+ $C50A JR Z,$C50F    ; }
+ $C50C DEC (HL)      ; {Take one off the delay, and jump to #R$C54C if there is
+ $C50D JR NZ,$C54C   ; any left.}
+; Test if it is time for the next step.
+@label=PlayChannelOne_ChangePitch
+*$C50F LD L,$22      ; {Take one off *#R$C422, and jump to #R$C54C if it isn't
+ $C511 DEC (HL)      ; zero yet.
+ $C512 JR NZ,$C54C   ; }
+ $C514 LD A,($C40D)  ; {Reset the counter from *#R$C40D.
+ $C517 LD (HL),A     ; }
+ $C518 LD SP,$C41C   ; {Fetch the stage, the steps left, the change and the pitch from
+ $C51B POP BC        ; *#R$C41C.
+ $C51C POP DE        ;
+ $C51D POP HL        ; }
+ $C51E INC B         ; {Jump to #R$C549 if there are no steps left.
+ $C51F DEC B         ;
+ $C520 JR Z,$C549    ; }
+ $C522 ADD HL,DE     ; Add the change to the pitch.
+ $C523 DJNZ $C549    ; Take one off the steps left, and jump to #R$C549 if
+                     ; there are more.
+ $C525 DEC C         ; {Move on to the next stage, and jump to #R$C537 if there is one. The
+ $C526 JP P,$C537    ; stages count down.}
+; That was the last stage.
+ $C529 LD C,$03      ; Go back to stage #N$03.
+ $C52B LD A,($C40E)  ; {Jump to #R$C549 if *#R$C40E is zero, so the pitch stays the same
+ $C52E OR A          ; from now on.
+ $C52F JR Z,$C549    ; }
+ $C531 JP P,$C537    ; Jump to #R$C537 if it is positive, so the changes repeat from this
+                     ; pitch.
+ $C534 LD HL,($C40F) ; Otherwise go back to the pitch of the note, from
+                     ; *#R$C40F.
+; Fetch the settings for this stage.
+@label=PlayChannelOne_NextPitchStage
+*$C537 LD B,$C4      ; {Fetch the number of steps from *#R$C400, and stash it
+ $C539 LD A,(BC)     ; on the stack.
+ $C53A PUSH AF       ; }
+ $C53B LD A,C        ; {Point #REGbc at the change for this stage in *#R$C404.
+ $C53C LD D,C        ;
+ $C53D ADD A,A       ;
+ $C53E ADD A,$04     ;
+ $C540 LD C,A        ; }
+ $C541 LD A,(BC)     ; {Fetch the change.
+ $C542 LD E,A        ;
+ $C543 INC BC        ;
+ $C544 LD A,(BC)     ; }
+ $C545 LD C,D        ; {Move this to #REGde, and put the stage back in #REGc.
+ $C546 LD D,A        ; }
+ $C547 POP AF        ; {Restore the number of steps from the stack.
+ $C548 LD B,A        ; }
+; Store all of these.
+@label=PlayChannelOne_StorePitch
+*$C549 PUSH HL       ; {Write them back to *#R$C41C, using the stack.
+ $C54A PUSH DE       ;
+ $C54B PUSH BC       ; }
+; Set the pitch of the channel.
+@label=PlayChannelOne_SetPitch
+*$C54C LD C,$00      ; Choose sound register #N($00), which is the pitch of
+                     ; channel A.
+ $C54E LD SP,($C587) ; Restore the stack pointer from *#R$C587.
+ $C552 LD HL,($C420) ; {Fetch the pitch from *#R$C420, and call #R$C7DB.
+ $C555 CALL $C7DB    ; }
+; Read some more of the music.
+ $C558 LD A,($C4A3)  ; {Jump to #R$C6A8 if *#R$C4A3 shows that this channel has
+ $C55B OR A          ; finished.
+ $C55C JP NZ,$C6A8   ; }
+ $C55F LD D,$C4      ; Point #REGd at the page which holds the variables for
+                     ; this channel.
+ $C561 LD SP,($C4A0) ; Switch to the stack for this channel, from *#R$C4A0.
+ $C565 CALL $C120    ; Call #R$C120.
+ $C568 LD ($C4A0),SP ; Write the stack pointer back to *#R$C4A0.
+ $C56C LD SP,($C587) ; Restore the stack pointer from *#R$C587.
+ $C570 LD E,$A2      ; {Point #REGhl at *#R$C4A2.
+ $C572 EX DE,HL      ; }
+ $C573 DEC (HL)      ; {Take one off this, and jump to #R$C6A8 if new notes are being held
+ $C574 JP P,$C6A8    ; back. Nothing ever does this.}
+ $C577 INC (HL)      ; {Put it back to #N($00), and jump to #R$C6A8 if there isn't a new
+ $C578 JP NC,$C6A8   ; note.}
+; Start the new note.
+ $C57B XOR A         ; Set the channel to #N$00.
+ $C57C LD E,$38      ; Use a mask of #N($38), which turns the noise off.
+ $C57E LD HL,$C423   ; Point #REGhl at the settings for the note, at *#R$C423.
+ $C581 CALL $C787    ; Call #R$C787.
+ $C584 JP $C6A8      ; Jump to #R$C6A8.
+
+; Music Stack Pointer
+;
+; The stack pointer is kept here while #R$C4A4 uses the stack for other
+; things.
+@label=Music_StackPointer
+g$C587 DEFW $7513
+
+; Unused
+s$C589 DEFS $77
+
+; Channel Two Data
+;
+; Used while playing the second channel of the music.
+;
+; .
+;
+; The settings for the note which is playing. The pitch can change in four
+; stages, which count down from the last one.
+@label=ChannelTwoData
+b$C600 DEFB $02,$04,$01,$01                 ; Number of steps in each stage.
+ $C604 DEFW $0001                           ; {Change in pitch for each step of
+ $C606 DEFW $FFFF                           ; each stage.
+ $C608 DEFW $0001                           ;
+ $C60A DEFW $0001                           ; }
+@label=ChannelTwo_PitchDelay
+ $C60C DEFB $01                             ; Delay before the pitch starts to
+                                            ; change.
+@label=ChannelTwo_PitchSpeed
+ $C60D DEFB $01                             ; Speed of the changes.
+@label=ChannelTwo_PitchRepeat
+ $C60E DEFB $01                             ; What to do after the last stage: stop at #N($00), repeat if
+                                            ; positive, or repeat from the first pitch if negative.
+@label=ChannelTwo_NotePitch
+ $C60F DEFW $0151                           ; Pitch of the note.
+@label=ChannelTwo_DecayRate
+ $C611 DEFB $04                             ; Rate for fading to the level
+                                            ; below.
+@label=ChannelTwo_ReleaseRate
+ $C612 DEFB $02                             ; Rate for fading out.
+@label=ChannelTwo_ReleaseTime
+ $C613 DEFB $10                             ; Fetched for fading out, but not
+                                            ; used.
+@label=ChannelTwo_HoldLevel
+ $C614 DEFB $50                             ; Level for holding the note.
+@label=ChannelTwo_Level
+ $C615 DEFB $00                             ; Level now, which is #N$08 times
+                                            ; the volume.
+ $C616 DEFB $50                             ; Highest level.
+@label=ChannelTwo_Rate
+ $C617 DEFB $04                             ; Rate of change, which starts with
+                                            ; the attack.
+ $C618 DEFB $0B                             ; Steps left before fading out.
+@label=ChannelTwo_EnvelopeSpeed
+ $C619 DEFB $01                             ; Speed of the envelope.
+; How far the note has got.
+@label=ChannelTwo_EnvelopeCounter
+ $C61A DEFB $01                             ; Frames until the next step of the
+                                            ; envelope.
+@label=ChannelTwo_EnvelopeStage
+ $C61B DEFB $F2                             ; Low byte of the code for this
+                                            ; stage of the envelope.
+@label=ChannelTwo_PitchStage
+ $C61C DEFB $04                             ; Stage of the pitch changes.
+ $C61D DEFB $01                             ; Steps left in this stage.
+ $C61E DEFW $0001                           ; Change in pitch for each step.
+@label=ChannelTwo_Pitch
+ $C620 DEFW $0151                           ; Pitch now.
+@label=ChannelTwo_PitchCounter
+ $C622 DEFB $01                             ; Frames until the next change in
+                                            ; pitch.
+; The settings for the next note, which are copied to the start of this
+; data.
+@label=ChannelTwo_NextNote
+ $C623 DEFB $02,$04,$01,$01,$01,$00,$FF,$FF ; {Pitch changes.
+ $C62B DEFB $01,$00,$01,$00,$05,$01,$01     ; }
+ $C632 DEFW $0151                           ; Pitch.
+ $C634 DEFB $04,$02,$10,$50,$08,$7F,$40,$0E ; {Envelope.
+ $C63C DEFB $01                             ; }
+ $C63D DEFB $00,$00,$00,$00,$00,$00,$00,$00 ; {Unused.
+ $C645 DEFB $00,$00,$00,$00,$00,$00,$00,$00 ;
+ $C64D DEFB $00,$00,$00,$00,$00,$00,$00,$00 ;
+ $C655 DEFB $00,$00,$00,$00,$00,$00,$00     ; }
+@label=ChannelTwo_NoteLengths
+ $C65C DEFB $05,$0A,$0F,$14,$19,$1E,$23,$28 ; {Lengths of the notes, in frames.
+ $C664 DEFB $2D,$32,$37,$3C,$41,$46,$4B,$50 ;
+ $C66C DEFB $55,$5A,$5F,$64,$69,$6E,$73,$78 ;
+ $C674 DEFB $7D,$82,$87,$8C,$09,$03,$04,$A0 ; }
+ $C67C DEFB $00,$00,$00,$00,$00,$00,$00,$00 ; {Stack for calls and loops.
+ $C684 DEFB $00,$00,$00,$00,$00,$00,$00,$00 ;
+ $C68C DEFB $00,$00,$00,$00,$67,$C7,$09,$01 ;
+ $C694 DEFB $67,$C7,$05,$02,$45,$D1,$02,$01 ; }
+; These are at the top of the stack.
+@label=ChannelTwo_Depth
+ $C69C DEFB $3D                             ; How deep the calls and loops are.
+@label=ChannelTwo_FramesLeft
+ $C69D DEFB $D1                             ; Frames left before reading more
+                                            ; music.
+@label=ChannelTwo_MusicAddress
+ $C69E DEFW $D185                           ; Address of the music.
+@label=ChannelTwo_StackPointer
+ $C6A0 DEFW $C696                           ; Stack pointer.
+@label=ChannelTwo_NoteDelay
+ $C6A2 DEFB $00                             ; Holds back new notes, but it is
+                                            ; always #N$00.
+@label=ChannelTwo_FinishedFlag
+ $C6A3 DEFB $01                             ; Set when the music for this
+                                            ; channel has finished.
+ $C6A4 DEFB $00,$00,$00,$00                 ; Unused.
+
+; Play Channel Two
+;
+; Used by the routine at #R$C4A4.
+; .
+; Plays one step of the second channel. This is the same as #R$C4A4, apart
+; from the variables.
+@label=PlayChannelTwo
+c$C6A8 LD H,$C6      ; {Take one off *#R$C61A, and jump to #R$C6F8 if it isn't
+ $C6AA LD L,$1A      ; zero yet.
+ $C6AC DEC (HL)      ;
+ $C6AD JR NZ,$C6F8   ; }
+ $C6AF LD A,($C619)  ; {Reset the counter from *#R$C619.
+ $C6B2 LD (HL),A     ; }
+ $C6B3 LD SP,$C615   ; {Fetch the level and the highest level from *#R$C615, then the rate
+ $C6B6 POP DE        ; and the time left from *#R$C617.
+ $C6B7 POP BC        ; }
+ $C6B8 LD L,$1B      ; {Jump to the code for the stage in *#R$C61B, which is a low byte in
+ $C6BA LD L,(HL)     ; this page.
+ $C6BB JP (HL)       ; }
+; Fade to the level for holding the note.
+@label=PlayChannelTwo_Decay
+ $C6BC LD A,($C614)  ; {Fetch the level for holding from *#R$C614.
+ $C6BF LD D,A        ; }
+ $C6C0 LD A,E        ; {Take the rate away from the level.
+ $C6C1 SUB C         ;
+ $C6C2 LD E,A        ; }
+ $C6C3 CP D          ; {Jump to #R$C6E3 unless it has gone past the level for
+ $C6C4 JR NC,$C6E3   ; holding.}
+ $C6C6 LD L,$14      ; {Use the level for holding.
+ $C6C8 LD E,(HL)     ; }
+ $C6C9 LD L,$E3      ; {Move on to the next stage, which is at #R$C6E3.
+ $C6CB JP (HL)       ; }
+; Fade out at the end of the note.
+@label=PlayChannelTwo_Release
+ $C6CC LD A,E        ; {Take the rate away from the level.
+ $C6CD SUB C         ;
+ $C6CE LD E,A        ; }
+ $C6CF JR NC,$C6F2   ; Jump to #R$C6F2 unless it has gone past zero.
+; The note is over. #R$C06D uses this stage to silence the channel.
+@label=PlayChannelTwo_Silent
+ $C6D1 LD E,$00      ; Set the level to #N$00.
+ $C6D3 LD A,$F2      ; {Use the stage at #R$C6F2 from now on, and jump to
+ $C6D5 JR $C6EF      ; #R$C6EF.}
+; Get louder at the start of the note.
+@label=PlayChannelTwo_Attack
+ $C6D7 LD A,E        ; {Add the rate to the level.
+ $C6D8 ADD A,C       ;
+ $C6D9 LD E,A        ; }
+ $C6DA CP D          ; {Jump to #R$C6E3 if it hasn't reached the highest level.
+ $C6DB JR C,$C6E3    ; }
+ $C6DD LD L,$11      ; {Fetch the rate for the next stage from *#R$C611.
+ $C6DF LD C,(HL)     ; }
+ $C6E0 LD L,$BC      ; Move on to the next stage, which is at #R$C6BC.
+ $C6E2 LD E,D        ; Use the highest level.
+; All of the stages meet here, and this is all that happens while the note
+; is held.
+@label=PlayChannelTwo_Hold
+*$C6E3 DJNZ $C6EE    ; Take one off the time left, and jump to #R$C6EE unless it is time to
+                     ; fade out.
+ $C6E5 LD L,$12      ; {Fetch the rate for fading out from *#R$C612.
+ $C6E7 LD C,(HL)     ; }
+ $C6E8 INC L         ; {Fetch *#R$C613, although nothing uses this.
+ $C6E9 LD B,(HL)     ; }
+ $C6EA INC L         ; {Start from the level for holding.
+ $C6EB LD E,(HL)     ; }
+ $C6EC LD L,$CC      ; Move on to the last stage, which is at #R$C6CC.
+; Store the stage.
+@label=PlayChannelTwo_SetStage
+*$C6EE LD A,L        ; Fetch the low byte of the stage.
+; The silent stage joins in here.
+@label=PlayChannelTwo_StoreStage
+*$C6EF LD ($C61B),A  ; Write this to *#R$C61B.
+; Store the envelope. Once the note is over, this is the only thing which
+; happens.
+@label=PlayChannelTwo_StoreEnvelope
+*$C6F2 PUSH BC       ; {Write the rate, the time left and the level back, using
+ $C6F3 PUSH DE       ; the stack.}
+ $C6F4 LD SP,($C587) ; Restore the stack pointer from *#R$C587.
+; Set the volume of the channel.
+@label=PlayChannelTwo_SetVolume
+*$C6F8 LD C,$09      ; Choose sound register #N($09), which is the volume of
+                     ; channel B.
+ $C6FA LD L,$15      ; {Fetch the level from *#R$C615.
+ $C6FC LD E,(HL)     ; }
+ $C6FD SRL E         ; {Divide this by #N($08), as the sound chip only has
+ $C6FF SRL E         ; #N$10 levels.
+ $C701 SRL E         ; }
+ $C703 CALL $C7E3    ; Call #R$C7E3.
+; Change the pitch, for effects like vibrato.
+ $C706 LD L,$0C      ; {Jump to #R$C70F if *#R$C60C shows that the pitch can
+ $C708 LD A,(HL)     ; change already.
+ $C709 OR A          ;
+ $C70A JR Z,$C70F    ; }
+ $C70C DEC (HL)      ; {Take one off the delay, and jump to #R$C74C if there is
+ $C70D JR NZ,$C74C   ; any left.}
+; Test if it is time for the next step.
+@label=PlayChannelTwo_ChangePitch
+*$C70F LD L,$22      ; {Take one off *#R$C622, and jump to #R$C74C if it isn't
+ $C711 DEC (HL)      ; zero yet.
+ $C712 JR NZ,$C74C   ; }
+ $C714 LD A,($C60D)  ; {Reset the counter from *#R$C60D.
+ $C717 LD (HL),A     ; }
+ $C718 LD SP,$C61C   ; {Fetch the stage, the steps left, the change and the pitch from
+ $C71B POP BC        ; *#R$C61C.
+ $C71C POP DE        ;
+ $C71D POP HL        ; }
+ $C71E INC B         ; {Jump to #R$C749 if there are no steps left.
+ $C71F DEC B         ;
+ $C720 JR Z,$C749    ; }
+ $C722 ADD HL,DE     ; Add the change to the pitch.
+ $C723 DJNZ $C749    ; Take one off the steps left, and jump to #R$C749 if
+                     ; there are more.
+ $C725 DEC C         ; {Move on to the next stage, and jump to #R$C737 if there is one. The
+ $C726 JP P,$C737    ; stages count down.}
+; That was the last stage.
+ $C729 LD C,$03      ; Go back to stage #N$03.
+ $C72B LD A,($C60E)  ; {Jump to #R$C749 if *#R$C60E is zero, so the pitch stays the same
+ $C72E OR A          ; from now on.
+ $C72F JR Z,$C749    ; }
+ $C731 JP P,$C737    ; Jump to #R$C737 if it is positive, so the changes repeat from this
+                     ; pitch.
+ $C734 LD HL,($C60F) ; Otherwise go back to the pitch of the note, from
+                     ; *#R$C60F.
+; Fetch the settings for this stage.
+@label=PlayChannelTwo_NextPitchStage
+*$C737 LD B,$C6      ; {Fetch the number of steps from *#R$C600, and stash it
+ $C739 LD A,(BC)     ; on the stack.
+ $C73A PUSH AF       ; }
+ $C73B LD A,C        ; {Point #REGbc at the change for this stage in *#R$C604.
+ $C73C ADD A,A       ;
+ $C73D ADD A,$04     ;
+ $C73F LD D,C        ;
+ $C740 LD C,A        ; }
+ $C741 LD A,(BC)     ; {Fetch the change.
+ $C742 LD E,A        ;
+ $C743 INC BC        ;
+ $C744 LD A,(BC)     ; }
+ $C745 LD C,D        ; {Move this to #REGde, and put the stage back in #REGc.
+ $C746 LD D,A        ; }
+ $C747 POP AF        ; {Restore the number of steps from the stack.
+ $C748 LD B,A        ; }
+; Store all of these.
+@label=PlayChannelTwo_StorePitch
+*$C749 PUSH HL       ; {Write them back to *#R$C61C, using the stack.
+ $C74A PUSH DE       ;
+ $C74B PUSH BC       ; }
+; Set the pitch of the channel.
+@label=PlayChannelTwo_SetPitch
+*$C74C LD C,$02      ; Choose sound register #N($02), which is the pitch of
+                     ; channel B.
+ $C74E LD SP,($C587) ; Restore the stack pointer from *#R$C587.
+ $C752 LD HL,($C620) ; {Fetch the pitch from *#R$C620, and call #R$C7DB.
+ $C755 CALL $C7DB    ; }
+; Read some more of the music.
+ $C758 LD DE,$C6A3   ; {Jump to #R$C8A8 if *#R$C6A3 shows that this channel has
+ $C75B LD A,(DE)     ; finished.
+ $C75C OR A          ;
+ $C75D JP NZ,$C8A8   ; }
+ $C760 LD SP,($C6A0) ; Switch to the stack for this channel, from *#R$C6A0.
+ $C764 CALL $C120    ; Call #R$C120.
+ $C767 LD ($C6A0),SP ; Write the stack pointer back to *#R$C6A0.
+ $C76B LD SP,($C587) ; Restore the stack pointer from *#R$C587.
+ $C76F LD E,$A2      ; {Point #REGhl at *#R$C6A2.
+ $C771 EX DE,HL      ; }
+ $C772 DEC (HL)      ; {Take one off this, and jump to #R$C8A8 if new notes are being held
+ $C773 JP P,$C8A8    ; back. Nothing ever does this.}
+ $C776 INC (HL)      ; {Put it back to #N($00), and jump to #R$C8A8 if there isn't a new
+ $C777 JP NC,$C8A8   ; note.}
+; Start the new note.
+ $C77A LD A,$01      ; Set the channel to #N$01.
+ $C77C LD E,$38      ; Use a mask of #N($38), which turns the noise off.
+ $C77E LD HL,$C623   ; Point #REGhl at the settings for the note, at *#R$C623.
+ $C781 CALL $C787    ; Call #R$C787.
+ $C784 JP $C8A8      ; Jump to #R$C8A8.
+
+; Start Note
+;
+; Used by the routines at #R$C4A4, #R$C6A8 and #R$C8A8.
+; .
+; Copies the settings for a note into the variables for a channel, then
+; turns the tone and the noise for that channel on or off.
+;
+; A Channel, from #N$00 to #N$02
+; E Mask for the noise bits, where a reset bit turns the noise on
+; HL Address of the settings for the note
+@label=StartNote
+c$C787 LD D,A        ; Copy the channel to #REGd.
+ $C788 PUSH DE       ; Stash the channel and the mask on the stack.
+ $C789 ADD A,A       ; {Turn the channel into the page for its variables.
+ $C78A ADD A,$C4     ;
+ $C78C LD D,A        ; }
+ $C78D LD E,$00      ; Point #REGde at the start of the page.
+ $C78F LD BC,$001A   ; Set a counter for #N$1A bytes.
+ $C792 PUSH DE       ; {Copy #REGde to #REGix (using the stack).
+ $C793 POP IX        ; }
+ $C795 LDIR          ; Copy the settings for the note.
+ $C797 DEC HL        ; {Copy the last byte again, to start the counter for the speed of the
+ $C798 LDI           ; envelope.}
+ $C79A EX DE,HL      ; Point #REGhl at the stage of the envelope.
+ $C79B LD (HL),$D7   ; Start with the attack.
+ $C79D INC HL        ; {Start with stage #N$04 of the pitch changes. It uses the settings
+ $C79E LD (HL),$04   ; for stage #N($03), so that stage happens twice the first time.
+                     ; }
+ $C7A0 INC HL        ; {Copy the number of steps.
+ $C7A1 LD A,(IX+$03) ;
+ $C7A4 LD (HL),A     ; }
+ $C7A5 INC HL        ; {Copy the change in pitch.
+ $C7A6 LD A,(IX+$0A) ;
+ $C7A9 LD (HL),A     ;
+ $C7AA INC HL        ;
+ $C7AB LD A,(IX+$0B) ;
+ $C7AE LD (HL),A     ; }
+ $C7AF INC HL        ; {Copy the pitch of the note.
+ $C7B0 LD A,(IX+$0F) ;
+ $C7B3 LD (HL),A     ;
+ $C7B4 INC HL        ;
+ $C7B5 LD A,(IX+$10) ;
+ $C7B8 LD (HL),A     ; }
+ $C7B9 LD A,(IX+$0D) ; {Start the counter for the speed of the pitch changes.
+ $C7BC LD (IX+$22),A ; }
+; Turn on the tone for this channel.
+ $C7BF POP BC        ; Restore the channel and the mask from the stack.
+ $C7C0 INC B         ; Count the channels from #N$01.
+ $C7C1 LD A,$09      ; {Start with bits 0 and 3, using the carry flag for bit
+ $C7C3 RRA           ; 0.}
+; Move to the bits for this channel.
+@label=StartNote_Loop
+*$C7C4 RLA           ; {Move the bits left by one place, and loop back to #R$C7C4 until they
+ $C7C5 DJNZ $C7C4    ; are the ones for this channel.}
+ $C7C7 LD HL,$C7DA   ; Point #REGhl at *#R$C7DA.
+ $C7CA LD D,A        ; {Clear both of the bits for this channel, and leave the
+ $C7CB CPL           ; others alone.
+ $C7CC AND (HL)      ; }
+ $C7CD AND %00111111 ; Keep only bits 0-5.
+ $C7CF LD B,A        ; Keep the result in #REGb.
+ $C7D0 LD A,D        ; {Use the mask to find the bit which turns the noise off.
+ $C7D1 AND C         ; }
+ $C7D2 OR B          ; Combine this with the other channels.
+ $C7D3 LD (HL),A     ; Write the result to *#R$C7DA.
+ $C7D4 LD E,A        ; Copy it to #REGe.
+ $C7D5 LD C,$07      ; Choose sound register #N($07), which is the mixer.
+ $C7D7 JP $C7E3      ; Jump to #R$C7E3.
+
+; Mixer Settings
+;
+; Which channels are using tone and noise. #R$C787 updates this.
+@label=Mixer_Settings
+g$C7DA DEFB $38
+
+; Set Pitch
+;
+; Used by the routines at #R$C4A4, #R$C6A8 and #R$C8A8.
+; .
+; Sends the pitch of a note to the sound chip, which keeps it in a pair
+; of registers.
+;
+; C Sound register number for the low byte
+; HL Pitch
+@label=SetPitch
+c$C7DB LD E,L        ; Fetch the low byte of the pitch.
+ $C7DC PUSH BC       ; Stash the sound register number on the stack.
+ $C7DD CALL $C7E3    ; Call #R$C7E3.
+ $C7E0 POP BC        ; Restore the sound register number from the stack.
+ $C7E1 LD E,H        ; Fetch the high byte of the pitch.
+ $C7E2 INC C         ; Move on to the next sound register.
+; This entry point is used by the routines at #R$C4A4, #R$C6A8, #R$C787 and
+; #R$C8A8.
+; .
+; Other routines use this part, to write to any sound register.
+@label=SetSoundRegister
+*$C7E3 LD A,C        ; Fetch the sound register number.
+ $C7E4 LD BC,$FFFD   ; {Choose the sound register.
+ $C7E7 OUT (C),A     ; }
+ $C7E9 LD BC,$BFFD   ; {Write the value to it.
+ $C7EC OUT (C),E     ; }
+ $C7EE RET           ; Return.
+
+; Unused
+s$C7EF DEFS $11
+
+; Channel Three Data
+;
+; Used while playing the third channel of the music.
+;
+; .
+;
+; The settings for the note which is playing. The pitch can change in four
+; stages, which count down from the last one.
+@label=ChannelThreeData
+b$C800 DEFB $02,$04,$01,$01                 ; Number of steps in each stage.
+ $C804 DEFW $0001                           ; {Change in pitch for each step of
+ $C806 DEFW $FFFF                           ; each stage.
+ $C808 DEFW $0001                           ;
+ $C80A DEFW $0001                           ; }
+@label=ChannelThree_PitchDelay
+ $C80C DEFB $01                             ; Delay before the pitch starts to
+                                            ; change.
+@label=ChannelThree_PitchSpeed
+ $C80D DEFB $01                             ; Speed of the changes.
+@label=ChannelThree_PitchRepeat
+ $C80E DEFB $01                             ; What to do after the last stage: stop at #N($00), repeat if
+                                            ; positive, or repeat from the first pitch if negative.
+@label=ChannelThree_NotePitch
+ $C80F DEFW $0238                           ; Pitch of the note.
+@label=ChannelThree_DecayRate
+ $C811 DEFB $04                             ; Rate for fading to the level
+                                            ; below.
+@label=ChannelThree_ReleaseRate
+ $C812 DEFB $02                             ; Rate for fading out.
+@label=ChannelThree_ReleaseTime
+ $C813 DEFB $10                             ; Fetched for fading out, but not
+                                            ; used.
+@label=ChannelThree_HoldLevel
+ $C814 DEFB $50                             ; Level for holding the note.
+@label=ChannelThree_Level
+ $C815 DEFB $00                             ; Level now, which is #N$08 times
+                                            ; the volume.
+ $C816 DEFB $50                             ; Highest level.
+@label=ChannelThree_Rate
+ $C817 DEFB $04                             ; Rate of change, which starts with
+                                            ; the attack.
+ $C818 DEFB $0B                             ; Steps left before fading out.
+@label=ChannelThree_EnvelopeSpeed
+ $C819 DEFB $01                             ; Speed of the envelope.
+; How far the note has got.
+@label=ChannelThree_EnvelopeCounter
+ $C81A DEFB $01                             ; Frames until the next step of the
+                                            ; envelope.
+@label=ChannelThree_EnvelopeStage
+ $C81B DEFB $F2                             ; Low byte of the code for this
+                                            ; stage of the envelope.
+@label=ChannelThree_PitchStage
+ $C81C DEFB $04                             ; Stage of the pitch changes.
+ $C81D DEFB $01                             ; Steps left in this stage.
+ $C81E DEFW $0001                           ; Change in pitch for each step.
+@label=ChannelThree_Pitch
+ $C820 DEFW $0238                           ; Pitch now.
+@label=ChannelThree_PitchCounter
+ $C822 DEFB $01                             ; Frames until the next change in
+                                            ; pitch.
+; The settings for the next note, which are copied to the start of this
+; data.
+@label=ChannelThree_NextNote
+ $C823 DEFB $02,$04,$01,$01,$01,$00,$FF,$FF ; {Pitch changes.
+ $C82B DEFB $01,$00,$01,$00,$05,$01,$01     ; }
+ $C832 DEFW $0238                           ; Pitch.
+ $C834 DEFB $04,$02,$10,$50,$08,$7F,$40,$0E ; {Envelope.
+ $C83C DEFB $01                             ; }
+ $C83D DEFB $00,$00,$00,$00,$00,$00,$00,$00 ; {Unused.
+ $C845 DEFB $00,$00,$00,$00,$00,$00,$00,$00 ;
+ $C84D DEFB $00,$00,$00,$00,$00,$00,$00,$00 ;
+ $C855 DEFB $00,$00,$00,$00,$00,$00,$00     ; }
+@label=ChannelThree_NoteLengths
+ $C85C DEFB $05,$0A,$0F,$14,$19,$1E,$23,$28 ; {Lengths of the notes, in frames.
+ $C864 DEFB $2D,$32,$37,$3C,$41,$46,$4B,$50 ;
+ $C86C DEFB $55,$5A,$5F,$64,$69,$6E,$73,$78 ;
+ $C874 DEFB $7D,$82,$87,$8C,$09,$03,$04,$A0 ; }
+ $C87C DEFB $00,$00,$00,$00,$00,$00,$00,$00 ; {Stack for calls and loops.
+ $C884 DEFB $00,$00,$00,$00,$00,$00,$00,$00 ;
+ $C88C DEFB $00,$00,$00,$00,$65,$C9,$09,$01 ;
+ $C894 DEFB $65,$C9,$05,$02,$D7,$D1,$02,$01 ; }
+; These are at the top of the stack.
+@label=ChannelThree_Depth
+ $C89C DEFB $D3                             ; How deep the calls and loops are.
+@label=ChannelThree_FramesLeft
+ $C89D DEFB $D1                             ; Frames left before reading more
+                                            ; music.
+@label=ChannelThree_MusicAddress
+ $C89E DEFW $D213                           ; Address of the music.
+@label=ChannelThree_StackPointer
+ $C8A0 DEFW $C896                           ; Stack pointer.
+@label=ChannelThree_NoteDelay
+ $C8A2 DEFB $00                             ; Holds back new notes, but it is
+                                            ; always #N$00.
+@label=ChannelThree_FinishedFlag
+ $C8A3 DEFB $01                             ; Set when the music for this
+                                            ; channel has finished.
+ $C8A4 DEFB $00,$00,$00,$00                 ; Unused.
+
+; Play Channel Three
+;
+; Used by the routine at #R$C6A8.
+; .
+; Plays one step of the third channel. This is the same as #R$C4A4, apart
+; from the variables.
+@label=PlayChannelThree
+c$C8A8 LD H,$C8      ; {Take one off *#R$C81A, and jump to #R$C8F8 if it isn't
+ $C8AA LD L,$1A      ; zero yet.
+ $C8AC DEC (HL)      ;
+ $C8AD JR NZ,$C8F8   ; }
+ $C8AF LD A,($C819)  ; {Reset the counter from *#R$C819.
+ $C8B2 LD (HL),A     ; }
+ $C8B3 LD SP,$C815   ; {Fetch the level and the highest level from *#R$C815, then the rate
+ $C8B6 POP DE        ; and the time left from *#R$C817.
+ $C8B7 POP BC        ; }
+ $C8B8 LD L,$1B      ; {Jump to the code for the stage in *#R$C81B, which is a low byte in
+ $C8BA LD L,(HL)     ; this page.
+ $C8BB JP (HL)       ; }
+; Fade to the level for holding the note.
+@label=PlayChannelThree_Decay
+ $C8BC LD A,($C814)  ; {Fetch the level for holding from *#R$C814.
+ $C8BF LD D,A        ; }
+ $C8C0 LD A,E        ; {Take the rate away from the level.
+ $C8C1 SUB C         ;
+ $C8C2 LD E,A        ; }
+ $C8C3 CP D          ; {Jump to #R$C8E3 unless it has gone past the level for
+ $C8C4 JR NC,$C8E3   ; holding.}
+ $C8C6 LD L,$14      ; {Use the level for holding.
+ $C8C8 LD E,(HL)     ; }
+ $C8C9 LD L,$E3      ; {Move on to the next stage, which is at #R$C8E3.
+ $C8CB JP (HL)       ; }
+; Fade out at the end of the note.
+@label=PlayChannelThree_Release
+ $C8CC LD A,E        ; {Take the rate away from the level.
+ $C8CD SUB C         ;
+ $C8CE LD E,A        ; }
+ $C8CF JR NC,$C8F2   ; Jump to #R$C8F2 unless it has gone past zero.
+; The note is over. #R$C06D uses this stage to silence the channel.
+@label=PlayChannelThree_Silent
+ $C8D1 LD E,$00      ; Set the level to #N$00.
+ $C8D3 LD A,$F2      ; {Use the stage at #R$C8F2 from now on, and jump to
+ $C8D5 JR $C8EF      ; #R$C8EF.}
+; Get louder at the start of the note.
+@label=PlayChannelThree_Attack
+ $C8D7 LD A,E        ; {Add the rate to the level.
+ $C8D8 ADD A,C       ;
+ $C8D9 LD E,A        ; }
+ $C8DA CP D          ; {Jump to #R$C8E3 if it hasn't reached the highest level.
+ $C8DB JR C,$C8E3    ; }
+ $C8DD LD L,$11      ; {Fetch the rate for the next stage from *#R$C811.
+ $C8DF LD C,(HL)     ; }
+ $C8E0 LD L,$BC      ; Move on to the next stage, which is at #R$C8BC.
+ $C8E2 LD E,D        ; Use the highest level.
+; All of the stages meet here, and this is all that happens while the note
+; is held.
+@label=PlayChannelThree_Hold
+*$C8E3 DJNZ $C8EE    ; Take one off the time left, and jump to #R$C8EE unless it is time to
+                     ; fade out.
+ $C8E5 LD L,$12      ; {Fetch the rate for fading out from *#R$C812.
+ $C8E7 LD C,(HL)     ; }
+ $C8E8 INC L         ; {Fetch *#R$C813, although nothing uses this.
+ $C8E9 LD B,(HL)     ; }
+ $C8EA INC L         ; {Start from the level for holding.
+ $C8EB LD E,(HL)     ; }
+ $C8EC LD L,$CC      ; Move on to the last stage, which is at #R$C8CC.
+; Store the stage.
+@label=PlayChannelThree_SetStage
+*$C8EE LD A,L        ; Fetch the low byte of the stage.
+; The silent stage joins in here.
+@label=PlayChannelThree_StoreStage
+*$C8EF LD ($C81B),A  ; Write this to *#R$C81B.
+; Store the envelope. Once the note is over, this is the only thing which
+; happens.
+@label=PlayChannelThree_StoreEnvelope
+*$C8F2 PUSH BC       ; {Write the rate, the time left and the level back, using
+ $C8F3 PUSH DE       ; the stack.}
+ $C8F4 LD SP,($C587) ; Restore the stack pointer from *#R$C587.
+; Set the volume of the channel.
+@label=PlayChannelThree_SetVolume
+*$C8F8 LD C,$0A      ; Choose sound register #N($0A), which is the volume of
+                     ; channel C.
+ $C8FA LD L,$15      ; {Fetch the level from *#R$C815.
+ $C8FC LD E,(HL)     ; }
+ $C8FD SRL E         ; {Divide this by #N($08), as the sound chip only has
+ $C8FF SRL E         ; #N$10 levels.
+ $C901 SRL E         ; }
+ $C903 CALL $C7E3    ; Call #R$C7E3.
+; Change the pitch, for effects like vibrato.
+ $C906 LD L,$0C      ; {Jump to #R$C90F if *#R$C80C shows that the pitch can
+ $C908 LD A,(HL)     ; change already.
+ $C909 OR A          ;
+ $C90A JR Z,$C90F    ; }
+ $C90C DEC (HL)      ; {Take one off the delay, and jump to #R$C94C if there is
+ $C90D JR NZ,$C94C   ; any left.}
+; Test if it is time for the next step.
+@label=PlayChannelThree_ChangePitch
+*$C90F LD L,$22      ; {Take one off *#R$C822, and jump to #R$C94C if it isn't
+ $C911 DEC (HL)      ; zero yet.
+ $C912 JR NZ,$C94C   ; }
+ $C914 LD A,($C80D)  ; {Reset the counter from *#R$C80D.
+ $C917 LD (HL),A     ; }
+ $C918 LD SP,$C81C   ; {Fetch the stage, the steps left, the change and the pitch from
+ $C91B POP BC        ; *#R$C81C.
+ $C91C POP DE        ;
+ $C91D POP HL        ; }
+ $C91E INC B         ; {Jump to #R$C949 if there are no steps left.
+ $C91F DEC B         ;
+ $C920 JR Z,$C949    ; }
+ $C922 ADD HL,DE     ; Add the change to the pitch.
+ $C923 DJNZ $C949    ; Take one off the steps left, and jump to #R$C949 if
+                     ; there are more.
+ $C925 DEC C         ; {Move on to the next stage, and jump to #R$C937 if there is one. The
+ $C926 JP P,$C937    ; stages count down.}
+; That was the last stage.
+ $C929 LD C,$03      ; Go back to stage #N$03.
+ $C92B LD A,($C80E)  ; {Jump to #R$C949 if *#R$C80E is zero, so the pitch stays the same
+ $C92E OR A          ; from now on.
+ $C92F JR Z,$C949    ; }
+ $C931 JP P,$C937    ; Jump to #R$C937 if it is positive, so the changes repeat from this
+                     ; pitch.
+ $C934 LD HL,($C80F) ; Otherwise go back to the pitch of the note, from
+                     ; *#R$C80F.
+; Fetch the settings for this stage.
+@label=PlayChannelThree_NextPitchStage
+*$C937 LD B,$C8      ; {Fetch the number of steps from *#R$C800, and stash it
+ $C939 LD A,(BC)     ; on the stack.
+ $C93A PUSH AF       ; }
+ $C93B LD A,C        ; {Point #REGbc at the change for this stage in *#R$C804.
+ $C93C ADD A,A       ;
+ $C93D ADD A,$04     ;
+ $C93F LD D,C        ;
+ $C940 LD C,A        ; }
+ $C941 LD A,(BC)     ; {Fetch the change.
+ $C942 LD E,A        ;
+ $C943 INC BC        ;
+ $C944 LD A,(BC)     ; }
+ $C945 LD C,D        ; {Move this to #REGde, and put the stage back in #REGc.
+ $C946 LD D,A        ; }
+ $C947 POP AF        ; {Restore the number of steps from the stack.
+ $C948 LD B,A        ; }
+; Store all of these.
+@label=PlayChannelThree_StorePitch
+*$C949 PUSH HL       ; {Write them back to *#R$C81C, using the stack.
+ $C94A PUSH DE       ;
+ $C94B PUSH BC       ; }
+; Set the pitch of the channel.
+@label=PlayChannelThree_SetPitch
+*$C94C LD C,$04      ; Choose sound register #N($04), which is the pitch of
+                     ; channel C.
+ $C94E LD SP,($C587) ; Restore the stack pointer from *#R$C587.
+ $C952 LD HL,($C820) ; {Fetch the pitch from *#R$C820, and call #R$C7DB.
+ $C955 CALL $C7DB    ; }
+; Read some more of the music.
+ $C958 LD DE,$C8A3   ; {Return if *#R$C8A3 shows that this channel has
+ $C95B LD A,(DE)     ; finished.
+ $C95C OR A          ;
+ $C95D RET NZ        ; }
+ $C95E LD SP,($C8A0) ; Switch to the stack for this channel, from *#R$C8A0.
+ $C962 CALL $C120    ; Call #R$C120.
+ $C965 LD ($C8A0),SP ; Write the stack pointer back to *#R$C8A0.
+ $C969 LD SP,($C587) ; Restore the stack pointer from *#R$C587.
+ $C96D LD E,$A2      ; {Point #REGhl at *#R$C8A2.
+ $C96F EX DE,HL      ; }
+ $C970 DEC (HL)      ; {Take one off this, and return if new notes are being held back.
+ $C971 RET P         ; Nothing ever does this.}
+ $C972 INC (HL)      ; {Put it back to #N$00. This always is, so the return
+ $C973 RET NZ        ; never happens.}
+ $C974 RET NC        ; Return if there isn't a new note.
+; Start the new note.
+ $C975 LD A,$02      ; Set the channel to #N$02.
+ $C977 LD E,$38      ; Use a mask of #N($38), which turns the noise off.
+ $C979 LD HL,$C823   ; Point #REGhl at the settings for the note, at *#R$C823.
+ $C97C JP $C787      ; Jump to #R$C787.
+
+; Table: Note Pitches
+;
+; The pitch for each note, which starts from the G three octaves below the
+; one above middle C. There are #N$0C notes in each octave.
+@label=Table_NotePitches
+w$C97F DEFW $08E0,$0861,$07E8,$0777,$070B,$06A6,$0647,$05EC,$0597,$0547,$04FB,$04B3
+ $C997 DEFW $0470,$0430,$03F4,$03BB,$0385,$0353,$0323,$02F6,$02CB,$02A3,$027D,$0259
+ $C9AF DEFW $0238,$0218,$01FA,$01DD,$01C3,$01A9,$0191,$017B,$0165,$0151,$013E,$012C
+ $C9C7 DEFW $011C,$010C,$00FD,$00EE,$00E1,$00D4,$00C8,$00BD,$00B2,$00A8,$009F,$0096
+ $C9DF DEFW $008E,$0086,$007E,$0077,$0070,$006A,$0064,$005E,$0059,$0054,$004F,$004B
+ $C9F7 DEFW $0047,$0043,$003F,$003B,$0038,$0035,$0032,$002E,$002C,$002A,$0027,$0025
+ $CA0F DEFW $0023,$0021,$001F,$001D,$001C,$001A,$0019,$0017,$0016,$0015,$0013,$0012
+ $CA27 DEFW $0011,$0010,$000F,$000E,$000E,$000E,$000D
+
+; Table: Tunes
+;
+; Where the music for each of the three channels starts. The spare word
+; after each tune is missing from the last one.
+@label=Table_Tunes
+w$CA35 DEFW $CA7B    ; {#N$00: #R$CA7B.
+ $CA37 DEFW $CB02    ;
+ $CA39 DEFW $CB89    ;
+ $CA3B DEFW $0000    ; }
+ $CA3D DEFW $CC39    ; {#N$01: #R$CC39.
+ $CA3F DEFW $CCB6    ;
+ $CA41 DEFW $CD33    ;
+ $CA43 DEFW $0000    ; }
+ $CA45 DEFW $CDAC    ; {#N$02: #R$CDAC.
+ $CA47 DEFW $CDFE    ;
+ $CA49 DEFW $CE50    ;
+ $CA4B DEFW $0000    ; }
+ $CA4D DEFW $CE70    ; {#N$03: #R$CE70.
+ $CA4F DEFW $CE96    ;
+ $CA51 DEFW $CEBC    ;
+ $CA53 DEFW $0000    ; }
+ $CA55 DEFW $CEE6    ; {#N$04: #R$CEE6.
+ $CA57 DEFW $CF0E    ;
+ $CA59 DEFW $CF36    ;
+ $CA5B DEFW $0000    ; }
+ $CA5D DEFW $CF6E    ; {#N$05: #R$CF6E.
+ $CA5F DEFW $CF94    ;
+ $CA61 DEFW $CFBA    ;
+ $CA63 DEFW $0000    ; }
+ $CA65 DEFW $D003    ; {#N$06: #R$D003.
+ $CA67 DEFW $D029    ;
+ $CA69 DEFW $D04F    ;
+ $CA6B DEFW $0000    ; }
+ $CA6D DEFW $D075    ; {#N$07: #R$D075.
+ $CA6F DEFW $D153    ;
+ $CA71 DEFW $D1E1    ;
+ $CA73 DEFW $0000    ; }
+ $CA75 DEFW $D270    ; {#N$08: #R$D270.
+ $CA77 DEFW $D28E    ;
+ $CA79 DEFW $D2AC    ; }
+
+; Music: First Fight
+;
+; Tune #N($00), for a fight against one of the first five opponents.
+;
+; .
+;
+; #TUNE($C0A2,640)(first-fight)
+; .
+; Channel one.
+@label=Music_FirstFight
+b$CA7B DEFB $8E,$19,$CC                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CC19.
+ $CA7E DEFB $8A,$07,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC07.
+ $CA81 DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+; The music repeats from here.
+ $CA84 DEFB $3C,$01,$3A,$01,$3C,$01,$3A,$01,$3C,$02,$3A,$02,$37,$02,$3A,$02 ; {Play
+ $CA94 DEFB $35,$02,$33,$02,$35,$06,$37,$01,$33,$01,$35,$04,$30,$04,$35,$03 ; these
+ $CAA4 DEFB $35,$01,$33,$02,$35,$02,$37,$02                                 ; notes.}
+ $CAAC DEFB $84,$FB,$CA                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$CAFB.
+ $CAAF DEFB $33,$02,$37,$02,$2B,$02,$2E,$02,$30,$02,$33,$02,$30,$04,$2E,$02 ; {Play
+ $CABF DEFB $30,$02,$33,$06,$35,$02,$37,$02                                 ; these
+                                                                            ; notes.}
+ $CAC7 DEFB $84,$FB,$CA                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$CAFB.
+ $CACA DEFB $33,$02,$37,$02,$30,$02,$33,$02,$30,$02,$2E,$02,$30,$08,$3C,$02 ; {Play
+ $CADA DEFB $3C,$01,$3C,$01,$3A,$02,$3A,$01,$3A,$01,$37,$02,$37,$02,$3A,$04 ; these
+ $CAEA DEFB $3C,$01,$3F,$01,$3C,$01,$3A,$01,$3C,$02,$3C,$02,$3C,$08         ; notes.}
+ $CAF8 DEFB $86,$84,$CA                                                     ; Jump to
+                                                                            ; #R$CA84.
+; This phrase is called from the music.
+ $CAFB DEFB $35,$1E,$37,$1E,$35,$1F                                         ; Play these
+                                                                            ; notes.
+ $CB01 DEFB $82                                                             ; Return to
+                                                                            ; where this
+                                                                            ; was
+                                                                            ; called.
+; Channel two.
+@label=Music_FirstFight_ChannelTwo
+ $CB02 DEFB $8E,$19,$CC                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CC19.
+ $CB05 DEFB $8A,$07,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC07.
+ $CB08 DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+; The music repeats from here.
+ $CB0B DEFB $30,$01,$2E,$01,$30,$01,$2E,$01,$30,$02,$2E,$02,$2B,$02,$2E,$02 ; {Play
+ $CB1B DEFB $29,$02,$27,$02,$29,$06,$2B,$01,$27,$01,$29,$04,$24,$04,$29,$03 ; these
+ $CB2B DEFB $29,$01,$27,$02,$29,$02,$2B,$02                                 ; notes.}
+ $CB33 DEFB $84,$82,$CB                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$CB82.
+ $CB36 DEFB $27,$02,$2B,$02,$1F,$02,$22,$02,$24,$02,$27,$02,$24,$04,$22,$02 ; {Play
+ $CB46 DEFB $24,$02,$27,$06,$29,$02,$2B,$02                                 ; these
+                                                                            ; notes.}
+ $CB4E DEFB $84,$82,$CB                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$CB82.
+ $CB51 DEFB $27,$02,$2B,$02,$24,$02,$27,$02,$24,$02,$22,$02,$24,$08,$30,$02 ; {Play
+ $CB61 DEFB $30,$01,$30,$01,$2E,$02,$2E,$01,$2E,$01,$2B,$02,$2B,$02,$2E,$04 ; these
+ $CB71 DEFB $30,$01,$33,$01,$30,$01,$2E,$01,$30,$02,$30,$02,$30,$08         ; notes.}
+ $CB7F DEFB $86,$0B,$CB                                                     ; Jump to
+                                                                            ; #R$CB0B.
+; This phrase is called from the music.
+ $CB82 DEFB $29,$1E,$2B,$1E,$29,$1F                                         ; Play these
+                                                                            ; notes.
+ $CB88 DEFB $82                                                             ; Return to
+                                                                            ; where this
+                                                                            ; was
+                                                                            ; called.
+; Channel three.
+@label=Music_FirstFight_ChannelThree
+ $CB89 DEFB $8E,$19,$CC                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CC19.
+ $CB8C DEFB $8A,$10,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC10.
+ $CB8F DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+; The music repeats from here.
+ $CB92 DEFB $92,$03                                                         ; Play this
+                                                                            ; part #N$03
+                                                                            ; times.
+ $CB94 DEFB $84,$E5,$CB                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$CBE5.
+ $CB97 DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $CB98 DEFB $18,$02,$1B,$02,$1D,$02,$1F,$02,$18,$02,$16,$02,$13,$02,$11,$02 ; {Play
+ $CBA8 DEFB $1F,$06,$22,$02,$24,$02,$22,$1E,$24,$1E,$22,$1F,$1F,$02,$1B,$02 ; these
+ $CBB8 DEFB $1D,$02,$1F,$02,$1D,$02,$1B,$02,$18,$08,$2B,$02,$2B,$01,$2B,$01 ; notes.
+ $CBC8 DEFB $29,$02,$29,$01,$29,$01,$27,$02,$27,$02,$29,$04,$2B,$01,$2E,$01 ;
+ $CBD8 DEFB $2B,$01,$29,$01,$2B,$02,$2B,$02,$2B,$08                         ; }
+ $CBE2 DEFB $86,$92,$CB                                                     ; Jump to
+                                                                            ; #R$CB92.
+; This phrase is called from the music.
+ $CBE5 DEFB $18,$01,$18,$01,$13,$02,$16,$02,$18,$02,$1B,$02,$18,$02,$16,$02 ; {Play
+ $CBF5 DEFB $18,$02                                                         ; these
+                                                                            ; notes.}
+ $CBF7 DEFB $82                                                             ; Return to
+                                                                            ; where this
+                                                                            ; was
+                                                                            ; called.
+; Pitch changes, which make the note wobble.
+@label=Music_PitchChanges_Vibrato
+ $CBF8 DEFB $02,$04,$01,$01,$01,$00,$FF,$FF
+ $CC00 DEFB $01,$00,$01,$00,$05,$01,$01
+; Envelope, for most of the melodies.
+@label=Music_Envelope_Melody
+ $CC07 DEFB $10,$02,$14,$64,$3C,$7F,$48,$14
+ $CC0F DEFB $01
+; Envelope, for the bass.
+@label=Music_Envelope_Bass
+ $CC10 DEFB $04,$02,$10,$50,$08,$7F,$40,$0E
+ $CC18 DEFB $01
+; Note lengths, in steps of #N$05 frames apart from the last four.
+@label=Music_NoteLengths_Fast
+ $CC19 DEFB $05,$0A,$0F,$14,$19,$1E,$23,$28,$2D,$32,$37,$3C,$41,$46,$4B,$50
+ $CC29 DEFB $55,$5A,$5F,$64,$69,$6E,$73,$78,$7D,$82,$87,$8C,$09,$03,$04,$A0
+
+; Music: Second Fight
+;
+; Tune #N($01), for a fight against one of the other opponents.
+;
+; .
+;
+; #TUNE($C0A5,560)(second-fight)
+; .
+; Channel one.
+@label=Music_SecondFight
+b$CC39 DEFB $8A,$07,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC07.
+ $CC3C DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $CC3F DEFB $8E,$19,$CC                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CC19.
+; The music repeats from here.
+ $CC42 DEFB $37,$06,$3A,$02,$35,$02,$37,$01,$37,$01,$35,$02,$33,$02,$35,$04 ; {Play
+ $CC52 DEFB $37,$02,$3A,$02,$35,$01,$37,$01,$35,$01,$33,$01,$30,$02,$33,$04 ; these
+ $CC62 DEFB $2E,$01,$2E,$01,$30,$02,$33,$02,$35,$02,$33,$1E,$35,$1E,$33,$1F ; notes.
+ $CC72 DEFB $30,$02,$33,$02,$35,$01,$33,$01,$35,$01,$33,$01,$35,$02,$37,$02 ;
+ $CC82 DEFB $3A,$04,$37,$02,$3A,$02,$3C,$04,$3A,$02,$37,$02,$35,$04,$37,$02 ;
+ $CC92 DEFB $3A,$02,$33,$01,$35,$01,$37,$01,$35,$01,$33,$02,$30,$02,$33,$08 ; }
+ $CCA2 DEFB $92,$02                                                         ; Play this
+                                                                            ; part #N$02
+                                                                            ; times.
+ $CCA4 DEFB $3C,$01,$3A,$01,$37,$01,$3A,$01                                 ; Play these
+                                                                            ; notes.
+ $CCAC DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $CCAD DEFB $3C,$02,$3F,$02,$3C,$04                                         ; Play these
+                                                                            ; notes.
+ $CCB3 DEFB $86,$42,$CC                                                     ; Jump to
+                                                                            ; #R$CC42.
+; Channel two.
+@label=Music_SecondFight_ChannelTwo
+ $CCB6 DEFB $8A,$07,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC07.
+ $CCB9 DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $CCBC DEFB $8E,$19,$CC                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CC19.
+; The music repeats from here.
+ $CCBF DEFB $2B,$06,$2E,$02,$29,$02,$2B,$01,$2B,$01,$29,$02,$27,$02,$29,$04 ; {Play
+ $CCCF DEFB $2B,$02,$2E,$02,$29,$01,$2B,$01,$29,$01,$27,$01,$24,$02,$27,$04 ; these
+ $CCDF DEFB $22,$01,$22,$01,$24,$02,$27,$02,$29,$02,$27,$1E,$29,$1E,$27,$1F ; notes.
+ $CCEF DEFB $24,$02,$27,$02,$29,$01,$27,$01,$29,$01,$27,$01,$29,$02,$2B,$02 ;
+ $CCFF DEFB $2E,$04,$2B,$02,$2E,$02,$30,$04,$2E,$02,$2B,$02,$29,$04,$2B,$02 ;
+ $CD0F DEFB $2E,$02,$27,$01,$29,$01,$2B,$01,$29,$01,$27,$02,$24,$02,$27,$08 ; }
+ $CD1F DEFB $92,$02                                                         ; Play this
+                                                                            ; part #N$02
+                                                                            ; times.
+ $CD21 DEFB $30,$01,$2E,$01,$2B,$01,$2E,$01                                 ; Play these
+                                                                            ; notes.
+ $CD29 DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $CD2A DEFB $30,$02,$33,$02,$30,$04                                         ; Play these
+                                                                            ; notes.
+ $CD30 DEFB $86,$BF,$CC                                                     ; Jump to
+                                                                            ; #R$CCBF.
+; Channel three.
+@label=Music_SecondFight_ChannelThree
+ $CD33 DEFB $8A,$10,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC10.
+ $CD36 DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $CD39 DEFB $8E,$19,$CC                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CC19.
+; The music repeats from here.
+ $CD3C DEFB $92,$02                                                         ; Play this
+                                                                            ; part #N$02
+                                                                            ; times.
+ $CD3E DEFB $18,$02,$18,$01,$18,$01,$13,$02,$16,$02                         ; Play these
+                                                                            ; notes.
+ $CD48 DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $CD49 DEFB $18,$02,$1B,$02,$18,$02,$16,$02,$18,$02,$18,$01,$18,$01,$13,$02 ; {Play
+ $CD59 DEFB $16,$02,$1D,$02,$1D,$01,$1D,$01,$1F,$02,$22,$02,$1D,$02,$1B,$02 ; these
+ $CD69 DEFB $1D,$02,$1F,$02,$1B,$02,$1D,$02,$1F,$02,$1B,$02,$18,$02,$16,$02 ; notes.
+ $CD79 DEFB $18,$02,$1B,$02,$18,$02,$18,$01,$18,$01,$1B,$02,$1D,$02,$18,$02 ;
+ $CD89 DEFB $1B,$02,$18,$02,$16,$02,$18,$02,$1B,$01,$1B,$01,$18,$02,$16,$02 ;
+ $CD99 DEFB $18,$08,$18,$02,$1B,$02,$18,$02,$1D,$02,$18,$02,$1B,$02,$18,$04 ; }
+ $CDA9 DEFB $86,$3C,$CD                                                     ; Jump to
+                                                                            ; #R$CD3C.
+
+; Music: High Scores
+;
+; Tune #N($02), for the high score table.
+;
+; .
+;
+; #TUNE($C0A8,320)(high-scores)
+; .
+; Channel one.
+@label=Music_HighScores
+b$CDAC DEFB $8A,$07,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC07.
+ $CDAF DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $CDB2 DEFB $8E,$19,$CC                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CC19.
+; The music repeats from here.
+ $CDB5 DEFB $35,$06,$37,$01,$35,$01,$32,$02,$30,$02,$32,$02,$35,$02,$37,$03 ; {Play
+ $CDC5 DEFB $37,$01,$35,$01,$37,$01,$35,$01,$32,$01,$30,$02,$32,$02,$2E,$02 ; these
+ $CDD5 DEFB $2B,$02,$30,$04,$2E,$02,$30,$02,$32,$02,$30,$1E,$32,$1F,$30,$1E ; notes.
+ $CDE5 DEFB $2E,$02,$32,$02,$35,$04,$32,$02,$35,$02,$37,$01,$3A,$01,$37,$01 ;
+ $CDF5 DEFB $35,$01,$32,$02,$35,$02                                         ; }
+ $CDFB DEFB $86,$B5,$CD                                                     ; Jump to
+                                                                            ; #R$CDB5.
+; Channel two.
+@label=Music_HighScores_ChannelTwo
+ $CDFE DEFB $8A,$07,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC07.
+ $CE01 DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $CE04 DEFB $8E,$19,$CC                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CC19.
+; The music repeats from here.
+ $CE07 DEFB $29,$06,$2B,$01,$29,$01,$26,$02,$24,$02,$26,$02,$29,$02,$2B,$03 ; {Play
+ $CE17 DEFB $2B,$01,$29,$01,$2B,$01,$29,$01,$26,$01,$24,$02,$26,$02,$22,$02 ; these
+ $CE27 DEFB $1F,$02,$24,$04,$22,$02,$24,$02,$26,$02,$24,$1E,$26,$1F,$24,$1E ; notes.
+ $CE37 DEFB $22,$02,$26,$02,$29,$04,$26,$02,$29,$02,$2B,$01,$2E,$01,$2B,$01 ;
+ $CE47 DEFB $29,$01,$26,$02,$29,$02                                         ; }
+ $CE4D DEFB $86,$07,$CE                                                     ; Jump to
+                                                                            ; #R$CE07.
+; Channel three.
+@label=Music_HighScores_ChannelThree
+ $CE50 DEFB $8A,$10,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC10.
+ $CE53 DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $CE56 DEFB $8E,$19,$CC                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CC19.
+; The music repeats from here.
+ $CE59 DEFB $1D,$02,$1F,$02,$1A,$02,$1D,$01,$1F,$02,$1F,$01,$1D,$01,$1F,$01 ; {Play
+ $CE69 DEFB $22,$02,$1F,$02                                                 ; these
+                                                                            ; notes.}
+ $CE6D DEFB $86,$59,$CE                                                     ; Jump to
+                                                                            ; #R$CE59.
+
+; Music: Win
+;
+; Tune #N($03), for winning a fight.
+;
+; .
+;
+; #TUNE($C0AB,190)(win)
+; .
+; Channel one.
+@label=Music_Win
+b$CE70 DEFB $8A,$07,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC07.
+ $CE73 DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $CE76 DEFB $8E,$19,$CC                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CC19.
+ $CE79 DEFB $37,$04,$35,$02,$35,$02,$33,$01,$35,$01,$37,$01,$35,$01,$33,$02 ; {Play
+ $CE89 DEFB $30,$02,$2E,$02,$30,$02,$33,$02,$35,$02,$33,$02                 ; these
+                                                                            ; notes.}
+ $CE95 DEFB $80                                                             ; The end of
+                                                                            ; the music
+                                                                            ; for this
+                                                                            ; channel.
+; Channel two.
+@label=Music_Win_ChannelTwo
+ $CE96 DEFB $8A,$07,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC07.
+ $CE99 DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $CE9C DEFB $8E,$19,$CC                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CC19.
+ $CE9F DEFB $2B,$04,$29,$02,$29,$02,$27,$01,$29,$01,$2B,$01,$29,$01,$27,$02 ; {Play
+ $CEAF DEFB $24,$02,$22,$02,$24,$02,$27,$02,$29,$02,$27,$02                 ; these
+                                                                            ; notes.}
+ $CEBB DEFB $80                                                             ; The end of
+                                                                            ; the music
+                                                                            ; for this
+                                                                            ; channel.
+; Channel three.
+@label=Music_Win_ChannelThree
+ $CEBC DEFB $8A,$10,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC10.
+ $CEBF DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $CEC2 DEFB $8E,$19,$CC                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CC19.
+ $CEC5 DEFB $1B,$02,$1F,$02,$1B,$02,$1F,$02,$1B,$01,$1B,$01,$1F,$01,$1F,$01 ; {Play
+ $CED5 DEFB $18,$02,$1F,$02,$16,$01,$16,$01,$18,$02,$1B,$02,$1D,$02,$1B,$01 ; these
+                                                                            ; notes.}
+ $CEE5 DEFB $80                                                             ; The end of
+                                                                            ; the music
+                                                                            ; for this
+                                                                            ; channel.
+; View the equivalent data in;
+; #LIST
+; { #YAKF$72AD }
+; LIST#
+
+; Music: Lose
+;
+; Tune #N($04), for losing a fight.
+;
+; .
+;
+; #TUNE($C0AE,167)(lose)
+; .
+; Channel one.
+@label=Music_Lose
+b$CEE6 DEFB $8A,$07,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC07.
+ $CEE9 DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $CEEC DEFB $8E,$4E,$CF                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CF4E.
+ $CEEF DEFB $42,$03,$3D,$01,$40,$02,$42,$02,$45,$02,$42,$1E,$45,$1E,$42,$1E ; {Play
+ $CEFF DEFB $40,$02,$3D,$02,$3B,$02,$40,$02,$3D,$02,$3B,$02,$39,$01         ; these
+                                                                            ; notes.}
+ $CF0D DEFB $80                                                             ; The end of
+                                                                            ; the music
+                                                                            ; for this
+                                                                            ; channel.
+; Channel two.
+@label=Music_Lose_ChannelTwo
+ $CF0E DEFB $8A,$07,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC07.
+ $CF11 DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $CF14 DEFB $8E,$4E,$CF                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CF4E.
+ $CF17 DEFB $36,$03,$31,$01,$34,$02,$36,$02,$39,$02,$36,$1E,$39,$1E,$36,$1E ; {Play
+ $CF27 DEFB $34,$02,$31,$02,$2F,$02,$34,$02,$31,$02,$2F,$02,$2D,$01         ; these
+                                                                            ; notes.}
+ $CF35 DEFB $80                                                             ; The end of
+                                                                            ; the music
+                                                                            ; for this
+                                                                            ; channel.
+; Channel three.
+@label=Music_Lose_ChannelThree
+ $CF36 DEFB $8A,$10,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC10.
+ $CF39 DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $CF3C DEFB $8E,$4E,$CF                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CF4E.
+ $CF3F DEFB $25,$04,$23,$04,$28,$04,$23,$04,$25,$04,$26,$04,$25,$01         ; Play these
+                                                                            ; notes.
+ $CF4D DEFB $80                                                             ; The end of
+                                                                            ; the music
+                                                                            ; for this
+                                                                            ; channel.
+; Note lengths, in steps of #N$04 frames. One near the end is #N$03
+; instead.
+@label=Music_NoteLengths_Faster
+ $CF4E DEFB $04,$08,$0C,$10,$14,$18,$1C,$20,$24,$28,$2C,$30,$34,$38,$3C,$40
+ $CF5E DEFB $44,$48,$4C,$50,$54,$58,$5C,$60,$64,$68,$6C,$70,$74,$03,$7C,$80
+; View the equivalent data in;
+; #LIST
+; { #YAKF$72E6 }
+; LIST#
+
+; Music: Game Over
+;
+; Tune #N($05), for the end of the game.
+;
+; .
+;
+; #TUNE($C0B1,226)(game-over)
+; .
+; Channel one.
+@label=Music_GameOver
+b$CF6E DEFB $8A,$07,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC07.
+ $CF71 DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $CF74 DEFB $8E,$E3,$CF                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CFE3.
+ $CF77 DEFB $39,$01,$37,$01,$39,$01,$3C,$01,$39,$02,$37,$02,$39,$02,$34,$02 ; {Play
+ $CF87 DEFB $37,$02,$34,$02,$39,$04,$34,$03,$37,$03,$39,$01                 ; these
+                                                                            ; notes.}
+ $CF93 DEFB $80                                                             ; The end of
+                                                                            ; the music
+                                                                            ; for this
+                                                                            ; channel.
+; Channel two.
+@label=Music_GameOver_ChannelTwo
+ $CF94 DEFB $8A,$07,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC07.
+ $CF97 DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $CF9A DEFB $8E,$E3,$CF                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CFE3.
+ $CF9D DEFB $2D,$01,$2B,$01,$2D,$01,$30,$01,$2D,$02,$2B,$02,$2D,$02,$28,$02 ; {Play
+ $CFAD DEFB $2B,$02,$28,$02,$2D,$04,$28,$03,$2B,$03,$2D,$01                 ; these
+                                                                            ; notes.}
+ $CFB9 DEFB $80                                                             ; The end of
+                                                                            ; the music
+                                                                            ; for this
+                                                                            ; channel.
+; Channel three.
+@label=Music_GameOver_ChannelThree
+ $CFBA DEFB $8A,$10,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC10.
+ $CFBD DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $CFC0 DEFB $8E,$E3,$CF                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CFE3.
+ $CFC3 DEFB $1A,$01,$1C,$01,$1A,$01,$1C,$01,$1A,$02,$1C,$02,$1F,$02,$1C,$02 ; {Play
+ $CFD3 DEFB $1A,$02,$18,$02,$15,$04                                         ; these
+                                                                            ; notes.}
+ $CFD9 DEFB $8A,$07,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC07.
+ $CFDC DEFB $2F,$03,$32,$03,$34,$01                                         ; Play these
+                                                                            ; notes.
+ $CFE2 DEFB $80                                                             ; The end of
+                                                                            ; the music
+                                                                            ; for this
+                                                                            ; channel.
+; Note lengths, in steps of #N$06 frames.
+@label=Music_NoteLengths_Slow
+ $CFE3 DEFB $06,$0C,$12,$18,$1E,$24,$2A,$30,$36,$3C,$42,$48,$4E,$54,$5A,$60
+ $CFF3 DEFB $66,$6C,$72,$78,$7E,$84,$8A,$90,$96,$9C,$A2,$A8,$AE,$B4,$BA,$C0
+
+; Music: Start Stage
+;
+; Tune #N($06), for the start of a stage.
+;
+; .
+;
+; #TUNE($C0B4,220)(start-stage)
+; .
+; Channel one.
+@label=Music_StartStage
+b$D003 DEFB $8A,$07,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC07.
+ $D006 DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $D009 DEFB $8E,$E3,$CF                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CFE3.
+ $D00C DEFB $3D,$06,$3F,$01,$3D,$01,$3A,$02,$38,$02,$3A,$02,$3D,$02,$38,$01 ; {Play
+ $D01C DEFB $3A,$01,$38,$01,$36,$01,$33,$02,$36,$03,$36,$05                 ; these
+                                                                            ; notes.}
+ $D028 DEFB $80                                                             ; The end of
+                                                                            ; the music
+                                                                            ; for this
+                                                                            ; channel.
+; Channel two.
+@label=Music_StartStage_ChannelTwo
+ $D029 DEFB $8A,$07,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC07.
+ $D02C DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $D02F DEFB $8E,$E3,$CF                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CFE3.
+ $D032 DEFB $31,$06,$33,$01,$31,$01,$2E,$02,$2C,$02,$2E,$02,$31,$02,$2C,$01 ; {Play
+ $D042 DEFB $2E,$01,$2C,$01,$2A,$01,$27,$02,$2A,$03,$2A,$05                 ; these
+                                                                            ; notes.}
+ $D04E DEFB $80                                                             ; The end of
+                                                                            ; the music
+                                                                            ; for this
+                                                                            ; channel.
+; Channel three.
+@label=Music_StartStage_ChannelThree
+ $D04F DEFB $8A,$07,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC07.
+ $D052 DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $D055 DEFB $8E,$E3,$CF                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CFE3.
+ $D058 DEFB $2C,$06,$2E,$01,$2C,$01,$29,$02,$27,$02,$29,$02,$2C,$02,$27,$01 ; {Play
+ $D068 DEFB $29,$01,$27,$01,$25,$01,$22,$02,$25,$03,$25,$05                 ; these
+                                                                            ; notes.}
+ $D074 DEFB $80                                                             ; The end of
+                                                                            ; the music
+                                                                            ; for this
+                                                                            ; channel.
+; View the equivalent data in;
+; #LIST
+; { #YAKF$7274 }
+; LIST#
+
+; Music: Title Screen
+;
+; Tune #N($07), for the title screen.
+;
+; .
+;
+; #TUNE($C0B7,1825)(title-screen)
+; .
+; Channel one.
+@label=Music_TitleScreen
+b$D075 DEFB $8A,$26,$D1                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$D126.
+ $D078 DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $D07B DEFB $8E,$19,$CC                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CC19.
+; The music repeats from here.
+ $D07E DEFB $68,$18,$68,$14,$2E,$01,$2F,$02,$32,$10,$34,$03,$2E,$02,$2D,$03 ; {Play
+ $D08E DEFB $2B,$15,$30,$01,$34,$02,$37,$10,$39,$03,$3A,$02,$39,$03,$37,$15 ; these
+ $D09E DEFB $2E,$01,$2F,$01,$32,$01,$34,$01,$35,$03,$34,$03,$32,$03,$34,$02 ; notes.
+ $D0AE DEFB $32,$01,$2E,$02,$2D,$03,$2B,$03,$26,$01,$29,$02,$2B,$0F,$39,$01 ; }
+ $D0BE DEFB $92,$03                                                         ; Play this
+                                                                            ; part #N$03
+                                                                            ; times.
+ $D0C0 DEFB $35,$01,$36,$01,$39,$01                                         ; Play these
+                                                                            ; notes.
+ $D0C6 DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D0C7 DEFB $3B,$0E,$3A,$01,$3B,$02,$3E,$04,$40,$02,$3E,$01,$3A,$01,$39,$01 ; {Play
+ $D0D7 DEFB $37,$01,$35,$02,$37,$13,$43,$02,$43,$02,$41,$02,$3E,$02,$3E,$02 ; these
+ $D0E7 DEFB $3C,$02,$3A,$02,$3A,$02,$37,$02,$35,$02,$35,$02,$32,$02,$31,$02 ; notes.
+ $D0F7 DEFB $31,$02,$30,$02,$2E,$02,$2E,$02,$2B,$02,$29,$02,$29,$02,$26,$02 ;
+ $D107 DEFB $2B,$08,$2C,$01,$2D,$02,$32,$04,$30,$02,$32,$01,$37,$02,$37,$02 ;
+ $D117 DEFB $35,$01,$32,$01,$35,$03,$37,$01,$37,$17,$68,$20                 ; }
+ $D123 DEFB $86,$7E,$D0                                                     ; Jump to
+                                                                            ; #R$D07E.
+; Envelope, for the melody on the title screen.
+@label=Music_Envelope_TitleScreen
+ $D126 DEFB $10,$02,$14,$78,$3C,$7F,$48,$32
+ $D12E DEFB $01
+; This phrase is called from the music.
+ $D12F DEFB $92,$02                                                         ; Play this
+                                                                            ; part #N$02
+                                                                            ; times.
+ $D131 DEFB $1A,$02,$1A,$01,$1C,$02,$1C,$01                                 ; Play these
+                                                                            ; notes.
+ $D139 DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D13A DEFB $82                                                             ; Return to
+                                                                            ; where this
+                                                                            ; was
+                                                                            ; called.
+; This phrase is called from the music.
+ $D13B DEFB $92,$02                                                         ; Play this
+                                                                            ; part #N$02
+                                                                            ; times.
+ $D13D DEFB $1F,$02,$1F,$01,$21,$02,$21,$01                                 ; Play these
+                                                                            ; notes.
+ $D145 DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D146 DEFB $82                                                             ; Return to
+                                                                            ; where this
+                                                                            ; was
+                                                                            ; called.
+; This phrase is called from the music.
+ $D147 DEFB $92,$02                                                         ; Play this
+                                                                            ; part #N$02
+                                                                            ; times.
+ $D149 DEFB $21,$02,$21,$01,$23,$02,$23,$01                                 ; Play these
+                                                                            ; notes.
+ $D151 DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D152 DEFB $82                                                             ; Return to
+                                                                            ; where this
+                                                                            ; was
+                                                                            ; called.
+; Channel two.
+@label=Music_TitleScreen_ChannelTwo
+ $D153 DEFB $8A,$10,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC10.
+ $D156 DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $D159 DEFB $8E,$19,$CC                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CC19.
+; The music repeats from here.
+ $D15C DEFB $84,$47,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D147.
+ $D15F DEFB $84,$3B,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D13B.
+ $D162 DEFB $84,$2F,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D12F.
+ $D165 DEFB $1A,$02,$18,$01,$19,$02,$1A,$07                                 ; Play these
+                                                                            ; notes.
+ $D16D DEFB $92,$04                                                         ; Play this
+                                                                            ; part #N$04
+                                                                            ; times.
+ $D16F DEFB $84,$2F,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D12F.
+ $D172 DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D173 DEFB $92,$02                                                         ; Play this
+                                                                            ; part #N$02
+                                                                            ; times.
+ $D175 DEFB $84,$3B,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D13B.
+ $D178 DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D179 DEFB $92,$02                                                         ; Play this
+                                                                            ; part #N$02
+                                                                            ; times.
+ $D17B DEFB $84,$2F,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D12F.
+ $D17E DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D17F DEFB $84,$47,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D147.
+ $D182 DEFB $84,$3B,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D13B.
+ $D185 DEFB $84,$2F,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D12F.
+ $D188 DEFB $1A,$02,$21,$01                                                 ; Play these
+                                                                            ; notes.
+ $D18C DEFB $92,$03                                                         ; Play this
+                                                                            ; part #N$03
+                                                                            ; times.
+ $D18E DEFB $21,$02,$21,$01                                                 ; Play these
+                                                                            ; notes.
+ $D192 DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D193 DEFB $92,$03                                                         ; Play this
+                                                                            ; part #N$03
+                                                                            ; times.
+ $D195 DEFB $84,$2F,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D12F.
+ $D198 DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D199 DEFB $1A,$02,$1A,$01,$1C,$02,$1C,$01,$1D,$02,$1D,$01,$1E,$02,$1E,$01 ; Play these
+                                                                            ; notes.
+ $D1A9 DEFB $92,$02                                                         ; Play this
+                                                                            ; part #N$02
+                                                                            ; times.
+ $D1AB DEFB $84,$3B,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D13B.
+ $D1AE DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D1AF DEFB $92,$02                                                         ; Play this
+                                                                            ; part #N$02
+                                                                            ; times.
+ $D1B1 DEFB $84,$2F,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D12F.
+ $D1B4 DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D1B5 DEFB $84,$47,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D147.
+ $D1B8 DEFB $84,$3B,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D13B.
+ $D1BB DEFB $92,$06                                                         ; Play this
+                                                                            ; part #N$06
+                                                                            ; times.
+ $D1BD DEFB $1A,$02,$1A,$01                                                 ; Play these
+                                                                            ; notes.
+ $D1C1 DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D1C2 DEFB $68,$03,$68,$20                                                 ; Play these
+                                                                            ; notes.
+ $D1C6 DEFB $86,$5C,$D1                                                     ; Jump to
+                                                                            ; #R$D15C.
+; This phrase is called from the music.
+ $D1C9 DEFB $92,$04                                                         ; Play this
+                                                                            ; part #N$04
+                                                                            ; times.
+ $D1CB DEFB $13,$02,$13,$01                                                 ; Play these
+                                                                            ; notes.
+ $D1CF DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D1D0 DEFB $82                                                             ; Return to
+                                                                            ; where this
+                                                                            ; was
+                                                                            ; called.
+; This phrase is called from the music.
+ $D1D1 DEFB $92,$04                                                         ; Play this
+                                                                            ; part #N$04
+                                                                            ; times.
+ $D1D3 DEFB $18,$02,$18,$01                                                 ; Play these
+                                                                            ; notes.
+ $D1D7 DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D1D8 DEFB $82                                                             ; Return to
+                                                                            ; where this
+                                                                            ; was
+                                                                            ; called.
+; This phrase is called from the music.
+ $D1D9 DEFB $92,$04                                                         ; Play this
+                                                                            ; part #N$04
+                                                                            ; times.
+ $D1DB DEFB $1A,$02,$1A,$01                                                 ; Play these
+                                                                            ; notes.
+ $D1DF DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D1E0 DEFB $82                                                             ; Return to
+                                                                            ; where this
+                                                                            ; was
+                                                                            ; called.
+; Channel three.
+@label=Music_TitleScreen_ChannelThree
+ $D1E1 DEFB $8A,$10,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC10.
+ $D1E4 DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $D1E7 DEFB $8E,$19,$CC                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CC19.
+; The music repeats from here.
+ $D1EA DEFB $84,$D9,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D1D9.
+ $D1ED DEFB $84,$D1,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D1D1.
+ $D1F0 DEFB $84,$C9,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D1C9.
+ $D1F3 DEFB $13,$02,$0C,$01,$0D,$02,$0E,$07                                 ; Play these
+                                                                            ; notes.
+ $D1FB DEFB $92,$04                                                         ; Play this
+                                                                            ; part #N$04
+                                                                            ; times.
+ $D1FD DEFB $84,$C9,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D1C9.
+ $D200 DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D201 DEFB $92,$02                                                         ; Play this
+                                                                            ; part #N$02
+                                                                            ; times.
+ $D203 DEFB $84,$D1,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D1D1.
+ $D206 DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D207 DEFB $92,$02                                                         ; Play this
+                                                                            ; part #N$02
+                                                                            ; times.
+ $D209 DEFB $84,$C9,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D1C9.
+ $D20C DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D20D DEFB $84,$D9,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D1D9.
+ $D210 DEFB $84,$D1,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D1D1.
+ $D213 DEFB $84,$C9,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D1C9.
+ $D216 DEFB $13,$02,$1A,$01                                                 ; Play these
+                                                                            ; notes.
+ $D21A DEFB $92,$03                                                         ; Play this
+                                                                            ; part #N$03
+                                                                            ; times.
+ $D21C DEFB $1A,$02,$1A,$01                                                 ; Play these
+                                                                            ; notes.
+ $D220 DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D221 DEFB $92,$03                                                         ; Play this
+                                                                            ; part #N$03
+                                                                            ; times.
+ $D223 DEFB $84,$C9,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D1C9.
+ $D226 DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D227 DEFB $13,$02,$13,$01,$15,$02,$15,$01,$16,$02,$16,$01,$17,$02,$17,$01 ; Play these
+                                                                            ; notes.
+ $D237 DEFB $92,$02                                                         ; Play this
+                                                                            ; part #N$02
+                                                                            ; times.
+ $D239 DEFB $84,$D1,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D1D1.
+ $D23C DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D23D DEFB $92,$02                                                         ; Play this
+                                                                            ; part #N$02
+                                                                            ; times.
+ $D23F DEFB $84,$C9,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D1C9.
+ $D242 DEFB $94                                                             ; The end of
+                                                                            ; the loop.
+ $D243 DEFB $84,$D9,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D1D9.
+ $D246 DEFB $84,$D1,$D1                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D1D1.
+ $D249 DEFB $13,$02,$13,$01,$16,$02,$16,$01,$15,$02,$15,$01,$14,$02,$14,$01 ; {Play
+ $D259 DEFB $13,$02,$11,$01,$12,$02,$13,$04,$07,$20                         ; these
+                                                                            ; notes.}
+ $D263 DEFB $86,$EA,$D1                                                     ; Jump to
+                                                                            ; #R$D1EA.
+; This phrase is called from the music.
+ $D266 DEFB $88,$C1,$D2                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$D2C1.
+ $D269 DEFB $8A,$10,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC10.
+ $D26C DEFB $8E,$4E,$CF                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CF4E.
+ $D26F DEFB $82                                                             ; Return to
+                                                                            ; where this
+                                                                            ; was
+                                                                            ; called.
+
+; Music: Low Energy
+;
+; Tune #N($08), for when the player has #N$03 units of energy left.
+;
+; .
+;
+; #TUNE($C0BA,384)(low-energy)
+; .
+; Channel one.
+@label=Music_LowEnergy
+b$D270 DEFB $84,$66,$D2                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D266.
+; The music repeats from here.
+ $D273 DEFB $39,$02,$38,$02,$39,$04,$38,$03,$39,$01,$38,$04,$39,$02,$38,$02 ; {Play
+ $D283 DEFB $39,$01,$38,$01,$39,$01,$38,$03                                 ; these
+                                                                            ; notes.}
+ $D28B DEFB $86,$73,$D2                                                     ; Jump to
+                                                                            ; #R$D273.
+; Channel two.
+@label=Music_LowEnergy_ChannelTwo
+ $D28E DEFB $84,$66,$D2                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$D266.
+; The music repeats from here.
+ $D291 DEFB $37,$02,$36,$02,$37,$03,$36,$03,$37,$01,$36,$03,$37,$02,$36,$02 ; {Play
+ $D2A1 DEFB $37,$01,$36,$01,$37,$01,$36,$02                                 ; these
+                                                                            ; notes.}
+ $D2A9 DEFB $86,$91,$D2                                                     ; Jump to
+                                                                            ; #R$D291.
+; Channel three.
+@label=Music_LowEnergy_ChannelThree
+ $D2AC DEFB $8A,$10,$CC                                                     ; Use the
+                                                                            ; envelope
+                                                                            ; at
+                                                                            ; #R$CC10.
+ $D2AF DEFB $88,$F8,$CB                                                     ; Use the
+                                                                            ; pitch
+                                                                            ; changes at
+                                                                            ; #R$CBF8.
+ $D2B2 DEFB $8E,$E3,$CF                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CFE3.
+; The music repeats from here.
+ $D2B5 DEFB $84,$E5,$CB                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$CBE5.
+ $D2B8 DEFB $84,$E5,$CB                                                     ; Play the
+                                                                            ; phrase at
+                                                                            ; #R$CBE5.
+ $D2BB DEFB $8E,$19,$CC                                                     ; Use the
+                                                                            ; note
+                                                                            ; lengths at
+                                                                            ; #R$CC19.
+ $D2BE DEFB $86,$B5,$D2                                                     ; Jump to
+                                                                            ; #R$D2B5.
+; Pitch changes, for the melody when the player has low energy.
+@label=Music_PitchChanges_LowEnergy
+ $D2C1 DEFB $FF,$04,$FF,$05,$02,$00,$FF,$FF
+ $D2C9 DEFB $00,$00,$02,$00,$01,$01,$01
+
+; Unused
+s$D2D0 DEFS $0BD8
+
+; Saved Loading Screen
+;
+; #R$A991@main(TitleScreen) copies the loading screen here, to show again
+; as the title screen.
+@label=SavedLoadingScreen
+s$DEA8 DEFS $1B00
+
+; Unused
+s$F9A8 DEFS $0658
