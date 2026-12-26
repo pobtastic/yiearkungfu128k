@@ -99,7 +99,7 @@ Next: <a href="F6F4.html">F6F4</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-The character for each key, with 05 keys in each row of the keyboard. The rows start with the one from SPACE to B.
+The character for each key, with 05 keys in each row of the keyboard. The rows start with the one from SPACE to B. The keys which can't be chosen have a number from 01 to 04 instead.
 </div>
 </div>
 </td>
@@ -107,50 +107,74 @@ The character for each key, with 05 keys in each row of the keyboard. The rows s
 <tr>
 <td class="asm-label">Table_KeyNames</td>
 <td class="address-1"><span id="f6cc"></span>F6CC</td>
-<td class="instruction">DEFM $01,$02,"MNB"</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">SPACE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f6cd"></span>F6CD</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">SYMBOL SHIFT.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f6ce"></span>F6CE</td>
+<td class="instruction">DEFM "MNB"</td>
+<td class="comment-1" rowspan="1"><img alt="key-names-1" src="../images/font/key-names-1.png" /></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f6d1"></span>F6D1</td>
-<td class="instruction">DEFM $03,"LKJH"</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">ENTER.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f6d2"></span>F6D2</td>
+<td class="instruction">DEFM "LKJH"</td>
+<td class="comment-1" rowspan="1"><img alt="key-names-2" src="../images/font/key-names-2.png" /></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f6d6"></span>F6D6</td>
 <td class="instruction">DEFM "POIUY"</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><img alt="key-names-3" src="../images/font/key-names-3.png" /></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f6db"></span>F6DB</td>
 <td class="instruction">DEFM "09876"</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><img alt="key-names-4" src="../images/font/key-names-4.png" /></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f6e0"></span>F6E0</td>
 <td class="instruction">DEFM "12345"</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><img alt="key-names-5" src="../images/font/key-names-5.png" /></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f6e5"></span>F6E5</td>
 <td class="instruction">DEFM "QWERT"</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><img alt="key-names-6" src="../images/font/key-names-6.png" /></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f6ea"></span>F6EA</td>
 <td class="instruction">DEFM "ASDFG"</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><img alt="key-names-7" src="../images/font/key-names-7.png" /></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f6ef"></span>F6EF</td>
-<td class="instruction">DEFM $04,"ZXCV"</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">CAPS SHIFT.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f6f0"></span>F6F0</td>
+<td class="instruction">DEFM "ZXCV"</td>
+<td class="comment-1" rowspan="1"><img alt="key-names-8" src="../images/font/key-names-8.png" /></td>
 </tr>
 </table>
 <table class="asm-navigation">
