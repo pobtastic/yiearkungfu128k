@@ -2753,7 +2753,7 @@ c$A991 LD A,$07      ; {Page in bank 7 using #R$AFF1.
  $AA18 JR NZ,$AA2B   ; }
  $AA1A DJNZ $AA14    ; Decrease the counter and loop back to #R$AA14 until the
                      ; time is up.
-; Show the high score table.
+; Show the high score table, which is already on the main screen.
  $AA1C CALL $B009    ; Call #R$B009.
  $AA1F LD B,$C8      ; Set a counter for #N($C8) frames.
 ; Wait for the next frame.

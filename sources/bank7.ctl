@@ -3518,8 +3518,20 @@ N $F6BA Look for the first reset bit.
 t $F6CC Table: Key Names
 @ $F6CC label=Table_KeyNames
 D $F6CC The character for each key, with #N$05 keys in each row of the
-. keyboard. The rows start with the one from SPACE to B.
-  $F6CC,$28,$05
+. keyboard. The rows start with the one from SPACE to B. The keys which can't
+. be chosen have a number from #N$01 to #N$04 instead.
+B $F6CC,$01 SPACE.
+B $F6CD,$01 SYMBOL SHIFT.
+  $F6CE,$03 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$03)))(key-names-1)
+B $F6D1,$01 ENTER.
+  $F6D2,$04 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$04)))(key-names-2)
+  $F6D6,$05 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$05)))(key-names-3)
+  $F6DB,$05 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$05)))(key-names-4)
+  $F6E0,$05 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$05)))(key-names-5)
+  $F6E5,$05 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$05)))(key-names-6)
+  $F6EA,$05 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$05)))(key-names-7)
+B $F6EF,$01 CAPS SHIFT.
+  $F6F0,$04 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$04)))(key-names-8)
 
 g $F6F4 Chosen Keys
 @ $F6F4 label=Chosen_Keys

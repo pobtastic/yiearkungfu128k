@@ -957,7 +957,7 @@ N $AA14 Wait for the next frame.
 @ $AA14 label=TitleScreen_PictureWait
   $AA14,$06 Jump to #R$AA2B if #R$AFE9 finds that a key is being pressed.
   $AA1A,$02 Decrease the counter and loop back to #R$AA14 until the time is up.
-N $AA1C Show the high score table.
+N $AA1C Show the high score table, which is already on the main screen.
   $AA1C,$03 Call #R$B009.
   $AA1F,$02 Set a counter for #N($C8) frames.
 N $AA21 Wait for the next frame.

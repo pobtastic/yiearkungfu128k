@@ -5334,16 +5334,21 @@ c$F6A1 LD A,$7F      ; Start with the row for the keys from SPACE to B.
 ; Table: Key Names
 ;
 ; The character for each key, with #N$05 keys in each row of the
-; keyboard. The rows start with the one from SPACE to B.
+; keyboard. The rows start with the one from SPACE to B. The keys which can't
+; be chosen have a number from #N$01 to #N$04 instead.
 @label=Table_KeyNames
-t$F6CC DEFM $01,$02,"MNB"
- $F6D1 DEFM $03,"LKJH"
- $F6D6 DEFM "POIUY"
- $F6DB DEFM "09876"
- $F6E0 DEFM "12345"
- $F6E5 DEFM "QWERT"
- $F6EA DEFM "ASDFG"
- $F6EF DEFM $04,"ZXCV"
+t$F6CC DEFB $01      ; SPACE.
+ $F6CD DEFB $02      ; SYMBOL SHIFT.
+ $F6CE DEFM "MNB"    ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$03)))(key-names-1)
+ $F6D1 DEFB $03      ; ENTER.
+ $F6D2 DEFM "LKJH"   ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$04)))(key-names-2)
+ $F6D6 DEFM "POIUY"  ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$05)))(key-names-3)
+ $F6DB DEFM "09876"  ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$05)))(key-names-4)
+ $F6E0 DEFM "12345"  ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$05)))(key-names-5)
+ $F6E5 DEFM "QWERT"  ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$05)))(key-names-6)
+ $F6EA DEFM "ASDFG"  ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$05)))(key-names-7)
+ $F6EF DEFB $04      ; CAPS SHIFT.
+ $F6F0 DEFM "ZXCV"   ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$04)))(key-names-8)
 
 ; Chosen Keys
 ;

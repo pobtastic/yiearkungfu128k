@@ -1,0 +1,118 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Fact:rewrite:Rewritten For The 128K]
+This isn't an upgrade of the 48K version. It's a rewrite, by
+<a rel="noopener nofollow" href="https://scratchpadgames.net/PastGames.html">Brian Beuken</a>.
+
+[Fact:loadingScreen:Loading Screen]
+The loading screen is by F. David Thorpe, who also drew the one for the 48K
+version.
+
+[Fact:compilation:Only On A Compilation]
+This version was only released on the "Stars On The 128" compilation, in 1986.
+According to
+<a rel="noopener nofollow" href="https://www.mobygames.com/game/zx-spectrum/yie-ar-kung-fu">MobyGames</a>, it was meant to be bundled with the 128K Spectrum.
+
+[Fact:allOpponents:All Of The Opponents]
+This version has all eleven opponents from the arcade game. It's the only
+conversion from the 1980s which does, according to the
+<a rel="noopener nofollow" href="https://frgcb.blogspot.com/2023/10/two-fer-25-yie-ar-kung-fu-konami.html">Finnish Retro Game Comparison Blog</a>.
+
+[Fact:plus3:Not For The +2A Or +3]
+According to
+<a rel="noopener nofollow" href="https://www.mobygames.com/game/zx-spectrum/yie-ar-kung-fu">MobyGames</a>, this version doesn't run on the +2A or the +3. There's a poke for
+the +3, see
+#POKE(fix_crash_between_levels_128k_on_+3,Fix Crash Between Levels (128K on +3)).
+
+[Fact:memoryBanks:Where All Of The Memory Goes]
+A 128K Spectrum has eight banks of memory, but it can only see four areas of
+#N$4000 bytes at once. The first area is the ROM, and the next two always hold
+the same banks. The last one can hold any bank, so the game swaps them there as
+it needs them, using #R$AFF1.
+
+#TABLE(default,centre,centre)
+{ =h Address | =h Bank | =h Contents }
+{ #N$0000-#N$3FFF | ROM | The Spectrum's own code. }
+{ #N$4000-#N$7FFF | #N$05 | The first screen, and part of the game. }
+{ #N$8000-#N$BFFF | #N$02 | The rest of the game, and the stack. }
+{ #N$C000-#N$FFFF | Any | Whichever bank is paged in. }
+TABLE#
+
+That's why the main disassembly stops at #R$BE63, which ends at #N$BFFF. It
+covers banks #N$05 and #N$02, and the other six each have a disassembly of their
+own:
+#LIST
+{ #LINK(bank0-Index)(Bank 0): collisions and scoring. }
+{ #LINK(bank1-Index)(Bank 1): music, and a copy of the loading screen. }
+{ #LINK(bank3-Index)(Bank 3): graphics for seven of the opponents. }
+{ #LINK(bank4-Index)(Bank 4): graphics for Feedle, Chain and Tonfun. }
+{ #LINK(bank6-Index)(Bank 6): backdrops. }
+{ #LINK(bank7-Index)(Bank 7): the second screen, the moves for the fighters and
+the messages. }
+LIST#
+
+[Fact:ehWhatsThis:Eh What's This]
+The messages for redefining the keys, at #R$F70F@bank7(Messages_RedefineKeys),
+include one which says "EH WHATS THIS". It's never shown, as nothing in the game
+points to it.
+
+The other messages explain why a key can't be used: SPACE is "USED BY SWITCH",
+ENTER is "USED BY ABORT", and SYMBOL SHIFT and CAPS SHIFT are both "USED FOR
+PAUSE".
+
+[Fact:lostLife:The Lost Life]
+There's an extra life for every 25,000 points, but the energy bonus after a
+fight can lose it.
+
+Each unit of energy which is left is worth 100 points, and #R$AD95 counts these
+towards the next life as well. When the count reaches zero it should award the
+life, but it tests the value from before it took one off. That is always
+#N$01, so the life is never given.
+
+If that was the last unit of energy, the life comes with the next hit instead.
+If there is more energy to count, the count goes from #N$00 round to #N$FF. The
+life is gone, and the next one is another 25,500 points away.
+
+[Fact:cursorJoystick:The Missing Joystick]
+The menu offers Kempston and Sinclair joysticks, but the game also has the
+settings for a cursor joystick, at #R$DF97@bank7(Controls_Joysticks). The menu
+code at #R$B34C steps over it.
+
+It wouldn't have worked properly anyway. Left on a cursor joystick is the "5"
+key, but the settings read the wrong part of the keyboard. The keys which would
+move left are "V", "G" and "T".
+
+[Fact:leftover48K:Leftovers From The 48K Version]
+Bank 3 has two pieces of the 48K version in it, between the graphics for the
+opponents. Neither of them is used:
+#LIST
+{ #R$D08C@bank3(The first piece) has the text for the 48K menu, and the table of
+points. }
+{ #R$DAF4@bank3(The second piece) is code, starting with the 48K title screen. }
+LIST#
+
+Apart from two bytes in the code, they are the same as in the finished 48K
+version. The #YAKF$AD42(messages) and the #YAKF$B7AA(title screen) sit in
+between the graphics for the opponents there too.
+
+[Fact:bluesGraphics:Blues Has No Graphics]
+The last opponent, Blues, is the only one without any graphics. The game uses
+the same frames as #LINK(Graphics#oolong)(Oolong), so #R$B025 skips
+fetching any.
+
+[Fact:unusedGraphics:Copied For Nothing]
+Each of the other ten opponents has two sets of graphics listed at #R$BCE2, and
+#R$B025 copies them both. Nothing ever draws the second set. For the first four
+opponents it's the first #N($01F4,$04,$04) bytes of the graphics for Feedle, and
+for some of the others it's only a single byte.
+
+[Fact:highScores:An Easy One To Beat]
+The high score table at #R$DCD9@bank7(Messages_HighScoreTable) starts with eight
+names. The first seven have scores from 50,000 down to 15,000, but the last one,
+Martin Galway, only has a single point. Any score at all is enough to get into
+the table.
+
+[Fact:wipeMemory:Leave No Trace]
+If the game fails to load then #R$A49C clears the memory, so that there is
+nothing left to look at. The loop has no end. It keeps going until it wipes
+itself out.
