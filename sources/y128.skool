@@ -9,11 +9,11 @@
 @bank=7
 @writer=:linking.YieArKungFuAsmWriter
 @expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
-@expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
-@expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
+@expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
+@expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
 @expand=#DEF(#POKE()(anchor,text) #YAKFPOKE($anchor)($text))
 @expand=#DEF(#BOOT #PUSHS #SIM(start=$A8E8,stop=$A910)#SIM(start=$A913,stop=$A91B)#SIM(start=$AACE,stop=$AAE8))
-@expand=#DEF(#FIGHT #BOOT#SIM(start=$B34C,stop=$B377)#SIM(start=$ABAA,stop=$ABB2,execint=1)#SIM(start=$ABB2,stop=$AC4D,execint=1))
+@expand=#DEF(#FIGHT #BOOT#SIM(start=$B34C,stop=$B377)#SIM(start=$ABAA,stop=$ABB2,execint=$01)#SIM(start=$ABB2,stop=$AC4D,execint=$01))
 @remote=bank0:$C000
 @remote=bank1:$C000,$C006,$C00C,$C00F,$C012,$C018,$C01B,$C021,$C024
 @remote=bank1:$C000,$C027
@@ -108,6 +108,10 @@
 @remote=bank7:$F90D
 
 ; Loading Screen
+;
+; Shown while the game loads, and again as the title screen.
+;
+; .
 ;
 ; #UDGTABLE
 ; { =h Yie Ar Kung-Fu 128K Loading Screen. }
@@ -867,7 +871,7 @@ b$8000 DEFB $00,$80,$40,$C0,$20,$A0,$60,$E0,$10,$90,$50,$D0,$30,$B0,$70,$F0
 @label=Graphics_Oolong
 b$8100 DEFB $05                                             ; Width in bytes.
  $8101 DEFB $25                                             ; Height.
- $8102 DEFB $FF,$00,$FF,$00,$FF,$0F,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($8103-$824B-$02-$50){,,$50,$4A}(oolong-1)
+ $8102 DEFB $FF,$00,$FF,$00,$FF,$0F,$FF,$00,$FF,$00         ; {#UDGARRAY$05,$47,,$0A($8103-$824B-$02-$50){,,$50,$4A}(oolong-1)
  $810C DEFB $FF,$00,$FF,$00,$FF,$3F,$FF,$80,$FF,$00         ;
  $8116 DEFB $FF,$00,$FF,$00,$FF,$7F,$FF,$C0,$FF,$00         ;
  $8120 DEFB $FF,$00,$FF,$00,$FF,$FF,$FF,$C0,$FF,$00         ;
@@ -909,7 +913,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameOne
  $8275 DEFB $05                                             ; Width in bytes.
  $8276 DEFB $25                                             ; Height.
- $8277 DEFB $FF,$00,$FF,$00,$FF,$0F,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($8278-$83C0-$02-$50){,,$50,$4A}(oolong-2)
+ $8277 DEFB $FF,$00,$FF,$00,$FF,$0F,$FF,$00,$FF,$00         ; {#UDGARRAY$05,$47,,$0A($8278-$83C0-$02-$50){,,$50,$4A}(oolong-2)
  $8281 DEFB $FF,$00,$FF,$00,$FF,$3F,$FF,$80,$FF,$00         ;
  $828B DEFB $FF,$00,$FF,$00,$FF,$7F,$FF,$C0,$FF,$00         ;
  $8295 DEFB $FF,$00,$FF,$00,$FF,$FF,$FF,$C0,$FF,$00         ;
@@ -951,7 +955,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameTwo
  $83EA DEFB $05                                             ; Width in bytes.
  $83EB DEFB $16                                             ; Height.
- $83EC DEFB $FF,$00,$FF,$0F,$FF,$C3,$FF,$F0,$FF,$00         ; {#UDGARRAY5,$47,,$0A($83ED-$8495-$02-$50){,,$50,$2C}(oolong-3)
+ $83EC DEFB $FF,$00,$FF,$0F,$FF,$C3,$FF,$F0,$FF,$00         ; {#UDGARRAY$05,$47,,$0A($83ED-$8495-$02-$50){,,$50,$2C}(oolong-3)
  $83F6 DEFB $FF,$00,$F8,$08,$3C,$24,$1F,$10,$FF,$00         ;
  $8400 DEFB $FF,$00,$FF,$07,$FF,$E7,$FF,$E0,$FF,$00         ;
  $840A DEFB $FF,$00,$FD,$0F,$7D,$E7,$5F,$F0,$FF,$00         ;
@@ -978,7 +982,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameThree
  $84C9 DEFB $05                                             ; Width in bytes.
  $84CA DEFB $15                                             ; Height.
- $84CB DEFB $FF,$00,$FF,$7E,$FF,$00,$FF,$7E,$FF,$00         ; {#UDGARRAY5,$47,,$0A($84CC-$8574-$02-$50){,,$50,$2A}(oolong-4)
+ $84CB DEFB $FF,$00,$FF,$7E,$FF,$00,$FF,$7E,$FF,$00         ; {#UDGARRAY$05,$47,,$0A($84CC-$8574-$02-$50){,,$50,$2A}(oolong-4)
  $84D5 DEFB $FF,$00,$C1,$41,$FF,$00,$83,$82,$FF,$00         ;
  $84DF DEFB $FF,$00,$FF,$3F,$FF,$00,$FF,$FC,$FF,$00         ;
  $84E9 DEFB $FF,$00,$FF,$7F,$FF,$00,$FF,$FE,$FF,$00         ;
@@ -1004,7 +1008,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameFour
  $859E DEFB $05                                             ; Width in bytes.
  $859F DEFB $1A                                             ; Height.
- $85A0 DEFB $FF,$00,$FF,$00,$FF,$01,$FF,$E0,$FF,$00         ; {#UDGARRAY5,$47,,$0A($85A1-$8699-$02-$50){,,$50,$34}(oolong-5)
+ $85A0 DEFB $FF,$00,$FF,$00,$FF,$01,$FF,$E0,$FF,$00         ; {#UDGARRAY$05,$47,,$0A($85A1-$8699-$02-$50){,,$50,$34}(oolong-5)
  $85AA DEFB $FF,$00,$FF,$00,$FF,$07,$FF,$F0,$FF,$00         ;
  $85B4 DEFB $FF,$00,$FF,$00,$FF,$0F,$FF,$F8,$FF,$00         ;
  $85BE DEFB $FF,$00,$FF,$00,$FF,$1F,$FF,$F8,$FF,$00         ;
@@ -1035,7 +1039,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameFive
  $86A5 DEFB $05                                             ; Width in bytes.
  $86A6 DEFB $1A                                             ; Height.
- $86A7 DEFB $FF,$00,$FF,$00,$FF,$F0,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($86A8-$87A0-$02-$50){,,$50,$34}(oolong-6)
+ $86A7 DEFB $FF,$00,$FF,$00,$FF,$F0,$FF,$00,$FF,$00         ; {#UDGARRAY$05,$47,,$0A($86A8-$87A0-$02-$50){,,$50,$34}(oolong-6)
  $86B1 DEFB $FF,$00,$FF,$03,$FF,$F8,$FF,$00,$FF,$00         ;
  $86BB DEFB $FF,$00,$FF,$07,$FF,$FC,$FF,$00,$FF,$00         ;
  $86C5 DEFB $FF,$00,$FF,$0F,$FF,$FC,$FF,$00,$FF,$00         ;
@@ -1066,7 +1070,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameSix
  $87AC DEFB $05                                             ; Width in bytes.
  $87AD DEFB $1F                                             ; Height.
- $87AE DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$1E,$FF,$00         ; {#UDGARRAY5,$47,,$0A($87AF-$88A7-$02-$50){,,$50,$3E}(oolong-7)
+ $87AE DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$1E,$FF,$00         ; {#UDGARRAY$05,$47,,$0A($87AF-$88A7-$02-$50){,,$50,$3E}(oolong-7)
  $87B8 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$7F,$FF,$00         ;
  $87C2 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$FF,$FF,$80         ;
  $87CC DEFB $FF,$00,$FF,$00,$FF,$1D,$FF,$FF,$FF,$80         ;
@@ -1102,7 +1106,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameSeven
  $88E5 DEFB $05                                             ; Width in bytes.
  $88E6 DEFB $28                                             ; Height.
- $88E7 DEFB $FF,$00,$FF,$00,$FF,$03,$FF,$C0,$FF,$00         ; {#UDGARRAY5,$47,,$0A($88E8-$8A30-$02-$50){,,$50,$50}(oolong-8)
+ $88E7 DEFB $FF,$00,$FF,$00,$FF,$03,$FF,$C0,$FF,$00         ; {#UDGARRAY$05,$47,,$0A($88E8-$8A30-$02-$50){,,$50,$50}(oolong-8)
  $88F1 DEFB $FF,$00,$FF,$00,$FF,$0F,$FF,$E0,$FF,$00         ;
  $88FB DEFB $FF,$00,$FF,$00,$FF,$1F,$FF,$F0,$FF,$00         ;
  $8905 DEFB $FF,$00,$FF,$00,$FF,$3F,$FF,$F0,$FF,$00         ;
@@ -1147,7 +1151,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameEight
  $8A78 DEFB $05                                             ; Width in bytes.
  $8A79 DEFB $20                                             ; Height.
- $8A7A DEFB $FF,$00,$FF,$00,$FF,$0F,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($8A7B-$8B73-$02-$50){,,$50,$40}(oolong-9)
+ $8A7A DEFB $FF,$00,$FF,$00,$FF,$0F,$FF,$00,$FF,$00         ; {#UDGARRAY$05,$47,,$0A($8A7B-$8B73-$02-$50){,,$50,$40}(oolong-9)
  $8A84 DEFB $FF,$00,$FF,$00,$FF,$3F,$FF,$80,$FF,$00         ;
  $8A8E DEFB $FF,$00,$FF,$00,$FF,$7F,$FF,$C0,$FF,$00         ;
  $8A98 DEFB $FF,$00,$FF,$00,$FF,$FF,$FF,$C0,$FF,$00         ;
@@ -1184,7 +1188,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameNine
  $8BBB DEFB $05                                             ; Width in bytes.
  $8BBC DEFB $25                                             ; Height.
- $8BBD DEFB $FF,$00,$FF,$F8,$FF,$00,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($8BBE-$8D06-$02-$50){,,$50,$4A}(oolong-10)
+ $8BBD DEFB $FF,$00,$FF,$F8,$FF,$00,$FF,$00,$FF,$00         ; {#UDGARRAY$05,$47,,$0A($8BBE-$8D06-$02-$50){,,$50,$4A}(oolong-10)
  $8BC7 DEFB $FF,$03,$FF,$FC,$FF,$00,$FF,$00,$FF,$00         ;
  $8BD1 DEFB $FF,$07,$FF,$FE,$FF,$00,$FF,$00,$FF,$00         ;
  $8BDB DEFB $FF,$07,$FF,$FE,$FF,$00,$FF,$00,$FF,$00         ;
@@ -1226,7 +1230,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameTen
  $8D30 DEFB $05                                             ; Width in bytes.
  $8D31 DEFB $1F                                             ; Height.
- $8D32 DEFB $FF,$18,$FF,$01,$FF,$F0,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($8D33-$8E2B-$02-$50){,,$50,$3E}(oolong-11)
+ $8D32 DEFB $FF,$18,$FF,$01,$FF,$F0,$FF,$00,$FF,$00         ; {#UDGARRAY$05,$47,,$0A($8D33-$8E2B-$02-$50){,,$50,$3E}(oolong-11)
  $8D3C DEFB $E7,$24,$FF,$03,$FF,$F8,$FF,$00,$FF,$00         ;
  $8D46 DEFB $E7,$24,$FF,$07,$FF,$FC,$FF,$00,$FF,$00         ;
  $8D50 DEFB $E3,$23,$FF,$07,$FF,$FC,$FF,$00,$FF,$00         ;
@@ -1262,7 +1266,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameEleven
  $8E69 DEFB $05                                             ; Width in bytes.
  $8E6A DEFB $22                                             ; Height.
- $8E6B DEFB $FF,$0E,$FF,$00,$FF,$00,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($8E6C-$8FB4-$02-$50){,,$50,$44}(oolong-12)
+ $8E6B DEFB $FF,$0E,$FF,$00,$FF,$00,$FF,$00,$FF,$00         ; {#UDGARRAY$05,$47,,$0A($8E6C-$8FB4-$02-$50){,,$50,$44}(oolong-12)
  $8E75 DEFB $F1,$11,$FF,$00,$FF,$00,$FF,$00,$FF,$00         ;
  $8E7F DEFB $F1,$11,$FF,$00,$FF,$F0,$FF,$00,$FF,$00         ;
  $8E89 DEFB $F9,$09,$FF,$03,$FF,$F8,$FF,$00,$FF,$00         ;
@@ -1301,7 +1305,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameTwelve
  $8FC0 DEFB $05                                             ; Width in bytes.
  $8FC1 DEFB $1D                                             ; Height.
- $8FC2 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$78,$FF,$00         ; {#UDGARRAY5,$47,,$0A($8FC3-$90BB-$02-$50){,,$50,$3A}(oolong-13)
+ $8FC2 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$78,$FF,$00         ; {#UDGARRAY$05,$47,,$0A($8FC3-$90BB-$02-$50){,,$50,$3A}(oolong-13)
  $8FCC DEFB $FF,$00,$FF,$00,$FF,$01,$FF,$FC,$FF,$00         ;
  $8FD6 DEFB $FF,$00,$FF,$01,$FF,$C3,$FF,$FE,$FF,$00         ;
  $8FE0 DEFB $FF,$00,$FE,$02,$3F,$37,$FF,$FE,$FF,$00         ;
@@ -1335,7 +1339,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameThirteen
  $90E5 DEFB $05                                             ; Width in bytes.
  $90E6 DEFB $26                                             ; Height.
- $90E7 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$01,$FF,$C0         ; {#UDGARRAY5,$47,,$0A($90E8-$9230-$02-$50){,,$50,$4C}(oolong-14)
+ $90E7 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$01,$FF,$C0         ; {#UDGARRAY$05,$47,,$0A($90E8-$9230-$02-$50){,,$50,$4C}(oolong-14)
  $90F1 DEFB $FF,$00,$FF,$00,$FF,$03,$FE,$C2,$3F,$20         ;
  $90FB DEFB $FF,$00,$FF,$00,$FF,$0F,$FE,$E2,$3F,$20         ;
  $9105 DEFB $FF,$00,$FF,$00,$FF,$1F,$FF,$F1,$3F,$20         ;
@@ -1378,7 +1382,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameFourteen
  $9264 DEFB $05                                             ; Width in bytes.
  $9265 DEFB $1F                                             ; Height.
- $9266 DEFB $FF,$00,$FF,$00,$FF,$0E,$FF,$E0,$FF,$00         ; {#UDGARRAY5,$47,,$0A($9267-$935F-$02-$50){,,$50,$3E}(oolong-15)
+ $9266 DEFB $FF,$00,$FF,$00,$FF,$0E,$FF,$E0,$FF,$00         ; {#UDGARRAY$05,$47,,$0A($9267-$935F-$02-$50){,,$50,$3E}(oolong-15)
  $9270 DEFB $FF,$00,$FF,$00,$F1,$11,$1F,$10,$FF,$00         ;
  $927A DEFB $FF,$00,$FF,$00,$F1,$11,$1F,$10,$FF,$00         ;
  $9284 DEFB $FF,$00,$FF,$00,$E1,$21,$1F,$10,$FF,$00         ;
@@ -1414,7 +1418,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameFifteen
  $939D DEFB $05                                             ; Width in bytes.
  $939E DEFB $23                                             ; Height.
- $939F DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($93A0-$94E8-$02-$50){,,$50,$46}(oolong-16)
+ $939F DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00         ; {#UDGARRAY$05,$47,,$0A($93A0-$94E8-$02-$50){,,$50,$46}(oolong-16)
  $93A9 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00         ;
  $93B3 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$08,$FF,$00         ;
  $93BD DEFB $FF,$00,$FF,$00,$FF,$00,$F7,$14,$FF,$00         ;
@@ -1454,7 +1458,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameSixteen
  $94FE DEFB $05                                             ; Width in bytes.
  $94FF DEFB $26                                             ; Height.
- $9500 DEFB $FF,$00,$FF,$00,$FF,$0F,$FF,$80,$FF,$00         ; {#UDGARRAY5,$47,,$0A($9501-$9649-$02-$50){,,$50,$4C}(oolong-17)
+ $9500 DEFB $FF,$00,$FF,$00,$FF,$0F,$FF,$80,$FF,$00         ; {#UDGARRAY$05,$47,,$0A($9501-$9649-$02-$50){,,$50,$4C}(oolong-17)
  $950A DEFB $FF,$00,$FF,$00,$FF,$1F,$FF,$C0,$FF,$00         ;
  $9514 DEFB $FF,$00,$FF,$00,$FF,$3F,$FF,$E0,$FF,$00         ;
  $951E DEFB $FF,$00,$FF,$00,$FF,$3F,$BF,$A0,$FF,$00         ;
@@ -1497,7 +1501,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameSeventeen
  $967D DEFB $05                                             ; Width in bytes.
  $967E DEFB $28                                             ; Height.
- $967F DEFB $FF,$00,$FF,$00,$FF,$F0,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($9680-$97C8-$02-$50){,,$50,$50}(oolong-18)
+ $967F DEFB $FF,$00,$FF,$00,$FF,$F0,$FF,$00,$FF,$00         ; {#UDGARRAY$05,$47,,$0A($9680-$97C8-$02-$50){,,$50,$50}(oolong-18)
  $9689 DEFB $FF,$00,$FF,$01,$FF,$F8,$FF,$00,$FF,$00         ;
  $9693 DEFB $FF,$00,$FF,$03,$FF,$FC,$FF,$00,$FF,$00         ;
  $969D DEFB $FF,$00,$FF,$03,$FF,$FF,$FF,$80,$FF,$00         ;
@@ -1542,7 +1546,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameEighteen
  $9810 DEFB $05                                             ; Width in bytes.
  $9811 DEFB $25                                             ; Height.
- $9812 DEFB $FF,$00,$FF,$00,$FF,$1E,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($9813-$995B-$02-$50){,,$50,$4A}(oolong-19)
+ $9812 DEFB $FF,$00,$FF,$00,$FF,$1E,$FF,$00,$FF,$00         ; {#UDGARRAY$05,$47,,$0A($9813-$995B-$02-$50){,,$50,$4A}(oolong-19)
  $981C DEFB $FF,$00,$FF,$00,$FF,$3F,$FF,$00,$FF,$00         ;
  $9826 DEFB $FF,$00,$FF,$00,$FF,$7F,$FF,$80,$FF,$0C         ;
  $9830 DEFB $FF,$00,$FF,$00,$FF,$7F,$FF,$80,$F3,$12         ;
@@ -1584,7 +1588,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameNineteen
  $9985 DEFB $05                                             ; Width in bytes.
  $9986 DEFB $20                                             ; Height.
- $9987 DEFB $FF,$00,$FF,$01,$FF,$E0,$FF,$00,$FF,$00         ; {#UDGARRAY5,$47,,$0A($9988-$9A80-$02-$50){,,$50,$40}(oolong-20)
+ $9987 DEFB $FF,$00,$FF,$01,$FF,$E0,$FF,$00,$FF,$00         ; {#UDGARRAY$05,$47,,$0A($9988-$9A80-$02-$50){,,$50,$40}(oolong-20)
  $9991 DEFB $FF,$00,$FF,$07,$FF,$F0,$FF,$00,$FF,$00         ;
  $999B DEFB $FF,$00,$FF,$0F,$FF,$F8,$FF,$00,$FF,$00         ;
  $99A5 DEFB $FF,$00,$FF,$1F,$FF,$F8,$FF,$00,$FF,$00         ;
@@ -1621,7 +1625,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameTwenty
  $9AC8 DEFB $06                                             ; Width in bytes.
  $9AC9 DEFB $25                                             ; Height.
- $9ACA DEFB $FF,$00,$FF,$00,$FF,$01,$FF,$80,$FF,$00,$FF,$00 ; {#UDGARRAY6,$47,,$0C($9ACB-$9C55-$02-$60){,,$60,$4A}(oolong-21)
+ $9ACA DEFB $FF,$00,$FF,$00,$FF,$01,$FF,$80,$FF,$00,$FF,$00 ; {#UDGARRAY$06,$47,,$0C($9ACB-$9C55-$02-$60){,,$60,$4A}(oolong-21)
  $9AD6 DEFB $FF,$00,$FF,$00,$FF,$07,$FF,$E0,$FF,$00,$FF,$00 ;
  $9AE2 DEFB $FF,$00,$FF,$00,$FF,$0F,$FF,$F0,$FF,$00,$FF,$00 ;
  $9AEE DEFB $FF,$00,$FF,$00,$FF,$1F,$FF,$F8,$FF,$7F,$FF,$80 ;
@@ -1663,7 +1667,7 @@ b$8100 DEFB $05                                             ; Width in bytes.
 @label=Graphics_Oolong_FrameTwentyOne
  $9C87 DEFB $05                                             ; Width in bytes.
  $9C88 DEFB $1E                                             ; Height.
- $9C89 DEFB $FF,$00,$FF,$00,$FF,$03,$FF,$E0,$FF,$00         ; {#UDGARRAY5,$47,,$0A($9C8A-$9D82-$02-$50){,,$50,$3C}(oolong-22)
+ $9C89 DEFB $FF,$00,$FF,$00,$FF,$03,$FF,$E0,$FF,$00         ; {#UDGARRAY$05,$47,,$0A($9C8A-$9D82-$02-$50){,,$50,$3C}(oolong-22)
  $9C93 DEFB $FF,$00,$FF,$00,$FC,$04,$1F,$10,$FF,$00         ;
  $9C9D DEFB $FF,$00,$FF,$00,$FF,$03,$8F,$88,$FF,$00         ;
  $9CA7 DEFB $FF,$00,$FF,$00,$FF,$0F,$C7,$44,$FF,$00         ;
@@ -1777,7 +1781,7 @@ u$9DB6 DEFB $05,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 ; Drawn at the left of the stage where Feedle is the opponent. The last
 ; byte of each row is not drawn.
 @label=Graphics_FeedleRockLeft
-b$A21C DEFB $07,$FF,$C0,$00,$00,$00 ; {#UDGARRAY5,$47,,$06($A21C-$A2E0-$01-$30){,,$50,$50}(rock-left)
+b$A21C DEFB $07,$FF,$C0,$00,$00,$00 ; {#UDGARRAY$05,$47,,$06($A21C-$A2E0-$01-$30){,,$50,$50}(rock-left)
  $A222 DEFB $FF,$FF,$FF,$00,$00,$00 ;
  $A228 DEFB $FF,$FF,$FF,$E0,$00,$00 ;
  $A22E DEFB $FF,$FF,$FF,$F8,$00,$00 ;
@@ -1824,7 +1828,7 @@ b$A21C DEFB $07,$FF,$C0,$00,$00,$00 ; {#UDGARRAY5,$47,,$06($A21C-$A2E0-$01-$30){
 ; Drawn at the right of the stage where Feedle is the opponent. The last
 ; byte of each row is not drawn.
 @label=Graphics_FeedleRockRight
-b$A30D DEFB $00,$00,$03,$FF,$E0,$00 ; {#UDGARRAY5,$47,,$06($A30D-$A3D1-$01-$30){,,$50,$50}(rock-right)
+b$A30D DEFB $00,$00,$03,$FF,$E0,$00 ; {#UDGARRAY$05,$47,,$06($A30D-$A3D1-$01-$30){,,$50,$50}(rock-right)
  $A313 DEFB $00,$00,$FF,$FF,$FF,$00 ;
  $A319 DEFB $00,$07,$FF,$FF,$FF,$00 ;
  $A31F DEFB $00,$1F,$FF,$FF,$FF,$00 ;
@@ -2319,7 +2323,7 @@ c$A672 LD HL,$0000   ; Start the total at #N($0000,$04,$04).
  $A695 DJNZ $A68D    ; Decrease the counter by one and loop back to #R$A68D until it is
                      ; zero.
  $A697 POP BC        ; Restore the first total from the stack.
- $A698 LD A,H        ; {Jump to #R$A6AA if the last total is #N$0100 or more.
+ $A698 LD A,H        ; {Jump to #R$A6AA if the last total is #N$0D00 or more.
  $A699 CP $0D        ;
  $A69B JR NC,$A6AA   ; }
  $A69D AND A         ; {Subtract the first total from the last total.
@@ -2404,7 +2408,8 @@ c$A6E6 LD HL,$A49C   ; {Clear #N$021C bytes from #R$A49C, which is most of the
  $A6F7 IM 1          ; Set interrupt mode 1.
  $A6F9 XOR A         ; {Clear the memory refresh register.
  $A6FA LD R,A        ; }
- $A6FC LD HL,$2758   ; #REGhl=#N$2758.
+ $A6FC LD HL,$2758   ; Start with the normal value of #REGhl' for BASIC, which is
+                     ; #N$2758.
  $A6FF EXX           ; Switch to the shadow registers, as the ROM expects this
                      ; value there.
  $A700 LD SP,$6AA4   ; Set the stack pointer to #R$5B00(#N$6AA4).
@@ -2532,7 +2537,7 @@ c$A8E8 XOR A         ; {Set the border colour to #INK$00.
  $A8F5 CALL $AFF1    ; }
 ; Every byte of the table is the same, so it doesn't matter which vector
 ; the interrupt uses.
- $A8F8 LD HL,$A500   ; {Write #N($A6) to #N$0101 bytes, starting from
+ $A8F8 LD HL,$A500   ; {Write #N($A6) to #N$0102 bytes, starting from
  $A8FB LD DE,$A501   ; #R$A4C3(#N$A500).
  $A8FE LD (HL),$A6   ;
  $A900 LD BC,$0101   ;
@@ -2682,7 +2687,7 @@ g$A98D DEFB $00      ; Low byte.
 ;
 ; #UDGTABLE
 ; { #SCR$02(loading) }
-; { #BOOT#SIM(start=$AA09,stop=$AA0C,execint=1)#SCR$02(high-score-table)#POPS }
+; { #BOOT#SIM(start=$AA09,stop=$AA0C,execint=$01)#SCR$02(high-score-table)#POPS }
 ; UDGTABLE#
 @label=TitleScreen
 c$A991 LD A,$07      ; {Page in bank 7 using #R$AFF1.
@@ -2786,7 +2791,7 @@ c$A991 LD A,$07      ; {Page in bank 7 using #R$AFF1.
 ; .
 ;
 ; #UDGTABLE
-; { #BOOT#SIM(start=$AA34,stop=$AA37,execint=1)#SCR$02(menu)#POPS }
+; { #BOOT#SIM(start=$AA34,stop=$AA37,execint=$01)#SCR$02(menu)#POPS }
 ; UDGTABLE#
 @label=PrintMenu
 c$AA3D LD A,$07      ; {Page in bank 7 using #R$AFF1.
@@ -2811,7 +2816,7 @@ c$AA3D LD A,$07      ; {Page in bank 7 using #R$AFF1.
 ; .
 ;
 ; #UDGTABLE
-; { #BOOT#SIM(start=$AA09,stop=$AA0C,execint=1)#SCR$02(high-score-table)#POPS }
+; { #BOOT#SIM(start=$AA09,stop=$AA0C,execint=$01)#SCR$02(high-score-table)#POPS }
 ; UDGTABLE#
 @label=PrintHighScoreTable
 c$AA54 CALL $AAAF    ; Call #R$AAAF.
@@ -3186,7 +3191,7 @@ c$AB9B INC H         ; Move down one row.
 ;
 ; #UDGTABLE
 ; { #FIGHT#SCR$02,$00,$00,$20,$18,$C000,$D800(fight)#POPS }
-; { #FIGHT#SIM(start=$ACFC,stop=$AD23,execint=1)#SCR$02,$00,$00,$20,$18,$C000,$D800(time-out)#POPS }
+; { #FIGHT#SIM(start=$ACFC,stop=$AD23,execint=$01)#SCR$02,$00,$00,$20,$18,$C000,$D800(time-out)#POPS }
 ; UDGTABLE#
 @label=PlayStage
 c$ABAA LD A,$07      ; {Page in bank 7 using #R$AFF1.
@@ -3513,7 +3518,7 @@ g$AD93 DEFW $0000    ; Address of the action, or #N($0000,$04,$04) for none.
 ; .
 ;
 ; #UDGTABLE
-; { #FIGHT#SIM(start=$AD95,stop=$AEDF,execint=1)#SCR$02,$00,$00,$20,$18,$C000,$D800(perfect)#POPS }
+; { #FIGHT#SIM(start=$AD95,stop=$AEDF,execint=$01)#SCR$02,$00,$00,$20,$18,$C000,$D800(perfect)#POPS }
 ; UDGTABLE#
 @label=WinStage
 c$AD95 CALL $A91C    ; Call #R$A91C.
@@ -3789,7 +3794,7 @@ c$AF01 LD B,$00      ; Set the length of the sound to #N$0100 changes.
 ; number of thousands.
 @label=Messages_Perfect
 t$AF12 DEFB $15,$00        ; Row and column.
- $AF14 DEFM "PERFECT=0000" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0C)))(perfect)
+ $AF14 DEFM "PERFECT=0000" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0C)))(perfect)
  $AF20 DEFB $00            ; Terminator.
 
 ; Test Enter Key
@@ -4062,8 +4067,8 @@ c$B017 LD A,($BDCF)  ; {Set bit 3 of *#R$BDCF.
 ; .
 ;
 ; #UDGTABLE
-; { #BOOT#SIM(start=$B34C,stop=$B377)#SIM(start=$B025,stop=$B172,execint=1)#SCR$02(player-one)#POPS }
-; { #BOOT#SIM(start=$B34C,stop=$B377)#SIM(start=$ABAA,stop=$ABB2,execint=1)#SCR$02(stage)#POPS }
+; { #BOOT#SIM(start=$B34C,stop=$B377)#SIM(start=$B025,stop=$B172,execint=$01)#SCR$02(player-one)#POPS }
+; { #BOOT#SIM(start=$B34C,stop=$B377)#SIM(start=$ABAA,stop=$ABB2,execint=$01)#SCR$02(stage)#POPS }
 ; UDGTABLE#
 @label=PrepareStage
 c$B025 CALL $A91C    ; Call #R$A91C.
@@ -4521,8 +4526,8 @@ c$B307 LD HL,$D800   ; Point #REGhl at the attributes for the second screen.
 ; { #FIGHT#SCR$02,$00,$02,$20,$04,$C000,$D800(fighter-names)#POPS }
 ; UDGTABLE#
 @label=PrintFighterNames
-c$B32E LD HL,$0000   ; {Alter #R$AB40 so that it prints on the second screen.
- $B331 LD ($AB54),HL ; }
+c$B32E LD HL,$0000   ; {Alter #R$AB53 so that #R$AB40 prints on the second
+ $B331 LD ($AB54),HL ; screen.}
  $B334 LD HL,$B8B8   ; {Print "OOLONG" from #R$B8B8, using #R$AB40.
  $B337 CALL $AB40    ; }
  $B33A CALL $F148    ; Call #R$F148@bank7(GetOpponentNumber).
@@ -5628,16 +5633,16 @@ g$B895 DEFB $00             ; Player.
 ; The symbols for the lives, "KO" and the name of the player.
 @label=Messages_StatusPanel
 t$B89F DEFB $16,$01   ; Row and column.
- $B8A1 DEFM ":::::::" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$07)))(lives-1)
+ $B8A1 DEFM ":::::::" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$07)))(lives-1)
  $B8A8 DEFB $0D       ; New position.
  $B8A9 DEFB $16,$18   ; Row and column.
- $B8AB DEFM ":::::::" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$07)))(lives-2)
+ $B8AB DEFM ":::::::" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$07)))(lives-2)
  $B8B2 DEFB $0D       ; New position.
  $B8B3 DEFB $14,$0F   ; Row and column.
- $B8B5 DEFM "KO"      ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$02)))(ko)
+ $B8B5 DEFM "KO"      ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$02)))(ko)
  $B8B7 DEFB $00       ; Terminator.
  $B8B8 DEFB $14,$00   ; Row and column.
- $B8BA DEFM "OOLONG"  ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(player-name)
+ $B8BA DEFM "OOLONG"  ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(player-name)
  $B8C0 DEFB $00       ; Terminator.
 ; View the equivalent data in;
 ; #LIST
@@ -5818,7 +5823,7 @@ c$B958 LD HL,($BDBA) ; {Point #REGhl at the entry for this fighter in *#R$BD8E.
 ; .
 ;
 ; #UDGTABLE
-; { #FIGHT#SIM(start=$ABB2,stop=$AC4D,execint=1)#SCR$02,$00,$00,$20,$04(scores)#POPS }
+; { #FIGHT#SIM(start=$ABB2,stop=$AC4D,execint=$01)#SCR$02,$00,$00,$20,$04(scores)#POPS }
 ; UDGTABLE#
 @label=PrintScores
 c$B962 CALL $F8E4    ; Call #R$F8E4@bank7(UpdateHighScore).
@@ -6676,13 +6681,13 @@ g$BDD8 DEFW $0000                           ; Address which #R$B9AB fetches the
 ;
 ; The scores for both players and the high score.
 @label=Messages_Scores
-t$BE39 DEFM "PLY1=00000000" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(scores-1)
+t$BE39 DEFM "PLY1=00000000" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(scores-1)
  $BE46 DEFB $00             ; Terminator.
- $BE47 DEFM "00000000=PLY2" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(scores-2)
+ $BE47 DEFM "00000000=PLY2" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(scores-2)
  $BE54 DEFB $00             ; Terminator.
- $BE55 DEFM "HIGH"          ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$04)))(high)
+ $BE55 DEFM "HIGH"          ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$04)))(high)
  $BE59 DEFB $00             ; Terminator.
- $BE5A DEFM "00050000"      ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$08)))(high-score)
+ $BE5A DEFM "00050000"      ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$08)))(high-score)
  $BE62 DEFB $00             ; Terminator.
 ; View the equivalent data in;
 ; #LIST

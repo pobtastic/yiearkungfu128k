@@ -1,0 +1,35 @@
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
+
+[GraphicGlitch:the_broken_fan:The Broken Fan]
+The fans which the opponent Fan throws are meant to spin, but every fifth frame
+is a jumble of pixels.
+
+The graphics at #R$DF4B@bank7(Graphics_Projectiles) have four frames for a fan,
+numbered from #N$02 to #N$05. #R$F2FD@bank7(MoveFans) goes back to the first one
+when it reaches #N($07), when it should be #N($06). So it also draws frame
+#N($06), which doesn't exist. What comes next in memory is
+#R$DF7B@bank7(Table_Controls), and that's what appears on the screen.
+
+#UDGTABLE(default,centre,centre,centre,centre,centre)
+{ =h Frame #N$02 | =h Frame #N$03 | =h Frame #N$04 | =h Frame #N$05
+| =h Frame #N$06 }
+{ #UDG$DF5B,$47,$04(glitch-fan-2*)
+| #UDG$DF63,$47,$04(glitch-fan-3*)
+| #UDG$DF6B,$47,$04(glitch-fan-4*)
+| #UDG$DF73,$47,$04(glitch-fan-5*)
+| #UDG$DF7B,$47,$04(glitch-fan-6*) }
+UDGTABLE#
+
+This is how the fan looks in the game, and how it should look:
+
+#UDGTABLE(default,centre,centre)
+{ =h In The Game | =h Without Frame #N$06 }
+{ #FRAMES(glitch-fan-2,$08;glitch-fan-3;glitch-fan-4;glitch-fan-5;glitch-fan-6)(glitch-fan)
+| #FRAMES(glitch-fan-2,$08;glitch-fan-3;glitch-fan-4;glitch-fan-5)(glitch-fan-fixed) }
+UDGTABLE#
+
+With bank #N$07 paged in, this change fixes it:
+
+<code>
+  <div>POKE #R$F2FD@bank7(#N$F3A2),#N$06</div>
+</code>

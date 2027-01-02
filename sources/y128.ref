@@ -1,4 +1,4 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 ;
 ; SkoolKit ref file for Yie Ar Kung-Fu 128K
@@ -17,14 +17,14 @@
 [Config]
 Expand=#INCLUDE(Expand)
 HtmlWriterClass=:linking.YieArKungFuHtmlWriter
-RefFiles=bases.ref;analytics.ref;changelog.ref;data.ref;facts.ref;graphics.ref;locations.ref;pokes.ref;sounds.ref
+RefFiles=bases.ref;analytics.ref;changelog.ref;data.ref;facts.ref;glitches.ref;graphics.ref;locations.ref;pokes.ref;sounds.ref
 GameDir=yiearkungfu128k
 
 [Game]
 Game=Yie Ar Kung-Fu 128K
 Logo=#LOGO0,0(logo)
-Release=Yie Ar Kung-Fu 128K RAM disassembly 20261225
-Copyright=&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.
+Release=Yie Ar Kung-Fu 128K RAM disassembly 20270102
+Copyright=&#169; 1986 Imagine Software, Konami<br />&#169; 2027 ArcadeGeek LTD.
 Repository=https://github.com/pobtastic/yiearkungfu128k/
 Canonical=https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/
 GameIndexUrl=https://skoolkit.arcadegeek.co.uk/yiearkungfu128k/
@@ -40,7 +40,9 @@ AddressAnchor={address#IF({base}==16)(:04x)}
 [OtherCode:bank7]
 
 [Titles+]
+Asm-g=Game Status Buffer entry at {entry[address]}
 GameStatusBuffer=Game Status Buffer
+GraphicGlitches=Graphic Glitches
 MemoryMap=Memory Map
 UnusedMap=Unused Addresses
 bank0-Index=Bank 0 (Collisions And Scoring)
@@ -50,7 +52,8 @@ bank4-Index=Bank 4 (More Opponent Graphics)
 bank6-Index=Bank 6 (Backdrops)
 bank7-Index=Bank 7 (Fighters And Messages)
 
-[PageHeaders]
+[PageHeaders+]
+Asm-g=Game Status Buffer
 GameIndex=The complete<>RAM disassembly
 
 [Paths+]
@@ -84,6 +87,7 @@ UnusedMap
 
 [Index:Graphics:Graphics And Sounds]
 Graphics
+GraphicGlitches
 Locations
 Sounds
 

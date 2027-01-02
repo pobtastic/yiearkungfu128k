@@ -1,4 +1,4 @@
-; Copyright Imagine Software 1986, Konami, 2026 ArcadeGeek LTD.
+; Copyright Imagine Software 1986, Konami, 2027 ArcadeGeek LTD.
 ; This is RAM bank 6, which is paged in at $C000.
 
 > $C000 @org=$C000

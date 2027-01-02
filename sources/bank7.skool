@@ -1,7 +1,7 @@
 @org=$C000
 @writer=:linking.YieArKungFuAsmWriter
-@expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
-@expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
+@expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
+@expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
 @expand=#DEF(#BOOT #PUSHS #SIM(start=$A8E8,stop=$A910)#SIM(start=$A913,stop=$A91B)#SIM(start=$AACE,stop=$AAE8))
 @remote=bank3:$C000,$C1D9,$C49B,$C674,$C7B7
 @remote=bank3:$C8AA,$CA1F,$CC41,$CDB6,$CF17
@@ -19,7 +19,7 @@
 @remote=main:$AAAF
 @remote=main:$AACE
 @remote=main:$AAE9
-@remote=main:$AB40
+@remote=main:$AB40,$AB53
 @remote=main:$AB9B
 @remote=main:$B009
 @remote=main:$B895,$B89E,$B897,$B899
@@ -288,7 +288,7 @@ b$C000 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,
 ; Printed when the time for a fight runs out.
 @label=Message_TimeOut
 t$DCB4 DEFB $10,$0B      ; Row and column.
- $DCB6 DEFM "TIME===OUT" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(time-out-1)
+ $DCB6 DEFM "TIME===OUT" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(time-out-1)
  $DCC0 DEFB $00          ; Terminator.
 
 ; Messages: Game Over
@@ -296,10 +296,10 @@ t$DCB4 DEFB $10,$0B      ; Row and column.
 ; The number of the player is changed by #R$B025@main(PrepareStage).
 @label=Messages_GameOver
 t$DCC1 DEFB $10,$0B      ; Row and column.
- $DCC3 DEFM "GAME==OVER" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(game-over-1)
+ $DCC3 DEFM "GAME==OVER" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(game-over-1)
  $DCCD DEFB $0D          ; New position.
  $DCCE DEFB $0E,$0C      ; Row and column.
- $DCD0 DEFM "PLAYER=1"   ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$08)))(game-over-2)
+ $DCD0 DEFM "PLAYER=1"   ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$08)))(game-over-2)
  $DCD8 DEFB $00          ; Terminator.
 ; View the equivalent data in;
 ; #LIST
@@ -312,61 +312,61 @@ t$DCC1 DEFB $10,$0B      ; Row and column.
 ; The table of high scores, which #R$F940 adds new names and scores to.
 @label=Messages_HighScoreTable
 t$DCD9 DEFB $16,$07                        ; Row and column.
- $DCDB DEFM "PAST=MASTER=HISTORY"          ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$13)))(high-scores-1)
+ $DCDB DEFM "PAST=MASTER=HISTORY"          ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$13)))(high-scores-1)
  $DCEE DEFB $0D                            ; New position.
  $DCEF DEFB $13,$04                        ; Row and column.
- $DCF1 DEFM "BRIAN=BEUKEN="                ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(high-scores-2)
+ $DCF1 DEFM "BRIAN=BEUKEN="                ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(high-scores-2)
  $DCFE DEFB $0D                            ; New position.
  $DCFF DEFB $13,$14                        ; Row and column.
- $DD01 DEFM "00050000"                     ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$08)))(high-scores-3)
+ $DD01 DEFM "00050000"                     ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$08)))(high-scores-3)
  $DD09 DEFB $0D                            ; New position.
  $DD0A DEFB $11,$04                        ; Row and column.
- $DD0C DEFM "JOFFA=SMIFF=="                ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(high-scores-4)
+ $DD0C DEFM "JOFFA=SMIFF=="                ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(high-scores-4)
  $DD19 DEFB $0D                            ; New position.
  $DD1A DEFB $11,$14                        ; Row and column.
- $DD1C DEFM "00045000"                     ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$08)))(high-scores-5)
+ $DD1C DEFM "00045000"                     ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$08)))(high-scores-5)
  $DD24 DEFB $0D                            ; New position.
  $DD25 DEFB $0F,$04                        ; Row and column.
- $DD27 DEFM "MYKE=WEEB===="                ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(high-scores-6)
+ $DD27 DEFM "MYKE=WEEB===="                ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(high-scores-6)
  $DD34 DEFB $0D                            ; New position.
  $DD35 DEFB $0F,$14                        ; Row and column.
- $DD37 DEFM "00035000"                     ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$08)))(high-scores-7)
+ $DD37 DEFM "00035000"                     ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$08)))(high-scores-7)
  $DD3F DEFB $0D                            ; New position.
  $DD40 DEFB $0D,$04                        ; Row and column.
- $DD42 DEFM "PAUL=OWENS==="                ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(high-scores-8)
+ $DD42 DEFM "PAUL=OWENS==="                ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(high-scores-8)
  $DD4F DEFB $0D                            ; New position.
  $DD50 DEFB $0D,$14                        ; Row and column.
- $DD52 DEFM "00030000"                     ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$08)))(high-scores-9)
+ $DD52 DEFM "00030000"                     ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$08)))(high-scores-9)
  $DD5A DEFB $0D                            ; New position.
  $DD5B DEFB $0B,$04                        ; Row and column.
- $DD5D DEFM "IAN=MARTIN==="                ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(high-scores-10)
+ $DD5D DEFM "IAN=MARTIN==="                ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(high-scores-10)
  $DD6A DEFB $0D                            ; New position.
  $DD6B DEFB $0B,$14                        ; Row and column.
- $DD6D DEFM "00025000"                     ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$08)))(high-scores-11)
+ $DD6D DEFM "00025000"                     ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$08)))(high-scores-11)
  $DD75 DEFB $0D                            ; New position.
  $DD76 DEFB $09,$04                        ; Row and column.
- $DD78 DEFM "TONY=POMFRET="                ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(high-scores-12)
+ $DD78 DEFM "TONY=POMFRET="                ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(high-scores-12)
  $DD85 DEFB $0D                            ; New position.
  $DD86 DEFB $09,$14                        ; Row and column.
- $DD88 DEFM "00020000"                     ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$08)))(high-scores-13)
+ $DD88 DEFM "00020000"                     ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$08)))(high-scores-13)
  $DD90 DEFB $0D                            ; New position.
  $DD91 DEFB $07,$04                        ; Row and column.
- $DD93 DEFM "COLIN=GRESTY="                ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(high-scores-14)
+ $DD93 DEFM "COLIN=GRESTY="                ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(high-scores-14)
  $DDA0 DEFB $0D                            ; New position.
  $DDA1 DEFB $07,$14                        ; Row and column.
- $DDA3 DEFM "00015000"                     ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$08)))(high-scores-15)
+ $DDA3 DEFM "00015000"                     ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$08)))(high-scores-15)
  $DDAB DEFB $0D                            ; New position.
  $DDAC DEFB $05,$04                        ; Row and column.
- $DDAE DEFM "MARTIN=GALWAY"                ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(high-scores-16)
+ $DDAE DEFM "MARTIN=GALWAY"                ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(high-scores-16)
  $DDBB DEFB $0D                            ; New position.
  $DDBC DEFB $05,$14                        ; Row and column.
- $DDBE DEFM "00000001"                     ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$08)))(high-scores-17)
+ $DDBE DEFM "00000001"                     ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$08)))(high-scores-17)
  $DDC6 DEFB $0D                            ; New position.
  $DDC7 DEFB $03,$05                        ; Row and column.
- $DDC9 DEFM "COPYRIGHT=1986=KONAMI["       ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$16)))(high-scores-18)
+ $DDC9 DEFM "COPYRIGHT=1986=KONAMI["       ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$16)))(high-scores-18)
  $DDDF DEFB $0D                            ; New position.
  $DDE0 DEFB $01,$02                        ; Row and column.
- $DDE2 DEFM "LICENSED=BY=IMAGINE=1984=LTD" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$1C)))(high-scores-19)
+ $DDE2 DEFM "LICENSED=BY=IMAGINE=1984=LTD" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$1C)))(high-scores-19)
  $DDFE DEFB $00                            ; Terminator.
 
 ; Dropped High Score
@@ -404,28 +404,28 @@ w$DE1C DEFW $DDAE,$DDFF
 ; The options which are printed by #R$AA3D@main(PrintMenu).
 @label=Messages_Menu
 t$DE3C DEFB $14,$06               ; Row and column.
- $DE3E DEFM "1=ONE=PLAYER=START"  ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$12)))(menu-1)
+ $DE3E DEFM "1=ONE=PLAYER=START"  ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$12)))(menu-1)
  $DE50 DEFB $0D                   ; New position.
  $DE51 DEFB $12,$06               ; Row and column.
- $DE53 DEFM "2=TWO=PLAYER=START"  ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$12)))(menu-2)
+ $DE53 DEFM "2=TWO=PLAYER=START"  ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$12)))(menu-2)
  $DE65 DEFB $0D                   ; New position.
  $DE66 DEFB $10,$06               ; Row and column.
- $DE68 DEFM "3=KEYBOARD"          ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(menu-3)
+ $DE68 DEFM "3=KEYBOARD"          ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(menu-3)
  $DE72 DEFB $0D                   ; New position.
  $DE73 DEFB $0E,$06               ; Row and column.
- $DE75 DEFM "4=KEMPSTON=JOYSTICK" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$13)))(menu-4)
+ $DE75 DEFM "4=KEMPSTON=JOYSTICK" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$13)))(menu-4)
  $DE88 DEFB $0D                   ; New position.
  $DE89 DEFB $0C,$06               ; Row and column.
- $DE8B DEFM "5=SINCLAIR=JOYSTICK" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$13)))(menu-5)
+ $DE8B DEFM "5=SINCLAIR=JOYSTICK" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$13)))(menu-5)
  $DE9E DEFB $0D                   ; New position.
  $DE9F DEFB $0A,$06               ; Row and column.
- $DEA1 DEFM "6=REDEFINE=KEYS"     ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0F)))(menu-6)
+ $DEA1 DEFM "6=REDEFINE=KEYS"     ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0F)))(menu-6)
  $DEB0 DEFB $0D                   ; New position.
  $DEB1 DEFB $08,$06               ; Row and column.
- $DEB3 DEFM "7=DEFAULT=KEYS"      ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0E)))(menu-7)
+ $DEB3 DEFM "7=DEFAULT=KEYS"      ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0E)))(menu-7)
  $DEC1 DEFB $0D                   ; New position.
  $DEC2 DEFB $04,$08               ; Row and column.
- $DEC4 DEFM "SELECT=OPTION"       ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(menu-8)
+ $DEC4 DEFM "SELECT=OPTION"       ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(menu-8)
  $DED1 DEFB $00                   ; Terminator.
 ; View the equivalent data in;
 ; #LIST
@@ -455,37 +455,37 @@ w$DED2 DEFW $DEE8
 ; The names which are printed above the energy bar of each opponent.
 @label=Messages_OpponentNames
 t$DEE8 DEFB $14,$1A  ; Row and column.
- $DEEA DEFM "=BUCHU" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-1)
+ $DEEA DEFM "=BUCHU" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-1)
  $DEF0 DEFB $00      ; Terminator.
  $DEF1 DEFB $14,$1A  ; Row and column.
- $DEF3 DEFM "==STAR" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-2)
+ $DEF3 DEFM "==STAR" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-2)
  $DEF9 DEFB $00      ; Terminator.
  $DEFA DEFB $14,$1A  ; Row and column.
- $DEFC DEFM "NUNCHA" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-3)
+ $DEFC DEFM "NUNCHA" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-3)
  $DF02 DEFB $00      ; Terminator.
  $DF03 DEFB $14,$1A  ; Row and column.
- $DF05 DEFM "==POLE" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-4)
+ $DF05 DEFM "==POLE" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-4)
  $DF0B DEFB $00      ; Terminator.
  $DF0C DEFB $14,$1A  ; Row and column.
- $DF0E DEFM "FEEDLE" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-5)
+ $DF0E DEFM "FEEDLE" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-5)
  $DF14 DEFB $00      ; Terminator.
  $DF15 DEFB $14,$1A  ; Row and column.
- $DF17 DEFM "=CHAIN" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-6)
+ $DF17 DEFM "=CHAIN" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-6)
  $DF1D DEFB $00      ; Terminator.
  $DF1E DEFB $14,$1A  ; Row and column.
- $DF20 DEFM "==CLUB" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-7)
+ $DF20 DEFM "==CLUB" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-7)
  $DF26 DEFB $00      ; Terminator.
  $DF27 DEFB $14,$1A  ; Row and column.
- $DF29 DEFM "===FAN" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-8)
+ $DF29 DEFM "===FAN" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-8)
  $DF2F DEFB $00      ; Terminator.
  $DF30 DEFB $14,$1A  ; Row and column.
- $DF32 DEFM "=SWORD" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-9)
+ $DF32 DEFM "=SWORD" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-9)
  $DF38 DEFB $00      ; Terminator.
  $DF39 DEFB $14,$1A  ; Row and column.
- $DF3B DEFM "TONFUN" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-10)
+ $DF3B DEFM "TONFUN" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-10)
  $DF41 DEFB $00      ; Terminator.
  $DF42 DEFB $14,$1A  ; Row and column.
- $DF44 DEFM "=BLUES" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-11)
+ $DF44 DEFM "=BLUES" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-11)
  $DF4A DEFB $00      ; Terminator.
 ; View the equivalent data in;
 ; #LIST
@@ -1288,7 +1288,7 @@ c$E250 CALL $E0B4    ; {Jump to #R$E291 if the fighter is already in the air.
 c$E2D1 LD A,B        ; Fetch the height.
  $E2D2 OR %00000001  ; Set bit 0, so that the counter is never zero.
  $E2D4 LD B,A        ; Use this to count how many times the speaker moves.
- $E2D5 XOR A         ; Start with the speaker off and a black border.
+ $E2D5 XOR A         ; Start with the speaker off, and a border of #INK$00.
 @label=MakeJumpSound_Loop
 *$E2D6 XOR %00010000 ; Flip the speaker bit.
  $E2D8 OUT ($FE),A   ; Send it to the speaker.
@@ -3106,7 +3106,7 @@ c$EC26 CALL $E0B4    ; {Jump to #R$EC32 if the attacker is already sliding
 *$EC32 PUSH BC       ; Stash the position on the stack.
  $EC33 LD C,$08      ; {Move #N$08 pixels, using #R$E1A7. The attacker has already been
  $EC35 CALL $E1A7    ; turned around, so this is away from the player.}
- $EC38 POP BC        ; Restore the height from the stack.
+ $EC38 POP BC        ; Restore the position from the stack.
  $EC39 LD B,A        ; {Call #R$E090 with the new position.
  $EC3A CALL $E090    ; }
  $EC3D LD A,($BAE0)  ; {Return if *#R$BAE0@main(Edge_Flag) shows that they aren't at the
@@ -4664,8 +4664,8 @@ c$F2FD LD B,$03      ; Set a counter for #N$03 fans.
  $F39A JP NZ,$F302   ; have been moved.}
 ; Choose the next frame, so that the fans spin.
  $F39D LD A,($F680)  ; {Add one to *#R$F680, and go back to #N$02 if it has reached #N$07.
- $F3A0 INC A         ; This should be #N($06), as frame #N$06 is past the end of the graphics.
- $F3A1 CP $07        ;
+ $F3A0 INC A         ; This should be #N($06), as frame #N$06 is past the end of the graphics. See
+ $F3A1 CP $07        ; #LINK(GraphicGlitches#the_broken_fan)(The Broken Fan).
  $F3A3 JR NZ,$F3A7   ;
  $F3A5 LD A,$02      ; }
 ; Draw the fans.
@@ -4732,7 +4732,7 @@ b$F3AD DEFB $00      ; {The position of each fan in the path.
 ; .
 ;
 ; #UDGTABLE
-; { #BOOT#SIM(start=$B34C,stop=$B377)#SIM(start=$ABAA,stop=$ABB2,execint=1)#SIM(start=$ABB2,stop=$AC4D,execint=1)#SIM(start=$AC9A,stop=$AC9D)#SCR$02,$00,$00,$20,$18,$C000,$D800(game-over)#POPS }
+; { #BOOT#SIM(start=$B34C,stop=$B377)#SIM(start=$ABAA,stop=$ABB2,execint=$01)#SIM(start=$ABB2,stop=$AC4D,execint=$01)#SIM(start=$AC9A,stop=$AC9D)#SCR$02,$00,$00,$20,$18,$C000,$D800(game-over)#POPS }
 ; UDGTABLE#
 @label=PrintGameOver
 c$F3F0 LD A,($BDCF)  ; Fetch *#R$BDCF@main(Current_Bank).
@@ -5339,16 +5339,16 @@ c$F6A1 LD A,$7F      ; Start with the row for the keys from SPACE to B.
 @label=Table_KeyNames
 t$F6CC DEFB $01      ; SPACE.
  $F6CD DEFB $02      ; SYMBOL SHIFT.
- $F6CE DEFM "MNB"    ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$03)))(key-names-1)
+ $F6CE DEFM "MNB"    ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$03)))(key-names-1)
  $F6D1 DEFB $03      ; ENTER.
- $F6D2 DEFM "LKJH"   ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$04)))(key-names-2)
- $F6D6 DEFM "POIUY"  ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$05)))(key-names-3)
- $F6DB DEFM "09876"  ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$05)))(key-names-4)
- $F6E0 DEFM "12345"  ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$05)))(key-names-5)
- $F6E5 DEFM "QWERT"  ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$05)))(key-names-6)
- $F6EA DEFM "ASDFG"  ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$05)))(key-names-7)
+ $F6D2 DEFM "LKJH"   ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$04)))(key-names-2)
+ $F6D6 DEFM "POIUY"  ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$05)))(key-names-3)
+ $F6DB DEFM "09876"  ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$05)))(key-names-4)
+ $F6E0 DEFM "12345"  ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$05)))(key-names-5)
+ $F6E5 DEFM "QWERT"  ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$05)))(key-names-6)
+ $F6EA DEFM "ASDFG"  ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$05)))(key-names-7)
  $F6EF DEFB $04      ; CAPS SHIFT.
- $F6F0 DEFM "ZXCV"   ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$04)))(key-names-8)
+ $F6F0 DEFM "ZXCV"   ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$04)))(key-names-8)
 
 ; Chosen Keys
 ;
@@ -5378,49 +5378,49 @@ w$F6FD DEFW $F788
 ; Everything which is printed while the keys are being redefined.
 @label=Messages_RedefineKeys
 t$F70F DEFB $14,$01          ; Row and column.
- $F711 DEFM "PRESS=KEY=FOR=" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0E)))(redefine-1)
+ $F711 DEFM "PRESS=KEY=FOR=" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0E)))(redefine-1)
  $F71F DEFB $00              ; Terminator.
  $F720 DEFB $12,$0A          ; Row and column.
- $F722 DEFM "UP=LEFT==="     ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(redefine-2)
+ $F722 DEFM "UP=LEFT==="     ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(redefine-2)
  $F72C DEFB $00              ; Terminator.
  $F72D DEFB $10,$0A          ; Row and column.
- $F72F DEFM "UP========"     ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(redefine-3)
+ $F72F DEFM "UP========"     ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(redefine-3)
  $F739 DEFB $00              ; Terminator.
  $F73A DEFB $0E,$0A          ; Row and column.
- $F73C DEFM "UP=RIGHT=="     ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(redefine-4)
+ $F73C DEFM "UP=RIGHT=="     ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(redefine-4)
  $F746 DEFB $00              ; Terminator.
  $F747 DEFB $0C,$0A          ; Row and column.
- $F749 DEFM "RIGHT====="     ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(redefine-5)
+ $F749 DEFM "RIGHT====="     ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(redefine-5)
  $F753 DEFB $00              ; Terminator.
  $F754 DEFB $0A,$0A          ; Row and column.
- $F756 DEFM "DOWN=RIGHT"     ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(redefine-6)
+ $F756 DEFM "DOWN=RIGHT"     ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(redefine-6)
  $F760 DEFB $00              ; Terminator.
  $F761 DEFB $08,$0A          ; Row and column.
- $F763 DEFM "DOWN======"     ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(redefine-7)
+ $F763 DEFM "DOWN======"     ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(redefine-7)
  $F76D DEFB $00              ; Terminator.
  $F76E DEFB $06,$0A          ; Row and column.
- $F770 DEFM "DOWN=LEFT="     ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(redefine-8)
+ $F770 DEFM "DOWN=LEFT="     ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(redefine-8)
  $F77A DEFB $00              ; Terminator.
  $F77B DEFB $04,$0A          ; Row and column.
- $F77D DEFM "LEFT======"     ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(redefine-9)
+ $F77D DEFM "LEFT======"     ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(redefine-9)
  $F787 DEFB $00              ; Terminator.
  $F788 DEFB $02,$0A          ; Row and column.
- $F78A DEFM "FIRE======"     ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(redefine-10)
+ $F78A DEFM "FIRE======"     ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(redefine-10)
  $F794 DEFB $00              ; Terminator.
  $F795 DEFB $14,$01          ; Row and column.
- $F797 DEFM "USED=BY=SWITCH" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0E)))(redefine-11)
+ $F797 DEFM "USED=BY=SWITCH" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0E)))(redefine-11)
  $F7A5 DEFB $00              ; Terminator.
  $F7A6 DEFB $14,$01          ; Row and column.
- $F7A8 DEFM "USED=FOR=PAUSE" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0E)))(redefine-12)
+ $F7A8 DEFM "USED=FOR=PAUSE" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0E)))(redefine-12)
  $F7B6 DEFB $00              ; Terminator.
  $F7B7 DEFB $14,$01          ; Row and column.
- $F7B9 DEFM "ALREADY=USED==" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0E)))(redefine-13)
+ $F7B9 DEFM "ALREADY=USED==" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0E)))(redefine-13)
  $F7C7 DEFB $00              ; Terminator.
  $F7C8 DEFB $14,$01          ; Row and column.
- $F7CA DEFM "EH=WHATS=THIS=" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0E)))(redefine-14)
+ $F7CA DEFM "EH=WHATS=THIS=" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0E)))(redefine-14)
  $F7D8 DEFB $00              ; Terminator.
  $F7D9 DEFB $14,$01          ; Row and column.
- $F7DB DEFM "USED=BY=ABORT=" ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0E)))(redefine-15)
+ $F7DB DEFM "USED=BY=ABORT=" ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0E)))(redefine-15)
  $F7E9 DEFB $00              ; Terminator.
 ; View the equivalent data in;
 ; #LIST
@@ -5434,7 +5434,7 @@ t$F70F DEFB $14,$01          ; Row and column.
 @label=Message_ChosenKey
 t$F7EA DEFB $0A,$16  ; Row and column.
 @label=Message_ChosenKey_Character
- $F7EC DEFM "A"      ; #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$01)))(key-1)
+ $F7EC DEFM "A"      ; #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$01)))(key-1)
  $F7ED DEFB $00      ; Terminator.
 
 ; Table: Key Errors
@@ -5456,14 +5456,14 @@ w$F7EE DEFW $F795
 ; .
 ;
 ; #UDGTABLE
-; { #BOOT#SIM(start=$F7F8,stop=$F828,execint=1)#SCR$02(redefine-keys)#POPS }
+; { #BOOT#SIM(start=$F7F8,stop=$F828,execint=$01)#SCR$02(redefine-keys)#POPS }
 ; UDGTABLE#
 @label=RedefineKeys
 c$F7F8 CALL $AAAF    ; Call #R$AAAF@main(WipeScreen).
  $F7FB LD A,$14      ; {Write row #N$14 to *#R$F7EA, which is two rows above
  $F7FD LD ($F7EA),A  ; the first key.}
- $F800 LD HL,$8000   ; {Alter #R$AB40@main(PrintText) so that it prints on the
- $F803 LD ($AB54),HL ; first screen.}
+ $F800 LD HL,$8000   ; {Alter #R$AB53@main(PrintText_Screen) so that
+ $F803 LD ($AB54),HL ; #R$AB40@main(PrintText) prints on the first screen.}
  $F806 LD HL,$F6F4   ; {Clear all #N$09 keys at #R$F6F4.
  $F809 LD DE,$F6F5   ;
  $F80C LD (HL),$00   ;
@@ -5604,7 +5604,7 @@ c$F8A1 LD L,B        ; {Fetch the address of the name from #R$F6FD.
 ; . which has already been chosen
 ;
 ; #UDGTABLE
-; { #BOOT#SIM(start=$F7F8,stop=$F828,execint=1)#SIM(start=$F8B1,stop=$F8C1,a=$05)#SCR$02(key-error)#POPS }
+; { #BOOT#SIM(start=$F7F8,stop=$F828,execint=$01)#SIM(start=$F8B1,stop=$F8C1,a=$05)#SCR$02(key-error)#POPS }
 ; UDGTABLE#
 @label=PrintKeyError
 c$F8B1 DEC A         ; {Fetch the address of the message from #R$F7EE.
@@ -5747,7 +5747,7 @@ c$F90D LD A,($BDCF)  ; Fetch *#R$BDCF@main(Current_Bank).
 ; .
 ;
 ; #UDGTABLE
-; { #BOOT#SIM(start=$B34C,stop=$B377)#POKES$BE41,$33;$BE42,$32#SIM(start=$F91F,stop=$F9D6,execint=1)#SCR$02(enter-high-score)#POPS }
+; { #BOOT#SIM(start=$B34C,stop=$B377)#POKES$BE41,$33;$BE42,$32#SIM(start=$F91F,stop=$F9D6,execint=$01)#SCR$02(enter-high-score)#POPS }
 ; UDGTABLE#
 @label=EnterHighScore
 c$F940 LD B,$08      ; Set a counter for #N$08 entries in the table.
@@ -5986,12 +5986,12 @@ g$FA71 DEFB $00      ; Row.
                      ; is a dash.
  $FA74 DEFB $00      ; Terminator.
 @label=NameEntry_ScoreAddress
- $FA75 DEFB $00,$00  ; Address of the score in the table, but nothing reads
+ $FA75 DEFW $0000    ; Address of the score in the table, but nothing reads
                      ; this.
 @label=NameEntry_LetterAddress
- $FA77 DEFB $00,$00  ; Address of the letter in the table.
+ $FA77 DEFW $0000    ; Address of the letter in the table.
 @label=NameEntry_PlayerScore
- $FA79 DEFB $00,$00  ; Address of the score for this player.
+ $FA79 DEFW $0000    ; Address of the score for this player.
 
 ; Font
 ;
@@ -6091,7 +6091,7 @@ b$FA7B DEFB $1C,$32,$72,$52,$DA,$CE,$CC,$78 ; #N((#PC-$FA7B)/$08+$30):
 ;
 ; Shows whether the fire button will punch or kick.
 @label=Graphics_AttackIcons
-b$FBDB DEFB $03,$80,$00,$00 ; {#UDGARRAY4,$47,,$04($FBDB-$FBFE-$01-$20)(attack-1)
+b$FBDB DEFB $03,$80,$00,$00 ; {#UDGARRAY$04,$47,,$04($FBDB-$FBFE-$01-$20)(attack-1)
  $FBDF DEFB $05,$60,$00,$00 ;
  $FBE3 DEFB $0A,$D0,$00,$00 ;
  $FBE7 DEFB $15,$B0,$03,$00 ;
@@ -6107,7 +6107,7 @@ b$FBDB DEFB $03,$80,$00,$00 ; {#UDGARRAY4,$47,,$04($FBDB-$FBFE-$01-$20)(attack-1
  $FC0F DEFB $00,$07,$1E,$00 ;
  $FC13 DEFB $00,$03,$F8,$00 ;
  $FC17 DEFB $00,$01,$E0,$00 ; }
- $FC1B DEFB $00,$00,$00,$00 ; {#UDGARRAY4,$47,,$04($FC1B-$FC3E-$01-$20)(attack-2)
+ $FC1B DEFB $00,$00,$00,$00 ; {#UDGARRAY$04,$47,,$04($FC1B-$FC3E-$01-$20)(attack-2)
  $FC1F DEFB $00,$00,$00,$00 ;
  $FC23 DEFB $00,$00,$78,$00 ;
  $FC27 DEFB $00,$01,$87,$00 ;

@@ -1,32 +1,32 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 [Graphics:oolong:Oolong]
 The player, who has 22 frames at #R$8100. Blues, the last
 opponent, uses the same frames.
 
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY5,$47,,$0A($8103-$824B-$02-$50){,,$50,$4A}(oolong-1*)
-| #UDGARRAY5,$47,,$0A($8278-$83C0-$02-$50){,,$50,$4A}(oolong-2*)
-| #UDGARRAY5,$47,,$0A($83ED-$8495-$02-$50){,,$50,$2C}(oolong-3)
-| #UDGARRAY5,$47,,$0A($84CC-$8574-$02-$50){,,$50,$2A}(oolong-4)
-| #UDGARRAY5,$47,,$0A($85A1-$8699-$02-$50){,,$50,$34}(oolong-5)
-| #UDGARRAY5,$47,,$0A($86A8-$87A0-$02-$50){,,$50,$34}(oolong-6) }
-{ #UDGARRAY5,$47,,$0A($87AF-$88A7-$02-$50){,,$50,$3E}(oolong-7)
-| #UDGARRAY5,$47,,$0A($88E8-$8A30-$02-$50){,,$50,$50}(oolong-8)
-| #UDGARRAY5,$47,,$0A($8A7B-$8B73-$02-$50){,,$50,$40}(oolong-9)
-| #UDGARRAY5,$47,,$0A($8BBE-$8D06-$02-$50){,,$50,$4A}(oolong-10)
-| #UDGARRAY5,$47,,$0A($8D33-$8E2B-$02-$50){,,$50,$3E}(oolong-11)
-| #UDGARRAY5,$47,,$0A($8E6C-$8FB4-$02-$50){,,$50,$44}(oolong-12) }
-{ #UDGARRAY5,$47,,$0A($8FC3-$90BB-$02-$50){,,$50,$3A}(oolong-13)
-| #UDGARRAY5,$47,,$0A($90E8-$9230-$02-$50){,,$50,$4C}(oolong-14)
-| #UDGARRAY5,$47,,$0A($9267-$935F-$02-$50){,,$50,$3E}(oolong-15)
-| #UDGARRAY5,$47,,$0A($93A0-$94E8-$02-$50){,,$50,$46}(oolong-16)
-| #UDGARRAY5,$47,,$0A($9501-$9649-$02-$50){,,$50,$4C}(oolong-17)
-| #UDGARRAY5,$47,,$0A($9680-$97C8-$02-$50){,,$50,$50}(oolong-18) }
-{ #UDGARRAY5,$47,,$0A($9813-$995B-$02-$50){,,$50,$4A}(oolong-19)
-| #UDGARRAY5,$47,,$0A($9988-$9A80-$02-$50){,,$50,$40}(oolong-20)
-| #UDGARRAY6,$47,,$0C($9ACB-$9C55-$02-$60){,,$60,$4A}(oolong-21)
-| #UDGARRAY5,$47,,$0A($9C8A-$9D82-$02-$50){,,$50,$3C}(oolong-22) }
+{ #UDGARRAY$05,$47,,$0A($8103-$824B-$02-$50){,,$50,$4A}(oolong-1*)
+| #UDGARRAY$05,$47,,$0A($8278-$83C0-$02-$50){,,$50,$4A}(oolong-2*)
+| #UDGARRAY$05,$47,,$0A($83ED-$8495-$02-$50){,,$50,$2C}(oolong-3)
+| #UDGARRAY$05,$47,,$0A($84CC-$8574-$02-$50){,,$50,$2A}(oolong-4)
+| #UDGARRAY$05,$47,,$0A($85A1-$8699-$02-$50){,,$50,$34}(oolong-5)
+| #UDGARRAY$05,$47,,$0A($86A8-$87A0-$02-$50){,,$50,$34}(oolong-6) }
+{ #UDGARRAY$05,$47,,$0A($87AF-$88A7-$02-$50){,,$50,$3E}(oolong-7)
+| #UDGARRAY$05,$47,,$0A($88E8-$8A30-$02-$50){,,$50,$50}(oolong-8)
+| #UDGARRAY$05,$47,,$0A($8A7B-$8B73-$02-$50){,,$50,$40}(oolong-9)
+| #UDGARRAY$05,$47,,$0A($8BBE-$8D06-$02-$50){,,$50,$4A}(oolong-10)
+| #UDGARRAY$05,$47,,$0A($8D33-$8E2B-$02-$50){,,$50,$3E}(oolong-11)
+| #UDGARRAY$05,$47,,$0A($8E6C-$8FB4-$02-$50){,,$50,$44}(oolong-12) }
+{ #UDGARRAY$05,$47,,$0A($8FC3-$90BB-$02-$50){,,$50,$3A}(oolong-13)
+| #UDGARRAY$05,$47,,$0A($90E8-$9230-$02-$50){,,$50,$4C}(oolong-14)
+| #UDGARRAY$05,$47,,$0A($9267-$935F-$02-$50){,,$50,$3E}(oolong-15)
+| #UDGARRAY$05,$47,,$0A($93A0-$94E8-$02-$50){,,$50,$46}(oolong-16)
+| #UDGARRAY$05,$47,,$0A($9501-$9649-$02-$50){,,$50,$4C}(oolong-17)
+| #UDGARRAY$05,$47,,$0A($9680-$97C8-$02-$50){,,$50,$50}(oolong-18) }
+{ #UDGARRAY$05,$47,,$0A($9813-$995B-$02-$50){,,$50,$4A}(oolong-19)
+| #UDGARRAY$05,$47,,$0A($9988-$9A80-$02-$50){,,$50,$40}(oolong-20)
+| #UDGARRAY$06,$47,,$0C($9ACB-$9C55-$02-$60){,,$60,$4A}(oolong-21)
+| #UDGARRAY$05,$47,,$0A($9C8A-$9D82-$02-$50){,,$50,$3C}(oolong-22) }
 UDGTABLE#
 
 Walking:
@@ -40,12 +40,12 @@ The six frames at #R$C000@bank3(Graphics_Buchu).
 
 #PUSHS #BANK3
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY5,$47,,$0A($C003-$C19B-$02-$50){,,$50,$5E}(buchu-1*)
-| #UDGARRAY5,$47,,$0A($C1DC-$C374-$02-$50){,,$50,$5E}(buchu-2*)
-| #UDGARRAY5,$47,,$0A($C3B5-$C45D-$02-$50){,,$50,$2E}(buchu-3)
-| #UDGARRAY5,$47,,$0A($C49E-$C636-$02-$50){,,$50,$5E}(buchu-4)
-| #UDGARRAY5,$47,,$0A($C677-$C76F-$02-$50){,,$50,$40}(buchu-5)
-| #UDGARRAY6,$47,,$0C($C7BA-$C884-$02-$60){,,$60,$28}(buchu-6) }
+{ #UDGARRAY$05,$47,,$0A($C003-$C19B-$02-$50){,,$50,$5E}(buchu-1*)
+| #UDGARRAY$05,$47,,$0A($C1DC-$C374-$02-$50){,,$50,$5E}(buchu-2*)
+| #UDGARRAY$05,$47,,$0A($C3B5-$C45D-$02-$50){,,$50,$2E}(buchu-3)
+| #UDGARRAY$05,$47,,$0A($C49E-$C636-$02-$50){,,$50,$5E}(buchu-4)
+| #UDGARRAY$05,$47,,$0A($C677-$C76F-$02-$50){,,$50,$40}(buchu-5)
+| #UDGARRAY$06,$47,,$0C($C7BA-$C884-$02-$60){,,$60,$28}(buchu-6) }
 UDGTABLE#
 #POPS
 
@@ -61,13 +61,13 @@ The first six frames are at #R$C8AA@bank3(Graphics_Star), and the last one is at
 
 #PUSHS #BANK3
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY5,$47,,$0A($C8AD-$C9F5-$02-$50){,,$50,$4A}(star-1*)
-| #UDGARRAY5,$47,,$0A($CA22-$CB6A-$02-$50){,,$50,$4A}(star-2*)
-| #UDGARRAY5,$47,,$0A($CB97-$CC3F-$02-$50){,,$50,$22}(star-3)
-| #UDGARRAY5,$47,,$0A($CC44-$CD8C-$02-$50){,,$50,$4A}(star-4)
-| #UDGARRAY5,$47,,$0A($CDB9-$CF01-$02-$50){,,$50,$46}(star-5)
-| #UDGARRAY5,$47,,$0A($CF1A-$D062-$02-$50){,,$50,$4A}(star-6) }
-{ #UDGARRAY5,$47,,$0A($D1DC-$D2D4-$02-$50){,,$50,$3A}(star-7) }
+{ #UDGARRAY$05,$47,,$0A($C8AD-$C9F5-$02-$50){,,$50,$4A}(star-1*)
+| #UDGARRAY$05,$47,,$0A($CA22-$CB6A-$02-$50){,,$50,$4A}(star-2*)
+| #UDGARRAY$05,$47,,$0A($CB97-$CC3F-$02-$50){,,$50,$22}(star-3)
+| #UDGARRAY$05,$47,,$0A($CC44-$CD8C-$02-$50){,,$50,$4A}(star-4)
+| #UDGARRAY$05,$47,,$0A($CDB9-$CF01-$02-$50){,,$50,$46}(star-5)
+| #UDGARRAY$05,$47,,$0A($CF1A-$D062-$02-$50){,,$50,$4A}(star-6) }
+{ #UDGARRAY$05,$47,,$0A($D1DC-$D2D4-$02-$50){,,$50,$3A}(star-7) }
 UDGTABLE#
 #POPS
 
@@ -82,12 +82,12 @@ The six frames at #R$D2FE@bank3(Graphics_Nuncha).
 
 #PUSHS #BANK3
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY5,$47,,$0A($D301-$D449-$02-$50){,,$50,$4C}(nuncha-1*)
-| #UDGARRAY5,$47,,$0A($D480-$D5C8-$02-$50){,,$50,$4C}(nuncha-2*)
-| #UDGARRAY5,$47,,$0A($D5FF-$D6A7-$02-$50){,,$50,$2C}(nuncha-3)
-| #UDGARRAY6,$47,,$0C($D6DE-$D868-$02-$60){,,$60,$46}(nuncha-4)
-| #UDGARRAY5,$47,,$0A($D885-$D97D-$02-$50){,,$50,$38}(nuncha-5)
-| #UDGARRAY5,$47,,$0A($D9A0-$DAE8-$02-$50){,,$50,$44}(nuncha-6) }
+{ #UDGARRAY$05,$47,,$0A($D301-$D449-$02-$50){,,$50,$4C}(nuncha-1*)
+| #UDGARRAY$05,$47,,$0A($D480-$D5C8-$02-$50){,,$50,$4C}(nuncha-2*)
+| #UDGARRAY$05,$47,,$0A($D5FF-$D6A7-$02-$50){,,$50,$2C}(nuncha-3)
+| #UDGARRAY$06,$47,,$0C($D6DE-$D868-$02-$60){,,$60,$46}(nuncha-4)
+| #UDGARRAY$05,$47,,$0A($D885-$D97D-$02-$50){,,$50,$38}(nuncha-5)
+| #UDGARRAY$05,$47,,$0A($D9A0-$DAE8-$02-$50){,,$50,$44}(nuncha-6) }
 UDGTABLE#
 #POPS
 
@@ -102,12 +102,12 @@ The six frames at #R$DDCA@bank3(Graphics_Pole).
 
 #PUSHS #BANK3
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY5,$47,,$0A($DDCD-$DF15-$02-$50){,,$50,$4A}(pole-1*)
-| #UDGARRAY5,$47,,$0A($DF42-$E08A-$02-$50){,,$50,$4A}(pole-2*)
-| #UDGARRAY5,$47,,$0A($E0B7-$E15F-$02-$50){,,$50,$2A}(pole-3)
-| #UDGARRAY5,$47,,$0A($E18C-$E2D4-$02-$50){,,$50,$4A}(pole-4)
-| #UDGARRAY6,$47,,$0C($E301-$E42B-$02-$60){,,$60,$3E}(pole-5)
-| #UDGARRAY6,$47,,$0C($E478-$E602-$02-$60){,,$60,$4A}(pole-6) }
+{ #UDGARRAY$05,$47,,$0A($DDCD-$DF15-$02-$50){,,$50,$4A}(pole-1*)
+| #UDGARRAY$05,$47,,$0A($DF42-$E08A-$02-$50){,,$50,$4A}(pole-2*)
+| #UDGARRAY$05,$47,,$0A($E0B7-$E15F-$02-$50){,,$50,$2A}(pole-3)
+| #UDGARRAY$05,$47,,$0A($E18C-$E2D4-$02-$50){,,$50,$4A}(pole-4)
+| #UDGARRAY$06,$47,,$0C($E301-$E42B-$02-$60){,,$60,$3E}(pole-5)
+| #UDGARRAY$06,$47,,$0C($E478-$E602-$02-$60){,,$60,$4A}(pole-6) }
 UDGTABLE#
 #POPS
 
@@ -123,12 +123,12 @@ group of attackers, who run across the screen from both sides.
 
 #PUSHS #BANK4
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY4,$47,,$08($C003-$C109-$02-$40){,,$40,$50}(feedle-1*)
-| #UDGARRAY4,$47,,$08($C145-$C24B-$02-$40){,,$40,$50}(feedle-2*)
-| #UDGARRAY4,$47,,$08($C287-$C38D-$02-$40){,,$40,$50}(feedle-3)
-| #UDGARRAY4,$47,,$08($C3C9-$C4CF-$02-$40){,,$40,$50}(feedle-4)
-| #UDGARRAY4,$47,,$08($C50B-$C611-$02-$40){,,$40,$50}(feedle-5)
-| #UDGARRAY4,$47,,$08($C64D-$C753-$02-$40){,,$40,$50}(feedle-6) }
+{ #UDGARRAY$04,$47,,$08($C003-$C109-$02-$40){,,$40,$50}(feedle-1*)
+| #UDGARRAY$04,$47,,$08($C145-$C24B-$02-$40){,,$40,$50}(feedle-2*)
+| #UDGARRAY$04,$47,,$08($C287-$C38D-$02-$40){,,$40,$50}(feedle-3)
+| #UDGARRAY$04,$47,,$08($C3C9-$C4CF-$02-$40){,,$40,$50}(feedle-4)
+| #UDGARRAY$04,$47,,$08($C50B-$C611-$02-$40){,,$40,$50}(feedle-5)
+| #UDGARRAY$04,$47,,$08($C64D-$C753-$02-$40){,,$40,$50}(feedle-6) }
 UDGTABLE#
 #POPS
 
@@ -143,12 +143,12 @@ The six frames at #R$C78D@bank4(Graphics_Chain).
 
 #PUSHS #BANK4
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY5,$47,,$0A($C790-$C928-$02-$50){,,$50,$60}(chain-1*)
-| #UDGARRAY5,$47,,$0A($C972-$CB0A-$02-$50){,,$50,$60}(chain-2*)
-| #UDGARRAY5,$47,,$0A($CB54-$CCEC-$02-$50){,,$50,$60}(chain-3)
-| #UDGARRAY5,$47,,$0A($CD36-$CECE-$02-$50){,,$50,$60}(chain-4)
-| #UDGARRAY5,$47,,$0A($CF18-$D0B0-$02-$50){,,$50,$60}(chain-5)
-| #UDGARRAY5,$47,,$0A($D0FA-$D292-$02-$50){,,$50,$60}(chain-6) }
+{ #UDGARRAY$05,$47,,$0A($C790-$C928-$02-$50){,,$50,$60}(chain-1*)
+| #UDGARRAY$05,$47,,$0A($C972-$CB0A-$02-$50){,,$50,$60}(chain-2*)
+| #UDGARRAY$05,$47,,$0A($CB54-$CCEC-$02-$50){,,$50,$60}(chain-3)
+| #UDGARRAY$05,$47,,$0A($CD36-$CECE-$02-$50){,,$50,$60}(chain-4)
+| #UDGARRAY$05,$47,,$0A($CF18-$D0B0-$02-$50){,,$50,$60}(chain-5)
+| #UDGARRAY$05,$47,,$0A($D0FA-$D292-$02-$50){,,$50,$60}(chain-6) }
 UDGTABLE#
 #POPS
 
@@ -163,12 +163,12 @@ The six frames at #R$E634@bank3(Graphics_Club).
 
 #PUSHS #BANK3
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY5,$47,,$0A($E637-$E77F-$02-$50){,,$50,$4A}(club-1*)
-| #UDGARRAY5,$47,,$0A($E7AC-$E8F4-$02-$50){,,$50,$4A}(club-2*)
-| #UDGARRAY5,$47,,$0A($E921-$E9C9-$02-$50){,,$50,$2C}(club-3)
-| #UDGARRAY6,$47,,$0C($EA00-$EB2A-$02-$60){,,$60,$40}(club-4)
-| #UDGARRAY5,$47,,$0A($EB83-$EC7B-$02-$50){,,$50,$40}(club-5)
-| #UDGARRAY5,$47,,$0A($ECC6-$EDBE-$02-$50){,,$50,$3A}(club-6) }
+{ #UDGARRAY$05,$47,,$0A($E637-$E77F-$02-$50){,,$50,$4A}(club-1*)
+| #UDGARRAY$05,$47,,$0A($E7AC-$E8F4-$02-$50){,,$50,$4A}(club-2*)
+| #UDGARRAY$05,$47,,$0A($E921-$E9C9-$02-$50){,,$50,$2C}(club-3)
+| #UDGARRAY$06,$47,,$0C($EA00-$EB2A-$02-$60){,,$60,$40}(club-4)
+| #UDGARRAY$05,$47,,$0A($EB83-$EC7B-$02-$50){,,$50,$40}(club-5)
+| #UDGARRAY$05,$47,,$0A($ECC6-$EDBE-$02-$50){,,$50,$3A}(club-6) }
 UDGTABLE#
 #POPS
 
@@ -183,12 +183,12 @@ The six frames at #R$EDE8@bank3(Graphics_Fan).
 
 #PUSHS #BANK3
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY5,$47,,$0A($EDEB-$EF33-$02-$50){,,$50,$4A}(fan-1*)
-| #UDGARRAY5,$47,,$0A($EF60-$F0A8-$02-$50){,,$50,$4A}(fan-2*)
-| #UDGARRAY5,$47,,$0A($F0D5-$F12D-$02-$50){,,$50,$20}(fan-3)
-| #UDGARRAY5,$47,,$0A($F178-$F2C0-$02-$50){,,$50,$4A}(fan-4)
-| #UDGARRAY5,$47,,$0A($F2ED-$F435-$02-$50){,,$50,$4A}(fan-5)
-| #UDGARRAY5,$47,,$0A($F462-$F5AA-$02-$50){,,$50,$4A}(fan-6) }
+{ #UDGARRAY$05,$47,,$0A($EDEB-$EF33-$02-$50){,,$50,$4A}(fan-1*)
+| #UDGARRAY$05,$47,,$0A($EF60-$F0A8-$02-$50){,,$50,$4A}(fan-2*)
+| #UDGARRAY$05,$47,,$0A($F0D5-$F12D-$02-$50){,,$50,$20}(fan-3)
+| #UDGARRAY$05,$47,,$0A($F178-$F2C0-$02-$50){,,$50,$4A}(fan-4)
+| #UDGARRAY$05,$47,,$0A($F2ED-$F435-$02-$50){,,$50,$4A}(fan-5)
+| #UDGARRAY$05,$47,,$0A($F462-$F5AA-$02-$50){,,$50,$4A}(fan-6) }
 UDGTABLE#
 #POPS
 
@@ -203,12 +203,12 @@ The six frames at #R$F5D4@bank3(Graphics_Sword).
 
 #PUSHS #BANK3
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY5,$47,,$0A($F5D7-$F71F-$02-$50){,,$50,$4C}(sword-1*)
-| #UDGARRAY5,$47,,$0A($F756-$F89E-$02-$50){,,$50,$4C}(sword-2*)
-| #UDGARRAY5,$47,,$0A($F8D5-$F97D-$02-$50){,,$50,$2A}(sword-3)
-| #UDGARRAY6,$47,,$0C($F9AA-$FB34-$02-$60){,,$60,$46}(sword-4)
-| #UDGARRAY6,$47,,$0C($FB51-$FC7B-$02-$60){,,$60,$40}(sword-5)
-| #UDGARRAY6,$47,,$0C($FCD4-$FDFE-$02-$60){,,$60,$3E}(sword-6) }
+{ #UDGARRAY$05,$47,,$0A($F5D7-$F71F-$02-$50){,,$50,$4C}(sword-1*)
+| #UDGARRAY$05,$47,,$0A($F756-$F89E-$02-$50){,,$50,$4C}(sword-2*)
+| #UDGARRAY$05,$47,,$0A($F8D5-$F97D-$02-$50){,,$50,$2A}(sword-3)
+| #UDGARRAY$06,$47,,$0C($F9AA-$FB34-$02-$60){,,$60,$46}(sword-4)
+| #UDGARRAY$06,$47,,$0C($FB51-$FC7B-$02-$60){,,$60,$40}(sword-5)
+| #UDGARRAY$06,$47,,$0C($FCD4-$FDFE-$02-$60){,,$60,$3E}(sword-6) }
 UDGTABLE#
 #POPS
 
@@ -223,12 +223,12 @@ The six frames at #R$D2D9@bank4(Graphics_Tonfun).
 
 #PUSHS #BANK4
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY5,$47,,$0A($D2DC-$D424-$02-$50){,,$50,$4E}(tonfun-1*)
-| #UDGARRAY5,$47,,$0A($D465-$D5AD-$02-$50){,,$50,$4E}(tonfun-2*)
-| #UDGARRAY5,$47,,$0A($D5EE-$D696-$02-$50){,,$50,$2A}(tonfun-3)
-| #UDGARRAY5,$47,,$0A($D6C3-$D80B-$02-$50){,,$50,$4E}(tonfun-4)
-| #UDGARRAY6,$47,,$0C($D84C-$D9D6-$02-$60){,,$60,$44}(tonfun-5)
-| #UDGARRAY6,$47,,$0C($D9E7-$DB11-$02-$60){,,$60,$40}(tonfun-6) }
+{ #UDGARRAY$05,$47,,$0A($D2DC-$D424-$02-$50){,,$50,$4E}(tonfun-1*)
+| #UDGARRAY$05,$47,,$0A($D465-$D5AD-$02-$50){,,$50,$4E}(tonfun-2*)
+| #UDGARRAY$05,$47,,$0A($D5EE-$D696-$02-$50){,,$50,$2A}(tonfun-3)
+| #UDGARRAY$05,$47,,$0A($D6C3-$D80B-$02-$50){,,$50,$4E}(tonfun-4)
+| #UDGARRAY$06,$47,,$0C($D84C-$D9D6-$02-$60){,,$60,$44}(tonfun-5)
+| #UDGARRAY$06,$47,,$0C($D9E7-$DB11-$02-$60){,,$60,$40}(tonfun-6) }
 UDGTABLE#
 #POPS
 
@@ -242,8 +242,8 @@ UDGTABLE#
 Drawn by #R$B423 at each side of the stage where Feedle is the opponent.
 
 #UDGTABLE(default,centre,centre)
-{ #UDGARRAY5,$47,,$06($A21C-$A2E0-$01-$30){,,$50,$50}(rock-left)
-| #UDGARRAY5,$47,,$06($A30D-$A3D1-$01-$30){,,$50,$50}(rock-right) }
+{ #UDGARRAY$05,$47,,$06($A21C-$A2E0-$01-$30){,,$50,$50}(rock-left)
+| #UDGARRAY$05,$47,,$06($A30D-$A3D1-$01-$30){,,$50,$50}(rock-right) }
 UDGTABLE#
 
 [Graphics:projectiles:Projectiles]
@@ -279,6 +279,6 @@ Shown by #R$F195@bank7(ReadControls), for whether the fire button punches or
 kicks.
 
 #UDGTABLE(default,centre,centre)
-{ #UDGARRAY4,$47,,$04($FBDB-$FBFE-$01-$20)(attack-1)
-| #UDGARRAY4,$47,,$04($FC1B-$FC3E-$01-$20)(attack-2) }
+{ #UDGARRAY$04,$47,,$04($FBDB-$FBFE-$01-$20)(attack-1)
+| #UDGARRAY$04,$47,,$04($FC1B-$FC3E-$01-$20)(attack-2) }
 UDGTABLE#

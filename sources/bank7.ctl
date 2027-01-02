@@ -1,10 +1,10 @@
-; Copyright Imagine Software 1986, Konami, 2026 ArcadeGeek LTD.
+; Copyright Imagine Software 1986, Konami, 2027 ArcadeGeek LTD.
 ; This is RAM bank 7, which is paged in at $C000.
 
 > $C000 @org=$C000
 > $C000 @writer=:linking.YieArKungFuAsmWriter
-> $C000 @expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
-> $C000 @expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
+> $C000 @expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
+> $C000 @expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
 > $C000 @expand=#DEF(#BOOT #PUSHS #SIM(start=$A8E8,stop=$A910)#SIM(start=$A913,stop=$A91B)#SIM(start=$AACE,stop=$AAE8))
 > $C000 @remote=bank3:$C000,$C1D9,$C49B,$C674,$C7B7
 > $C000 @remote=bank3:$C8AA,$CA1F,$CC41,$CDB6,$CF17
@@ -22,7 +22,7 @@
 > $C000 @remote=main:$AAAF
 > $C000 @remote=main:$AACE
 > $C000 @remote=main:$AAE9
-> $C000 @remote=main:$AB40
+> $C000 @remote=main:$AB40,$AB53
 > $C000 @remote=main:$AB9B
 > $C000 @remote=main:$B009
 > $C000 @remote=main:$B895,$B89E,$B897,$B899
@@ -48,7 +48,7 @@ t $DCB4 Message: Time Out
 @ $DCB4 label=Message_TimeOut
 D $DCB4 Printed when the time for a fight runs out.
 B $DCB4,$02 Row and column.
-  $DCB6,$0A #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(time-out-1)
+  $DCB6,$0A #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(time-out-1)
 B $DCC0,$01 Terminator.
 
 t $DCC1 Messages: Game Over
@@ -60,71 +60,71 @@ E $DCC1 View the equivalent data in;
 . { #YAKFTWO$B29D }
 . LIST#
 B $DCC1,$02 Row and column.
-  $DCC3,$0A #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(game-over-1)
+  $DCC3,$0A #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(game-over-1)
 B $DCCD,$01 New position.
 B $DCCE,$02 Row and column.
-  $DCD0,$08 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$08)))(game-over-2)
+  $DCD0,$08 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$08)))(game-over-2)
 B $DCD8,$01 Terminator.
 
 t $DCD9 Messages: High Score Table
 @ $DCD9 label=Messages_HighScoreTable
 D $DCD9 The table of high scores, which #R$F940 adds new names and scores to.
 B $DCD9,$02 Row and column.
-  $DCDB,$13 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$13)))(high-scores-1)
+  $DCDB,$13 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$13)))(high-scores-1)
 B $DCEE,$01 New position.
 B $DCEF,$02 Row and column.
-  $DCF1,$0D #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(high-scores-2)
+  $DCF1,$0D #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(high-scores-2)
 B $DCFE,$01 New position.
 B $DCFF,$02 Row and column.
-  $DD01,$08 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$08)))(high-scores-3)
+  $DD01,$08 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$08)))(high-scores-3)
 B $DD09,$01 New position.
 B $DD0A,$02 Row and column.
-  $DD0C,$0D #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(high-scores-4)
+  $DD0C,$0D #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(high-scores-4)
 B $DD19,$01 New position.
 B $DD1A,$02 Row and column.
-  $DD1C,$08 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$08)))(high-scores-5)
+  $DD1C,$08 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$08)))(high-scores-5)
 B $DD24,$01 New position.
 B $DD25,$02 Row and column.
-  $DD27,$0D #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(high-scores-6)
+  $DD27,$0D #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(high-scores-6)
 B $DD34,$01 New position.
 B $DD35,$02 Row and column.
-  $DD37,$08 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$08)))(high-scores-7)
+  $DD37,$08 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$08)))(high-scores-7)
 B $DD3F,$01 New position.
 B $DD40,$02 Row and column.
-  $DD42,$0D #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(high-scores-8)
+  $DD42,$0D #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(high-scores-8)
 B $DD4F,$01 New position.
 B $DD50,$02 Row and column.
-  $DD52,$08 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$08)))(high-scores-9)
+  $DD52,$08 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$08)))(high-scores-9)
 B $DD5A,$01 New position.
 B $DD5B,$02 Row and column.
-  $DD5D,$0D #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(high-scores-10)
+  $DD5D,$0D #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(high-scores-10)
 B $DD6A,$01 New position.
 B $DD6B,$02 Row and column.
-  $DD6D,$08 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$08)))(high-scores-11)
+  $DD6D,$08 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$08)))(high-scores-11)
 B $DD75,$01 New position.
 B $DD76,$02 Row and column.
-  $DD78,$0D #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(high-scores-12)
+  $DD78,$0D #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(high-scores-12)
 B $DD85,$01 New position.
 B $DD86,$02 Row and column.
-  $DD88,$08 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$08)))(high-scores-13)
+  $DD88,$08 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$08)))(high-scores-13)
 B $DD90,$01 New position.
 B $DD91,$02 Row and column.
-  $DD93,$0D #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(high-scores-14)
+  $DD93,$0D #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(high-scores-14)
 B $DDA0,$01 New position.
 B $DDA1,$02 Row and column.
-  $DDA3,$08 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$08)))(high-scores-15)
+  $DDA3,$08 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$08)))(high-scores-15)
 B $DDAB,$01 New position.
 B $DDAC,$02 Row and column.
-  $DDAE,$0D #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(high-scores-16)
+  $DDAE,$0D #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(high-scores-16)
 B $DDBB,$01 New position.
 B $DDBC,$02 Row and column.
-  $DDBE,$08 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$08)))(high-scores-17)
+  $DDBE,$08 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$08)))(high-scores-17)
 B $DDC6,$01 New position.
 B $DDC7,$02 Row and column.
-  $DDC9,$16 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$16)))(high-scores-18)
+  $DDC9,$16 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$16)))(high-scores-18)
 B $DDDF,$01 New position.
 B $DDE0,$02 Row and column.
-  $DDE2,$1C #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$1C)))(high-scores-19)
+  $DDE2,$1C #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$1C)))(high-scores-19)
 B $DDFE,$01 Terminator.
 
 t $DDFF Dropped High Score
@@ -157,28 +157,28 @@ E $DE3C View the equivalent data in;
 . { #YAKFTWO$B3B3 }
 . LIST#
 B $DE3C,$02 Row and column.
-  $DE3E,$12 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$12)))(menu-1)
+  $DE3E,$12 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$12)))(menu-1)
 B $DE50,$01 New position.
 B $DE51,$02 Row and column.
-  $DE53,$12 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$12)))(menu-2)
+  $DE53,$12 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$12)))(menu-2)
 B $DE65,$01 New position.
 B $DE66,$02 Row and column.
-  $DE68,$0A #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(menu-3)
+  $DE68,$0A #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(menu-3)
 B $DE72,$01 New position.
 B $DE73,$02 Row and column.
-  $DE75,$13 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$13)))(menu-4)
+  $DE75,$13 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$13)))(menu-4)
 B $DE88,$01 New position.
 B $DE89,$02 Row and column.
-  $DE8B,$13 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$13)))(menu-5)
+  $DE8B,$13 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$13)))(menu-5)
 B $DE9E,$01 New position.
 B $DE9F,$02 Row and column.
-  $DEA1,$0F #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0F)))(menu-6)
+  $DEA1,$0F #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0F)))(menu-6)
 B $DEB0,$01 New position.
 B $DEB1,$02 Row and column.
-  $DEB3,$0E #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0E)))(menu-7)
+  $DEB3,$0E #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0E)))(menu-7)
 B $DEC1,$01 New position.
 B $DEC2,$02 Row and column.
-  $DEC4,$0D #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(menu-8)
+  $DEC4,$0D #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(menu-8)
 B $DED1,$01 Terminator.
 
 w $DED2 Table: Opponent Names
@@ -196,37 +196,37 @@ E $DEE8 View the equivalent data in;
 . { #YAKFTWO$ACF0 }
 . LIST#
 B $DEE8,$02 Row and column.
-  $DEEA,$06 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-1)
+  $DEEA,$06 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-1)
 B $DEF0,$01 Terminator.
 B $DEF1,$02 Row and column.
-  $DEF3,$06 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-2)
+  $DEF3,$06 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-2)
 B $DEF9,$01 Terminator.
 B $DEFA,$02 Row and column.
-  $DEFC,$06 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-3)
+  $DEFC,$06 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-3)
 B $DF02,$01 Terminator.
 B $DF03,$02 Row and column.
-  $DF05,$06 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-4)
+  $DF05,$06 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-4)
 B $DF0B,$01 Terminator.
 B $DF0C,$02 Row and column.
-  $DF0E,$06 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-5)
+  $DF0E,$06 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-5)
 B $DF14,$01 Terminator.
 B $DF15,$02 Row and column.
-  $DF17,$06 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-6)
+  $DF17,$06 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-6)
 B $DF1D,$01 Terminator.
 B $DF1E,$02 Row and column.
-  $DF20,$06 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-7)
+  $DF20,$06 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-7)
 B $DF26,$01 Terminator.
 B $DF27,$02 Row and column.
-  $DF29,$06 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-8)
+  $DF29,$06 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-8)
 B $DF2F,$01 Terminator.
 B $DF30,$02 Row and column.
-  $DF32,$06 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-9)
+  $DF32,$06 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-9)
 B $DF38,$01 Terminator.
 B $DF39,$02 Row and column.
-  $DF3B,$06 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-10)
+  $DF3B,$06 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-10)
 B $DF41,$01 Terminator.
 B $DF42,$02 Row and column.
-  $DF44,$06 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(opponent-11)
+  $DF44,$06 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(opponent-11)
 B $DF4A,$01 Terminator.
 
 b $DF4B Graphics: Projectiles
@@ -724,7 +724,7 @@ N $E2D1 #HTML(#AUDIO0(jump.wav)(#INCLUDE(Jump)))
   $E2D1,$01 Fetch the height.
   $E2D2,$02,b$01 Set bit 0, so that the counter is never zero.
   $E2D4,$01 Use this to count how many times the speaker moves.
-  $E2D5,$01 Start with the speaker off and a black border.
+  $E2D5,$01 Start with the speaker off, and a border of #INK$00.
 @ $E2D6 label=MakeJumpSound_Loop
   $E2D6,$02,b$01 Flip the speaker bit.
   $E2D8,$02 Send it to the speaker.
@@ -2033,7 +2033,7 @@ N $EC32 Keep going until they reach the edge.
   $EC32,$01 Stash the position on the stack.
   $EC33,$05 Move #N$08 pixels, using #R$E1A7. The attacker has already been
 . turned around, so this is away from the player.
-  $EC38,$01 Restore the height from the stack.
+  $EC38,$01 Restore the position from the stack.
   $EC39,$04 Call #R$E090 with the new position.
   $EC3D,$05 Return if *#R$BAE0@main(Edge_Flag) shows that they aren't at the
 . edge of the screen.
@@ -3098,7 +3098,8 @@ N $F396 Move on to the next fan.
 . have been moved.
 N $F39D Choose the next frame, so that the fans spin.
   $F39D,$0A Add one to *#R$F680, and go back to #N$02 if it has reached #N$07.
-. This should be #N($06), as frame #N$06 is past the end of the graphics.
+. This should be #N($06), as frame #N$06 is past the end of the graphics. See
+. #LINK(GraphicGlitches#the_broken_fan)(The Broken Fan).
 N $F3A7 Draw the fans.
 @ $F3A7 label=MoveFans_SetFrame
   $F3A7,$03 Write the frame to *#R$F680.
@@ -3127,7 +3128,7 @@ E $F3F0 View the equivalent code in;
 . { #YAKFTWO$B203 }
 . LIST#
 N $F3F0 #UDGTABLE
-. { #BOOT#SIM(start=$B34C,stop=$B377)#SIM(start=$ABAA,stop=$ABB2,execint=1)#SIM(start=$ABB2,stop=$AC4D,execint=1)#SIM(start=$AC9A,stop=$AC9D)#SCR$02,$00,$00,$20,$18,$C000,$D800(game-over)#POPS }
+. { #BOOT#SIM(start=$B34C,stop=$B377)#SIM(start=$ABAA,stop=$ABB2,execint=$01)#SIM(start=$ABB2,stop=$AC4D,execint=$01)#SIM(start=$AC9A,stop=$AC9D)#SCR$02,$00,$00,$20,$18,$C000,$D800(game-over)#POPS }
 . UDGTABLE#
   $F3F0,$03 Fetch *#R$BDCF@main(Current_Bank).
   $F3F3,$03 Use the second screen.
@@ -3522,16 +3523,16 @@ D $F6CC The character for each key, with #N$05 keys in each row of the
 . be chosen have a number from #N$01 to #N$04 instead.
 B $F6CC,$01 SPACE.
 B $F6CD,$01 SYMBOL SHIFT.
-  $F6CE,$03 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$03)))(key-names-1)
+  $F6CE,$03 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$03)))(key-names-1)
 B $F6D1,$01 ENTER.
-  $F6D2,$04 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$04)))(key-names-2)
-  $F6D6,$05 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$05)))(key-names-3)
-  $F6DB,$05 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$05)))(key-names-4)
-  $F6E0,$05 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$05)))(key-names-5)
-  $F6E5,$05 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$05)))(key-names-6)
-  $F6EA,$05 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$05)))(key-names-7)
+  $F6D2,$04 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$04)))(key-names-2)
+  $F6D6,$05 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$05)))(key-names-3)
+  $F6DB,$05 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$05)))(key-names-4)
+  $F6E0,$05 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$05)))(key-names-5)
+  $F6E5,$05 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$05)))(key-names-6)
+  $F6EA,$05 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$05)))(key-names-7)
 B $F6EF,$01 CAPS SHIFT.
-  $F6F0,$04 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$04)))(key-names-8)
+  $F6F0,$04 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$04)))(key-names-8)
 
 g $F6F4 Chosen Keys
 @ $F6F4 label=Chosen_Keys
@@ -3553,49 +3554,49 @@ E $F70F View the equivalent data in;
 . { #YAKF$AD42 }
 . LIST#
 B $F70F,$02 Row and column.
-  $F711,$0E #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0E)))(redefine-1)
+  $F711,$0E #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0E)))(redefine-1)
 B $F71F,$01 Terminator.
 B $F720,$02 Row and column.
-  $F722,$0A #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(redefine-2)
+  $F722,$0A #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(redefine-2)
 B $F72C,$01 Terminator.
 B $F72D,$02 Row and column.
-  $F72F,$0A #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(redefine-3)
+  $F72F,$0A #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(redefine-3)
 B $F739,$01 Terminator.
 B $F73A,$02 Row and column.
-  $F73C,$0A #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(redefine-4)
+  $F73C,$0A #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(redefine-4)
 B $F746,$01 Terminator.
 B $F747,$02 Row and column.
-  $F749,$0A #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(redefine-5)
+  $F749,$0A #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(redefine-5)
 B $F753,$01 Terminator.
 B $F754,$02 Row and column.
-  $F756,$0A #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(redefine-6)
+  $F756,$0A #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(redefine-6)
 B $F760,$01 Terminator.
 B $F761,$02 Row and column.
-  $F763,$0A #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(redefine-7)
+  $F763,$0A #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(redefine-7)
 B $F76D,$01 Terminator.
 B $F76E,$02 Row and column.
-  $F770,$0A #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(redefine-8)
+  $F770,$0A #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(redefine-8)
 B $F77A,$01 Terminator.
 B $F77B,$02 Row and column.
-  $F77D,$0A #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(redefine-9)
+  $F77D,$0A #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(redefine-9)
 B $F787,$01 Terminator.
 B $F788,$02 Row and column.
-  $F78A,$0A #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0A)))(redefine-10)
+  $F78A,$0A #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0A)))(redefine-10)
 B $F794,$01 Terminator.
 B $F795,$02 Row and column.
-  $F797,$0E #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0E)))(redefine-11)
+  $F797,$0E #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0E)))(redefine-11)
 B $F7A5,$01 Terminator.
 B $F7A6,$02 Row and column.
-  $F7A8,$0E #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0E)))(redefine-12)
+  $F7A8,$0E #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0E)))(redefine-12)
 B $F7B6,$01 Terminator.
 B $F7B7,$02 Row and column.
-  $F7B9,$0E #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0E)))(redefine-13)
+  $F7B9,$0E #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0E)))(redefine-13)
 B $F7C7,$01 Terminator.
 B $F7C8,$02 Row and column.
-  $F7CA,$0E #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0E)))(redefine-14)
+  $F7CA,$0E #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0E)))(redefine-14)
 B $F7D8,$01 Terminator.
 B $F7D9,$02 Row and column.
-  $F7DB,$0E #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0E)))(redefine-15)
+  $F7DB,$0E #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0E)))(redefine-15)
 B $F7E9,$01 Terminator.
 
 t $F7EA Message: Chosen Key
@@ -3604,7 +3605,7 @@ D $F7EA Prints a key next to the name of its control. #R$F7F8 writes the row and
 . the character here.
 B $F7EA,$02 Row and column.
 @ $F7EC label=Message_ChosenKey_Character
-  $F7EC,$01 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$01)))(key-1)
+  $F7EC,$01 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$01)))(key-1)
 B $F7ED,$01 Terminator.
 
 w $F7EE Table: Key Errors
@@ -3622,11 +3623,12 @@ E $F7F8 View the equivalent code in;
 . { #YAKF$B822 }
 . LIST#
 N $F7F8 #UDGTABLE
-. { #BOOT#SIM(start=$F7F8,stop=$F828,execint=1)#SCR$02(redefine-keys)#POPS }
+. { #BOOT#SIM(start=$F7F8,stop=$F828,execint=$01)#SCR$02(redefine-keys)#POPS }
 . UDGTABLE#
   $F7F8,$03 Call #R$AAAF@main(WipeScreen).
   $F7FB,$05 Write row #N$14 to *#R$F7EA, which is two rows above the first key.
-  $F800,$06 Alter #R$AB40@main(PrintText) so that it prints on the first screen.
+  $F800,$06 Alter #R$AB53@main(PrintText_Screen) so that
+. #R$AB40@main(PrintText) prints on the first screen.
   $F806,$0D Clear all #N$09 keys at #R$F6F4.
   $F813,$06 Print "PRESS KEY FOR" from #R$F70F, using #R$AB40@main(PrintText).
   $F819,$02 Set a counter for #N$09 controls, starting with up left.
@@ -3714,7 +3716,7 @@ D $F8B1 Tells the player why they can't use a key, makes a buzz and then asks
 . for a key again.
 R $F8B1 A Reason, which is #N$01 to #N$04 for a key with another job or #N$05 for one which has already been chosen
 N $F8B1 #UDGTABLE
-. { #BOOT#SIM(start=$F7F8,stop=$F828,execint=1)#SIM(start=$F8B1,stop=$F8C1,a=$05)#SCR$02(key-error)#POPS }
+. { #BOOT#SIM(start=$F7F8,stop=$F828,execint=$01)#SIM(start=$F8B1,stop=$F8C1,a=$05)#SCR$02(key-error)#POPS }
 . UDGTABLE#
   $F8B1,$0D Fetch the address of the message from #R$F7EE.
   $F8BE,$03 Call #R$AB40@main(PrintText).
@@ -3823,7 +3825,7 @@ D $F940 Puts a score in the high score table if it is high enough, then lets the
 . player enter their name. The lowest entry has a score of #N($01), so a score
 . of zero never gets in.
 N $F940 #UDGTABLE
-. { #BOOT#SIM(start=$B34C,stop=$B377)#POKES$BE41,$33;$BE42,$32#SIM(start=$F91F,stop=$F9D6,execint=1)#SCR$02(enter-high-score)#POPS }
+. { #BOOT#SIM(start=$B34C,stop=$B377)#POKES$BE41,$33;$BE42,$32#SIM(start=$F91F,stop=$F9D6,execint=$01)#SCR$02(enter-high-score)#POPS }
 . UDGTABLE#
   $F940,$02 Set a counter for #N$08 entries in the table.
 N $F942 Compare the score with the next entry, starting at the bottom of the
@@ -3979,11 +3981,11 @@ D $FA71 The first #N$04 bytes are a message, which #R$F940 prints to show the
 . is a dash.
   $FA74,$01 Terminator.
 @ $FA75 label=NameEntry_ScoreAddress
-  $FA75,$02 Address of the score in the table, but nothing reads this.
+W $FA75,$02 Address of the score in the table, but nothing reads this.
 @ $FA77 label=NameEntry_LetterAddress
-  $FA77,$02 Address of the letter in the table.
+W $FA77,$02 Address of the letter in the table.
 @ $FA79 label=NameEntry_PlayerScore
-  $FA79,$02 Address of the score for this player.
+W $FA79,$02 Address of the score for this player.
 
 b $FA7B Font
 @ $FA7B label=Font
@@ -3999,8 +4001,8 @@ E $FBDB View the equivalent data in;
 . #LIST
 . { #YAKF$7B90 }
 . LIST#
-  $FBDB,$40,$04 #UDGARRAY4,$47,,$04($FBDB-$FBFE-$01-$20)(attack-1)
-  $FC1B,$40,$04 #UDGARRAY4,$47,,$04($FC1B-$FC3E-$01-$20)(attack-2)
+  $FBDB,$40,$04 #UDGARRAY$04,$47,,$04($FBDB-$FBFE-$01-$20)(attack-1)
+  $FC1B,$40,$04 #UDGARRAY$04,$47,,$04($FC1B-$FC3E-$01-$20)(attack-2)
 
 u $FC5B
 B $FC5B,$03A5,$10

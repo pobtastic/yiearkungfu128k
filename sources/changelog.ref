@@ -1,7 +1,14 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 [Page:Changelog]
 SectionType=BulletPoints
+
+[Changelog:20270102]
+-
+
+- Corrected the limit in the tape loader test at #R$A672.
+- Corrected the length of the interrupt table at #R$A8E8.
+- Changed the name entry addresses at #R$FA75@bank7 from bytes to words.
 
 [Changelog:20261225]
 -

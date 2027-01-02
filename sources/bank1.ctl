@@ -1,10 +1,10 @@
-; Copyright Imagine Software 1986, Konami, 2026 ArcadeGeek LTD.
+; Copyright Imagine Software 1986, Konami, 2027 ArcadeGeek LTD.
 ; This is RAM bank 1, which is paged in at $C000.
 
 > $C000 @org=$C000
 > $C000 @bank=1
 > $C000 @expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
-> $C000 @expand=#DEF(#TUNE(start,frames)(name) #PUSHS #SIM(start=$C02A,stop=$C04D,sp=$8100)#SIM(start=$start,stop=$C11F)#POKES$FEFF,$58;$8000,$FB;$8001,$76;$8002,$0B;$8003,$78;$8004,$B1;$8005,$20;$8006,$F9#SIM(bc=$frames)#HTML(#AUDIO(sim=1,start=$8000,stop=$8007,execint=1,ay=1)($name.wav))#POPS)
+> $C000 @expand=#DEF(#TUNE(start,frames)(name) #PUSHS #SIM(start=$C02A,stop=$C04D,sp=$8100)#SIM(start=$start,stop=$C11F)#POKES$FEFF,$58;$8000,$FB;$8001,$76;$8002,$0B;$8003,$78;$8004,$B1;$8005,$20;$8006,$F9#SIM(bc=$frames)#HTML(#AUDIO(sim=$01,start=$8000,stop=$8007,execint=$01,ay=$01)($name.wav))#POPS)
 
 c $C000 Jump Table: Music
 @ $C000 label=JumpTable_Music
@@ -1009,7 +1009,7 @@ D $CA35 Where the music for each of the three channels starts. The spare word
 b $CA7B Music: First Fight
 @ $CA7B label=Music_FirstFight
 D $CA7B Tune #N($00), for a fight against one of the first five opponents.
-N $CA7B #TUNE($C0A2,640)(first-fight)
+N $CA7B #TUNE($C0A2,$0280)(first-fight)
 N $CA7B Channel one.
   $CA7B,$03 Use the note lengths at #R$CC19.
   $CA7E,$03 Use the envelope at #R$CC07.
@@ -1069,7 +1069,7 @@ N $CC19 Note lengths, in steps of #N$05 frames apart from the last four.
 b $CC39 Music: Second Fight
 @ $CC39 label=Music_SecondFight
 D $CC39 Tune #N($01), for a fight against one of the other opponents.
-N $CC39 #TUNE($C0A5,560)(second-fight)
+N $CC39 #TUNE($C0A5,$0230)(second-fight)
 N $CC39 Channel one.
   $CC39,$03 Use the envelope at #R$CC07.
   $CC3C,$03 Use the pitch changes at #R$CBF8.
@@ -1108,7 +1108,7 @@ N $CD3C The music repeats from here.
 b $CDAC Music: High Scores
 @ $CDAC label=Music_HighScores
 D $CDAC Tune #N($02), for the high score table.
-N $CDAC #TUNE($C0A8,320)(high-scores)
+N $CDAC #TUNE($C0A8,$0140)(high-scores)
 N $CDAC Channel one.
   $CDAC,$03 Use the envelope at #R$CC07.
   $CDAF,$03 Use the pitch changes at #R$CBF8.
@@ -1140,7 +1140,7 @@ E $CE70 View the equivalent data in;
 . #LIST
 . { #YAKF$72AD }
 . LIST#
-N $CE70 #TUNE($C0AB,190)(win)
+N $CE70 #TUNE($C0AB,$00BE)(win)
 N $CE70 Channel one.
   $CE70,$03 Use the envelope at #R$CC07.
   $CE73,$03 Use the pitch changes at #R$CBF8.
@@ -1169,7 +1169,7 @@ E $CEE6 View the equivalent data in;
 . #LIST
 . { #YAKF$72E6 }
 . LIST#
-N $CEE6 #TUNE($C0AE,167)(lose)
+N $CEE6 #TUNE($C0AE,$00A7)(lose)
 N $CEE6 Channel one.
   $CEE6,$03 Use the envelope at #R$CC07.
   $CEE9,$03 Use the pitch changes at #R$CBF8.
@@ -1198,7 +1198,7 @@ N $CF4E Note lengths, in steps of #N$04 frames. One near the end is #N$03
 b $CF6E Music: Game Over
 @ $CF6E label=Music_GameOver
 D $CF6E Tune #N($05), for the end of the game.
-N $CF6E #TUNE($C0B1,226)(game-over)
+N $CF6E #TUNE($C0B1,$00E2)(game-over)
 N $CF6E Channel one.
   $CF6E,$03 Use the envelope at #R$CC07.
   $CF71,$03 Use the pitch changes at #R$CBF8.
@@ -1232,7 +1232,7 @@ E $D003 View the equivalent data in;
 . #LIST
 . { #YAKF$7274 }
 . LIST#
-N $D003 #TUNE($C0B4,220)(start-stage)
+N $D003 #TUNE($C0B4,$00DC)(start-stage)
 N $D003 Channel one.
   $D003,$03 Use the envelope at #R$CC07.
   $D006,$03 Use the pitch changes at #R$CBF8.
@@ -1257,7 +1257,7 @@ N $D04F Channel three.
 b $D075 Music: Title Screen
 @ $D075 label=Music_TitleScreen
 D $D075 Tune #N($07), for the title screen.
-N $D075 #TUNE($C0B7,1825)(title-screen)
+N $D075 #TUNE($C0B7,$0721)(title-screen)
 N $D075 Channel one.
   $D075,$03 Use the envelope at #R$D126.
   $D078,$03 Use the pitch changes at #R$CBF8.
@@ -1394,7 +1394,7 @@ N $D266 This phrase is called from the music.
 b $D270 Music: Low Energy
 @ $D270 label=Music_LowEnergy
 D $D270 Tune #N($08), for when the player has #N$03 units of energy left.
-N $D270 #TUNE($C0BA,384)(low-energy)
+N $D270 #TUNE($C0BA,$0180)(low-energy)
 N $D270 Channel one.
   $D270,$03 Play the phrase at #R$D266.
 N $D273 The music repeats from here.

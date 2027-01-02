@@ -1,7 +1,7 @@
 @org=$C000
 @bank=1
 @expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
-@expand=#DEF(#TUNE(start,frames)(name) #PUSHS #SIM(start=$C02A,stop=$C04D,sp=$8100)#SIM(start=$start,stop=$C11F)#POKES$FEFF,$58;$8000,$FB;$8001,$76;$8002,$0B;$8003,$78;$8004,$B1;$8005,$20;$8006,$F9#SIM(bc=$frames)#HTML(#AUDIO(sim=1,start=$8000,stop=$8007,execint=1,ay=1)($name.wav))#POPS)
+@expand=#DEF(#TUNE(start,frames)(name) #PUSHS #SIM(start=$C02A,stop=$C04D,sp=$8100)#SIM(start=$start,stop=$C11F)#POKES$FEFF,$58;$8000,$FB;$8001,$76;$8002,$0B;$8003,$78;$8004,$B1;$8005,$20;$8006,$F9#SIM(bc=$frames)#HTML(#AUDIO(sim=$01,start=$8000,stop=$8007,execint=$01,ay=$01)($name.wav))#POPS)
 
 ; Jump Table: Music
 ;
@@ -1546,7 +1546,7 @@ w$CA35 DEFW $CA7B    ; {#N$00: #R$CA7B.
 ;
 ; .
 ;
-; #TUNE($C0A2,640)(first-fight)
+; #TUNE($C0A2,$0280)(first-fight)
 ; .
 ; Channel one.
 @label=Music_FirstFight
@@ -1687,7 +1687,7 @@ b$CA7B DEFB $8E,$19,$CC                                                     ; Us
 ;
 ; .
 ;
-; #TUNE($C0A5,560)(second-fight)
+; #TUNE($C0A5,$0230)(second-fight)
 ; .
 ; Channel one.
 @label=Music_SecondFight
@@ -1790,7 +1790,7 @@ b$CC39 DEFB $8A,$07,$CC                                                     ; Us
 ;
 ; .
 ;
-; #TUNE($C0A8,320)(high-scores)
+; #TUNE($C0A8,$0140)(high-scores)
 ; .
 ; Channel one.
 @label=Music_HighScores
@@ -1863,7 +1863,7 @@ b$CDAC DEFB $8A,$07,$CC                                                     ; Us
 ;
 ; .
 ;
-; #TUNE($C0AB,190)(win)
+; #TUNE($C0AB,$00BE)(win)
 ; .
 ; Channel one.
 @label=Music_Win
@@ -1939,7 +1939,7 @@ b$CE70 DEFB $8A,$07,$CC                                                     ; Us
 ;
 ; .
 ;
-; #TUNE($C0AE,167)(lose)
+; #TUNE($C0AE,$00A7)(lose)
 ; .
 ; Channel one.
 @label=Music_Lose
@@ -2019,7 +2019,7 @@ b$CEE6 DEFB $8A,$07,$CC                                                     ; Us
 ;
 ; .
 ;
-; #TUNE($C0B1,226)(game-over)
+; #TUNE($C0B1,$00E2)(game-over)
 ; .
 ; Channel one.
 @label=Music_GameOver
@@ -2101,7 +2101,7 @@ b$CF6E DEFB $8A,$07,$CC                                                     ; Us
 ;
 ; .
 ;
-; #TUNE($C0B4,220)(start-stage)
+; #TUNE($C0B4,$00DC)(start-stage)
 ; .
 ; Channel one.
 @label=Music_StartStage
@@ -2177,7 +2177,7 @@ b$D003 DEFB $8A,$07,$CC                                                     ; Us
 ;
 ; .
 ;
-; #TUNE($C0B7,1825)(title-screen)
+; #TUNE($C0B7,$0721)(title-screen)
 ; .
 ; Channel one.
 @label=Music_TitleScreen
@@ -2529,7 +2529,7 @@ b$D075 DEFB $8A,$26,$D1                                                     ; Us
 ;
 ; .
 ;
-; #TUNE($C0BA,384)(low-energy)
+; #TUNE($C0BA,$0180)(low-energy)
 ; .
 ; Channel one.
 @label=Music_LowEnergy

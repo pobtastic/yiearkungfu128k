@@ -1,4 +1,4 @@
-; Copyright Imagine Software 1986, Konami, 2026 ArcadeGeek LTD.
+; Copyright Imagine Software 1986, Konami, 2027 ArcadeGeek LTD.
 ; Label naming is loosely based on Action_ActionName_SubAction e.g.
 ; Print_HighScore_Loop.
 
@@ -13,11 +13,11 @@
 > $4000 @bank=7
 > $4000 @writer=:linking.YieArKungFuAsmWriter
 > $4000 @expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
-> $4000 @expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
-> $4000 @expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
+> $4000 @expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
+> $4000 @expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
 > $4000 @expand=#DEF(#POKE()(anchor,text) #YAKFPOKE($anchor)($text))
 > $4000 @expand=#DEF(#BOOT #PUSHS #SIM(start=$A8E8,stop=$A910)#SIM(start=$A913,stop=$A91B)#SIM(start=$AACE,stop=$AAE8))
-> $4000 @expand=#DEF(#FIGHT #BOOT#SIM(start=$B34C,stop=$B377)#SIM(start=$ABAA,stop=$ABB2,execint=1)#SIM(start=$ABB2,stop=$AC4D,execint=1))
+> $4000 @expand=#DEF(#FIGHT #BOOT#SIM(start=$B34C,stop=$B377)#SIM(start=$ABAA,stop=$ABB2,execint=$01)#SIM(start=$ABB2,stop=$AC4D,execint=$01))
 > $4000 @remote=bank0:$C000
 > $4000 @remote=bank1:$C000,$C006,$C00C,$C00F,$C012,$C018,$C01B,$C021,$C024
 > $4000 @remote=bank1:$C000,$C027
@@ -113,15 +113,16 @@
 
 b $4000 Loading Screen
 @ $4000 label=Loading
-D $4000 #UDGTABLE
-. { =h Yie Ar Kung-Fu 128K Loading Screen. }
-. { #SCR$02(loading) }
-. UDGTABLE#
+D $4000 Shown while the game loads, and again as the title screen.
 E $4000 View the equivalent data in;
 . #LIST
 . { #YAKF$4000 }
 . { #YAKFTWO$4000 }
 . LIST#
+N $4000 #UDGTABLE
+. { =h Yie Ar Kung-Fu 128K Loading Screen. }
+. { #SCR$02(loading) }
+. UDGTABLE#
   $4000,$1800,$20 Pixels.
   $5800,$0300,$20 Attributes.
 
@@ -176,133 +177,153 @@ E $8100 View the equivalent data in;
 N $8100 Frame #N$00.
   $8100,$01 Width in bytes.
   $8101,$01 Height.
-  $8102,$0172,$0A #UDGARRAY5,$47,,$0A($8103-$824B-$02-$50){,,$50,$4A}(oolong-1)
+  $8102,$0172,$0A
+. #UDGARRAY$05,$47,,$0A($8103-$824B-$02-$50){,,$50,$4A}(oolong-1)
   $8274,$01 Unused.
 N $8275 Frame #N$01.
 @ $8275 label=Graphics_Oolong_FrameOne
   $8275,$01 Width in bytes.
   $8276,$01 Height.
-  $8277,$0172,$0A #UDGARRAY5,$47,,$0A($8278-$83C0-$02-$50){,,$50,$4A}(oolong-2)
+  $8277,$0172,$0A
+. #UDGARRAY$05,$47,,$0A($8278-$83C0-$02-$50){,,$50,$4A}(oolong-2)
   $83E9,$01 Unused.
 N $83EA Frame #N$02.
 @ $83EA label=Graphics_Oolong_FrameTwo
   $83EA,$01 Width in bytes.
   $83EB,$01 Height.
-  $83EC,$DC,$0A #UDGARRAY5,$47,,$0A($83ED-$8495-$02-$50){,,$50,$2C}(oolong-3)
+  $83EC,$DC,$0A #UDGARRAY$05,$47,,$0A($83ED-$8495-$02-$50){,,$50,$2C}(oolong-3)
   $84C8,$01 Unused.
 N $84C9 Frame #N$03.
 @ $84C9 label=Graphics_Oolong_FrameThree
   $84C9,$01 Width in bytes.
   $84CA,$01 Height.
-  $84CB,$D2,$0A #UDGARRAY5,$47,,$0A($84CC-$8574-$02-$50){,,$50,$2A}(oolong-4)
+  $84CB,$D2,$0A #UDGARRAY$05,$47,,$0A($84CC-$8574-$02-$50){,,$50,$2A}(oolong-4)
   $859D,$01 Unused.
 N $859E Frame #N$04.
 @ $859E label=Graphics_Oolong_FrameFour
   $859E,$01 Width in bytes.
   $859F,$01 Height.
-  $85A0,$0104,$0A #UDGARRAY5,$47,,$0A($85A1-$8699-$02-$50){,,$50,$34}(oolong-5)
+  $85A0,$0104,$0A
+. #UDGARRAY$05,$47,,$0A($85A1-$8699-$02-$50){,,$50,$34}(oolong-5)
   $86A4,$01 Unused.
 N $86A5 Frame #N$05.
 @ $86A5 label=Graphics_Oolong_FrameFive
   $86A5,$01 Width in bytes.
   $86A6,$01 Height.
-  $86A7,$0104,$0A #UDGARRAY5,$47,,$0A($86A8-$87A0-$02-$50){,,$50,$34}(oolong-6)
+  $86A7,$0104,$0A
+. #UDGARRAY$05,$47,,$0A($86A8-$87A0-$02-$50){,,$50,$34}(oolong-6)
   $87AB,$01 Unused.
 N $87AC Frame #N$06.
 @ $87AC label=Graphics_Oolong_FrameSix
   $87AC,$01 Width in bytes.
   $87AD,$01 Height.
-  $87AE,$0136,$0A #UDGARRAY5,$47,,$0A($87AF-$88A7-$02-$50){,,$50,$3E}(oolong-7)
+  $87AE,$0136,$0A
+. #UDGARRAY$05,$47,,$0A($87AF-$88A7-$02-$50){,,$50,$3E}(oolong-7)
   $88E4,$01 Unused.
 N $88E5 Frame #N$07.
 @ $88E5 label=Graphics_Oolong_FrameSeven
   $88E5,$01 Width in bytes.
   $88E6,$01 Height.
-  $88E7,$0190,$0A #UDGARRAY5,$47,,$0A($88E8-$8A30-$02-$50){,,$50,$50}(oolong-8)
+  $88E7,$0190,$0A
+. #UDGARRAY$05,$47,,$0A($88E8-$8A30-$02-$50){,,$50,$50}(oolong-8)
   $8A77,$01 Unused.
 N $8A78 Frame #N$08.
 @ $8A78 label=Graphics_Oolong_FrameEight
   $8A78,$01 Width in bytes.
   $8A79,$01 Height.
-  $8A7A,$0140,$0A #UDGARRAY5,$47,,$0A($8A7B-$8B73-$02-$50){,,$50,$40}(oolong-9)
+  $8A7A,$0140,$0A
+. #UDGARRAY$05,$47,,$0A($8A7B-$8B73-$02-$50){,,$50,$40}(oolong-9)
   $8BBA,$01 Unused.
 N $8BBB Frame #N$09.
 @ $8BBB label=Graphics_Oolong_FrameNine
   $8BBB,$01 Width in bytes.
   $8BBC,$01 Height.
-  $8BBD,$0172,$0A #UDGARRAY5,$47,,$0A($8BBE-$8D06-$02-$50){,,$50,$4A}(oolong-10)
+  $8BBD,$0172,$0A
+. #UDGARRAY$05,$47,,$0A($8BBE-$8D06-$02-$50){,,$50,$4A}(oolong-10)
   $8D2F,$01 Unused.
 N $8D30 Frame #N$0A.
 @ $8D30 label=Graphics_Oolong_FrameTen
   $8D30,$01 Width in bytes.
   $8D31,$01 Height.
-  $8D32,$0136,$0A #UDGARRAY5,$47,,$0A($8D33-$8E2B-$02-$50){,,$50,$3E}(oolong-11)
+  $8D32,$0136,$0A
+. #UDGARRAY$05,$47,,$0A($8D33-$8E2B-$02-$50){,,$50,$3E}(oolong-11)
   $8E68,$01 Unused.
 N $8E69 Frame #N$0B.
 @ $8E69 label=Graphics_Oolong_FrameEleven
   $8E69,$01 Width in bytes.
   $8E6A,$01 Height.
-  $8E6B,$0154,$0A #UDGARRAY5,$47,,$0A($8E6C-$8FB4-$02-$50){,,$50,$44}(oolong-12)
+  $8E6B,$0154,$0A
+. #UDGARRAY$05,$47,,$0A($8E6C-$8FB4-$02-$50){,,$50,$44}(oolong-12)
   $8FBF,$01 Unused.
 N $8FC0 Frame #N$0C.
 @ $8FC0 label=Graphics_Oolong_FrameTwelve
   $8FC0,$01 Width in bytes.
   $8FC1,$01 Height.
-  $8FC2,$0122,$0A #UDGARRAY5,$47,,$0A($8FC3-$90BB-$02-$50){,,$50,$3A}(oolong-13)
+  $8FC2,$0122,$0A
+. #UDGARRAY$05,$47,,$0A($8FC3-$90BB-$02-$50){,,$50,$3A}(oolong-13)
   $90E4,$01 Unused.
 N $90E5 Frame #N$0D.
 @ $90E5 label=Graphics_Oolong_FrameThirteen
   $90E5,$01 Width in bytes.
   $90E6,$01 Height.
-  $90E7,$017C,$0A #UDGARRAY5,$47,,$0A($90E8-$9230-$02-$50){,,$50,$4C}(oolong-14)
+  $90E7,$017C,$0A
+. #UDGARRAY$05,$47,,$0A($90E8-$9230-$02-$50){,,$50,$4C}(oolong-14)
   $9263,$01 Unused.
 N $9264 Frame #N$0E.
 @ $9264 label=Graphics_Oolong_FrameFourteen
   $9264,$01 Width in bytes.
   $9265,$01 Height.
-  $9266,$0136,$0A #UDGARRAY5,$47,,$0A($9267-$935F-$02-$50){,,$50,$3E}(oolong-15)
+  $9266,$0136,$0A
+. #UDGARRAY$05,$47,,$0A($9267-$935F-$02-$50){,,$50,$3E}(oolong-15)
   $939C,$01 Unused.
 N $939D Frame #N$0F.
 @ $939D label=Graphics_Oolong_FrameFifteen
   $939D,$01 Width in bytes.
   $939E,$01 Height.
-  $939F,$015E,$0A #UDGARRAY5,$47,,$0A($93A0-$94E8-$02-$50){,,$50,$46}(oolong-16)
+  $939F,$015E,$0A
+. #UDGARRAY$05,$47,,$0A($93A0-$94E8-$02-$50){,,$50,$46}(oolong-16)
   $94FD,$01 Unused.
 N $94FE Frame #N$10.
 @ $94FE label=Graphics_Oolong_FrameSixteen
   $94FE,$01 Width in bytes.
   $94FF,$01 Height.
-  $9500,$017C,$0A #UDGARRAY5,$47,,$0A($9501-$9649-$02-$50){,,$50,$4C}(oolong-17)
+  $9500,$017C,$0A
+. #UDGARRAY$05,$47,,$0A($9501-$9649-$02-$50){,,$50,$4C}(oolong-17)
   $967C,$01 Unused.
 N $967D Frame #N$11.
 @ $967D label=Graphics_Oolong_FrameSeventeen
   $967D,$01 Width in bytes.
   $967E,$01 Height.
-  $967F,$0190,$0A #UDGARRAY5,$47,,$0A($9680-$97C8-$02-$50){,,$50,$50}(oolong-18)
+  $967F,$0190,$0A
+. #UDGARRAY$05,$47,,$0A($9680-$97C8-$02-$50){,,$50,$50}(oolong-18)
   $980F,$01 Unused.
 N $9810 Frame #N$12.
 @ $9810 label=Graphics_Oolong_FrameEighteen
   $9810,$01 Width in bytes.
   $9811,$01 Height.
-  $9812,$0172,$0A #UDGARRAY5,$47,,$0A($9813-$995B-$02-$50){,,$50,$4A}(oolong-19)
+  $9812,$0172,$0A
+. #UDGARRAY$05,$47,,$0A($9813-$995B-$02-$50){,,$50,$4A}(oolong-19)
   $9984,$01 Unused.
 N $9985 Frame #N$13.
 @ $9985 label=Graphics_Oolong_FrameNineteen
   $9985,$01 Width in bytes.
   $9986,$01 Height.
-  $9987,$0140,$0A #UDGARRAY5,$47,,$0A($9988-$9A80-$02-$50){,,$50,$40}(oolong-20)
+  $9987,$0140,$0A
+. #UDGARRAY$05,$47,,$0A($9988-$9A80-$02-$50){,,$50,$40}(oolong-20)
   $9AC7,$01 Unused.
 N $9AC8 Frame #N$14.
 @ $9AC8 label=Graphics_Oolong_FrameTwenty
   $9AC8,$01 Width in bytes.
   $9AC9,$01 Height.
-  $9ACA,$01BC,$0C #UDGARRAY6,$47,,$0C($9ACB-$9C55-$02-$60){,,$60,$4A}(oolong-21)
+  $9ACA,$01BC,$0C
+. #UDGARRAY$06,$47,,$0C($9ACB-$9C55-$02-$60){,,$60,$4A}(oolong-21)
   $9C86,$01 Unused.
 N $9C87 Frame #N$15.
 @ $9C87 label=Graphics_Oolong_FrameTwentyOne
   $9C87,$01 Width in bytes.
   $9C88,$01 Height.
-  $9C89,$012C,$0A #UDGARRAY5,$47,,$0A($9C8A-$9D82-$02-$50){,,$50,$3C}(oolong-22)
+  $9C89,$012C,$0A
+. #UDGARRAY$05,$47,,$0A($9C8A-$9D82-$02-$50){,,$50,$3C}(oolong-22)
   $9DB5,$01 Unused.
 
 u $9DB6
@@ -312,14 +333,15 @@ b $A21C Graphics: Feedle Rock Left
 @ $A21C label=Graphics_FeedleRockLeft
 D $A21C Drawn at the left of the stage where Feedle is the opponent. The last
 . byte of each row is not drawn.
-  $A21C,$F0,$06 #UDGARRAY5,$47,,$06($A21C-$A2E0-$01-$30){,,$50,$50}(rock-left)
+  $A21C,$F0,$06 #UDGARRAY$05,$47,,$06($A21C-$A2E0-$01-$30){,,$50,$50}(rock-left)
   $A30C,$01 Unused.
 
 b $A30D Graphics: Feedle Rock Right
 @ $A30D label=Graphics_FeedleRockRight
 D $A30D Drawn at the right of the stage where Feedle is the opponent. The last
 . byte of each row is not drawn.
-  $A30D,$F0,$06 #UDGARRAY5,$47,,$06($A30D-$A3D1-$01-$30){,,$50,$50}(rock-right)
+  $A30D,$F0,$06
+. #UDGARRAY$05,$47,,$06($A30D-$A3D1-$01-$30){,,$50,$50}(rock-right)
 
 u $A3FD
 B $A3FD,$9F,$10
@@ -670,7 +692,7 @@ N $A685 Do the same for the last #N$32 measurements.
   $A695,$02 Decrease the counter by one and loop back to #R$A68D until it is
 . zero.
   $A697,$01 Restore the first total from the stack.
-  $A698,$05 Jump to #R$A6AA if the last total is #N$0100 or more.
+  $A698,$05 Jump to #R$A6AA if the last total is #N$0D00 or more.
   $A69D,$03 Subtract the first total from the last total.
   $A6A0,$01 Return if the last total is lower than the first.
   $A6A1,$07 Return if the last total is higher by less than #N$32.
@@ -736,7 +758,8 @@ E $A6E6 View the equivalent code in;
   $A6F3,$04 Point #REGiy at #SKOOLKID$5C3A(ERR_NR).
   $A6F7,$02 Set interrupt mode 1.
   $A6F9,$03 Clear the memory refresh register.
-  $A6FC,$03 #REGhl=#N$2758.
+  $A6FC,$03 Start with the normal value of #REGhl' for BASIC, which is
+. #N$2758.
   $A6FF,$01 Switch to the shadow registers, as the ROM expects this value there.
   $A700,$03 Set the stack pointer to #R$5B00(#N$6AA4).
   $A703,$01 Enable interrupts.
@@ -822,7 +845,7 @@ E $A8E8 View the equivalent code in;
   $A8F3,$05 Page in bank 7 using #R$AFF1.
 N $A8F8 Every byte of the table is the same, so it doesn't matter which vector
 . the interrupt uses.
-  $A8F8,$0D Write #N($A6) to #N$0101 bytes, starting from
+  $A8F8,$0D Write #N($A6) to #N$0102 bytes, starting from
 . #R$A4C3(#N$A500).
   $A905,$05 Write a JP instruction to #R$A672(#N$A6A6).
   $A90A,$06 Make it jump to #R$A93F.
@@ -914,7 +937,7 @@ E $A991 View the equivalent code in;
 . LIST#
 N $A991 #UDGTABLE
 . { #SCR$02(loading) }
-. { #BOOT#SIM(start=$AA09,stop=$AA0C,execint=1)#SCR$02(high-score-table)#POPS }
+. { #BOOT#SIM(start=$AA09,stop=$AA0C,execint=$01)#SCR$02(high-score-table)#POPS }
 . UDGTABLE#
   $A991,$05 Page in bank 7 using #R$AFF1.
   $A996,$03 Call #R$B009.
@@ -980,7 +1003,7 @@ E $AA3D View the equivalent code in;
 . { #YAKFTWO$B4AB }
 . LIST#
 N $AA3D #UDGTABLE
-. { #BOOT#SIM(start=$AA34,stop=$AA37,execint=1)#SCR$02(menu)#POPS }
+. { #BOOT#SIM(start=$AA34,stop=$AA37,execint=$01)#SCR$02(menu)#POPS }
 . UDGTABLE#
   $AA3D,$05 Page in bank 7 using #R$AFF1.
   $AA42,$03 Call #R$AAAF.
@@ -992,7 +1015,7 @@ c $AA54 Print High Score Table
 @ $AA54 label=PrintHighScoreTable
 D $AA54 Prints the table at #R$DCD9@bank7(Messages_HighScoreTable).
 N $AA54 #UDGTABLE
-. { #BOOT#SIM(start=$AA09,stop=$AA0C,execint=1)#SCR$02(high-score-table)#POPS }
+. { #BOOT#SIM(start=$AA09,stop=$AA0C,execint=$01)#SCR$02(high-score-table)#POPS }
 . UDGTABLE#
   $AA54,$03 Call #R$AAAF.
   $AA57,$06 Alter #R$AB53 so that #R$AB40 prints on the first screen.
@@ -1246,7 +1269,7 @@ E $ABAA View the equivalent code in;
 . LIST#
 N $ABAA #UDGTABLE
 . { #FIGHT#SCR$02,$00,$00,$20,$18,$C000,$D800(fight)#POPS }
-. { #FIGHT#SIM(start=$ACFC,stop=$AD23,execint=1)#SCR$02,$00,$00,$20,$18,$C000,$D800(time-out)#POPS }
+. { #FIGHT#SIM(start=$ACFC,stop=$AD23,execint=$01)#SCR$02,$00,$00,$20,$18,$C000,$D800(time-out)#POPS }
 . UDGTABLE#
   $ABAA,$05 Page in bank 7 using #R$AFF1.
   $ABAF,$03 Call #R$B025.
@@ -1467,7 +1490,7 @@ E $AD95 View the equivalent code in;
 . { #YAKFTWO$C0F6 }
 . LIST#
 N $AD95 #UDGTABLE
-. { #FIGHT#SIM(start=$AD95,stop=$AEDF,execint=1)#SCR$02,$00,$00,$20,$18,$C000,$D800(perfect)#POPS }
+. { #FIGHT#SIM(start=$AD95,stop=$AEDF,execint=$01)#SCR$02,$00,$00,$20,$18,$C000,$D800(perfect)#POPS }
 . UDGTABLE#
   $AD95,$03 Call #R$A91C.
   $AD98,$05 Page in bank 1 using #R$AFF1.
@@ -1665,7 +1688,7 @@ t $AF12 Messages: Perfect
 D $AF12 The bonus for winning a fight without being hit. #R$AD95 changes the
 . number of thousands.
 B $AF12,$02 Row and column.
-  $AF14,$0C #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0C)))(perfect)
+  $AF14,$0C #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0C)))(perfect)
 B $AF20,$01 Terminator.
 
 c $AF21 Test Enter Key
@@ -1880,8 +1903,8 @@ E $B025 View the equivalent code in;
 . { #YAKFTWO$D1BA }
 . LIST#
 N $B025 #UDGTABLE
-. { #BOOT#SIM(start=$B34C,stop=$B377)#SIM(start=$B025,stop=$B172,execint=1)#SCR$02(player-one)#POPS }
-. { #BOOT#SIM(start=$B34C,stop=$B377)#SIM(start=$ABAA,stop=$ABB2,execint=1)#SCR$02(stage)#POPS }
+. { #BOOT#SIM(start=$B34C,stop=$B377)#SIM(start=$B025,stop=$B172,execint=$01)#SCR$02(player-one)#POPS }
+. { #BOOT#SIM(start=$B34C,stop=$B377)#SIM(start=$ABAA,stop=$ABB2,execint=$01)#SCR$02(stage)#POPS }
 . UDGTABLE#
   $B025,$03 Call #R$A91C.
   $B028,$08 Fetch the opponent for the current player, from *#R$BD92.
@@ -2137,7 +2160,7 @@ E $B32E View the equivalent code in;
 N $B32E #UDGTABLE
 . { #FIGHT#SCR$02,$00,$02,$20,$04,$C000,$D800(fighter-names)#POPS }
 . UDGTABLE#
-  $B32E,$06 Alter #R$AB40 so that it prints on the second screen.
+  $B32E,$06 Alter #R$AB53 so that #R$AB40 prints on the second screen.
   $B334,$06 Print "OOLONG" from #R$B8B8, using #R$AB40.
   $B33A,$03 Call #R$F148@bank7(GetOpponentNumber).
   $B33D,$0C Fetch the address of the name of this opponent from
@@ -2821,16 +2844,16 @@ E $B89F View the equivalent data in;
 . { #YAKFTWO$D2E4 }
 . LIST#
 B $B89F,$02 Row and column.
-  $B8A1,$07 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$07)))(lives-1)
+  $B8A1,$07 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$07)))(lives-1)
 B $B8A8,$01 New position.
 B $B8A9,$02 Row and column.
-  $B8AB,$07 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$07)))(lives-2)
+  $B8AB,$07 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$07)))(lives-2)
 B $B8B2,$01 New position.
 B $B8B3,$02 Row and column.
-  $B8B5,$02 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$02)))(ko)
+  $B8B5,$02 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$02)))(ko)
 B $B8B7,$01 Terminator.
 B $B8B8,$02 Row and column.
-  $B8BA,$06 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$06)))(player-name)
+  $B8BA,$06 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$06)))(player-name)
 B $B8C0,$01 Terminator.
 
 u $B8C1
@@ -2956,7 +2979,7 @@ E $B962 View the equivalent code in;
 . { #YAKFTWO$D0C9 }
 . LIST#
 N $B962 #UDGTABLE
-. { #FIGHT#SIM(start=$ABB2,stop=$AC4D,execint=1)#SCR$02,$00,$00,$20,$04(scores)#POPS }
+. { #FIGHT#SIM(start=$ABB2,stop=$AC4D,execint=$01)#SCR$02,$00,$00,$20,$04(scores)#POPS }
 . UDGTABLE#
   $B962,$03 Call #R$F8E4@bank7(UpdateHighScore).
   $B965,$03 Fetch *#R$BDCF.
@@ -3622,13 +3645,13 @@ E $BE39 View the equivalent data in;
 . { #YAKFTWO$D146 }
 . { #YAKFTWO$D148 }
 . LIST#
-  $BE39,$0D #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(scores-1)
+  $BE39,$0D #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(scores-1)
 B $BE46,$01 Terminator.
-  $BE47,$0D #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$0D)))(scores-2)
+  $BE47,$0D #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$0D)))(scores-2)
 B $BE54,$01 Terminator.
-  $BE55,$04 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$04)))(high)
+  $BE55,$04 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$04)))(high)
 B $BE59,$01 Terminator.
-  $BE5A,$08 #FONT#($F9FB,attr=$47,chars=0(#STR(#PC,$04,$08)))(high-score)
+  $BE5A,$08 #FONT#($F9FB,attr=$47,chars=$00(#STR(#PC,$04,$08)))(high-score)
 B $BE62,$01 Terminator.
 
 s $BE63 Stack
